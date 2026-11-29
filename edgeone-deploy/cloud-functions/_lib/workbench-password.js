@@ -18,11 +18,11 @@ async function calculate(password, salt) {
 }
 
 export function validNewPassword(value) {
-  return typeof value === 'string' && Array.from(value).length >= 12 && Buffer.byteLength(value, 'utf8') <= 1024;
+  return typeof value === 'string' && value.length > 0 && Buffer.byteLength(value, 'utf8') <= 1024;
 }
 
 export async function makePassword(value) {
-  if (!validNewPassword(value)) throw new ApiError(400, '密码至少 12 个字符，且不能超过 1024 字节。');
+  if (!validNewPassword(value)) throw new ApiError(400, '密码须填写，且不能超过 1024 字节。');
   const salt = randomBytes(16).toString('hex');
   const digest = (await calculate(value, salt)).toString('hex');
   return { algorithm: 'scrypt', cost: COST, block: BLOCK, parallel: PARALLEL, salt, digest };

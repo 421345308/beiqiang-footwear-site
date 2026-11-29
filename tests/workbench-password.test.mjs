@@ -41,16 +41,18 @@ function fixture() {
 
 test('password setup requires a fresh email session and CSRF and stores only a salted slow hash', async () => {
   const f = fixture(), session = await f.emailLogin();
-  assert.equal((await f.call('set_password', { new_password: password })).status, 401);
-  assert.equal((await f.call('set_password', { new_password: password }, { cookie: session.cookie })).status, 403);
-  assert.equal((await f.call('set_password', { new_password: 'too short' }, session)).status, 400);
-  assert.equal((await f.call('set_password', { new_password: password }, session)).status, 200);
+  const shortPassword = 'fixture7';
+  assert.equal((await f.call('set_password', { new_password: shortPassword })).status, 401);
+  assert.equal((await f.call('set_password', { new_password: shortPassword }, { cookie: session.cookie })).status, 403);
+  assert.equal((await f.call('set_password', { new_password: '' }, session)).status, 400);
+  assert.equal((await f.call('set_password', { new_password: '鞋'.repeat(342) }, session)).status, 400);
+  assert.equal((await f.call('set_password', { new_password: shortPassword }, session)).status, 200);
   const credential = f.data.get('credentials/owner.json');
   assert.equal(credential.algorithm, 'scrypt'); assert.equal(credential.cost, 32768); assert.equal(credential.parallel, 3);
   assert.equal(credential.salt.length, 32); assert.equal(credential.digest.length, 64);
-  assert.equal(JSON.stringify([...f.data.values()]).includes(password), false);
+  assert.equal(JSON.stringify([...f.data.values()]).includes(shortPassword), false);
   const incorrect = await f.passwordLogin('wrong fixture password'); assert.equal(incorrect.status, 401);
-  const correct = await f.passwordLogin(); assert.equal(correct.status, 200);
+  const correct = await f.passwordLogin(shortPassword); assert.equal(correct.status, 200);
   for (const value of ['HttpOnly', 'Secure', 'SameSite=Strict', 'Max-Age=28800']) assert.ok(correct.cookie.includes(value));
   assert.ok([...f.data.values()].some(value => value.event === 'password_login_failed'));
 });

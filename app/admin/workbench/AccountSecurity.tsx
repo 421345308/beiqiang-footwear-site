@@ -38,10 +38,10 @@ export default function AccountSecurity({ request, passwordConfigured, onPasswor
       <label htmlFor="wb-current-password">当前密码</label>
       <input id="wb-current-password" type="password" value={current} onChange={event => setCurrent(event.target.value)} autoComplete="current-password" disabled={busy}/>
       <label htmlFor="wb-new-password">{passwordConfigured ? "新密码" : "设置密码"}</label>
-      <input id="wb-new-password" type="password" value={next} onChange={event => setNext(event.target.value)} autoComplete="new-password" minLength={12} required disabled={busy}/>
+      <input id="wb-new-password" type="password" value={next} onChange={event => setNext(event.target.value)} autoComplete="new-password" required disabled={busy}/>
       <label htmlFor="wb-repeat-password">再次输入新密码</label>
-      <input id="wb-repeat-password" type="password" value={repeat} onChange={event => setRepeat(event.target.value)} autoComplete="new-password" minLength={12} required disabled={busy}/>
-      <p className={s.hint}>至少 12 个字符。更改密码后，其他设备将退出。</p>
+      <input id="wb-repeat-password" type="password" value={repeat} onChange={event => setRepeat(event.target.value)} autoComplete="new-password" required disabled={busy}/>
+      <p className={s.hint}>更改密码后，其他设备将退出。</p>
       <div className={s.actions}><button className={s.primary} disabled={busy}>{busy ? "正在处理…" : "保存密码"}</button>
         <button type="button" disabled={busy} onClick={() => void revokeOthers()}>退出其他设备</button></div>
     </form>
