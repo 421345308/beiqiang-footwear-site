@@ -197,7 +197,7 @@ const phrases: [RegExp, string][] = [
   [/Exact foam execution for the selected order/gi, "所选订单的准确发泡执行"],
   [/Exact material execution for the selected order/gi, "所选订单的准确材料执行"],
   [/Current Alibaba SKU names and image binding/gi, "当前 Alibaba SKU 名称与图片绑定"],
-  [/Mesh lining recorded in the product package/gi, "产品资料已记录网布内里"],
+  [/Mesh lining recorded in the product package/gi, "网布内里"],
   [/Mesh lining recorded in Alibaba trunk for the listed configuration/gi, "Alibaba在售配置已记录网布内里"],
   [/Mesh lining recorded in Alibaba trunk/gi, "Alibaba线上正本已记录网布内里"],
   [/EVA \+ PEBA foamed structure recorded in the source package/gi, "来源资料已记录 EVA + PEBA 发泡结构"],
@@ -227,6 +227,10 @@ export function colorZh(color: string) {
 export function factZh(value: string) {
   if ((reviewedFactsZh as Record<string,string>)[value]) return (reviewedFactsZh as Record<string,string>)[value];
   const exact: Record<string, string> = {
+    "Knit textile upper recorded in the product package": "针织织物鞋面",
+    "Leather and Mesh": "皮革与网布",
+    "Synthetic Leather + Mesh": "合成革与网布",
+    "Synthetic Leather": "合成革",
     "Size labels; confirm the size system and sample measurements before ordering.": "尺码为原有标签数字；订购前请确认码制及样品测量尺寸。",
     "Each paired label is one size option; confirm sample insole length before market-size conversion.": "每组双码标签对应一个尺码选项；转换销售市场尺码前，请先核对样品鞋垫长度。",
     "Size labels; confirm sample insole length before market-size conversion.": "此处为尺码标签；转换销售市场尺码前，请先核对样品鞋垫长度。",

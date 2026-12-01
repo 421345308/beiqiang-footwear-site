@@ -32,7 +32,8 @@ test("keeps source-supported materials for the three reviewed catalogue products
 
 test("renders the newly verified facts in buyer-readable Chinese", () => {
   assert.equal(factZh("EVA + PEBA foamed sole structure"), "EVA + PEBA 发泡鞋底结构");
-  assert.equal(factZh("Mesh lining recorded in the product package"), "产品资料已记录网布内里");
+  assert.equal(factZh("Mesh lining recorded in the product package"), "网布内里");
+  assert.equal(factZh("Knit textile upper recorded in the product package"), "针织织物鞋面");
   assert.equal(factZh("Exact material execution for the selected order"), "所选订单的准确材料执行");
   assert.equal(productNameZh(product("BQ003")), "夏季弹力织物系带休闲鞋");
 });

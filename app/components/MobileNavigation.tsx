@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import CollectionMenu from "./CollectionMenu";
 import { createPortal } from "react-dom";
 import LanguageSelector from "./LanguageSelector";
 import { trackEvent } from "../lib/tracking";
@@ -15,15 +16,6 @@ const groups = [
       [`All ${productCount} products`, "/products/"],
       ["B2B product finder", "/product-finder/"],
       [`${lineSheetProductCount}-style line sheet`, "/line-sheet/"],
-      ["Wide toe box collection", "/collections/wide-toe-box/"],
-      ["Knit slip-on collection", "/collections/knit-slip-on/"],
-      ["Breathable lace-up collection", "/collections/breathable-lace-up/"],
-      ["High-top / sock collection", "/collections/high-top-shoes/"],
-      ["Kids footwear collection", "/collections/kids-shoes/"],
-      ["Extended-size collection", "/collections/extended-size-shoes/"],
-      ["Fleece-lined collection", "/collections/fleece-lined-shoes/"],
-      ["Clogs & vented shoes", "/collections/clogs-and-vented-shoes/"],
-      ["Mule shoes", "/collections/mule-shoes/"],
     ],
   },
   {
@@ -84,7 +76,21 @@ export default function MobileNavigation({ chineseHref = "/zh/" }: { chineseHref
       <header><div><small>BEIQIANG B2B</small><h2 id="mobile-menu-title">Buyer menu</h2></div><button type="button" aria-label="Close buyer menu" onClick={() => setOpen(false)}>×</button></header>
       <div className="mobile-menu-scroll">
         <section className="mobile-language-choice"><LanguageSelector locale="en" alternateHref={chineseHref} /></section>
-        {groups.map((group) => <section key={group.label}><h3>{group.label}</h3><nav aria-label={`${group.label} mobile navigation`}>{group.links.map(([label, href]) => <Link key={href} href={href} onClick={() => follow(label)}><span>{label}</span><b aria-hidden="true">→</b></Link>)}</nav></section>)}
+        {groups.map(group => (
+          <Fragment key={group.label}>
+            <section>
+              <h3>{group.label}</h3>
+              <nav aria-label={`${group.label} mobile navigation`}>
+                {group.links.map(([label, href]) => (
+                  <Link key={href} href={href} onClick={() => follow(label)}>
+                    <span>{label}</span><b aria-hidden="true">→</b>
+                  </Link>
+                ))}
+              </nav>
+            </section>
+            {group.label === "Products" && <CollectionMenu locale="en" onSelect={follow} />}
+          </Fragment>
+        ))}
         <section className="mobile-menu-contact"><h3>Start a conversation</h3><Link className="button" href="/request-quote/" onClick={() => follow("request_quote")}>Build a quote request</Link><a href="https://wa.me/8618959805256" target="_blank" rel="noreferrer" onClick={() => follow("whatsapp")}>WhatsApp +86 189 5980 5256</a><a href="mailto:shepeiqiang@gmail.com" onClick={() => follow("email")}>shepeiqiang@gmail.com</a><p>Samples, specifications and commercial terms are confirmed before bulk orders.</p></section>
       </div>
     </div></div>, document.body)}

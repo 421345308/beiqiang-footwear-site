@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CollectionMenu from "./CollectionMenu";
 import { productCount } from "../data/catalog-meta";
 import LanguageSelector from "./LanguageSelector";
 
@@ -15,15 +16,6 @@ const englishGroups = [
       [`All ${productCount} products`, "/products/", "Search, filter and compare the current online catalogue."],
       ["Find styles", "/product-finder/", "Answer a few sourcing questions to narrow the current range."],
       ["Download line sheet", "/line-sheet/", "Preview selected styles or open the PDF catalogue."],
-      ["Wide toe box", "/collections/wide-toe-box/", "SKU-specific roomy-toe candidates."],
-      ["Knit slip-on", "/collections/knit-slip-on/", "Easy-on knit and textile directions."],
-      ["Breathable lace-up", "/collections/breathable-lace-up/", "Knit, mesh and textile lace-up directions."],
-      ["High-top / sock", "/collections/high-top-shoes/", "Higher-cut and sock-style silhouettes."],
-      ["Kids footwear", "/collections/kids-shoes/", "Current children’s footwear candidates."],
-      ["Extended size", "/collections/extended-size-shoes/", "Styles with documented larger EU size directions."],
-      ["Clogs & vented shoes", "/collections/clogs-and-vented-shoes/", "Compare heel straps and covered-heel constructions."],
-      ["Mule shoes", "/collections/mule-shoes/", "Closed-toe, open-heel styles."],
-      ["Fleece-lined", "/collections/fleece-lined-shoes/", "Styles with documented fleece-lined color options."],
     ],
   },
   {
@@ -62,15 +54,6 @@ const chineseGroups = [
       [`全部${productCount}款产品`, "/zh/products/", "搜索、筛选和比较当前已上线产品。"],
       ["采购选款助手", "/zh/product-finder/", "按采购问题缩小当前选款范围。"],
       ["浏览产品目录", "/zh/line-sheet/", "预览精选款式或打开PDF产品目录。"],
-      ["宽鞋头系列", "/zh/collections/wide-toe-box/", "仅限有产品级宽鞋头依据的候选。"],
-      ["针织易穿系列", "/zh/collections/knit-slip-on/", "针织和织物易穿方向。"],
-      ["透气系带系列", "/zh/collections/breathable-lace-up/", "针织、网布和织物系带方向。"],
-      ["高帮／袜套系列", "/zh/collections/high-top-shoes/", "较高鞋帮和袜套式轮廓。"],
-      ["儿童鞋系列", "/zh/collections/kids-shoes/", "当前已整理的儿童鞋候选。"],
-      ["扩展尺码系列", "/zh/collections/extended-size-shoes/", "资料中延伸至较大欧码的款式。"],
-      ["洞洞鞋与镂空鞋", "/zh/collections/clogs-and-vented-shoes/", "比较后跟带与包跟结构。"],
-      ["穆勒鞋", "/zh/collections/mule-shoes/", "包头后空休闲鞋。"],
-      ["加绒方向", "/zh/collections/fleece-lined-shoes/", "已有加绒颜色记录的款式。"],
     ],
   },
   {
@@ -116,6 +99,7 @@ export default function DesktopBuyerNavigation({ locale = "en", alternateHref }:
                 <small>{description}</small>
               </Link>
             ))}
+            {"wide" in group && <CollectionMenu locale={locale} />}
           </div>
         </details>
       ))}

@@ -206,7 +206,7 @@ export default function EuropeCatalog({
       </details>
       <div className="europe-result-bar">
         <strong role="status">
-          {visible.length} {t(locale, "results")}
+          {visible.length} {t(locale, visible.length === 1 ? "oneResult" : "results")}
         </strong>
         <button disabled={!ready} onClick={reset}>{t(locale, "reset")}</button>
         <button

@@ -27,6 +27,7 @@ export default function StudioProductDetail({ product, locale = "en" }: { produc
   const name=zh ? productNameZh(product) : product.name;
   const fact=(value: string) => zh ? factZh(value) : value;
   const productFact=(value: string) => fact(value)
+    .replace(/^(Knit textile upper|Mesh lining) recorded in the product package$/i, "$1")
     .replace(/Mesh lining recorded in Alibaba trunk for the listed configuration/gi, "Mesh lining for the listed configuration")
     .replace(/Mesh lining recorded in Alibaba trunk/gi, "Mesh lining for the listed configuration")
     .replace(/EVA sole recorded in the source package/gi, "EVA sole")

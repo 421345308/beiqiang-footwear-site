@@ -84,6 +84,7 @@ export const copy = {
   all: ["Alle", "Tous", "Todos"],
   filters: ["Filter", "Filtres", "Filtros"],
   reset: ["Filter zurücksetzen", "Effacer les filtres", "Restablecer filtros"],
+  oneResult: ["passendes Modell", "modèle correspondant", "modelo encontrado"],
   results: [
     "passende Modelle",
     "modèles correspondants",
