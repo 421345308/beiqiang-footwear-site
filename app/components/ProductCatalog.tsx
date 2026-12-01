@@ -12,6 +12,7 @@ import { parseComparisonCodes } from "../lib/comparison-link";
 import CatalogFilters from "./CatalogFilters";
 import { useCatalogSelection } from "./useCatalogSelection";
 import { matchingColour } from "../lib/catalog-selection";
+import CatalogStyleIndex from "./CatalogStyleIndex";
 import { productPresentation } from "../lib/product-presentation";
 
 const PAGE_SIZE = 12;
@@ -345,16 +346,7 @@ export default function ProductCatalog({ products }: { products: Product[] }) {
           </Link>
         </div>
       )}
-      <details className="catalog-style-index">
-        <summary>Browse all {products.length} current product codes</summary>
-        <nav aria-label="All current product pages">
-          {products.map((product) => (
-            <Link key={product.code} href={`/products/${product.slug}/`}>
-              {product.code}
-            </Link>
-          ))}
-        </nav>
-      </details>
+      <CatalogStyleIndex products={products} locale="en" />
     </>
   );
 }

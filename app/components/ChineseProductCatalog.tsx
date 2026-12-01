@@ -19,6 +19,7 @@ import ComparisonShareActions from "./ComparisonShareActions";
 import CatalogFilters from "./CatalogFilters";
 import { useCatalogSelection } from "./useCatalogSelection";
 import { matchingColour } from "../lib/catalog-selection";
+import CatalogStyleIndex from "./CatalogStyleIndex";
 
 const PAGE_SIZE = 12;
 
@@ -309,16 +310,7 @@ export default function ChineseProductCatalog({
           </Link>
         </div>
       )}
-      <details className="catalog-style-index">
-        <summary>浏览全部{products.length}个当前产品款号</summary>
-        <nav aria-label="全部当前产品页">
-          {products.map((product) => (
-            <Link key={product.code} href={`/zh/products/${product.slug}/`}>
-              {product.code}
-            </Link>
-          ))}
-        </nav>
-      </details>
+      <CatalogStyleIndex products={products} locale="zh" />
     </>
   );
 }

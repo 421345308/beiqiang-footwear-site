@@ -33,6 +33,20 @@ import {
   createInquiryHandler,
 } from "../edgeone-deploy/cloud-functions/api/inquiries.js";
 const root = new URL("../edgeone-export-v1/", import.meta.url);
+test("all five catalogue shelves link to every current product in their own language", async () => {
+  for (const locale of ["en", "zh", ...europeLocales]) {
+    const catalogue = localizedPath("/products/", locale).slice(1);
+    const rendered = await readFile(new URL(`${catalogue}index.html`, root), "utf8");
+    const index = rendered.match(/<details class="catalog-style-index">([\s\S]*?)<\/details>/)?.[1];
+    assert.ok(index, `${locale}: missing product code index`);
+    assert.equal([...index.matchAll(/href="/g)].length, products.length, locale);
+    for (const { code, slug } of products) {
+      const href = localizedPath(`/products/${slug}/`, locale);
+      assert.ok(index.includes(`href="${href}"`), `${locale} ${code}: missing ${href}`);
+    }
+  }
+});
+
 test("all UI keys and published product names have three nonempty translations", () => {
   for (const [key, values] of Object.entries(copy)) {
     assert.equal(values.length, 3, key);

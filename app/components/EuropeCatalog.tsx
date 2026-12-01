@@ -23,6 +23,7 @@ import { useCatalogSelection } from "./useCatalogSelection";
 import { localizedPath } from "../lib/public-locales";
 import { versionedCatalogueUrl } from "../lib/catalog-downloads";
 import { EuropeCard, EuropeAdd, EuropeComparisonPhoto } from "./EuropeProduct";
+import CatalogStyleIndex from "./CatalogStyleIndex";
 import { trackEvent } from "../lib/tracking";
 
 const familyLabels = {
@@ -267,6 +268,7 @@ export default function EuropeCatalog({
           </a>
         </div>
       )}
+      <CatalogStyleIndex products={products} locale={locale} />
       <div className="studio-product-grid">
         {shown.map((p) => (
           <EuropeCard
