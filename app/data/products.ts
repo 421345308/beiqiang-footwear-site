@@ -4,6 +4,7 @@ import catalogImages from "./catalog-images.json" with { type: "json" };
 import productLinkOverrides from "./product-link-overrides.json" with { type: "json" };
 import { supplementaryProducts } from "./catalog-extension.ts";
 import { verifiedProducts } from "./verified-products.ts";
+import { requiresSampleCheck } from "./sample-availability.ts";
 import { publicProductFact } from "../lib/public-product-facts.ts";
 import {
   type CatalogDirection,
@@ -1087,10 +1088,26 @@ export function getCollection(slug: string) {
   return collections.find((collection) => collection.slug === slug);
 }
 
+// Merchandising selections within each footwear category. Links and catalogue membership stay stable.
+const collectionFeatures: Partial<Record<CollectionSlug, string[]>> = {
+  "knit-slip-on": ["BQ037", "BQ053"],
+  "casual-sneakers": ["BQ037"],
+  "high-top-shoes": ["BQ053"],
+  "breathable-lace-up": ["BQ009", "BQ008"],
+  "ankle-boots": ["BQ-LQ016"],
+};
+
 export function productsInCollection(slug: CollectionSlug) {
   const collection = getCollection(slug);
   if (!collection) return [];
-  return products.filter((product) =>
+  const items = products.filter((product) =>
     productMatchesCatalogDirection(product, collection.direction),
   );
+  const featured = collectionFeatures[slug] ?? [];
+  const position = (product: Product) => {
+    if (requiresSampleCheck(product.code)) return featured.length + 1;
+    const index = featured.indexOf(product.code);
+    return index < 0 ? featured.length : index;
+  };
+  return items.sort((left, right) => position(left) - position(right));
 }

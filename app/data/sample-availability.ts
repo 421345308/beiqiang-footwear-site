@@ -37,5 +37,9 @@ const copy = {
 } as const;
 
 export function sampleAvailabilityNotice(code: string, locale: PublicLocale) {
-  return reconfirmSamples.has(code) ? copy[locale] : undefined;
+  return requiresSampleCheck(code) ? copy[locale] : undefined;
+}
+
+export function requiresSampleCheck(code: string) {
+  return reconfirmSamples.has(code);
 }
