@@ -15,7 +15,7 @@ export type ChineseCollection = {
 
 export const chineseCollections: ChineseCollection[] = [
 {"slug": "mary-jane-shoes", "name": "玛丽珍鞋", "title": "玛丽珍鞋批发选款", "description": "按玛丽珍鞋型、搭带结构和实拍配色选款，再核对样品与采购要求。", "buyerIntent": "鞋类零售商、进口商与批发采购客户。", "proofBoundary": "材料规格、可供色码、样品合脚程度与交易条件逐款确认。"},
-{"slug": "slide-sandals", "name": "一字拖鞋", "title": "一字拖鞋批发选款", "description": "按实拍配色、鞋型结构和细节选款，再核对样品与采购要求。", "buyerIntent": "鞋类零售商、进口商与批发采购客户。", "proofBoundary": "材料规格、可供色码、样品合脚程度与交易条件逐款确认。"},
+{"slug": "slide-sandals", "name": "凉鞋与拖鞋", "title": "凉鞋与拖鞋批发选款", "description": "按实拍配色、鞋型结构和细节选款，再核对样品与采购要求。", "buyerIntent": "鞋类零售商、进口商与批发采购客户。", "proofBoundary": "材料规格、可供色码、样品合脚程度与交易条件逐款确认。"},
 {"slug": "ankle-boots", "name": "短靴", "title": "短靴批发选款", "description": "按实拍配色、鞋型结构和细节选款，再核对样品与采购要求。", "buyerIntent": "鞋类零售商、进口商与批发采购客户。", "proofBoundary": "材料规格、可供色码、样品合脚程度与交易条件逐款确认。"},
 {"slug": "loafers-and-derbies", "name": "乐福鞋与德比鞋", "title": "乐福鞋与德比鞋批发选款", "description": "按实拍配色、鞋型结构和细节选款，再核对样品与采购要求。", "buyerIntent": "鞋类零售商、进口商与批发采购客户。", "proofBoundary": "材料规格、可供色码、样品合脚程度与交易条件逐款确认。"},
 {"slug": "casual-sneakers", "name": "休闲板鞋与运动风鞋", "title": "休闲板鞋与运动风鞋批发选款", "description": "按实拍配色、鞋型结构和细节选款，再核对样品与采购要求。", "buyerIntent": "鞋类零售商、进口商与批发采购客户。", "proofBoundary": "材料规格、可供色码、样品合脚程度与交易条件逐款确认。"},
@@ -35,14 +35,14 @@ export const chineseCollections: ChineseCollection[] = [
 },
 {
   "slug": "mule-shoes",
-  "name": "搭扣穆勒鞋",
-  "title": "包头后空搭扣穆勒鞋批发选款",
-  "description": "浏览绒面效果鞋面与搭扣结构的后空穆勒鞋，比较黑色、沙色和棕色实拍配色。",
+  "name": "穆勒鞋",
+  "title": "包头后空穆勒鞋批发选款",
+  "description": "比较各款包头后空穆勒鞋的穿脱、装饰与实拍配色。",
   "buyerIntent": "希望补充后空休闲鞋产品组合的零售商与批发商。",
-  "proofBoundary": "绒面效果与软木外观不代表已确认真皮或软木成分。材料、合脚程度、可供情况及订单条件按具体款式确认。",
+  "proofBoundary": "材料、合脚程度、可供情况及订单条件按具体款式确认；绒面效果不代表已确认真皮成分。",
   "faq": [
     {
-      "question": "这款鞋面是真皮反绒吗？",
+      "question": "BQ-M858 的绒面效果鞋面是真皮反绒吗？",
       "answer": "目前只能确认绒面效果，不能据此判断真皮成分。采购前需通过材料规格与样品进一步确认。"
     }
   ]

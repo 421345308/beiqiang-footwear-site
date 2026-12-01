@@ -82,3 +82,10 @@ test("bilingual product pages expose sampling checks and sourcing links as serve
     }
   }
 });
+
+
+test('mule and sandal guidance follows each style instead of assuming buckle or size',()=>{
+ const tassel=product('BQ1005'),buckle=product('BQ-M858'),strap=product('BQ-W5998'),thong=product('BQ1017');
+ for(const locale of ['en','zh']) { const t=getProductBuyingGuide(tassel,locale);assert.ok(t.shape.includes('38–46'));assert.doesNotMatch(t.shape,/35–45|suede|绒面/i);assert.doesNotMatch(t.checks[0],/buckle|搭扣/i);
+  assert.match(getProductBuyingGuide(buckle,locale).checks[0],/buckle|搭扣/i);assert.match(getProductBuyingGuide(strap,locale).checks[0],/buckle|搭扣/i);assert.doesNotMatch(getProductBuyingGuide(thong,locale).checks[0],/heel slips|后跟是否容易滑动/i); }
+});

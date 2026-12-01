@@ -10,11 +10,17 @@ export function getProductBuyingGuide(product: Product, locale: "en" | "zh" = "e
   const slipOn = product.closure === "Slip-On";
   const moulded = product.collections.includes("clogs-and-vented-shoes") && slipOn;
   const mule = product.collections.includes("mule-shoes");
+  const sandal = product.collections.includes("slide-sandals");
+  const muleBuckle = mule && product.highlights.some((fact) => /buckle strap/i.test(fact));
+  const adjustableBuckle = muleBuckle && product.highlights.some((fact) => /adjustment holes/i.test(fact));
+  const suedeEffect = mule && /suede-effect/i.test(product.upper);
   const pairedSizes = Boolean(product.sizeNote?.startsWith("Each paired label"));
   const shape = pairedSizes
     ? (zh ? "本款采用双码标签，每组标签对应一个尺码选项。先核对鞋垫长度，再与目标市场尺码表匹配；不能按连续欧码直接换算。" : "Each paired size label is one size option. Check sample insole lengths against your market size chart; do not convert the labels as a continuous EU size run.")
     : mule
-      ? (zh ? "本款采用包头后空结构。标注尺码为35–45，需通过样品长度与脚背贴合情况核对尺码；绒面和软木外观不等于已确认材料成分。" : "This mule has a closed toe and open heel. Check the 35–45 size labels against sample length and instep fit. Suede-effect and cork-look surfaces do not establish material composition.")
+      ? (zh ? `本款采用包头后空结构。按本款标注尺码 ${product.size} 核对样品长度与脚背贴合。${suedeEffect ? "绒面效果不等于已确认材料成分。" : ""}` : `This mule has a closed toe and open heel. Check the listed ${product.size} sizes against sample length and instep fit.${suedeEffect ? " Suede-effect surfaces do not establish material composition." : ""}`)
+    : sandal
+      ? (zh ? "比较鞋面带、鞋底和脚趾位置，并用样品确认脚部贴合与行走时的固定情况。" : "Compare straps, sole shape and toe position, and check sample fit and foot hold while walking.")
     : kids
     ? (zh ? "先对照您所销售的儿童鞋尺码表，不要只凭EU码数推算适用年龄。" : "Compare the listed sizes with your own children's footwear size chart; do not infer an age range from EU sizes alone.")
     : wide
@@ -24,7 +30,9 @@ export function getProductBuyingGuide(product: Product, locale: "en" | "zh" = "e
         : (zh ? "先比较穿脱方式、鞋型和尺码范围。鞋楦宽度和合脚性需要看样，不能从针织或弹力鞋面推断。" : "Compare the fastening, silhouette and size range first. Knit or stretch uppers do not by themselves establish last width or fit; check a sample.");
   const checks = [
     mule
-      ? (zh ? "贴合：核对前掌与脚背空间、搭扣可调范围及行走时脚掌的固定情况。" : "Fit: check forefoot and instep space, buckle adjustment and foot hold during walking.")
+      ? (zh ? `贴合：核对前掌与脚背空间，以及行走时脚掌的固定情况。${adjustableBuckle ? "检查搭扣调节孔。" : muleBuckle ? "检查搭扣结构。" : ""}` : `Fit: check forefoot and instep space and foot hold during walking.${adjustableBuckle ? " Check the buckle adjustment holes." : muleBuckle ? " Check the buckle strap." : ""}`)
+      : sandal
+        ? (zh ? "穿着：检查鞋面带或夹趾处的接触、脚底位置及行走时的固定情况。" : "Wear: check strap or toe-post contact, foot position and hold while walking.")
       : moulded
         ? (zh ? "结构：核对所选款式的后跟带或包跟结构、开孔位置与穿脱空间；仿鞋带装饰不作为可调系带。" : "Construction: check the selected style's heel strap or covered heel, openings and entry space. Moulded lace-look details are not adjustable laces.")
       : product.closure === "Dial"

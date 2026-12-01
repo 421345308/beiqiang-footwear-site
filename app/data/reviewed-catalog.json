@@ -4848,5 +4848,86 @@
       "Sample fit and material specifications",
       "Order quantity, packing and delivery requirements"
     ]
+  },
+  {
+    "code": "BQ1005",
+    "name": "Men's Tassel Slip-On Mules",
+    "nameZh": "男士流苏包头后空穆勒鞋",
+    "localizedNames": {
+      "de": "Herren-Mules mit Quasten und geschlossener Spitze",
+      "fr": "Mules à bout fermé pour homme, à glands",
+      "es": "Mules de hombre con puntera cerrada y borlas"
+    },
+    "shortDescription": "Men's closed-toe, open-heel slip-on mules with tassel detail and PU upper. Black or brown; EU 38–46.",
+    "summaryZh": "男士包头后空套穿穆勒鞋，带流苏装饰及 PU 鞋面；黑色或棕色，EU 38–46。",
+    "group": "Men's Tassel Mule Shoes",
+    "closure": "Slip-On",
+    "upper": "PU upper",
+    "sole": "",
+    "size": "EU 38–46",
+    "colors": [
+      "Black",
+      "Brown"
+    ],
+    "collections": [
+      "mule-shoes"
+    ],
+    "highlights": [
+      "Tassel detail",
+      "Closed toe and open heel",
+      "PU upper"
+    ],
+    "slug": "bq1005",
+    "sourceModel": "BQ1005",
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ]
+  },
+  {
+    "code": "BQ1017",
+    "name": "Men's Thong Sandals with Rivet Detail",
+    "nameZh": "男士铆钉宽带夹趾凉拖",
+    "localizedNames": {
+      "de": "Herren-Zehentrenner mit Nietendetail",
+      "fr": "Sandales entre-doigts pour homme avec détail de rivets",
+      "es": "Sandalias de dedo para hombre con detalle de remaches"
+    },
+    "shortDescription": "Men's wide-strap thong sandals with rivet detail, microfiber upper and PU outsole. Black, yellow, khaki or wine red; size labels 38–44.",
+    "summaryZh": "男士宽带夹趾凉拖，带铆钉装饰、超纤鞋面和 PU 外底；黑、黄、卡其或酒红，尺码标签 38–44。",
+    "group": "Men's Thong Sandals",
+    "closure": "Slip-On",
+    "upper": "Microfiber upper",
+    "sole": "PU",
+    "size": "38–44",
+    "colors": [
+      "Black",
+      "Yellow",
+      "Khaki",
+      "Wine Red"
+    ],
+    "collections": [
+      "slide-sandals"
+    ],
+    "highlights": [
+      "Thong strap",
+      "Rivet detail",
+      "Microfiber upper"
+    ],
+    "slug": "bq1017",
+    "sourceModel": "BQ1017",
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering."
   }
 ]

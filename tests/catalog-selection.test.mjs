@@ -84,3 +84,10 @@ test('hook-and-loop and toggle closures round-trip and filter as distinct record
   for(const l of ['de','fr','es']) { const translated=productFact(closure,l);assert.ok(translated);assert.notEqual(translated,closure); }
  }
 });
+
+
+test('unconverted BQ1017 labels do not enter the EU-size filter',()=>{
+ const p=products.find(x=>x.code==='BQ1017');assert.deepEqual(documentedSizes(p),[]);
+ assert.ok(filterCatalog(products,{...defaultSelection,q:'BQ1017'}).includes(p));
+ assert.ok(!filterCatalog(products,{...defaultSelection,q:'BQ1017',size:'40'}).includes(p));
+});

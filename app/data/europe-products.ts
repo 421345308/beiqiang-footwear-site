@@ -335,6 +335,9 @@ export const names: Record<string, readonly [string, string, string]> = {
   ],
 };
 export const facts: Record<string, readonly [string, string, string]> = {
+  "PU": ["PU", "PU", "PU"],
+  "Thong strap": ["Zehentrenner-Riemen", "Bride entre-doigts", "Tira de dedo"],
+  "Rivet detail": ["Nietendetail", "Détail de rivets", "Detalle de remaches"],
   "Buckle detail": ["Schnallendetail", "Détail de boucle", "Detalle de hebilla"],
   "Stitched sole detail": ["Sichtbare Sohlennaht", "Couture de semelle visible", "Costura visible en la suela"],
   "Low-cut shape": ["Niedrige Form", "Forme basse", "Corte bajo"],
@@ -542,6 +545,11 @@ export function productTitle(p: Product, locale: EuropeLocale) {
   return p.localizedNames?.[locale] || names[p.name]?.[europeLocales.indexOf(locale)] || p.code;
 }
 export function productSizeNote(note: string, locale: EuropeLocale) {
+  if (note === "Unconverted size labels; confirm the size system and sample measurements before ordering.") return {
+    de: "Größenetiketten; Größensystem und Mustermaße prüfen.",
+    fr: "Étiquettes de taille ; confirmer le système et les mesures de l'échantillon.",
+    es: "Etiquetas de talla; confirme el sistema y las medidas de la muestra.",
+  }[locale];
   if (note === "Supplier size labels; confirm the size system and sample measurements before ordering.") return {
     de: "Lieferantengrößen; Größensystem und Mustermaße prüfen.",
     fr: "Tailles fournisseur ; confirmer le système et les mesures de l'échantillon.",

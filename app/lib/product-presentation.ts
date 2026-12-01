@@ -4,6 +4,90 @@ import type { PublicLocale } from "./public-locales";
 // Buyer-facing wording of existing product facts; no inventory or market-size conversion.
 type Presentation = { summary: string; highlights: string[] };
 const copy: Record<string, Record<PublicLocale, Presentation>> = {
+  "BQ1005": {
+    "en": {
+      "summary": "Men's closed-toe, open-heel slip-on mules with tassel detail and PU upper. Black or brown; EU 38–46.",
+      "highlights": [
+        "Tassel detail",
+        "Closed toe and open heel",
+        "PU upper"
+      ]
+    },
+    "zh": {
+      "summary": "男士包头后空套穿穆勒鞋，带流苏装饰及 PU 鞋面；黑色或棕色，EU 38–46。",
+      "highlights": [
+        "流苏装饰",
+        "包头后空结构",
+        "PU 鞋面"
+      ]
+    },
+    "de": {
+      "summary": "Herren-Mules zum Hineinschlüpfen mit geschlossener Spitze, offener Ferse, Quasten und PU-Obermaterial. Schwarz oder Braun; EU 38–46.",
+      "highlights": [
+        "Quastendetail",
+        "Geschlossene Spitze, offene Ferse",
+        "PU-Obermaterial"
+      ]
+    },
+    "fr": {
+      "summary": "Mules à enfiler pour homme, bout fermé, talon ouvert, glands et tige en PU. Noir ou marron ; EU 38–46.",
+      "highlights": [
+        "Détail de glands",
+        "Bout fermé, talon ouvert",
+        "Tige en PU"
+      ]
+    },
+    "es": {
+      "summary": "Mules de hombre sin cordones, con puntera cerrada, talón abierto, borlas y empeine de PU. Negro o marrón; EU 38–46.",
+      "highlights": [
+        "Detalle de borlas",
+        "Puntera cerrada y talón abierto",
+        "Empeine de PU"
+      ]
+    }
+  },
+  "BQ1017": {
+    "en": {
+      "summary": "Men's wide-strap thong sandals with rivet detail, microfiber upper and PU outsole. Black, yellow, khaki or wine red; size labels 38–44.",
+      "highlights": [
+        "Thong strap",
+        "Rivet detail",
+        "Microfiber upper"
+      ]
+    },
+    "zh": {
+      "summary": "男士宽带夹趾凉拖，带铆钉装饰、超纤鞋面和 PU 外底；黑、黄、卡其或酒红，尺码标签 38–44。",
+      "highlights": [
+        "夹趾带",
+        "铆钉细节",
+        "超纤鞋面"
+      ]
+    },
+    "de": {
+      "summary": "Herren-Zehentrenner mit breitem Riemen, Nieten, Mikrofaser-Obermaterial und PU-Laufsohle. Schwarz, Gelb, Khaki oder Weinrot; Größenetiketten 38–44.",
+      "highlights": [
+        "Zehentrenner-Riemen",
+        "Nietendetail",
+        "Mikrofaser-Obermaterial"
+      ]
+    },
+    "fr": {
+      "summary": "Sandales entre-doigts pour homme avec large bride, rivets, tige en microfibre et semelle extérieure en PU. Noir, jaune, kaki ou bordeaux ; étiquettes 38–44.",
+      "highlights": [
+        "Bride entre-doigts",
+        "Détail de rivets",
+        "Tige en microfibre"
+      ]
+    },
+    "es": {
+      "summary": "Sandalias de dedo para hombre con tira ancha, remaches, empeine de microfibra y suela exterior de PU. Negro, amarillo, caqui o rojo vino; etiquetas 38–44.",
+      "highlights": [
+        "Tira de dedo",
+        "Detalle de remaches",
+        "Empeine de microfibra"
+      ]
+    }
+  },
   "BQ1013": {
     "en": {
       "summary": "Slip-on loafers with a side buckle detail and visible stitching around the sole. Sand, wine red or black; supplier size labels 36–48.",

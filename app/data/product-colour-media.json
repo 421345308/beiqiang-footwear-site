@@ -3228,5 +3228,43 @@
         2
       ]
     }
+  },
+  "BQ1005": {
+    "images": {
+      "Black": 0,
+      "Brown": 1
+    },
+    "views": {
+      "Black": [
+        0,
+        3
+      ],
+      "Brown": [
+        1,
+        2
+      ]
+    }
+  },
+  "BQ1017": {
+    "images": {
+      "Black": 0,
+      "Yellow": 1,
+      "Khaki": 2,
+      "Wine Red": 3
+    },
+    "views": {
+      "Black": [
+        0
+      ],
+      "Yellow": [
+        1
+      ],
+      "Khaki": [
+        2
+      ],
+      "Wine Red": [
+        3
+      ]
+    }
   }
 }

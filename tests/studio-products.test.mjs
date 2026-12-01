@@ -110,3 +110,9 @@ test('Mary Jane discovery category contains the correct shoe without relabelling
  const item=products.find(p=>p.code==='BQ1021');assert.ok(productsInCollection('mary-jane-shoes').includes(item));
  assert.ok(!productsInCollection('loafers-and-derbies').includes(item));
 });
+
+
+test('mules and sandals preserve style-specific categories',()=>{
+ const group=productsInCollection('mule-shoes');assert.ok(group.some(p=>p.code==='BQ1005'));assert.ok(group.some(p=>p.code==='BQ-M858'));assert.ok(group.some(p=>p.code==='BQ-W5998'));
+ assert.ok(productsInCollection('slide-sandals').some(p=>p.code==='BQ1017'));
+});

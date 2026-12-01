@@ -1178,6 +1178,12 @@
     "03_blue",
     "04_red"
   ],
+  "bq1005": [
+    "01_main",
+    "02_brown",
+    "03_brown_side",
+    "04_black_side"
+  ],
   "bq1009": [
     "01_main",
     "02_black",
@@ -1190,6 +1196,12 @@
     "02_wine_red",
     "03_black",
     "04_black_side"
+  ],
+  "bq1017": [
+    "01_main",
+    "02_yellow",
+    "03_khaki",
+    "04_wine_red"
   ],
   "bq1021": [
     "01_main",

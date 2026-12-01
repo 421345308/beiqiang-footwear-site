@@ -522,7 +522,7 @@ export const categories = {
     "Mocasines y zapatos Derby",
   ],
   "ankle-boots": ["Stiefeletten", "Bottines", "Botines"],
-  "slide-sandals": ["Pantoletten", "Claquettes", "Sandalias tipo pala"],
+  "slide-sandals": ["Sandalen & Pantoletten", "Sandales et claquettes", "Sandalias y chanclas"],
 } as const;
 export function translatedCategory(
   locale: EuropeLocale,

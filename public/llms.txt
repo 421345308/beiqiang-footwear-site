@@ -23,12 +23,12 @@
 ## Product sourcing collections
 
 - Mary Jane shoes: https://www.beiqiang.online/collections/mary-jane-shoes/
-- Slide sandals: https://www.beiqiang.online/collections/slide-sandals/
+- Sandals & Slides: https://www.beiqiang.online/collections/slide-sandals/
 - Ankle boots: https://www.beiqiang.online/collections/ankle-boots/
 - Loafers & derbies: https://www.beiqiang.online/collections/loafers-and-derbies/
 - Casual sneakers: https://www.beiqiang.online/collections/casual-sneakers/
 - Clogs & Vented Shoes: https://www.beiqiang.online/collections/clogs-and-vented-shoes/
-- Buckle Mules: https://www.beiqiang.online/collections/mule-shoes/
+- Mule Shoes: https://www.beiqiang.online/collections/mule-shoes/
 - Wide Toe Box: https://www.beiqiang.online/collections/wide-toe-box/
 - Easy-On Knit: https://www.beiqiang.online/collections/knit-slip-on/
 - Breathable Lace-Up: https://www.beiqiang.online/collections/breathable-lace-up/
@@ -39,7 +39,7 @@
 
 ## Important commercial boundaries
 
-- The website currently contains 162 organized product pages; this is not the factory's entire product range.
+- The website currently contains 164 organized product pages; this is not the factory's entire product range.
 - Product pages show reviewed product images and available product-package facts.
 - Wide-toe claims apply only to individually identified styles. The catalogue presents Beiqiang footwear for wholesale and OEM/ODM discussions.
 - Price, MOQ, materials, color and size availability, packing, samples, lead time, testing and trade terms require project-specific written confirmation.
@@ -209,3 +209,5 @@
 - BQ-LQ2598: Wide Toe Box Mesh Lace-Up Shoes with Side Panels — https://www.beiqiang.online/products/bq-lq2598/
 - BQ1013: Women's Buckle-Detail Slip-On Loafers — https://www.beiqiang.online/products/bq1013/
 - BQ-LQ2588-1: Men's Wide Toe Box Chunky-Sole Lace-Up Shoes — https://www.beiqiang.online/products/bq-lq2588-1/
+- BQ1005: Men's Tassel Slip-On Mules — https://www.beiqiang.online/products/bq1005/
+- BQ1017: Men's Thong Sandals with Rivet Detail — https://www.beiqiang.online/products/bq1017/

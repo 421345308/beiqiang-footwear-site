@@ -943,7 +943,7 @@ export type ProductCollection = {
 
 export const collections: ProductCollection[] = [
 {"slug": "mary-jane-shoes", "direction": "mary-jane-shoes", "name": "Mary Jane shoes", "title": "Mary Jane shoes for wholesale sourcing", "description": "Compare Mary Jane silhouettes, straps and photographed colours before selecting samples.", "buyerIntent": "Footwear retailers, importers and assortment buyers", "selectionBasis": "Styles are grouped by the recorded Mary Jane silhouette; fastening may vary by style.", "proofBoundary": "Materials, size availability, sample fit and commercial terms are confirmed per style and order."},
-{"slug": "slide-sandals", "direction": "slide-sandals", "name": "Slide sandals", "title": "Slide sandals for wholesale sourcing", "description": "Compare photographed styles, colour options and construction details before selecting samples.", "buyerIntent": "Footwear retailers, importers and assortment buyers", "selectionBasis": "Photographed styles and product details.", "proofBoundary": "Materials, size availability, sample fit and commercial terms are confirmed per style and order."},
+{"slug": "slide-sandals", "direction": "slide-sandals", "name": "Sandals & Slides", "title": "Sandals and slides for wholesale sourcing", "description": "Compare photographed styles, colour options and construction details before selecting samples.", "buyerIntent": "Footwear retailers, importers and assortment buyers", "selectionBasis": "Photographed styles and product details.", "proofBoundary": "Materials, size availability, sample fit and commercial terms are confirmed per style and order."},
 {"slug": "ankle-boots", "direction": "ankle-boots", "name": "Ankle boots", "title": "Ankle boots for wholesale sourcing", "description": "Compare photographed styles, colour options and construction details before selecting samples.", "buyerIntent": "Footwear retailers, importers and assortment buyers", "selectionBasis": "Photographed styles and product details.", "proofBoundary": "Materials, size availability, sample fit and commercial terms are confirmed per style and order."},
 {"slug": "loafers-and-derbies", "direction": "loafers-and-derbies", "name": "Loafers & derbies", "title": "Loafers & derbies for wholesale sourcing", "description": "Compare photographed styles, colour options and construction details before selecting samples.", "buyerIntent": "Footwear retailers, importers and assortment buyers", "selectionBasis": "Photographed styles and product details.", "proofBoundary": "Materials, size availability, sample fit and commercial terms are confirmed per style and order."},
 {"slug": "casual-sneakers", "direction": "casual-sneakers", "name": "Casual sneakers", "title": "Casual sneakers for wholesale sourcing", "description": "Compare photographed styles, colour options and construction details before selecting samples.", "buyerIntent": "Footwear retailers, importers and assortment buyers", "selectionBasis": "Photographed styles and product details.", "proofBoundary": "Materials, size availability, sample fit and commercial terms are confirmed per style and order."},
@@ -966,15 +966,15 @@ export const collections: ProductCollection[] = [
 {
   "slug": "mule-shoes",
   "direction": "mule-shoes",
-  "name": "Buckle Mules",
-  "title": "Closed-toe buckle mule shoes for wholesale sourcing",
-  "description": "Review an open-heel mule with a suede-effect upper, buckle detail and three photographed neutral colors.",
+  "name": "Mule Shoes",
+  "title": "Closed-toe mule shoes for wholesale sourcing",
+  "description": "Compare closed-toe, open-heel mules by each style’s fastening, details and photographed colours.",
   "buyerIntent": "Retailers and wholesalers reviewing open-heel casual footwear for their assortment.",
-  "selectionBasis": "The collection is defined by its closed toe, open heel and photographed buckle construction.",
-  "proofBoundary": "Suede-effect and cork-look surfaces do not establish genuine leather or cork composition. Materials, fit, availability and order terms require confirmation.",
+  "selectionBasis": "The collection contains closed-toe, open-heel styles; strap and decorative details vary by product.",
+  "proofBoundary": "Materials, fit, availability and order terms require confirmation for each style. Suede-effect surfaces do not establish genuine suede composition.",
   "faq": [
     {
-      "question": "Is the upper genuine suede?",
+      "question": "Is the suede-effect upper on BQ-M858 genuine suede?",
       "answer": "The source describes a suede-like surface, but does not establish its material composition. Confirm the upper composition on the specification and sample before ordering."
     }
   ]

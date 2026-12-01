@@ -4232,5 +4232,41 @@
       "role": "on-foot",
       "colour": "Black/White"
     }
+  ],
+  "BQ1005": [
+    {
+      "role": "on-foot",
+      "colour": "Black"
+    },
+    {
+      "role": "on-foot",
+      "colour": "Brown"
+    },
+    {
+      "role": "on-foot",
+      "colour": "Brown"
+    },
+    {
+      "role": "on-foot",
+      "colour": "Black"
+    }
+  ],
+  "BQ1017": [
+    {
+      "role": "pair",
+      "colour": "Black"
+    },
+    {
+      "role": "pair",
+      "colour": "Yellow"
+    },
+    {
+      "role": "pair",
+      "colour": "Khaki"
+    },
+    {
+      "role": "pair",
+      "colour": "Wine Red"
+    }
   ]
 }
