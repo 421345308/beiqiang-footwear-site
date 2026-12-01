@@ -3,8 +3,8 @@ import { lineSheetProductCount } from "./line-sheet-selection.ts";
 import lineSheetManifest from "./line-sheet-manifest.json" with { type: "json" };
 
 export const SITE_RELEASE = {
-  releaseId: "2026-12-02.8",
-  releasedAt: "2026-12-01T19:32:00+00:00",
+  releaseId: "2026-12-02.9",
+  releasedAt: "2026-12-01T19:44:00+00:00",
   productCount,
   publicLanguages: ["en", "zh", "de", "fr", "es"],
   lineSheetProductCount,
