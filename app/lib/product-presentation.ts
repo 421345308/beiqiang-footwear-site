@@ -4,6 +4,43 @@ import type { PublicLocale } from "./public-locales";
 // Buyer-facing wording of existing product facts; no inventory or market-size conversion.
 type Presentation = { summary: string; highlights: string[] };
 const copy: Record<string, Record<PublicLocale, Presentation>> = {
+  BQ039: {
+    "en": {
+      "summary": "High-top knit slip-ons with a striped ribbed cuff and a segmented sole profile. Photographed in black and red, with size labels 35–45.",
+      "highlights": [
+        "Striped ribbed cuff",
+        "Segmented sole profile"
+      ]
+    },
+    "zh": {
+      "summary": "高帮针织套穿鞋，搭配条纹罗纹鞋口和分段造型鞋底。实拍黑、红两色，尺码标签 35–45。",
+      "highlights": [
+        "条纹罗纹鞋口",
+        "分段造型鞋底"
+      ]
+    },
+    "de": {
+      "summary": "Hohe Strick-Sneaker mit gestreiftem Rippbündchen und segmentiertem Sohlenprofil. In Schwarz und Rot fotografiert, Größenetiketten 35–45.",
+      "highlights": [
+        "Gestreiftes Rippbündchen",
+        "Segmentiertes Sohlenprofil"
+      ]
+    },
+    "fr": {
+      "summary": "Baskets montantes en maille, avec col côtelé rayé et profil de semelle segmenté. Photographiées en noir et en rouge, étiquettes de taille 35–45.",
+      "highlights": [
+        "Col côtelé rayé",
+        "Profil de semelle segmenté"
+      ]
+    },
+    "es": {
+      "summary": "Zapatillas altas de punto, con cuello acanalado a rayas y perfil de suela segmentado. Fotografías en negro y rojo, etiquetas de talla 35–45.",
+      "highlights": [
+        "Cuello acanalado a rayas",
+        "Perfil de suela segmentado"
+      ]
+    }
+  },
   BQ033: {
     "en": {
       "summary": "Low-top lace-up shoes with an open-knit pattern on the sides. Four photographed colours; size labels 35–45.",

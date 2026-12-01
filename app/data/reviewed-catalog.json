@@ -5096,5 +5096,45 @@
       "Order quantity, packing and delivery requirements",
       "Confirm the lining version before ordering"
     ]
+  },
+  {
+    "code": "BQ039",
+    "slug": "bq039",
+    "sourceModel": "BQ039",
+    "name": "High-Top Knit Slip-On Sneakers",
+    "nameZh": "高帮针织套穿鞋",
+    "localizedNames": {
+      "de": "Hohe Strick-Sneaker zum Hineinschlüpfen",
+      "fr": "Baskets montantes en maille à enfiler",
+      "es": "Zapatillas altas de punto sin cordones"
+    },
+    "shortDescription": "High-top knit slip-ons with a striped ribbed cuff and a segmented sole profile. Photographed in black and red, with size labels 35–45.",
+    "summaryZh": "高帮针织套穿鞋，搭配条纹罗纹鞋口和分段造型鞋底。实拍黑、红两色，尺码标签 35–45。",
+    "group": "High-Top Knit Slip-On Sneakers",
+    "closure": "Slip-On",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Black",
+      "Red"
+    ],
+    "collections": [
+      "high-top-shoes"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Casual footwear retailers and wholesale buyers",
+    "highlights": [
+      "Striped ribbed cuff",
+      "Segmented sole profile"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "1601924755368"
   }
 ]

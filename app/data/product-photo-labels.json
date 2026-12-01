@@ -4347,5 +4347,23 @@
       "role": "colour",
       "colour": "Grey"
     }
+  ],
+  "BQ039": [
+    {
+      "role": "colour",
+      "colour": "Black"
+    },
+    {
+      "role": "colour",
+      "colour": "Red"
+    },
+    {
+      "role": "colour",
+      "colour": "Red"
+    },
+    {
+      "role": "colour",
+      "colour": "Red"
+    }
   ]
 }
