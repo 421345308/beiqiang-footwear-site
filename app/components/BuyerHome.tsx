@@ -29,7 +29,7 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
           "我们在泉州自有车间生产休闲鞋，也从当地选款供货。需要小量混色码采购时，告诉我们所选鞋款和配码，我们逐款确认。"
         )}</p>
         <div className="studio-hero-actions">
-          <Link className="button" href={href("/products")}>{t("Browse footwear", "选现款")} ↗</Link>
+          <Link className="button" href={href("/products")}>{t(`Browse all ${products.length} styles`, `浏览全部 ${products.length} 款`)} ↗</Link>
           <Link className="studio-text-link" href={href("/sourcing-review")}>{t("Send a reference", "发参考找款")} →</Link>
         </div>
         <Link className="workshop-film-link" href={href("/factory")}>
@@ -39,22 +39,20 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
       </div>
       <HeroProductPreview product={products.find(p => p.code === "BQ009")!} locale={locale} />
     </section>
-    <section className="studio-buyer-start" aria-labelledby="buyer-start-title">
-      <div className="studio-buyer-start-heading"><p className="eyebrow">{t("YOUR NEXT ORDER", "采购起点")}</p><h2 id="buyer-start-title">{t("Start with the right styles.", "从合适的款式开始")}</h2><p>{t("After selecting a style, discuss your logo, insoles or labels, shoe boxes and upper colours. Quantities, costs and available changes depend on the selected style and requirements.", "选款后可讨论 Logo、鞋垫或标签、鞋盒及鞋面颜色。具体数量、费用与可调整范围，结合所选款式和要求确定。")}</p></div>
-      <nav className="studio-buyer-start-grid" aria-label={t("Choose your buying route", "选择采购路径")}>
-        <Link href={href("/products")}><span className="studio-buyer-start-number">01</span><h3>{t("Wholesale selection", "批发选款")} <span aria-hidden="true">↗</span></h3><p>{t(`Browse all ${products.length} styles. Build a selection with the colours and sizes your market needs.`, `浏览全部 ${products.length} 款，按市场需要搭配款式、颜色与尺码。`)}</p></Link>
-        <Link href={href("/oem-odm")}><span className="studio-buyer-start-number">02</span><h3>{t("Brand an existing style", "现款品牌化")} <span aria-hidden="true">↗</span></h3><p>{t("Use an existing style as your starting point for logo, insole, label, box and upper-colour discussions.", "以现款为起点，讨论商标、鞋垫、标签、鞋盒与鞋面配色方案。")}</p></Link>
-        <Link href="#collections"><span className="studio-buyer-start-number">03</span><h3>{t("Find by shoe type & size", "按鞋型尺码找款")} <span aria-hidden="true">↓</span></h3><p>{t("Explore shoe types, toe-box shapes and size ranges, then compare individual specifications.", "按鞋型、鞋头结构和尺码范围浏览，再比较单款规格。")}</p></Link>
-      </nav>
-      <nav className="home-category-shortcuts" aria-label={t("Browse shoe types", "按鞋型浏览")}>
-        <strong>{t("Browse by shoe type", "按鞋型浏览")}</strong>
-        {[["knit-slip-on", "Knit slip-ons", "针织套穿"], ["breathable-lace-up", "Lace-up casuals", "系带休闲"], ["wide-toe-box", "Wide toe box", "宽鞋头"], ["clogs-and-vented-shoes", "Clogs & vented", "洞洞鞋与镂空鞋"]].map(([slug, en, cn]) => <Link key={slug} href={href(`/collections/${slug}`)}>{t(en, cn)} <span aria-hidden="true">↗</span></Link>)}
-      </nav>
-    </section>
+    <nav className="home-category-shortcuts" aria-label={t("Footwear collections", "鞋款系列")}>
+      {[
+        ["knit-slip-on", "Knit slip-ons", "针织套穿"],
+        ["breathable-lace-up", "Lace-up casuals", "系带休闲"],
+        ["wide-toe-box", "Wide toe box", "宽鞋头"],
+        ["clogs-and-vented-shoes", "Clogs & vented shoes", "洞洞鞋与镂空鞋"],
+      ].map(([slug, en, cn]) => <Link key={slug} href={href(`/collections/${slug}`)}>{t(en, cn)}</Link>)}
+      <a href="#collections">{t("All shoe types", "全部鞋型")} ↓</a>
+      <Link href={href("/oem-odm")}>{t("Private label", "品牌定制")} ↗</Link>
+    </nav>
     <SelectedStyles locale={locale} />
     <HomeProductDiscovery products={products} locale={locale} />
     <section className="studio-factory" id="factory"><div className="studio-factory-video"><FactoryEvidenceVideo locale={locale} /></div><div className="studio-factory-copy"><p className="eyebrow">{t("INSIDE THE FACTORY","工厂与生产")}</p><h2>{t("A closer look at the work.","看见每一道工序")}</h2><p>{t("Beiqiang was established in Quanzhou in 2015. Watch the team prepare materials, stitch uppers, finish shoes on the last and pack pairs for shipment.","贝强于 2015 年在泉州成立。原片记录了备料、鞋面车缝、楦上整理和装盒的实际工序。")}</p><dl><div><dt>{t("Location","生产所在地")}</dt><dd>{t("Quanzhou, Fujian, China","中国 · 福建 · 泉州")}</dd></div><div><dt>{t("Business","合作业务")}</dt><dd>OEM / ODM · {t("Private label · Wholesale","品牌贴牌 · 批发")}</dd></div></dl><Link className="studio-text-link" href={href("/factory")}>{t("Factory & company profile","工厂与公司介绍")} ↗</Link></div></section>
-    <section className="studio-section studio-custom" id="customization"><div className="studio-section-heading"><div><p className="eyebrow">{t("OEM / ODM & PRIVATE LABEL","OEM / ODM 与品牌定制")}</p><h2>{t("Choose your starting point.","选择适合的合作起点")}</h2></div><p>{t("Existing styles, adaptations and new constructions need different sample plans. Tell us what you want to evaluate, and we will define the next step with you.","现款取样、现款改样和新结构开发，需要不同的样品方案。先明确要评估什么，再确定下一步交付。")}</p></div>
+    <section className="studio-section studio-custom" id="customization"><div className="studio-section-heading"><h2>{t("Private label and development","贴牌与新款开发")}</h2><p>{t("Ask about your logo, insoles or labels, shoe boxes and upper colours. We confirm what can be changed, the sample cost and the quantity for the style you select.","选款后可讨论商标、鞋垫或标签、鞋盒及鞋面颜色。我们逐款确认可改项目、样品费用和起订数量。")}</p></div>
       <div className="studio-custom-grid">{[
         ["01",t("Select an existing style","现款选样"),t("Choose the style, colour and size. Receive a sample proposal with applicable charges, timing and the version to review.","选择款式、颜色和尺码，按对应版本明确样品费用、时间和评估内容。"),productMediaUrl("/catalog-thumbs/bq018.webp")],
         ["02",t("Adapt an existing style","现款改样"),t("Share your branding, colour or packaging brief. Review feasible changes, sample scope and the cost difference for your chosen style.","提供品牌、配色或包装要求，结合所选款式评估可做调整、样品范围与成本变化。"),"/factory-video-stills/stitching-line.webp"],

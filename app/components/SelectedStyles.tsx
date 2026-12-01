@@ -8,8 +8,7 @@ export default function SelectedStyles({ locale }: { locale: LegacyLocale }) {
   const zh = locale === "zh";
   return <section className="studio-section selected-styles" id="selected-styles" aria-labelledby="selected-title">
     <div className="studio-section-heading">
-      <div><p className="eyebrow">{zh ? "日常休闲精选" : "SELECTED EVERYDAY CASUALS"}</p><h2 id="selected-title">{zh ? "从三个不同方向开始选款。" : "Three starting points for your range."}</h2></div>
-      <p>{zh ? "精选系列的三种选择：拼接轮廓、简洁纺织和宽鞋头针织。按您的市场、配色与尺码需求进一步筛选。" : "Three choices from our collection: layered mesh, clean textile and wide-toe knit. Explore the colour and size options that fit your market."}</p>
+      <h2 id="selected-title">{zh ? "三款日常休闲鞋对比" : "Compare three everyday styles"}</h2>
     </div>
     <div className="studio-product-grid">{selectedAssortment.map(item => <div key={item.code}>
       <p className="selected-style-role">{zh ? item.zh : item.en}</p>
