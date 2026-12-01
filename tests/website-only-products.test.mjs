@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { products } from '../app/data/products.ts';
+import { heldSourceProducts, products } from '../app/data/products.ts';
 import { LINE_SHEET_CODES, isInPrintPhotoSnapshot, selectLineSheetProducts } from '../app/data/line-sheet-selection.ts';
 import { productPresentation } from '../app/lib/product-presentation.ts';
 import { productColours } from '../app/lib/product-colours.ts';
@@ -8,6 +8,7 @@ import { productCount } from '../app/data/catalog-meta.ts';
 import { buildQuoteListShareUrl, parseSharedQuoteCodes } from '../app/lib/quote-list-share.ts';
 import { validateInquiry } from '../edgeone-deploy/cloud-functions/api/inquiries.js';
 import { buyerFitZh } from '../app/data/products-zh.ts';
+import { FINDER_STYLE_CODES } from '../edgeone-deploy/cloud-functions/api/catalog-style-codes.js';
 
 const cases = [
   ['BQ-LQ02507','1601973978339',['Brown','Blue']],
@@ -38,7 +39,7 @@ test('three existing Alibaba styles are distinct website products with colour-aw
       assert.doesNotMatch(copy.summary,/in stock|waterproof|certified/i);
     }
   }
-  assert.equal(selectLineSheetProducts(products).length,164);
+  assert.equal(selectLineSheetProducts(products).length,productCount);
   assert.equal(products.length,productCount);
 });
 
@@ -134,4 +135,33 @@ test('BQ1005 and BQ1017 retain source identity, construction, colours and measur
   for(const l of ['en','zh','de','fr','es']) assert.ok(productPresentation(p,l)?.summary);
  }
  assert.match(products.find(x=>x.code==='BQ1017').sizeNote,/Unconverted size labels/);
+});
+
+test('four factory styles use their reviewed closure, size labels, colour photographs and inquiry codes', () => {
+  const cases = [
+    ['BQ033', 'Lace-Up', '35–45', ['Grey', 'Pink', 'Off White', 'Black']],
+    ['BQ034', 'Slip-On', '35–45', ['Grey', 'Brown', 'Black']],
+    ['BQ035', 'Slip-On', '37–45', ['Grey', 'Navy']],
+    ['BQ037', 'Slip-On', '35–45', ['Grey', 'White', 'Blue']],
+  ];
+  for (const [code, closure, size, colours] of cases) {
+    const product = products.find(item => item.code === code);
+    assert.ok(product, code);
+    assert.equal(product.closure, closure);
+    assert.equal(product.size, size);
+    assert.equal(product.sole, '');
+    assert.equal(product.fitEvidence, 'unconfirmed');
+    assert.deepEqual(product.colors, colours);
+    assert.ok(LINE_SHEET_CODES.has(code));
+    assert.ok(FINDER_STYLE_CODES.has(code));
+    assert.ok(!heldSourceProducts.some(item => item.code === code));
+    for (const { imageIndex } of productColours(product)) assert.ok(product.images[imageIndex]);
+    for (const locale of ['en', 'zh', 'de', 'fr', 'es']) {
+      const copy = productPresentation(product, locale);
+      assert.ok(copy?.summary.includes(size) && copy.highlights.length === 2, `${code} ${locale}`);
+    }
+  }
+  const bq037 = products.find(product => product.code === 'BQ037');
+  assert.equal(bq037.alibabaProductId, undefined);
+  assert.match(bq037.shortDescription, /no-tie round laces/);
 });

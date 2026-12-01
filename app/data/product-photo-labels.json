@@ -4268,5 +4268,84 @@
       "role": "pair",
       "colour": "Wine Red"
     }
+  ],
+  "BQ033": [
+    {
+      "role": "colour",
+      "colour": "Grey"
+    },
+    {
+      "role": "colour",
+      "colour": "Pink"
+    },
+    {
+      "role": "colour",
+      "colour": "Off White"
+    },
+    {
+      "role": "colour",
+      "colour": "Black"
+    },
+    {
+      "role": "outsole",
+      "colour": "Grey"
+    }
+  ],
+  "BQ034": [
+    {
+      "role": "colour",
+      "colour": "Grey"
+    },
+    {
+      "role": "colour",
+      "colour": "Brown"
+    },
+    {
+      "role": "colour",
+      "colour": "Black"
+    },
+    {
+      "role": "outsole",
+      "colour": "Grey"
+    },
+    {
+      "role": "top",
+      "colour": "Black"
+    }
+  ],
+  "BQ035": [
+    {
+      "role": "pair"
+    },
+    {
+      "role": "colour",
+      "colour": "Grey"
+    },
+    {
+      "role": "colour",
+      "colour": "Navy"
+    },
+    {
+      "role": "outsole",
+      "colour": "Navy"
+    }
+  ],
+  "BQ037": [
+    {
+      "role": "colour",
+      "colour": "Grey"
+    },
+    {
+      "role": "colour",
+      "colour": "White"
+    },
+    {
+      "role": "colour",
+      "colour": "Blue"
+    },
+    {
+      "role": "colour",
+      "colour": "Grey"
+    }
   ]
 }

@@ -4929,5 +4929,172 @@
       "Order quantity, packing and delivery requirements"
     ],
     "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering."
+  },
+  {
+    "code": "BQ033",
+    "slug": "bq033",
+    "sourceModel": "BQ033",
+    "name": "Open-Knit Lace-Up Casual Shoes",
+    "nameZh": "镂空针织系带休闲鞋",
+    "localizedNames": {
+      "de": "Freizeitschuhe mit Lochstrick und Schnürung",
+      "fr": "Chaussures décontractées en maille ajourée à lacets",
+      "es": "Calzado informal de punto calado con cordones"
+    },
+    "shortDescription": "Low-top lace-up shoes with an open-knit pattern on the sides. Four photographed colours; size labels 35–45.",
+    "summaryZh": "低帮系带设计，鞋身两侧有镂空针织纹理。四种实拍配色，尺码标签 35–45。",
+    "group": "Lace-Up Casual Shoes",
+    "closure": "Lace-Up",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Grey",
+      "Pink",
+      "Off White",
+      "Black"
+    ],
+    "collections": [
+      "breathable-lace-up",
+      "casual-sneakers"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Casual footwear retailers and wholesale buyers",
+    "highlights": [
+      "Low-top lace-up construction",
+      "Open-knit pattern on the sides"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "1601924345456"
+  },
+  {
+    "code": "BQ034",
+    "slug": "bq034",
+    "sourceModel": "BQ034",
+    "name": "Low-Cut Knit Slip-On Casual Shoes",
+    "nameZh": "低帮针织套穿休闲鞋",
+    "localizedNames": {
+      "de": "Niedrige Strick-Slipper für die Freizeit",
+      "fr": "Chaussures basses en maille à enfiler",
+      "es": "Calzado informal bajo de punto sin cordones"
+    },
+    "shortDescription": "Low-cut knit slip-ons with a heel pull tab. Photographed in grey, brown and black; size labels 35–45.",
+    "summaryZh": "低帮针织套穿设计，后跟配提带。实拍灰、棕、黑三色，尺码标签 35–45。",
+    "group": "Knit Slip-On Casual Shoes",
+    "closure": "Slip-On",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Grey",
+      "Brown",
+      "Black"
+    ],
+    "collections": [
+      "knit-slip-on",
+      "casual-sneakers"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Casual footwear retailers and wholesale buyers",
+    "highlights": [
+      "Low-cut slip-on opening",
+      "Pull tab at the heel"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "11000037600317"
+  },
+  {
+    "code": "BQ035",
+    "slug": "bq035",
+    "sourceModel": "BQ035",
+    "name": "Closed-Toe Knit Mules",
+    "nameZh": "包头针织穆勒鞋",
+    "localizedNames": {
+      "de": "Strick-Mules mit geschlossener Spitze",
+      "fr": "Mules en maille à bout fermé",
+      "es": "Mules de punto con puntera cerrada"
+    },
+    "shortDescription": "Closed-toe knit mules with an open heel. Photographed in grey and navy; size labels 37–45.",
+    "summaryZh": "针织鞋面搭配包头、后空结构。实拍灰色、深蓝色，尺码标签 37–45。",
+    "group": "Closed-Toe Mules",
+    "closure": "Slip-On",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "37–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Grey",
+      "Navy"
+    ],
+    "collections": [
+      "mule-shoes"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Casual footwear retailers and wholesale buyers",
+    "highlights": [
+      "Closed toe and open heel",
+      "Knit surface on the photographed styles"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000046705043"
+  },
+  {
+    "code": "BQ037",
+    "slug": "bq037",
+    "sourceModel": "BQ037",
+    "name": "Toe-Cap Knit Slip-On Sneakers",
+    "nameZh": "针织包头免系带休闲鞋",
+    "localizedNames": {
+      "de": "Strick-Slipper mit Zehenkappe",
+      "fr": "Baskets en maille à enfiler avec embout",
+      "es": "Zapatillas de punto sin atar con puntera acanalada"
+    },
+    "shortDescription": "Low-top knit slip-ons with no-tie round laces and a ribbed toe cap. This selection shows the standard grey, white and blue versions; size labels 35–45.",
+    "summaryZh": "低帮针织套穿鞋，配免系圆鞋带与条纹包头。本页展示灰、白、蓝三种普通款，尺码标签 35–45。",
+    "group": "Knit Slip-On Casual Shoes",
+    "closure": "Slip-On",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Grey",
+      "White",
+      "Blue"
+    ],
+    "collections": [
+      "knit-slip-on",
+      "casual-sneakers"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Casual footwear retailers and wholesale buyers",
+    "highlights": [
+      "No-tie round laces",
+      "Ribbed toe cap"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements",
+      "Confirm the lining version before ordering"
+    ]
   }
 ]

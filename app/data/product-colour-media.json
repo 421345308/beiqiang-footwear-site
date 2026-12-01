@@ -3266,5 +3266,82 @@
         3
       ]
     }
+  },
+  "BQ033": {
+    "images": {
+      "Grey": 0,
+      "Pink": 1,
+      "Off White": 2,
+      "Black": 3
+    },
+    "views": {
+      "Grey": [
+        0,
+        4
+      ],
+      "Pink": [
+        1
+      ],
+      "Off White": [
+        2
+      ],
+      "Black": [
+        3
+      ]
+    }
+  },
+  "BQ034": {
+    "images": {
+      "Grey": 0,
+      "Brown": 1,
+      "Black": 2
+    },
+    "views": {
+      "Grey": [
+        0,
+        3
+      ],
+      "Brown": [
+        1
+      ],
+      "Black": [
+        2,
+        4
+      ]
+    }
+  },
+  "BQ035": {
+    "images": {
+      "Grey": 1,
+      "Navy": 2
+    },
+    "views": {
+      "Grey": [
+        1
+      ],
+      "Navy": [
+        2,
+        3
+      ]
+    }
+  },
+  "BQ037": {
+    "images": {
+      "Grey": 0,
+      "White": 1,
+      "Blue": 2
+    },
+    "views": {
+      "Grey": [
+        0,
+        3
+      ],
+      "White": [
+        1
+      ],
+      "Blue": [
+        2
+      ]
+    }
   }
 }

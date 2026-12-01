@@ -4,6 +4,154 @@ import type { PublicLocale } from "./public-locales";
 // Buyer-facing wording of existing product facts; no inventory or market-size conversion.
 type Presentation = { summary: string; highlights: string[] };
 const copy: Record<string, Record<PublicLocale, Presentation>> = {
+  BQ033: {
+    "en": {
+      "summary": "Low-top lace-up shoes with an open-knit pattern on the sides. Four photographed colours; size labels 35–45.",
+      "highlights": [
+        "Low-top lace-up construction",
+        "Open-knit pattern on the sides"
+      ]
+    },
+    "zh": {
+      "summary": "低帮系带设计，鞋身两侧有镂空针织纹理。四种实拍配色，尺码标签 35–45。",
+      "highlights": [
+        "低帮系带结构",
+        "侧面镂空针织纹理"
+      ]
+    },
+    "de": {
+      "summary": "Niedrige Schnürschuhe mit seitlichem Lochstrick. Vier fotografierte Farben, Größenetiketten 35–45.",
+      "highlights": [
+        "Niedrige Form mit Schnürung",
+        "Seitlicher Lochstrick"
+      ]
+    },
+    "fr": {
+      "summary": "Chaussures basses à lacets, avec maille ajourée sur les côtés. Quatre coloris photographiés, étiquettes de taille 35–45.",
+      "highlights": [
+        "Construction basse à lacets",
+        "Maille ajourée sur les côtés"
+      ]
+    },
+    "es": {
+      "summary": "Calzado bajo con cordones y punto calado en los laterales. Cuatro colores fotografiados, etiquetas de talla 35–45.",
+      "highlights": [
+        "Corte bajo con cordones",
+        "Punto calado en los laterales"
+      ]
+    }
+  },
+  BQ034: {
+    "en": {
+      "summary": "Low-cut knit slip-ons with a heel pull tab. Photographed in grey, brown and black; size labels 35–45.",
+      "highlights": [
+        "Low-cut slip-on opening",
+        "Pull tab at the heel"
+      ]
+    },
+    "zh": {
+      "summary": "低帮针织套穿设计，后跟配提带。实拍灰、棕、黑三色，尺码标签 35–45。",
+      "highlights": [
+        "低帮套穿鞋口",
+        "后跟提带"
+      ]
+    },
+    "de": {
+      "summary": "Niedrige Strick-Slipper mit Anziehschlaufe an der Ferse. Fotografiert in Grau, Braun und Schwarz, Größenetiketten 35–45.",
+      "highlights": [
+        "Niedriger Einstieg zum Hineinschlüpfen",
+        "Anziehschlaufe an der Ferse"
+      ]
+    },
+    "fr": {
+      "summary": "Chaussures basses en maille à enfiler avec tirette au talon. Photographiées en gris, marron et noir, étiquettes de taille 35–45.",
+      "highlights": [
+        "Ouverture basse à enfiler",
+        "Tirette au talon"
+      ]
+    },
+    "es": {
+      "summary": "Calzado bajo de punto para calzar sin atar, con tirador en el talón. Fotografiado en gris, marrón y negro, etiquetas de talla 35–45.",
+      "highlights": [
+        "Boca baja para calzar el pie",
+        "Tirador en el talón"
+      ]
+    }
+  },
+  BQ035: {
+    "en": {
+      "summary": "Closed-toe knit mules with an open heel. Photographed in grey and navy; size labels 37–45.",
+      "highlights": [
+        "Closed toe and open heel",
+        "Knit surface on the photographed styles"
+      ]
+    },
+    "zh": {
+      "summary": "针织鞋面搭配包头、后空结构。实拍灰色、深蓝色，尺码标签 37–45。",
+      "highlights": [
+        "包头后空结构",
+        "实拍款式的针织鞋面"
+      ]
+    },
+    "de": {
+      "summary": "Strick-Mules mit geschlossener Spitze und offener Ferse. Fotografiert in Grau und Marineblau, Größenetiketten 37–45.",
+      "highlights": [
+        "Geschlossene Spitze und offene Ferse",
+        "Strickoberfläche der fotografierten Ausführungen"
+      ]
+    },
+    "fr": {
+      "summary": "Mules en maille à bout fermé et talon ouvert. Photographiées en gris et bleu marine, étiquettes de taille 37–45.",
+      "highlights": [
+        "Bout fermé et talon ouvert",
+        "Surface en maille des modèles photographiés"
+      ]
+    },
+    "es": {
+      "summary": "Mules de punto con puntera cerrada y talón abierto. Fotografiados en gris y azul marino, etiquetas de talla 37–45.",
+      "highlights": [
+        "Puntera cerrada y talón abierto",
+        "Superficie de punto en las versiones fotografiadas"
+      ]
+    }
+  },
+  BQ037: {
+    "en": {
+      "summary": "Low-top knit slip-ons with no-tie round laces and a ribbed toe cap. This selection shows the standard grey, white and blue versions; size labels 35–45.",
+      "highlights": [
+        "No-tie round laces",
+        "Ribbed toe cap"
+      ]
+    },
+    "zh": {
+      "summary": "低帮针织套穿鞋，配免系圆鞋带与条纹包头。本页展示灰、白、蓝三种普通款，尺码标签 35–45。",
+      "highlights": [
+        "免系圆鞋带",
+        "带条纹的包头"
+      ]
+    },
+    "de": {
+      "summary": "Niedrige Strick-Slipper mit runden Schnürsenkeln ohne Binden und gerippter Zehenkappe. Gezeigt werden die Standardausführungen in Grau, Weiß und Blau; Größenetiketten 35–45.",
+      "highlights": [
+        "Runde Schnürsenkel ohne Binden",
+        "Gerippte Zehenkappe"
+      ]
+    },
+    "fr": {
+      "summary": "Baskets basses en maille à enfiler, avec lacets ronds sans nouage et embout nervuré. Versions standard présentées en gris, blanc et bleu ; étiquettes de taille 35–45.",
+      "highlights": [
+        "Lacets ronds sans nouage",
+        "Embout nervuré"
+      ]
+    },
+    "es": {
+      "summary": "Zapatillas bajas de punto para calzar sin atar, con cordones redondos y puntera acanalada. Se muestran las versiones estándar en gris, blanco y azul; etiquetas de talla 35–45.",
+      "highlights": [
+        "Cordones redondos sin atar",
+        "Puntera acanalada"
+      ]
+    }
+  },
   "BQ1005": {
     "en": {
       "summary": "Men's closed-toe, open-heel slip-on mules with tassel detail and PU upper. Black or brown; EU 38–46.",

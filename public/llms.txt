@@ -39,7 +39,7 @@
 
 ## Important commercial boundaries
 
-- The website currently contains 164 organized product pages; this is not the factory's entire product range.
+- The website currently contains 168 organized product pages; this is not the factory's entire product range.
 - Product pages show reviewed product images and available product-package facts.
 - Wide-toe claims apply only to individually identified styles. The catalogue presents Beiqiang footwear for wholesale and OEM/ODM discussions.
 - Price, MOQ, materials, color and size availability, packing, samples, lead time, testing and trade terms require project-specific written confirmation.
@@ -211,3 +211,7 @@
 - BQ-LQ2588-1: Men's Wide Toe Box Chunky-Sole Lace-Up Shoes — https://www.beiqiang.online/products/bq-lq2588-1/
 - BQ1005: Men's Tassel Slip-On Mules — https://www.beiqiang.online/products/bq1005/
 - BQ1017: Men's Thong Sandals with Rivet Detail — https://www.beiqiang.online/products/bq1017/
+- BQ033: Open-Knit Lace-Up Casual Shoes — https://www.beiqiang.online/products/bq033/
+- BQ034: Low-Cut Knit Slip-On Casual Shoes — https://www.beiqiang.online/products/bq034/
+- BQ035: Closed-Toe Knit Mules — https://www.beiqiang.online/products/bq035/
+- BQ037: Toe-Cap Knit Slip-On Sneakers — https://www.beiqiang.online/products/bq037/
