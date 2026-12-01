@@ -25,6 +25,7 @@ import { assessBuyerQuoteReadiness } from "../lib/buyer-quote-readiness";
 import { readPrivateLabelConcept } from "../lib/private-label-concept";
 import { buyerTypeFromFinder, clearProductFinderBrief, finderBriefLabels, readProductFinderBrief, salesChannelFromFinder, type ProductFinderBrief } from "../lib/product-finder-brief";
 import { clearQuoteRequestDraft, EMPTY_QUOTE_REQUEST_DRAFT, readQuoteRequestDraft, saveQuoteRequestDraft, type QuoteRequestDraft } from "../lib/quote-request-draft";
+import QuoteEmptyStart from "../components/QuoteEmptyStart";
 import { mergeSharedQuoteList, parseSharedQuoteCodes, parseSharedQuoteSelection } from "../lib/quote-list-share";
 import { sharedImportMessage } from "../lib/quote-share-copy";
 import ResourceInquiryContext from "../components/ResourceInquiryContext";
@@ -315,11 +316,13 @@ export default function QuoteRequestBuilder() {
     }
   }
 
+  const showEmptyStart = draftReady && !lines.length && !draftMessage && !sourcingProgram && !finderBrief && projectPath === "base_style_adaptation";
   return (
     <>
-      <section className="quote-builder-hero">
+      <section className={`quote-builder-hero${showEmptyStart ? " quote-builder-hero-empty" : ""}`}>
         <p className="eyebrow">MULTI-STYLE B2B QUOTE REQUEST</p>
-        <h1>Build one order brief across your shortlisted styles.</h1>
+        <h1>{showEmptyStart ? "Start your footwear inquiry" : "Build one order brief across your shortlisted styles."}</h1>
+        {showEmptyStart && <QuoteEmptyStart />}
         <p>
           Add quantity, colors and sizes for each product. We will review
           availability, specifications, sample needs and commercial terms before

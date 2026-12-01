@@ -167,14 +167,16 @@ test("publishes a bilingual human sourcing review path", async () => {
   const chinese = await render("/zh/sourcing-review");
   const chineseHtml = await chinese.text();
   assert.equal(chinese.status, 200);
-  assert.match(chineseHtml, /还没找到想要的鞋/);
+  assert.match(chineseHtml, /href="#sourcing-review-form">填写找款需求/);
+  assert.match(chineseHtml, /id="sourcing-review-form"/);
   assert.match(chineseHtml, /有合适选项时，可以建议2至4款/);
   assert.match(chineseHtml, /不是下单/);
   assert.match(chineseHtml, /hrefLang="en"[^>]+\/sourcing-review\//i);
   const english = await render("/sourcing-review");
   const englishHtml = await english.text();
   assert.equal(english.status, 200);
-  assert.match(englishHtml, /Looking for a shoe you have not found yet/i);
+  assert.match(englishHtml, /href="#sourcing-review-form">Start your sourcing request/);
+  assert.match(englishHtml, /id="sourcing-review-form"/);
   assert.match(englishHtml, /Where suitable options exist, we can suggest 2–4 candidates/);
   assert.match(englishHtml, /not an order/i);
   assert.doesNotMatch(englishHtml, /guaranteed match|guaranteed price/i);

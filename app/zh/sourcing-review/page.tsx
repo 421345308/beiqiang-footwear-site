@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "鞋款选型与定制咨询｜贝强
 
 export default function ChineseSourcingReviewPage() { return <main>
   <ChineseSiteHeader englishHref="/sourcing-review/" />
-  <section className="finder-hero"><p className="eyebrow">选款与定制咨询</p><h1>还没找到想要的鞋？先说说您的想法。</h1><p>告诉我们卖给谁、想找什么款式，以及大致数量。不用先选好款号，也不必准备完整规格。有参考链接，可以直接放进需求里。</p></section>
+  <section className="finder-hero sourcing-review-hero"><h1>找鞋款或发参考</h1><p>告诉我们卖给谁、想找什么款式，以及大致数量。有参考链接，可以写进需求里。</p><a className="button" href="#sourcing-review-form">填写找款需求</a></section>
   <section className="section sourcing-review-layout">
     <aside><p className="eyebrow">提交后怎么推进</p><h2>先看有没有合适的起点，再讨论具体做法。</h2>
       <ol><li><strong>了解您的要求</strong><span>对照现有鞋款，确认哪些可能合适。如果没有匹配款，我们会说明，不用别的鞋替代您的需求。</span></li>

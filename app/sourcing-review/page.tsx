@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Footwear Sourcing & Custom Shoe Inqu
 
 export default function SourcingReviewPage() { return <main>
   <SiteHeader chineseHref="/zh/sourcing-review/" />
-  <section className="finder-hero"><p className="eyebrow">FOOTWEAR SOURCING HELP</p><h1>Looking for a shoe you have not found yet?</h1><p>Tell us who you sell to, the style you have in mind and your estimated quantity. You do not need a catalogue code or a finished specification to start. Reference links are welcome.</p></section>
+  <section className="finder-hero sourcing-review-hero"><h1>Find shoes or discuss a reference</h1><p>Tell us who you sell to, the style you need and your estimated quantity. You can include a reference link.</p><a className="button" href="#sourcing-review-form">Start your sourcing request</a></section>
   <section className="section sourcing-review-layout">
     <aside><p className="eyebrow">WHAT HAPPENS NEXT</p><h2>First, we work out whether there is a suitable starting point.</h2>
       <ol><li><strong>Review your requirements</strong><span>We compare your needs with our existing styles. If there is no suitable match, we explain that rather than substitute a different shoe.</span></li>

@@ -40,16 +40,18 @@ export default function SourcingReviewForm({ locale = "en" }: { locale?: "en" | 
       <p>{zh ? "补充您的市场、数量和样品要求，我们将据此推荐鞋款。" : "Share your market, quantities and sample needs so we can recommend suitable styles."}</p>
       <button type="button" onClick={() => { clearProductFinderBrief(); setBrief(null); }}>{zh ? "清除这些条件" : "Clear these criteria"}</button>
     </section> : <section className="finder-brief-handoff"><p className="eyebrow">{zh ? "还没选好款也可以咨询" : "NO PRODUCT CODE NEEDED"}</p><h3>{zh ? "说说您想找什么鞋。" : "Tell us about the shoes you need."}</h3><p>{zh ? "可在需求中粘贴参考链接，说明用途和想修改的地方。提交后可以私密上传图片；保密文件请先沟通保密协议。" : "Include a reference link, intended use and any changes you want. You can upload images privately after submitting. Please discuss NDA terms before sharing confidential files."}</p></section>}
-    <InquiryForm
-      key={brief ? `${brief.buyerChannel}-${brief.priority}-${brief.closure}-${brief.styleCodes.join("-")}` : "direct"}
-      styleCode="CATALOG-2026"
-      styleLabel={zh ? "选款与定制咨询" : "Footwear sourcing consultation"}
-      context="sourcing_review"
-      sourcingProgram={resource ? `resource-${resource.slug}` : ""}
-      locale={locale}
-      initialBuyerType={brief ? buyerTypeFromFinder(brief.buyerChannel) : undefined}
-      initialRequirements={requirements}
-      finderBrief={brief}
-    />
+    <div id="sourcing-review-form" tabIndex={-1}>
+      <InquiryForm
+        key={brief ? `${brief.buyerChannel}-${brief.priority}-${brief.closure}-${brief.styleCodes.join("-")}` : "direct"}
+        styleCode="CATALOG-2026"
+        styleLabel={zh ? "选款与定制咨询" : "Footwear sourcing consultation"}
+        context="sourcing_review"
+        sourcingProgram={resource ? `resource-${resource.slug}` : ""}
+        locale={locale}
+        initialBuyerType={brief ? buyerTypeFromFinder(brief.buyerChannel) : undefined}
+        initialRequirements={requirements}
+        finderBrief={brief}
+      />
+    </div>
   </div>;
 }

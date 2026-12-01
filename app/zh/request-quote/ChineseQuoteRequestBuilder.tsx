@@ -27,6 +27,7 @@ import { assessBuyerQuoteReadiness } from "../../lib/buyer-quote-readiness";
 import { readPrivateLabelConcept } from "../../lib/private-label-concept";
 import { buyerTypeFromFinder, clearProductFinderBrief, finderBriefLabels, readProductFinderBrief, salesChannelFromFinder, type ProductFinderBrief } from "../../lib/product-finder-brief";
 import { clearQuoteRequestDraft, EMPTY_QUOTE_REQUEST_DRAFT, readQuoteRequestDraft, saveQuoteRequestDraft, type QuoteRequestDraft } from "../../lib/quote-request-draft";
+import QuoteEmptyStart from "../../components/QuoteEmptyStart";
 import { mergeSharedQuoteList, parseSharedQuoteCodes, parseSharedQuoteSelection } from "../../lib/quote-list-share";
 import { sharedImportMessage } from "../../lib/quote-share-copy";
 import ResourceInquiryContext from "../../components/ResourceInquiryContext";
@@ -306,11 +307,13 @@ export default function ChineseQuoteRequestBuilder() {
     }
   }
 
+  const showEmptyStart = draftReady && !lines.length && !draftMessage && !sourcingProgram && !finderBrief && projectPath === "base_style_adaptation";
   return (
     <>
-      <section className="quote-builder-hero">
+      <section className={`quote-builder-hero${showEmptyStart ? " quote-builder-hero-empty" : ""}`}>
         <p className="eyebrow">多款B2B询价</p>
-        <h1>把候选鞋款整理成一份订单需求。</h1>
+        <h1>{showEmptyStart ? "开始鞋款询价" : "把候选鞋款整理成一份订单需求。"}</h1>
+        {showEmptyStart && <QuoteEmptyStart locale="zh" />}
         <p>
           为每款填写数量、颜色和尺码。贝强审核可用情况、规格、样品需求和商业条款后再确认报价。
         </p>
