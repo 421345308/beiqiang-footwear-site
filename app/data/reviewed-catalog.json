@@ -5269,5 +5269,91 @@
       "Order quantity, packing and delivery requirements"
     ],
     "alibabaProductId": "10000047201716"
+  },
+  {
+    "code": "BQ053",
+    "slug": "bq053",
+    "sourceModel": "BQ053",
+    "name": "Plain High-Top Knit Slip-On Sneakers",
+    "nameZh": "素面高帮针织套穿鞋",
+    "localizedNames": {
+      "de": "Schlichte hohe Strick-Sneaker zum Hineinschlüpfen",
+      "fr": "Baskets montantes unies en maille à enfiler",
+      "es": "Zapatillas altas lisas de punto sin cordones"
+    },
+    "shortDescription": "A plain sock-style upper, a high knit cuff and a segmented sole profile. This standard version is photographed in black with a white sole and in all black. Original size labels 35–45.",
+    "summaryZh": "素面袜套式鞋身，配高帮针织鞋口及分段造型鞋底。本页展示常规内里版，实拍黑面白底、全黑两色，原尺码标签 35–45。",
+    "group": "Plain High-Top Knit Slip-On Sneakers",
+    "closure": "Slip-On",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Black White",
+      "All Black"
+    ],
+    "collections": [
+      "high-top-shoes",
+      "knit-slip-on"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "highlights": [
+      "Plain sock-style knit upper",
+      "Laceless high cuff",
+      "Segmented sole profile"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000047307924"
+  },
+  {
+    "code": "BQ043",
+    "slug": "bq043",
+    "sourceModel": "BQ043",
+    "name": "Low-Top Knit Sneakers with Sculpted Soles",
+    "nameZh": "立体底低帮针织休闲鞋",
+    "localizedNames": {
+      "de": "Niedrige Strick-Sneaker mit geformter Sohle",
+      "fr": "Baskets basses en maille à semelle sculptée",
+      "es": "Zapatillas bajas de punto con suela esculpida"
+    },
+    "shortDescription": "A low-top knit sneaker with front laces, a heel pull loop and an angular sculpted sole profile. Photographed in grey, black with a white sole, white and all black. Original size labels 35–45.",
+    "summaryZh": "低帮针织鞋配前部鞋带、后跟提环和有棱角的立体鞋底。展示灰、黑面白底、白、全黑四种实拍配色，原尺码标签 35–45。",
+    "group": "Knit Sneakers with a Sculpted Sole",
+    "closure": "Lace-Up",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Grey",
+      "Black White",
+      "White",
+      "All Black"
+    ],
+    "collections": [
+      "casual-sneakers",
+      "breathable-lace-up"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "highlights": [
+      "Front laces on a knit upper",
+      "Angular sculpted sole profile",
+      "Heel pull loop"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000047175212"
   }
 ]

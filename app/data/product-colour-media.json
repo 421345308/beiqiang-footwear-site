@@ -3429,5 +3429,44 @@
         5
       ]
     }
+  },
+  "BQ053": {
+    "images": {
+      "Black White": 0,
+      "All Black": 1
+    },
+    "views": {
+      "Black White": [
+        0,
+        3
+      ],
+      "All Black": [
+        1,
+        2
+      ]
+    }
+  },
+  "BQ043": {
+    "images": {
+      "Grey": 0,
+      "Black White": 1,
+      "White": 2,
+      "All Black": 3
+    },
+    "views": {
+      "Grey": [
+        0
+      ],
+      "Black White": [
+        1
+      ],
+      "White": [
+        2,
+        4
+      ],
+      "All Black": [
+        3
+      ]
+    }
   }
 }

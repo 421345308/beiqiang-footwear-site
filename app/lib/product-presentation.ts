@@ -4,6 +4,90 @@ import type { PublicLocale } from "./public-locales";
 // Buyer-facing wording of existing product facts; no inventory or market-size conversion.
 type Presentation = { summary: string; highlights: string[] };
 const copy: Record<string, Record<PublicLocale, Presentation>> = {
+  BQ043: {
+    "en": {
+      "summary": "A low-top knit sneaker with front laces, a heel pull loop and an angular sculpted sole profile. Photographed in grey, black with a white sole, white and all black. Original size labels 35–45.",
+      "highlights": [
+        "Front laces on a knit upper",
+        "Angular sculpted sole profile",
+        "Heel pull loop"
+      ]
+    },
+    "zh": {
+      "summary": "低帮针织鞋配前部鞋带、后跟提环和有棱角的立体鞋底。展示灰、黑面白底、白、全黑四种实拍配色，原尺码标签 35–45。",
+      "highlights": [
+        "针织鞋面配前部鞋带",
+        "有棱角的立体鞋底",
+        "后跟提环"
+      ]
+    },
+    "de": {
+      "summary": "Niedriger Strick-Sneaker mit Schnürung, Fersenschlaufe und kantig geformter Sohle. Fotografiert in Grau, Schwarz mit weißer Sohle, Weiß und Ganzschwarz. Größenetiketten 35–45.",
+      "highlights": [
+        "Schnürung am Strickschaft",
+        "Kantig geformtes Sohlenprofil",
+        "Fersenschlaufe"
+      ]
+    },
+    "fr": {
+      "summary": "Basket basse en maille avec lacets à l’avant, tirette au talon et profil de semelle aux reliefs anguleux. Photographies en gris, noir à semelle blanche, blanc et noir intégral. Étiquettes de taille 35–45.",
+      "highlights": [
+        "Lacets à l’avant sur une tige en maille",
+        "Profil de semelle aux reliefs anguleux",
+        "Tirette au talon"
+      ]
+    },
+    "es": {
+      "summary": "Zapatilla baja de punto con cordones delanteros, tirador en el talón y perfil de suela con relieves angulares. Fotografías en gris, negro con suela blanca, blanco y negro integral. Etiquetas de talla 35–45.",
+      "highlights": [
+        "Cordones delanteros en el empeine de punto",
+        "Perfil de suela con relieves angulares",
+        "Tirador en el talón"
+      ]
+    }
+  },
+  BQ053: {
+    "en": {
+      "summary": "A plain sock-style upper, a high knit cuff and a segmented sole profile. This standard version is photographed in black with a white sole and in all black. Original size labels 35–45.",
+      "highlights": [
+        "Plain sock-style knit upper",
+        "Laceless high cuff",
+        "Segmented sole profile"
+      ]
+    },
+    "zh": {
+      "summary": "素面袜套式鞋身，配高帮针织鞋口及分段造型鞋底。本页展示常规内里版，实拍黑面白底、全黑两色，原尺码标签 35–45。",
+      "highlights": [
+        "素面袜套式针织鞋身",
+        "无鞋带高帮鞋口",
+        "分段造型鞋底"
+      ]
+    },
+    "de": {
+      "summary": "Schlichter sockenartiger Schaft, hoher Strickbund und segmentiertes Sohlenprofil. Die Standardausführung ist in Schwarz mit weißer Sohle und in Ganzschwarz fotografiert. Größenetiketten 35–45.",
+      "highlights": [
+        "Schlichter sockenartiger Strickschaft",
+        "Hoher Bund ohne Schnürung",
+        "Segmentiertes Sohlenprofil"
+      ]
+    },
+    "fr": {
+      "summary": "Tige unie façon chaussette, col montant en maille et profil de semelle segmenté. Version standard photographiée en noir avec semelle blanche et en noir intégral. Étiquettes de taille 35–45.",
+      "highlights": [
+        "Tige unie en maille façon chaussette",
+        "Col montant sans lacets",
+        "Profil de semelle segmenté"
+      ]
+    },
+    "es": {
+      "summary": "Empeine liso tipo calcetín, caña alta de punto y perfil de suela segmentado. Versión estándar fotografiada en negro con suela blanca y en negro integral. Etiquetas de talla 35–45.",
+      "highlights": [
+        "Empeine liso de punto tipo calcetín",
+        "Caña alta sin cordones",
+        "Perfil de suela segmentado"
+      ]
+    }
+  },
   BQ052: {
     "en": {
       "summary": "Lace-up knit sneakers with raised rounded forms across the sole and a rear pull loop. Four colour options are photographed. Original size labels 38–47.",

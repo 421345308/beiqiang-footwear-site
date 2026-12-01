@@ -4435,5 +4435,45 @@
       "role": "outsole",
       "colour": "All Black"
     }
+  ],
+  "BQ053": [
+    {
+      "role": "colour",
+      "colour": "Black White"
+    },
+    {
+      "role": "colour",
+      "colour": "All Black"
+    },
+    {
+      "role": "colour",
+      "colour": "All Black"
+    },
+    {
+      "role": "colour",
+      "colour": "Black White"
+    }
+  ],
+  "BQ043": [
+    {
+      "role": "colour",
+      "colour": "Grey"
+    },
+    {
+      "role": "colour",
+      "colour": "Black White"
+    },
+    {
+      "role": "colour",
+      "colour": "White"
+    },
+    {
+      "role": "colour",
+      "colour": "All Black"
+    },
+    {
+      "role": "colour",
+      "colour": "White"
+    }
   ]
 }
