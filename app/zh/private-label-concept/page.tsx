@@ -25,7 +25,7 @@ export default function ChinesePrivateLabelConceptPage() {
         <p className="eyebrow">私标买家工具</p>
         <h1>把一款真实鞋型变成更清楚的品牌需求。</h1>
         <p>
-          选择基础鞋款，加入 Logo 或品牌文字，标记期望位置。把鞋款、标识和包装要求整理成概念图并带入询价，供工厂评估工艺与样品。
+          选择基础鞋款，加入 Logo 或品牌文字，标记期望位置。把鞋款、标识和包装要求带入询价，供工厂评估打样工艺。量产规格以双方确认的实物样品为准。
         </p>
       </section>
       <section className="section concept-studio">

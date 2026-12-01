@@ -132,7 +132,8 @@ test("publishes the Chinese private-label concept studio with an English equival
   assert.equal(response.status, 200);
   assert.match(html, /把一款真实鞋型变成更清楚的品牌需求/);
   assert.match(html, /把需求带入询价单/);
-  assert.match(html, /不是生产可行性或样品批准/);
+  assert.match(html, /供工厂评估打样工艺/);
+  assert.match(html, /量产规格以双方确认的实物样品为准/);
   assert.match(html, /不把目标写成已经可生产/);
   assert.match(html, /hrefLang="en"[^>]+\/private-label-concept\//i);
   assert.doesNotMatch(html, />保证定制可行<|>立即付款</);
