@@ -1,3 +1,4 @@
+import { inquiryQuantity } from "./quote-quantities.ts";
 import { type EuropeLocale, t } from "../data/europe-copy.ts";
 import type { QuoteRequestDraft } from "./quote-request-draft.ts";
 import type { QuoteLine } from "./quote-list";
@@ -11,7 +12,7 @@ export function localizedInquiryPayload(
     ...draft,
     ...draft.contactPreferences,
     preferredResponseLanguage: locale,
-    quantity: draft.bulkQuantity || draft.sampleQuantity,
+    quantity: inquiryQuantity(draft.bulkQuantity, draft.sampleQuantity, items),
     styleCode: items.map((i) => i.code).join(", ") || "CATALOG-2026",
     styleLabel:
       items.map((i) => `${i.code} ${i.name}`).join("; ") ||
@@ -34,13 +35,14 @@ export function inquiryProblem(
   draft: QuoteRequestDraft,
   consent: boolean,
   locale: EuropeLocale,
+  items: QuoteLine[] = [],
 ) {
   if (
     ![
       draft.name,
       draft.company,
       draft.market,
-      draft.bulkQuantity || draft.sampleQuantity,
+      inquiryQuantity(draft.bulkQuantity, draft.sampleQuantity, items),
     ].every((v) => v.trim()) ||
     !consent
   )

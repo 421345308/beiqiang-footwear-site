@@ -131,7 +131,7 @@ export default function EuropeInquiry({ locale }: { locale: EuropeLocale }) {
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (busy.current || state === "success") return;
-    const problem = inquiryProblem(draft, consent, locale);
+    const problem = inquiryProblem(draft, consent, locale, lines);
     if (problem) {
       setMessage(problem);
       setState("error");

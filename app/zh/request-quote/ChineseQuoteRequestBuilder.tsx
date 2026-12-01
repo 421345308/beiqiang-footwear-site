@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { inquiryQuantity } from "../../lib/quote-quantities";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import OptionalInquiryDetails from "../../components/OptionalInquiryDetails";
 import InquiryAttachmentUploader from "../../components/InquiryAttachmentUploader";
@@ -154,15 +155,7 @@ export default function ChineseQuoteRequestBuilder() {
     clearQuoteRequestDraft(); applyDraft(EMPTY_QUOTE_REQUEST_DRAFT); setDraftMessage("已清除暂存表单内容；已选择的产品清单保持不变。");
   }
   const technical = projectPath === "technical_development";
-  const totalQuantity = useMemo(
-    () =>
-      lines.reduce(
-        (sum, line) =>
-          sum + (Number.parseInt(line.quantity.replace(/\D/g, ""), 10) || 0),
-        0,
-      ),
-    [lines],
-  );
+  const requestedQuantity = inquiryQuantity(bulkQuantity, sampleQuantity, lines);
   const quoteReadiness = assessBuyerQuoteReadiness({
     company,
     buyerType,
@@ -170,7 +163,7 @@ export default function ChineseQuoteRequestBuilder() {
     email,
     whatsapp,
     styleCode: lines.map((line) => line.code).join(", "),
-    quantity: totalQuantity ? `${totalQuantity} pairs` : "",
+    quantity: requestedQuantity,
     bulkQuantity,
     sampleQuantity,
     preferredTradeTerm,
@@ -222,11 +215,7 @@ export default function ChineseQuoteRequestBuilder() {
           company,
           buyerType,
           market: `${market}${channel ? ` / ${channel}` : ""}`,
-          quantity:
-            bulkQuantity ||
-            (totalQuantity
-              ? `${totalQuantity} pairs across ${lines.length} styles`
-              : `${lines.length} styles; quantity to discuss`),
+          quantity: requestedQuantity || `${lines.length} styles; quantity to discuss`,
           email,
           whatsapp,
           ...contactPreferences,

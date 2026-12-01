@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { inquiryQuantity } from "../lib/quote-quantities";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import OptionalInquiryDetails from "../components/OptionalInquiryDetails";
 import { products } from "../data/products";
@@ -167,15 +168,7 @@ export default function QuoteRequestBuilder() {
     trackEvent("quote_list_remove", { styleCode: code });
   }
 
-  const totalQuantity = useMemo(
-    () =>
-      lines.reduce(
-        (sum, line) =>
-          sum + (Number.parseInt(line.quantity.replace(/\D/g, ""), 10) || 0),
-        0,
-      ),
-    [lines],
-  );
+  const requestedQuantity = inquiryQuantity(bulkQuantity, sampleQuantity, lines);
   const technical = projectPath === "technical_development";
   const quoteReadiness = assessBuyerQuoteReadiness({
     company,
@@ -184,7 +177,7 @@ export default function QuoteRequestBuilder() {
     email,
     whatsapp,
     styleCode: lines.map((line) => line.code).join(", "),
-    quantity: totalQuantity ? `${totalQuantity} pairs` : "",
+    quantity: requestedQuantity,
     bulkQuantity,
     sampleQuantity,
     preferredTradeTerm,
@@ -230,11 +223,7 @@ export default function QuoteRequestBuilder() {
           company,
           buyerType,
           market: `${market}${channel ? ` / ${channel}` : ""}`,
-          quantity:
-            bulkQuantity ||
-            (totalQuantity
-              ? `${totalQuantity} pairs across ${lines.length} styles`
-              : `${lines.length} styles; quantity to discuss`),
+          quantity: requestedQuantity || `${lines.length} styles; quantity to discuss`,
           email,
           whatsapp,
           requirements,

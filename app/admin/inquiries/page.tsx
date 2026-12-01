@@ -1,5 +1,8 @@
 "use client";
 
+import { formatQuotationAmount, quotationLineAmount, quotationTotal } from "../../lib/quotation-history";
+import { displayedInquiryQuantity, quotationStartingLines } from "../../lib/quote-quantities";
+
 import { productMediaUrl } from "../../lib/product-media-url";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -4016,12 +4019,7 @@ function QuotationEditor({
   onSaved: (record: Inquiry) => void;
 }) {
   const nextVersion = String((record.quotations?.length || 0) + 1);
-  const sourceLines = record.items?.length
-    ? record.items
-    : record.styleCode.split(",").map((code) => ({
-        code: code.trim(),
-        quantity: record.bulkQuantity || record.quantity,
-      }));
+  const sourceLines = quotationStartingLines(record);
   const [version, setVersion] = useState(nextVersion);
   const [currency, setCurrency] = useState("USD");
   const [tradeTerm, setTradeTerm] = useState("FOB");
@@ -4040,16 +4038,7 @@ function QuotationEditor({
       unitPrice: "",
     })),
   );
-  const total = lines.reduce((sum, line) => {
-    const quantity = Number(String(line.quantity).replace(/[^\d.]/g, ""));
-    const unitPrice = Number(line.unitPrice);
-    return (
-      sum +
-      (Number.isFinite(quantity) && Number.isFinite(unitPrice)
-        ? quantity * unitPrice
-        : 0)
-    );
-  }, 0);
+  const total = quotationTotal({ lines });
   function updateLine(
     index: number,
     field: keyof QuotationLine,
@@ -4194,13 +4183,7 @@ function QuotationEditor({
       return;
     }
     printable.opener = null;
-    const quoteTotal = quote.lines.reduce(
-      (sum, line) =>
-        sum +
-        (Number(String(line.quantity).replace(/[^\d.]/g, "")) || 0) *
-          (Number(line.unitPrice) || 0),
-      0,
-    );
+    const quoteTotal = quotationTotal(quote);
     const quoteDate =
       "issuedAt" in quote && quote.issuedAt
         ? quote.issuedAt.slice(0, 10)
@@ -4208,7 +4191,7 @@ function QuotationEditor({
           ? quote.createdAt.slice(0, 10)
           : new Date().toISOString().slice(0, 10);
     printable.document.write(
-      `<!doctype html><html><head><title>${escapeHtml(quoteNumber)}</title><style>body{font:14px Arial;color:#17221d;margin:36px}header{display:flex;justify-content:space-between;border-bottom:3px solid #d69f36;padding-bottom:18px}h1{margin:0}small{color:#667}table{width:100%;border-collapse:collapse;margin:28px 0}th,td{border:1px solid #ccd5cf;padding:10px;text-align:left}th{background:#edf2ee}.terms{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{margin-top:28px;padding:14px;background:#fff5dc}.total{text-align:right;font-size:18px}@media print{button{display:none}}</style></head><body><header><div><h1>BEIQIANG FOOTWEAR</h1><p>Quanzhou Beiqiang Footwear &amp; Apparel Co., Ltd.<br>No. 26, Xitou, Pengshu Village, Majia Town, Luojiang District, Quanzhou, Fujian 362014, China<br>shepeiqiang@gmail.com · +86 189 5980 5256</p></div><div><strong>QUOTATION</strong><p>${escapeHtml(quoteNumber)}<br>${escapeHtml(quoteDate)}</p></div></header><h2>Buyer: ${escapeHtml(record.company)}</h2><p>Contact: ${escapeHtml(record.name)} · Market: ${escapeHtml(record.market)}<br>Inquiry: ${escapeHtml(record.reference)}</p><table><thead><tr><th>Style / description</th><th>Quantity</th><th>Unit price (${escapeHtml(quote.currency)})</th><th>Amount</th></tr></thead><tbody>${quote.lines.map((line) => `<tr><td><strong>${escapeHtml(line.code)}</strong><br>${escapeHtml(line.description)}</td><td>${escapeHtml(line.quantity)}</td><td>${escapeHtml(line.unitPrice)}</td><td>${((Number(String(line.quantity).replace(/[^\d.]/g, "")) || 0) * (Number(line.unitPrice) || 0)).toFixed(2)}</td></tr>`).join("")}</tbody></table><p class="total"><strong>Indicative total: ${escapeHtml(quote.currency)} ${quoteTotal.toFixed(2)}</strong></p><div class="terms"><p><strong>Trade term</strong><br>${escapeHtml(quote.tradeTerm)}</p><p><strong>Valid until</strong><br>${escapeHtml(quote.validUntil || "To be confirmed")}</p><p><strong>Lead time</strong><br>${escapeHtml(quote.leadTime || "Subject to final confirmation")}</p><p><strong>Payment terms</strong><br>${escapeHtml(quote.paymentTerms || "To be confirmed")}</p><p><strong>Packing</strong><br>${escapeHtml(quote.packing || "To be confirmed")}</p><p><strong>Sample terms</strong><br>${escapeHtml(quote.sampleTerms || "To be confirmed")}</p></div><p><strong>Notes</strong><br>${escapeHtml(quote.notes || "None")}</p><p class="notice"><strong>Commercial boundary:</strong> This quotation is subject to final written confirmation of specifications, approved sample, size ratio, packing, payment and shipping details. It is not a production order or test-result guarantee.</p><button onclick="window.print()">Print / Save PDF</button></body></html>`,
+      `<!doctype html><html><head><title>${escapeHtml(quoteNumber)}</title><style>body{font:14px Arial;color:#17221d;margin:36px}header{display:flex;justify-content:space-between;border-bottom:3px solid #d69f36;padding-bottom:18px}h1{margin:0}small{color:#667}table{width:100%;border-collapse:collapse;margin:28px 0}th,td{border:1px solid #ccd5cf;padding:10px;text-align:left}th{background:#edf2ee}.terms{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{margin-top:28px;padding:14px;background:#fff5dc}.total{text-align:right;font-size:18px}@media print{button{display:none}}</style></head><body><header><div><h1>BEIQIANG FOOTWEAR</h1><p>Quanzhou Beiqiang Footwear &amp; Apparel Co., Ltd.<br>No. 26, Xitou, Pengshu Village, Majia Town, Luojiang District, Quanzhou, Fujian 362014, China<br>shepeiqiang@gmail.com · +86 189 5980 5256</p></div><div><strong>QUOTATION</strong><p>${escapeHtml(quoteNumber)}<br>${escapeHtml(quoteDate)}</p></div></header><h2>Buyer: ${escapeHtml(record.company)}</h2><p>Contact: ${escapeHtml(record.name)} · Market: ${escapeHtml(record.market)}<br>Inquiry: ${escapeHtml(record.reference)}</p><table><thead><tr><th>Style / description</th><th>Quantity</th><th>Unit price (${escapeHtml(quote.currency)})</th><th>Amount</th></tr></thead><tbody>${quote.lines.map((line) => `<tr><td><strong>${escapeHtml(line.code)}</strong><br>${escapeHtml(line.description)}</td><td>${escapeHtml(line.quantity)}</td><td>${escapeHtml(line.unitPrice)}</td><td>${escapeHtml(formatQuotationAmount(quotationLineAmount(line), ""))}</td></tr>`).join("")}</tbody></table><p class="total"><strong>Indicative total: ${escapeHtml(formatQuotationAmount(quoteTotal, quote.currency))}</strong></p><div class="terms"><p><strong>Trade term</strong><br>${escapeHtml(quote.tradeTerm)}</p><p><strong>Valid until</strong><br>${escapeHtml(quote.validUntil || "To be confirmed")}</p><p><strong>Lead time</strong><br>${escapeHtml(quote.leadTime || "Subject to final confirmation")}</p><p><strong>Payment terms</strong><br>${escapeHtml(quote.paymentTerms || "To be confirmed")}</p><p><strong>Packing</strong><br>${escapeHtml(quote.packing || "To be confirmed")}</p><p><strong>Sample terms</strong><br>${escapeHtml(quote.sampleTerms || "To be confirmed")}</p></div><p><strong>Notes</strong><br>${escapeHtml(quote.notes || "None")}</p><p class="notice"><strong>Commercial boundary:</strong> This quotation is subject to final written confirmation of specifications, approved sample, size ratio, packing, payment and shipping details. It is not a production order or test-result guarantee.</p><button onclick="window.print()">Print / Save PDF</button></body></html>`,
     );
     printable.document.close();
   }
@@ -4334,7 +4317,7 @@ function QuotationEditor({
           />
         </label>
         <p className="quotation-total">
-          Calculated reference total: {currency} {total.toFixed(2)}
+          Calculated reference total: {formatQuotationAmount(total, currency)}
         </p>
         <div className="quotation-actions">
           <button className="button button-small" type="button" onClick={save}>
@@ -6987,7 +6970,7 @@ export default function InquiryAdminPage() {
                   <div>
                     <small>STYLES / QUANTITY</small>
                     <strong>{record.styleCode}</strong>
-                    <p>{record.bulkQuantity || record.quantity}</p>
+                    <p>{displayedInquiryQuantity(record)}</p>
                     {record.buyerTargetCost ? (
                       <p>
                         <b>Buyer target cost / price direction:</b>{" "}

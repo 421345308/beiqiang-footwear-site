@@ -191,6 +191,10 @@ test("sample-only buyers can submit without inventing a bulk quantity", async ()
   for (const locale of europeLocales) {
     assert.equal(inquiryProblem(draft, true, locale), "");
     assert.notEqual(inquiryProblem({ ...draft, sampleQuantity: "" }, true, locale), "");
+    const listed = { ...draft, sampleQuantity: "" };
+    const range = [{ ...item, quantity: "100–200 pairs" }];
+    assert.equal(inquiryProblem(listed, true, locale, range), "");
+    assert.equal(localizedInquiryPayload(listed, range, locale).quantity, "100–200 pairs");
     const payload = localizedInquiryPayload(draft, [item], locale);
     assert.equal(payload.quantity, "2 pairs");
     const validated = validateInquiry({ ...payload, consent: true, formStartedAt: Date.now() - 5000 });

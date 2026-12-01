@@ -1,6 +1,6 @@
 "use client";
 
-import { quotationChanges, quotationTotal, type BuyerSafeQuotation } from "../lib/quotation-history";
+import { formatQuotationAmount, quotationChanges, quotationTotal, type BuyerSafeQuotation } from "../lib/quotation-history";
 export type { BuyerSafeQuotation } from "../lib/quotation-history";
 
 export default function QuotationVersionHistory({ quotations, currentQuoteNumber, locale = "en" }: { quotations: BuyerSafeQuotation[]; currentQuoteNumber: string; locale?: "en" | "zh" }) {
@@ -19,7 +19,7 @@ export default function QuotationVersionHistory({ quotations, currentQuoteNumber
       const status = zh ? ({ superseded: "已被新版替代", buyer_accepted: "买家曾接受", buyer_revision_requested: "买家曾要求修改", buyer_declined: "买家曾拒绝", issued: "已签发" }[quote.status] || quote.status.replaceAll("_", " ")) : quote.status.replaceAll("_", " ");
       return <article key={quote.quoteNumber}>
         <div><strong>{quote.quoteNumber} · V{quote.version}</strong><span>{status}</span></div>
-        <p>{quote.tradeTerm || (zh ? "贸易术语待确认" : "Trade term to confirm")} · {quote.currency} {quotationTotal(quote).toFixed(2)} · {zh ? "签发" : "issued"} {quote.issuedAt ? new Date(quote.issuedAt).toLocaleString(zh ? "zh-CN" : "en-US") : (zh ? "时间待确认" : "date to confirm")}</p>
+        <p>{quote.tradeTerm || (zh ? "贸易术语待确认" : "Trade term to confirm")} · {formatQuotationAmount(quotationTotal(quote), quote.currency, locale)} · {zh ? "签发" : "issued"} {quote.issuedAt ? new Date(quote.issuedAt).toLocaleString(zh ? "zh-CN" : "en-US") : (zh ? "时间待确认" : "date to confirm")}</p>
         <small>{zh ? "产品行" : "Lines"}: {quote.lines.map((line) => `${line.code} · ${line.quantity} · ${quote.currency} ${line.unitPrice}`).join(" | ")}</small>
         {changes.length ? <small><b>{zh ? "下一版变更字段：" : "Fields changed in the next version: "}</b>{changes.join(zh ? "、" : ", ")}</small> : null}
         {quote.buyerDecision ? <small><b>{zh ? "买家当时的决定：" : "Buyer response on this version: "}</b>{quote.buyerDecision.replaceAll("_", " ")}{quote.buyerNote ? ` · ${quote.buyerNote}` : ""}</small> : null}

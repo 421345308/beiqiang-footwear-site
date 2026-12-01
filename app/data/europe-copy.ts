@@ -268,9 +268,9 @@ export const copy = {
     "Cantidad de muestras solicitada",
   ],
   quantityOrSampleHint: [
-    "Bitte geben Sie mindestens die geplante Gesamtmenge oder die gewünschte Mustermenge an.",
-    "Indiquez au moins la quantité totale prévue ou le nombre d’échantillons souhaité.",
-    "Indique al menos la cantidad total prevista o la cantidad de muestras solicitada.",
+    "Geben Sie die Menge pro Modell, die geplante Gesamtmenge oder die gewünschte Mustermenge an.",
+    "Indiquez la quantité par modèle, la quantité totale prévue ou le nombre d’échantillons souhaité.",
+    "Indique la cantidad por modelo, la cantidad total prevista o la cantidad de muestras solicitada.",
   ],
   requirements: [
     "Weitere Anforderungen",
