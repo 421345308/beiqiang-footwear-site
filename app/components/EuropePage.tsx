@@ -183,23 +183,13 @@ export default function EuropePage({
                 {t(locale, "custom")} →
               </a>
             </div>
-            <p className="europe-note">OEM / ODM · {t(locale, "footer")}</p>
           </div>
           <EuropeHeroPhoto
-            product={products.find((p) => p.code === "BQ009")!}
+            product={products.find((p) => p.code === "BQ051")!}
             locale={locale}
           />
         </section>
-        <section className="europe-content europe-purchase-paths">
-          <h2>{t(locale, "startingPoint")}</h2>
-          <div className="europe-path-grid">
-            <article><h3>{t(locale, "existingTitle")}</h3><p>{t(locale, "existingText")}</p><a href={href("/products")}>{t(locale, "browse")} ↗</a></article>
-            <article><h3>{t(locale, "brandTitle")}</h3><p>{t(locale, "brandText")}</p><a href={href("/oem-odm")}>{t(locale, "branding")} ↗</a></article>
-            <article><h3>{t(locale, "findTitle")}</h3><p>{t(locale, "findText")}</p><a href="#product-categories">{t(locale, "browseCategories")} ↓</a></article>
-          </div>
-        </section>
         <section className="europe-content" id="selected-styles">
-          <p className="eyebrow">BEIQIANG</p>
           <h2>{t(locale, "selectTitle")}</h2>
           <p className="europe-lead">{t(locale, "selectedIntro")}</p>
           <div className="studio-product-grid">
@@ -229,6 +219,14 @@ export default function EuropePage({
             })}
           </nav>
           <a className="button button-secondary europe-more" href={href("/products")}>{t(locale, "browseAll")} ({products.length}) ↗</a>
+        </section>
+        <section className="europe-content europe-purchase-paths">
+          <h2>{t(locale, "startingPoint")}</h2>
+          <div className="europe-path-grid">
+            <article><h3>{t(locale, "existingTitle")}</h3><p>{t(locale, "existingText")}</p><a href={href("/products")}>{t(locale, "browse")} ↗</a></article>
+            <article><h3>{t(locale, "brandTitle")}</h3><p>{t(locale, "brandText")}</p><a href={href("/oem-odm")}>{t(locale, "branding")} ↗</a></article>
+            <article><h3>{t(locale, "findTitle")}</h3><p>{t(locale, "findText")}</p><a href="#product-categories">{t(locale, "browseCategories")} ↑</a></article>
+          </div>
         </section>
         <section className="europe-content europe-tinted">
           <h2>{t(locale, "factoryRange")}</h2>
