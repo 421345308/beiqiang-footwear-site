@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { discoveryCategories } from "../../../data/product-discovery";
+import CollectionNavigation from "../../../components/CollectionNavigation";
+import { collectionIntro } from "../../../data/collection-intros";
 import { pageAlternates } from "../../../lib/public-locales";
 import { notFound } from "next/navigation";
 import ChineseProductCard from "../../../components/ChineseProductCard";
@@ -26,14 +27,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const collection = getChineseCollection((await params).slug);
   if (!collection) return {};
+  const description = collectionIntro(collection.slug, "zh", collection.description);
   const canonical = `https://www.beiqiang.online/zh/collections/${collection.slug}/`;
   return {
     title: `${collection.title}｜贝强鞋业`,
-    description: collection.description,
+    description,
     alternates: pageAlternates(`/collections/${collection.slug}`, "zh"),
     openGraph: {
       title: `${collection.title}｜贝强鞋业`,
-      description: collection.description,
+      description,
       url: canonical,
       locale: "zh_CN",
       images: ["https://www.beiqiang.online/og.jpg"],
@@ -41,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: `${collection.title}｜贝强鞋业`,
-      description: collection.description,
+      description,
       images: ["https://www.beiqiang.online/og.jpg"],
     },
   };
@@ -51,6 +53,7 @@ export default async function ChineseCollectionPage({ params }: Props) {
   const collection = getChineseCollection((await params).slug);
   if (!collection) notFound();
   const items = productsInCollection(collection.slug);
+  const description = collectionIntro(collection.slug, "zh", collection.description);
   const canonical = `https://www.beiqiang.online/zh/collections/${collection.slug}/`;
   const faq = collection.faq ?? [
     {
@@ -72,7 +75,7 @@ export default async function ChineseCollectionPage({ params }: Props) {
       {
         "@type": "CollectionPage",
         name: collection.title,
-        description: collection.description,
+        description,
         url: canonical,
         inLanguage: "zh-CN",
         mainEntity: {
@@ -105,6 +108,10 @@ export default async function ChineseCollectionPage({ params }: Props) {
     ],
   };
 
+  const quoteHref = collection.slug === "mary-jane-shoes"
+    ? "/zh/request-quote/"
+    : `/zh/request-quote/?program=collection-${collection.slug}`;
+
   return (
     <main lang="zh-CN" className="studio-page studio-collection">
       <CollectionView slug={collection.slug} />
@@ -116,10 +123,9 @@ export default async function ChineseCollectionPage({ params }: Props) {
       <section className="collection-hero">
         <p className="eyebrow">按采购方向选款</p>
         <h1>{collection.title}</h1>
-        <p>{collection.description}</p>
-
+        <p>{description}</p>
+        <CollectionNavigation slug={collection.slug} locale="zh" quoteHref={quoteHref} />
       </section>
-      <nav className="collection-switcher" aria-label="产品系列"><Link href="/zh/products/">全部产品</Link>{discoveryCategories.map(item => <Link key={item.slug} href={`/zh/collections/${item.slug}/`} aria-current={item.slug === collection.slug ? "page" : undefined}>{item.zh}</Link>)}</nav>
       <section className="section">
         <div className="section-heading">
           <div>
@@ -173,7 +179,7 @@ export default async function ChineseCollectionPage({ params }: Props) {
           <CollectionQuoteLink
             slug={collection.slug}
             className="button button-light"
-            href={collection.slug === "mary-jane-shoes" ? "/zh/request-quote/" : `/zh/request-quote/?program=collection-${collection.slug}`}
+            href={quoteHref}
           >
             建立多款询价
           </CollectionQuoteLink>

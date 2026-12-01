@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { discoveryCategories } from "../../data/product-discovery";
+import CollectionNavigation from "../../components/CollectionNavigation";
+import { collectionIntro } from "../../data/collection-intros";
 import { pageAlternates } from "../../lib/public-locales";
 import { notFound } from "next/navigation";
 import ProductCard from "../../components/ProductCard";
@@ -25,14 +26,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const collection = getCollection((await params).slug);
   if (!collection) return {};
+  const description = collectionIntro(collection.slug, "en", collection.description);
   const canonical = `https://www.beiqiang.online/collections/${collection.slug}/`;
   return {
     title: `${collection.title} | Beiqiang Footwear`,
-    description: collection.description,
+    description,
     alternates: pageAlternates(`/collections/${collection.slug}`),
     openGraph: {
       title: `${collection.title} | Beiqiang Footwear`,
-      description: collection.description,
+      description,
       url: canonical,
       locale: "en_US",
       images: ["https://www.beiqiang.online/og.jpg"],
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: `${collection.title} | Beiqiang Footwear`,
-      description: collection.description,
+      description,
       images: ["https://www.beiqiang.online/og.jpg"],
     },
   };
@@ -50,6 +52,7 @@ export default async function CollectionPage({ params }: Props) {
   const collection = getCollection((await params).slug);
   if (!collection) notFound();
   const items = productsInCollection(collection.slug);
+  const description = collectionIntro(collection.slug, "en", collection.description);
   const canonical = `https://www.beiqiang.online/collections/${collection.slug}/`;
   const faq = collection.faq ?? [
     {
@@ -71,7 +74,7 @@ export default async function CollectionPage({ params }: Props) {
       {
         "@type": "CollectionPage",
         name: collection.title,
-        description: collection.description,
+        description,
         url: canonical,
         inLanguage: "en",
         mainEntity: {
@@ -104,6 +107,10 @@ export default async function CollectionPage({ params }: Props) {
     ],
   };
 
+  const quoteHref = collection.slug === "mary-jane-shoes"
+    ? "/request-quote/"
+    : `/request-quote/?program=collection-${collection.slug}`;
+
   return (
     <main lang="en" className="studio-page studio-collection">
       <CollectionView slug={collection.slug} />
@@ -115,11 +122,10 @@ export default async function CollectionPage({ params }: Props) {
       <section className="collection-hero">
         <p className="eyebrow">FOOTWEAR COLLECTION</p>
         <h1>{collection.title}</h1>
-        <p>{collection.description}</p>
-
+        <p>{description}</p>
+        <CollectionNavigation slug={collection.slug} locale="en" quoteHref={quoteHref} />
       </section>
 
-      <nav className="collection-switcher" aria-label="Product collections"><Link href="/products/">All products</Link>{discoveryCategories.map(item => <Link key={item.slug} href={`/collections/${item.slug}/`} aria-current={item.slug === collection.slug ? "page" : undefined}>{item.en}</Link>)}</nav>
       <section className="section">
         <div className="section-heading">
           <div>
@@ -187,7 +193,7 @@ export default async function CollectionPage({ params }: Props) {
         <CollectionQuoteLink
           slug={collection.slug}
           className="button button-light"
-          href={collection.slug === "mary-jane-shoes" ? "/request-quote/" : `/request-quote/?program=collection-${collection.slug}`}
+          href={quoteHref}
         >
           Build a multi-style request
         </CollectionQuoteLink>
