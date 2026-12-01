@@ -4,10 +4,11 @@ import Link from "next/link";
 import { t, europeLocales, type EuropeLocale } from "../data/europe-copy";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { analyticsConsent, setAnalyticsConsent } from "../lib/tracking";
+import { analyticsConsent, getAttribution, setAnalyticsConsent } from "../lib/tracking";
 
 export default function ConsentBanner() {
   const pathname = usePathname();
+  useEffect(() => { getAttribution(); }, [pathname]);
   useEffect(()=>{const prefix=pathname.split("/")[1];document.documentElement.lang=prefix==="zh"?"zh-CN":["de","fr","es"].includes(prefix)?prefix:"en";},[pathname]);
   const isChinese = pathname === "/zh" || pathname.startsWith("/zh/");
   const [visible, setVisible] = useState(false);
