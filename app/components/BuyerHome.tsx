@@ -24,20 +24,22 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
     <section className="studio-hero" id="top">
       <div className="studio-hero-copy">
         <h1>{t("Everyday casual footwear from Quanzhou.", "泉州日常休闲鞋系列")}</h1>
+        <div className="studio-hero-actions">
+          <Link className="button" href={href("/products")}>{t(`Browse all ${products.length} styles`, `浏览全部 ${products.length} 款`)} ↗</Link>
+        </div>
+      </div>
+      <HeroProductPreview product={products.find(p => p.code === "BQ009")!} locale={locale} />
+      <div className="studio-hero-details">
         <p className="studio-hero-lead">{t(
           "We make casual shoes in our Quanzhou workshop and source additional styles locally. For small orders with mixed colours and sizes, tell us which pairs you need.",
           "我们在泉州自有车间生产休闲鞋，也从当地选款供货。需要小量混色码采购时，告诉我们所选鞋款和配码，我们逐款确认。"
         )}</p>
-        <div className="studio-hero-actions">
-          <Link className="button" href={href("/products")}>{t(`Browse all ${products.length} styles`, `浏览全部 ${products.length} 款`)} ↗</Link>
-          <Link className="studio-text-link" href={href("/sourcing-review")}>{t("Send a reference", "发参考找款")} →</Link>
-        </div>
+        <Link className="studio-text-link" href={href("/sourcing-review")}>{t("Send a reference", "发参考找款")} →</Link>
         <Link className="workshop-film-link" href={href("/factory")}>
-          <img src="/factory-video-stills/upper-finishing-preview.webp" width={192} height={108} alt={t("Hands shaping a shoe upper on the last", "工人正在鞋楦上整理鞋面")} />
+          <img src="/factory-video-stills/upper-finishing-preview.webp" width={192} height={108} loading="lazy" alt={t("Hands shaping a shoe upper on the last", "工人正在鞋楦上整理鞋面")} />
           <span>{t("Upper finishing in our workshop", "车间实拍 · 楦上整理鞋面")}<small>{t("Watch the factory film", "观看工厂原片")} ↗</small></span>
         </Link>
       </div>
-      <HeroProductPreview product={products.find(p => p.code === "BQ009")!} locale={locale} />
     </section>
     <nav className="home-category-shortcuts" aria-label={t("Footwear collections", "鞋款系列")}>
       {[

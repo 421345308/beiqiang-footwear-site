@@ -407,10 +407,24 @@ body:has(.studio-home) .context-contact-dock,body:has(.studio-catalog) .context-
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-@media (max-width: 700px) {
-  .studio-home .studio-hero-copy { padding: 24px 6% 17px; }
-  .studio-home .studio-hero h1 { font-size: clamp(32px, 9vw, 42px); }
-  .studio-home .studio-hero-lead { margin: 12px 0 16px; line-height: 1.5; }
-  .studio-home .studio-hero-actions { gap: 12px 18px; }
+.studio-home .studio-hero-copy { padding-bottom: 0; }
+.studio-home .studio-hero-actions { margin-top: 20px; }
+.studio-home .studio-hero-actions .button { min-height: 44px; display: inline-flex; align-items: center; }
+.studio-home .studio-hero-details { padding: 0 8.8% 44px; }
+@media (min-width: 761px) {
+  .studio-home .studio-hero { grid-template-rows: auto auto; }
+  .studio-home .studio-hero-copy { justify-content: end; }
+  .studio-home .studio-product-cover { grid-area: 1 / 2 / 3 / 3; }
+}
+@media (max-width: 760px) {
+  .studio-home .studio-hero-copy { padding: 18px 6% 14px; }
+  .studio-home .studio-hero h1 { font-size: clamp(27px, 7.5vw, 36px); }
+  .studio-home .studio-hero:lang(zh) h1 { font-size: clamp(27px, 7.5vw, 34px); }
+  .studio-home .studio-hero-actions { margin-top: 12px; }
+  .studio-home .studio-product-cover { padding-block: 12px 16px; }
+  .studio-home .studio-hero .cover-main img { height: clamp(220px, 65vw, 280px); }
+  .studio-home .studio-hero-details { padding: 16px 6% 25px; }
+  .studio-home .studio-hero-lead { margin: 0 0 12px; line-height: 1.5; }
+  .studio-home .studio-hero-details > .studio-text-link { display: inline-flex; align-items: center; min-height: 44px; }
   .studio-home .workshop-film-link { margin-top: 16px; padding-top: 12px; }
 }
