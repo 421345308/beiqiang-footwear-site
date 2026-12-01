@@ -27,7 +27,8 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
     html,
     /Everyday casual footwear/,
   );
-  assert.match(html, /Plan a sample/);
+  assert.match(html, /Send a reference/);
+  assert.match(html, /upper-finishing\.webp/);
   assert.match(html, /href="#collections"/);
   assert.match(html, /id="collections"/);
   assert.match(html, /id="discovery-title"/);

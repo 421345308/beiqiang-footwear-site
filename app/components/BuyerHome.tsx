@@ -23,11 +23,19 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
     {zh ? <ChineseSiteHeader englishHref="/" /> : <SiteHeader chineseHref="/zh/" />}
     <section className="studio-hero" id="top">
       <div className="studio-hero-copy">
-        <p className="eyebrow"><span className="studio-rule" /> {t("BEIQIANG · QUANZHOU, CHINA","贝强鞋业 · 中国泉州")}</p>
-        <h1>{t("Everyday casual footwear.","日常休闲鞋系列")}<br/><em>{t("Build your next range.","为下一批采购选款")}</em></h1>
-        <p className="studio-hero-lead">{t("Casual footwear for importers, wholesalers and established brands. Existing styles support small orders with mixed colours and sizes. Select your styles, then discuss branding and packaging.","面向进口商、批发商与已有销售的品牌，提供休闲鞋款。现款支持小量混色码采购，先选款，再讨论品牌与包装方案。")}</p>
-        <div className="studio-hero-actions"><Link className="button" href={href("/products")}>{t("Browse wholesale styles","批发选款")} ↗</Link><Link className="studio-text-link" href={href("/sample-order-process")}>{t("Plan a sample","了解选样路径")} →</Link></div>
-        <div className="studio-hero-foot"><span>{t("OEM / ODM","OEM / ODM 开发")}</span><span>{t("Private label","品牌贴牌")}</span><span>{t("Wholesale supply","鞋类批发")}</span></div>
+        <h1>{t("Everyday casual footwear from Quanzhou.", "泉州日常休闲鞋系列")}</h1>
+        <p className="studio-hero-lead">{t(
+          "We make casual shoes in our Quanzhou workshop and source additional styles locally. For small orders with mixed colours and sizes, tell us which pairs you need.",
+          "我们在泉州自有车间生产休闲鞋，也从当地选款供货。需要小量混色码采购时，告诉我们所选鞋款和配码，我们逐款确认。"
+        )}</p>
+        <div className="studio-hero-actions">
+          <Link className="button" href={href("/products")}>{t("Browse footwear", "选现款")} ↗</Link>
+          <Link className="studio-text-link" href={href("/sourcing-review")}>{t("Send a reference", "发参考找款")} →</Link>
+        </div>
+        <Link className="workshop-film-link" href={href("/factory")}>
+          <img src="/factory-video-stills/upper-finishing.webp" width={192} height={108} alt={t("Hands shaping a shoe upper on the last", "工人正在鞋楦上整理鞋面")} />
+          <span>{t("Upper finishing in our workshop", "车间实拍 · 楦上整理鞋面")}<small>{t("Watch the factory film", "观看工厂原片")} ↗</small></span>
+        </Link>
       </div>
       <HeroProductPreview product={products.find(p => p.code === "BQ009")!} locale={locale} />
     </section>
@@ -45,7 +53,7 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
     </section>
     <SelectedStyles locale={locale} />
     <HomeProductDiscovery products={products} locale={locale} />
-    <section className="studio-factory" id="factory"><div className="studio-factory-video"><FactoryEvidenceVideo locale={locale} /></div><div className="studio-factory-copy"><p className="eyebrow">{t("INSIDE THE FACTORY","工厂与生产")}</p><h2>{t("A closer look at the work.","看见每一道工序")}</h2><p>{t("Established in Quanzhou in 2015, Beiqiang has a manufacturing base of over 3,000 square metres and an annual output of 200,000 pairs. See material preparation, upper stitching, shoe finishing and packing in our factory footage.","贝强于2015年在泉州成立，制造场地超过3000平方米，年产20万双。通过真实工厂画面，了解材料准备、鞋面车缝、鞋品整理与包装。")}</p><dl><div><dt>{t("Location","生产所在地")}</dt><dd>{t("Quanzhou, Fujian, China","中国 · 福建 · 泉州")}</dd></div><div><dt>{t("Business","合作业务")}</dt><dd>OEM / ODM · {t("Private label · Wholesale","品牌贴牌 · 批发")}</dd></div></dl><Link className="studio-text-link" href={href("/factory")}>{t("Factory & company profile","工厂与公司介绍")} ↗</Link></div></section>
+    <section className="studio-factory" id="factory"><div className="studio-factory-video"><FactoryEvidenceVideo locale={locale} /></div><div className="studio-factory-copy"><p className="eyebrow">{t("INSIDE THE FACTORY","工厂与生产")}</p><h2>{t("A closer look at the work.","看见每一道工序")}</h2><p>{t("Beiqiang was established in Quanzhou in 2015. Watch the team prepare materials, stitch uppers, finish shoes on the last and pack pairs for shipment.","贝强于 2015 年在泉州成立。原片记录了备料、鞋面车缝、楦上整理和装盒的实际工序。")}</p><dl><div><dt>{t("Location","生产所在地")}</dt><dd>{t("Quanzhou, Fujian, China","中国 · 福建 · 泉州")}</dd></div><div><dt>{t("Business","合作业务")}</dt><dd>OEM / ODM · {t("Private label · Wholesale","品牌贴牌 · 批发")}</dd></div></dl><Link className="studio-text-link" href={href("/factory")}>{t("Factory & company profile","工厂与公司介绍")} ↗</Link></div></section>
     <section className="studio-section studio-custom" id="customization"><div className="studio-section-heading"><div><p className="eyebrow">{t("OEM / ODM & PRIVATE LABEL","OEM / ODM 与品牌定制")}</p><h2>{t("Choose your starting point.","选择适合的合作起点")}</h2></div><p>{t("Existing styles, adaptations and new constructions need different sample plans. Tell us what you want to evaluate, and we will define the next step with you.","现款取样、现款改样和新结构开发，需要不同的样品方案。先明确要评估什么，再确定下一步交付。")}</p></div>
       <div className="studio-custom-grid">{[
         ["01",t("Select an existing style","现款选样"),t("Choose the style, colour and size. Receive a sample proposal with applicable charges, timing and the version to review.","选择款式、颜色和尺码，按对应版本明确样品费用、时间和评估内容。"),productMediaUrl("/catalog-thumbs/bq018.webp")],
