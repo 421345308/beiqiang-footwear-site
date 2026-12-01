@@ -17,16 +17,20 @@ export const colourFamilies = [
 ] as const;
 export type CatalogSelection = { q: string; direction: string; closure: string; colour: string; size: string; sort: string; limit: number };
 export const defaultSelection: CatalogSelection = { q: "", direction: "", closure: "", colour: "", size: "", sort: "code_asc", limit: 12 };
-export function parseSelection(params: URLSearchParams): CatalogSelection {
+export function parseSelection(params: URLSearchParams, productCount: number): CatalogSelection {
   const closure = params.get("closure") || "";
   const size = params.get("size") || "";
   const sort = params.get("sort") || "";
+  const requested = Number(params.get("show"));
+  const limit = Number.isFinite(requested)
+    ? Math.max(defaultSelection.limit, Math.floor(requested))
+    : defaultSelection.limit;
   return { q: (params.get("q") || "").slice(0, 80), direction: isCatalogDirection(params.get("direction")) ? params.get("direction")! : "",
     closure: ["Slip-On", "Lace-Up", "Zip-Up", "Dial", "Hook & Loop", "Toggle"].includes(closure) ? closure : "",
     colour: colourFamilies.some(c => c.id === params.get("colour")) ? params.get("colour")! : "",
     size: /^\d{2}$/.test(size) && +size >= 20 && +size <= 55 ? size : "",
     sort: ["code_asc", "code_desc", "slip_on", "lace_up"].includes(sort) ? sort : "code_asc",
-    limit: Math.max(12, Math.min(120, Number(params.get("show")) || 12)) };
+    limit: Math.min(productCount, limit) };
 }
 export function selectionParams(state: CatalogSelection, existing = new URLSearchParams()) {
   const params = new URLSearchParams(existing);

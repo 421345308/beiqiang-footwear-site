@@ -7,11 +7,28 @@ import {productColours} from '../app/lib/product-colours.ts';
 test('catalog links restore valid filters, preserve attribution and reject unknown values',()=>{
  const input={...defaultSelection,q:'黑色 BQ',colour:'black',size:'40',closure:'Zip-Up',limit:24};
  const params=selectionParams(input,new URLSearchParams('utm_source=sample&compare=BQ001,BQ003'));
- assert.deepEqual(parseSelection(params),input);
+ assert.deepEqual(parseSelection(params, products.length),input);
  assert.equal(params.get('utm_source'),'sample');assert.equal(params.get('compare'),'BQ001,BQ003');
- assert.deepEqual(parseSelection(new URLSearchParams('direction=unknown&closure=Fake&colour=golden&size=999&show=-1&sort=popular')),defaultSelection);
- assert.equal(parseSelection(new URLSearchParams('q='+'a'.repeat(300))).q.length,80);
- assert.equal(parseSelection(new URLSearchParams('closure=Dial')).closure,'Dial');
+ assert.deepEqual(parseSelection(new URLSearchParams('direction=unknown&closure=Fake&colour=golden&size=999&show=-1&sort=popular'), products.length),defaultSelection);
+ assert.equal(parseSelection(new URLSearchParams('q='+'a'.repeat(300)), products.length).q.length,80);
+ assert.equal(parseSelection(new URLSearchParams('closure=Dial'), products.length).closure,'Dial');
+});
+test('catalog restores expanded and legacy links within the current product count', () => {
+  for (const [query, count, expected] of [
+    ['show=132', 176, 132],
+    ['show=304', 176, 176],
+    ['show=176', 176, 176],
+    ['show=-3', 176, 12],
+    ['show=bogus', 176, 12],
+    ['show=Infinity', 176, 12],
+    ['show=120', 176, 120],
+    ['show=24&direction=fleece', 176, 24],
+    ['direction=fleece', 176, 12],
+    ['show=132', 7, 7],
+    ['show=132', 0, 0],
+  ]) {
+    assert.equal(parseSelection(new URLSearchParams(query), count).limit, expected, query);
+  }
 });
 test('dial filtering keeps rotary-closure footwear distinct from lace-up styles',()=>{
  const filtered=filterCatalog(products,{...defaultSelection,closure:'Dial'});
@@ -78,7 +95,7 @@ test('discontinuous documented EU sizes preserve gaps in filters and large-size 
 test('hook-and-loop and toggle closures round-trip and filter as distinct recorded types', async()=>{
  const {closureZh}=await import('../app/data/products-zh.ts');const {productFact}=await import('../app/data/europe-products.ts');
  for(const [closure,code,zh] of [['Hook & Loop','BQ1021','魔术贴搭扣'],['Toggle','BQ-LQ2633','抽绳扣']]) {
-  const state={...defaultSelection,closure};const url=selectionParams(state).toString();assert.equal(parseSelection(new URLSearchParams(url)).closure,closure);
+  const state={...defaultSelection,closure};const url=selectionParams(state).toString();assert.equal(parseSelection(new URLSearchParams(url), products.length).closure,closure);
   const found=filterCatalog(products,state);assert.ok(found.some(p=>p.code===code));assert.ok(found.every(p=>p.closure===closure));assert.equal(closureZh(closure),zh);
   assert.ok(filterCatalog(products,{...defaultSelection,q:zh}).some(p=>p.code===code));
   for(const l of ['de','fr','es']) { const translated=productFact(closure,l);assert.ok(translated);assert.notEqual(translated,closure); }

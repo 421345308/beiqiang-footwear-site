@@ -10,13 +10,14 @@ export function useCatalogSelection(products: Product[], localizedText?: (produc
   // keystroke cannot be silently overwritten during hydration.
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const restore = () => setSelection(parseSelection(new URLSearchParams(window.location.search)));
+    const restore = () => setSelection(parseSelection(new URLSearchParams(window.location.search), products.length));
     const frame = window.requestAnimationFrame(() => { restore(); setReady(true); });
     window.addEventListener("popstate", restore);
     return () => { window.cancelAnimationFrame(frame); window.removeEventListener("popstate", restore); };
-  }, []);
+  }, [products.length]);
   function update(patch: Partial<CatalogSelection>) {
-    const next = { ...selection, limit: 12, ...patch };
+    const limit = Math.min(patch.limit ?? defaultSelection.limit, products.length);
+    const next = { ...selection, ...patch, limit };
     setSelection(next);
     const url = new URL(window.location.href);
     url.search = selectionParams(next, url.searchParams).toString();
