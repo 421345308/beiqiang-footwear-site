@@ -1,5 +1,4 @@
-import type { CollectionSlug, Product } from "./products";
-import { productMatchesCatalogDirection } from "../lib/catalog-filtering.ts";
+import { productsInCollection, type CollectionSlug, type Product } from "./products.ts";
 import type { CatalogDirection } from "../lib/catalog-filtering";
 
 // Display order is editorial variety, never a sales or popularity ranking.
@@ -23,7 +22,7 @@ export const discoveryCategories: { slug: CollectionSlug; direction: CatalogDire
 export function discoveryGroups(products: Product[]) {
   return discoveryCategories.map(category => ({
     ...category,
-    products: products.filter(product => productMatchesCatalogDirection(product, category.direction)),
+    products: productsInCollection(category.slug, products),
   }));
 }
 

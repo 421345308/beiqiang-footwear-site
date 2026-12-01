@@ -1097,10 +1097,10 @@ const collectionFeatures: Partial<Record<CollectionSlug, string[]>> = {
   "ankle-boots": ["BQ-LQ016"],
 };
 
-export function productsInCollection(slug: CollectionSlug) {
+export function productsInCollection(slug: CollectionSlug, inventory: Product[] = products) {
   const collection = getCollection(slug);
   if (!collection) return [];
-  const items = products.filter((product) =>
+  const items = inventory.filter((product) =>
     productMatchesCatalogDirection(product, collection.direction),
   );
   const featured = collectionFeatures[slug] ?? [];
