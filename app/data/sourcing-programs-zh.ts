@@ -156,6 +156,7 @@ export const chineseSourcingPrograms: SourcingProgram[] = [
     "productCodes": [
       "BQ001",
       "BQ002",
+      "BQ003",
       "BQ004",
       "BQ009",
       "BQ012",
@@ -164,7 +165,7 @@ export const chineseSourcingPrograms: SourcingProgram[] = [
     "benefits": [
       {
         "title": "先看哪些结构可以沿用",
-        "copy": "加商标和换鞋楦、换鞋底是不同的工作。我们先对照您的需求，区分现有结构能做的部分与需要新开发的部分。"
+        "copy": "加商标和换鞋楦、换鞋底是不同的工作。我们先对照您的需求，区分现有结构能做的部分与需要新开发的部分。夏季休闲系带鞋可先参考 BQ003 的弹力织物鞋面和 EVA 鞋底。拿样时检查鞋面包裹和鞋带的调节余量，再决定哪些结构可以沿用。"
       },
       {
         "title": "开始前说清工作和费用",

@@ -173,6 +173,7 @@ export const sourcingPrograms: SourcingProgram[] = [
     "productCodes": [
       "BQ001",
       "BQ002",
+      "BQ003",
       "BQ004",
       "BQ009",
       "BQ012",
@@ -181,7 +182,7 @@ export const sourcingPrograms: SourcingProgram[] = [
     "benefits": [
       {
         "title": "Find out what can be reused",
-        "copy": "We first compare your requirements with existing constructions. Changing a logo is different from changing a last, sole or material formulation."
+        "copy": "We first compare your requirements with existing constructions. Changing a logo is different from changing a last, sole or material formulation. For a summer casual lace-up, use BQ003’s stretch-fabric upper and EVA sole as a starting point. Check the fit and lacing adjustment on a sample before choosing what to reuse."
       },
       {
         "title": "Understand the work before paying",
