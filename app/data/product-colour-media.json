@@ -3359,5 +3359,35 @@
         3
       ]
     }
+  },
+  "BQ032": {
+    "images": {
+      "Black White": 0,
+      "Apricot": 1,
+      "Blue": 2,
+      "White": 3,
+      "Grey": 4,
+      "All Black": 5
+    },
+    "views": {
+      "Black White": [
+        0
+      ],
+      "Apricot": [
+        1
+      ],
+      "Blue": [
+        2
+      ],
+      "White": [
+        3
+      ],
+      "Grey": [
+        4
+      ],
+      "All Black": [
+        5
+      ]
+    }
   }
 }

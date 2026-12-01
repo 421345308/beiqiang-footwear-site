@@ -5136,5 +5136,51 @@
       "Order quantity, packing and delivery requirements"
     ],
     "alibabaProductId": "1601924755368"
+  },
+  {
+    "code": "BQ032",
+    "slug": "bq032",
+    "sourceModel": "BQ032",
+    "name": "Low-Top Knit Lace-Up Sneakers",
+    "nameZh": "低帮针织系带休闲鞋",
+    "localizedNames": {
+      "de": "Niedrige Strick-Sneaker mit Schnürung",
+      "fr": "Baskets basses en maille à lacets",
+      "es": "Zapatillas bajas de punto con cordones"
+    },
+    "shortDescription": "A low-cut knit sneaker with front laces, a heel pull loop and a patterned outsole. Photographed in six colours. Original size labels 38–47.",
+    "summaryZh": "低帮针织休闲鞋，配前部鞋带、后跟提环和纹路外底。展示六种实拍配色，原尺码标签 38–47。",
+    "group": "Low-Top Knit Lace-Up Sneakers",
+    "closure": "Lace-Up",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "38–47",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Black White",
+      "Apricot",
+      "Blue",
+      "White",
+      "Grey",
+      "All Black"
+    ],
+    "collections": [
+      "casual-sneakers",
+      "breathable-lace-up"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "highlights": [
+      "Low-top knit upper with front laces",
+      "Heel pull loop",
+      "Patterned outsole"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000046653813"
   }
 ]

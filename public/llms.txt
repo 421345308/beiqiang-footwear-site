@@ -39,7 +39,7 @@
 
 ## Important commercial boundaries
 
-- The website currently contains 169 organized product pages; this is not the factory's entire product range.
+- The website currently contains 170 organized product pages; this is not the factory's entire product range.
 - Product pages show reviewed product images and available product-package facts.
 - Wide-toe claims apply only to individually identified styles. The catalogue presents Beiqiang footwear for wholesale and OEM/ODM discussions.
 - Price, MOQ, materials, color and size availability, packing, samples, lead time, testing and trade terms require project-specific written confirmation.
@@ -216,3 +216,4 @@
 - BQ035: Closed-Toe Knit Mules — https://www.beiqiang.online/products/bq035/
 - BQ037: Toe-Cap Knit Slip-On Sneakers — https://www.beiqiang.online/products/bq037/
 - BQ039: High-Top Knit Slip-On Sneakers — https://www.beiqiang.online/products/bq039/
+- BQ032: Low-Top Knit Lace-Up Sneakers — https://www.beiqiang.online/products/bq032/

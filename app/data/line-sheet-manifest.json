@@ -1,15 +1,15 @@
 {
-  "productCount": 169,
+  "productCount": 170,
   "pageCount": 36,
-  "productDataSha256": "c29fc2fefcd665977443372fd75e24ad3108ba4117a7f6ac7561c019cf5ecb75",
+  "productDataSha256": "6246b7d1bd929319d00511555bf969cacfc42d1e7aed148c6ca2bea20045d987",
   "files": {
     "beiqiang-footwear-line-sheet-2026.pdf": {
-      "sha256": "8016c640dd7ad81523dd4b26d705e640aeed24fd1ee6652ff1afc7e6258d1b07",
-      "bytes": 2146392
+      "sha256": "ac1219c9b83fb2724166b0d5ce2950f44c179e70f15c1e298354708e01e626b9",
+      "bytes": 2154969
     },
     "beiqiang-footwear-line-sheet-zh-2026.pdf": {
-      "sha256": "91edaf8443bef598fed6c31b25f95c22fa2b6fab94539e9e410edbb921d4abc5",
-      "bytes": 2211928
+      "sha256": "b922993e0b51b49e476d677d4cd61b899398a4c2e831b003174cdd166f354192",
+      "bytes": 2220483
     }
   }
 }

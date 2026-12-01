@@ -4,6 +4,48 @@ import type { PublicLocale } from "./public-locales";
 // Buyer-facing wording of existing product facts; no inventory or market-size conversion.
 type Presentation = { summary: string; highlights: string[] };
 const copy: Record<string, Record<PublicLocale, Presentation>> = {
+  BQ032: {
+    "en": {
+      "summary": "A low-cut knit sneaker with front laces, a heel pull loop and a patterned outsole. Photographed in six colours. Original size labels 38–47.",
+      "highlights": [
+        "Low-top knit upper with front laces",
+        "Heel pull loop",
+        "Patterned outsole"
+      ]
+    },
+    "zh": {
+      "summary": "低帮针织休闲鞋，配前部鞋带、后跟提环和纹路外底。展示六种实拍配色，原尺码标签 38–47。",
+      "highlights": [
+        "低帮针织鞋面与前部鞋带",
+        "后跟提环",
+        "纹路外底"
+      ]
+    },
+    "de": {
+      "summary": "Niedriger Strick-Sneaker mit Schnürung, Fersenschlaufe und profilierter Laufsohle. Sechs fotografierte Farben, Größenetiketten 38–47.",
+      "highlights": [
+        "Niedriger Strickschaft mit Schnürung",
+        "Anziehschlaufe an der Ferse",
+        "Profilierte Laufsohle"
+      ]
+    },
+    "fr": {
+      "summary": "Basket basse en maille, avec lacets à l’avant, tirette au talon et semelle d’usure à motif. Six coloris photographiés, étiquettes de taille 38–47.",
+      "highlights": [
+        "Tige basse en maille avec lacets à l’avant",
+        "Tirette au talon",
+        "Semelle d’usure à motif"
+      ]
+    },
+    "es": {
+      "summary": "Zapatilla baja de punto con cordones delanteros, tirador en el talón y suela con dibujo. Seis colores fotografiados, etiquetas de talla 38–47.",
+      "highlights": [
+        "Corte bajo de punto con cordones delanteros",
+        "Tirador en el talón",
+        "Suela con dibujo"
+      ]
+    }
+  },
   BQ039: {
     "en": {
       "summary": "High-top knit slip-ons with a striped ribbed cuff and a segmented sole profile. Photographed in black and red, with size labels 35–45.",

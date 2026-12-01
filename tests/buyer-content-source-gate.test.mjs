@@ -13,7 +13,8 @@ async function render(path) {
 test('public products match the publication registry without exposing internal supply categories', () => {
   assert.ok(products.some(p => p.code === 'BQ-LQ032'));
   assert.equal(ADDITIONAL_PRODUCT_CODES.size, products.length - 31);
-  assert.ok(heldSourceProducts.some(p => p.code === 'BQ032'));
+  assert.ok(products.some(p => p.code === 'BQ032'));
+  assert.ok(heldSourceProducts.some(p => p.code === 'BQ038'));
   assert.equal(new Set(heldSourceProducts.map(p => p.code)).size, heldSourceProducts.length);
   assert.deepEqual(new Set(products.map(p => p.code)), PUBLISHED_PRODUCT_CODES);
   assert.deepEqual(FINDER_STYLE_CODES, PUBLISHED_PRODUCT_CODES);
@@ -26,7 +27,7 @@ test('public products match the publication registry without exposing internal s
 });
 
 test('held source pages return 404 and are absent from sitemap, catalogue and machine summary', async () => {
-  for (const path of ['/products/bq032','/zh/products/bq061']) assert.equal((await render(path)).status,404,path);
+  for (const path of ['/products/bq038','/zh/products/bq061']) assert.equal((await render(path)).status,404,path);
   const text = (await (await render('/sitemap.xml')).text()) + (await (await render('/products')).text()) + await readFile(new URL('../public/llms.txt',import.meta.url),'utf8');
   for (const held of heldSourceProducts) assert.ok(!text.includes(`/products/${held.slug}/`),held.code);
 });
