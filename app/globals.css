@@ -341,6 +341,35 @@ footer a:hover { color: var(--forest); }
 .capability-brief small { margin-bottom: 24px; color: #e4a589; font-size: 10px; font-weight: 800; letter-spacing: .15em; }
 .capability-brief strong { font-family: Georgia, serif; font-size: 27px; line-height: 1.25; }
 .capability-brief p { margin: 22px 0 0; color: #c7d6cf; line-height: 1.65; }
+.workshop-styles {min-width:0;color:var(--forest);}
+.workshop-styles h2 {font-size:clamp(21px,2vw,30px);line-height:1.2;margin:0 0 12px;}
+.workshop-styles-list {display:grid;gap:2px;}
+.workshop-styles-list a {display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:12px;padding:8px 12px 8px 8px;background:var(--paper-light);border:1px solid var(--line);color:inherit;text-decoration:none;}
+.workshop-styles-list img {display:block;width:70px;height:70px;object-fit:contain;}
+.workshop-styles-list small,.workshop-styles-list strong {display:block;}
+.workshop-styles-list small {font-size:11px;letter-spacing:.07em;color:var(--muted);}
+.workshop-styles-list strong {font-size:15px;line-height:1.35;margin-top:3px;}
+.workshop-styles-list a:hover strong,.workshop-styles-list a:focus-visible strong {text-decoration:underline;text-underline-offset:3px;}
+.workshop-styles-list a:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+.europe-editorial .workshop-styles {margin:22px 0;}
+.europe-editorial .workshop-styles-list {grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px;}
+.capability-hero:has(.workshop-styles) {grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);padding-block:clamp(30px,5vw,72px);background:var(--paper-light);}
+.capability-hero:has(.workshop-styles) h1 {font-size:clamp(38px,5vw,74px);line-height:1.02;}
+.capability-hero:has(.workshop-styles) .hero-lead {max-width:40ch;}
+.workshop-photo {margin:0 0 18px;}
+.workshop-photo img {display:block;width:100%;height:auto;}
+.workshop-photo figcaption {margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.4;}
+.capability-hero .workshop-styles-list {grid-template-columns:1fr 1fr;gap:8px;}
+.capability-hero .workshop-styles-list a {grid-template-columns:minmax(48px,64px) 1fr;padding:6px;}
+.capability-hero .workshop-style-arrow {display:none;}
+.capability-hero .workshop-styles-list img {width:100%;height:auto;}
+@media (max-width:850px) {
+  .capability-hero:has(.workshop-styles) {grid-template-columns:minmax(0,1fr);gap:22px;padding:24px clamp(18px,5vw,32px) 30px;}
+  .capability-hero:has(.workshop-styles) .eyebrow {display:none;}
+  .capability-hero:has(.workshop-styles) .hero-lead {font-size:16px;line-height:1.5;margin:12px 0 17px;}
+  .capability-hero:has(.workshop-styles) .hero-actions {gap:10px 18px;}
+  .capability-hero .workshop-styles-list strong {font-size:13px;}
+}
 .capability-gallery { min-height: 620px; display: grid; grid-template-columns: 1.2fr .8fr; grid-template-rows: repeat(2, 300px); gap: 12px; }
 .capability-gallery figure { margin: 0; position: relative; overflow: hidden; background: var(--sage); }
 .capability-gallery-lead { grid-row: 1 / span 2; }

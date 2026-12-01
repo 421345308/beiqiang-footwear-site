@@ -348,9 +348,9 @@ export const copy = {
     "Beiqiang · Fabricación de calzado en Quanzhou",
   ],
   factoryText: [
-    "Quanzhou Beiqiang Footwear & Apparel Co., Ltd. arbeitet mit Marken und professionellen Einkäufern an bestehenden Modellen und OEM/ODM-Projekten. Die Aufnahmen zeigen Arbeitsbereiche und Fertigungsschritte. Eine konkrete Kapazität oder Zertifizierung wird damit nicht zugesichert.",
-    "Quanzhou Beiqiang Footwear & Apparel Co., Ltd. travaille avec les marques et acheteurs professionnels sur des modèles existants et des projets OEM/ODM. Les images présentent les espaces de travail et les étapes de fabrication ; elles ne constituent pas une garantie de capacité ou de certification.",
-    "Quanzhou Beiqiang Footwear & Apparel Co., Ltd. trabaja con marcas y compradores profesionales en modelos existentes y proyectos OEM/ODM. Las imágenes muestran áreas de trabajo y etapas de fabricación; no garantizan una capacidad concreta ni una certificación.",
+    "Seit 2015 fertigen wir Freizeitschuhe in Quanzhou. Für den Großhandel beschaffen wir ergänzende Modelle. Nennen Sie uns Modell, Farben und Größen. Wir prüfen, welche Kombination für Ihre Erstbestellung möglich ist oder wie sich ein Muster mit Ihrer Marke umsetzen lässt.",
+    "Nous fabriquons des chaussures de loisirs à Quanzhou depuis 2015. Pour les grossistes, nous recherchons aussi des modèles qui complètent leur gamme. Indiquez les références, les coloris et les pointures souhaités. Nous étudierons la composition de votre première commande ou la réalisation d’un échantillon à votre marque.",
+    "Fabricamos calzado informal en Quanzhou desde 2015. También buscamos modelos para completar el surtido de nuestros clientes mayoristas. Indíquenos las referencias, los colores y las tallas que necesita. Le confirmaremos qué combinaciones admite su primer pedido o cómo preparar una muestra con su marca.",
   ],
   videoNote: [
     "Originalaufnahmen · englischer Kommentar, englische und chinesische Untertitel",

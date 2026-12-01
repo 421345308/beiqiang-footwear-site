@@ -3,6 +3,7 @@ import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import FactoryEvidenceVideo from "./FactoryEvidenceVideo";
 import FactoryReviewPack from "./FactoryReviewPack";
+import type { ReactNode } from "react";
 
 export type CapabilityPageData = {
   eyebrow: string;
@@ -27,7 +28,7 @@ export type CapabilityPageData = {
   factoryReviewPackProductCount?: number;
 };
 
-export default function CapabilityPage({ data }: { data: CapabilityPageData }) {
+export default function CapabilityPage({ data, heroAside }: { data: CapabilityPageData; heroAside?: ReactNode }) {
   const webImage = (src: string) => src.startsWith("/factory/") ? src.replace("/factory/", "/factory-web/").replace(/\.(?:jpe?g|png)$/i, ".webp") : src;
   return (
     <main>
@@ -42,12 +43,12 @@ export default function CapabilityPage({ data }: { data: CapabilityPageData }) {
             <Link className="text-link" href="/products/">Shortlist products <span aria-hidden="true">→</span></Link>
           </div>
         </div>
-        <aside className="capability-brief">
+        {heroAside ?? <aside className="capability-brief">
           <small>NOT SURE WHERE TO START?</small>
           <strong>A reference, your market and an estimated quantity will help us get started.</strong>
           <p>You can ask for help choosing a style before building a quote list.</p>
           <Link className="text-link" href="/sourcing-review/">Ask for sourcing help →</Link>
-        </aside>
+        </aside>}
       </section>
 
       <section className="section capability-proof">

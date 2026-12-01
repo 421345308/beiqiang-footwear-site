@@ -3,34 +3,29 @@ import CapabilityPage, {
   type CapabilityPageData,
 } from "../components/CapabilityPage";
 import { productCount } from "../data/catalog-meta";
+import WorkshopStyles from "../components/WorkshopStyles";
+import { pageAlternates } from "../lib/public-locales";
 
 export const metadata: Metadata = {
   title: "Footwear Factory in Quanzhou | Beiqiang Footwear",
   description:
-    "Visit Beiqiang's footwear workshop in Quanzhou through our factory video. Explore casual shoes, discuss private-label requirements and plan a sample before ordering.",
-  alternates: {
-    canonical: "https://www.beiqiang.online/factory/",
-    languages: {
-      en: "https://www.beiqiang.online/factory/",
-      "zh-CN": "https://www.beiqiang.online/zh/factory/",
-      "x-default": "https://www.beiqiang.online/factory/",
-    },
-  },
+    "See how Beiqiang makes casual shoes in Quanzhou. Explore two workshop styles, watch uppers being stitched and discuss mixed sizes or a private-label sample.",
+  alternates: pageAlternates("/factory/", "en"),
 };
 
 const data: CapabilityPageData = {
   chineseHref: "/zh/factory/",
   factoryReviewPackProductCount: productCount,
   eyebrow: "QUANZHOU FOOTWEAR SUPPLY",
-  title: "Meet the factory behind your next footwear order.",
+  title: "Our Quanzhou workshop",
   introduction:
-    "Established in Quanzhou in 2015, Beiqiang manufactures casual and textile footwear for wholesalers, importers and brands. Our manufacturing base covers over 3,000 square metres, with annual output of 200,000 pairs. We have supported production for established domestic footwear brands in China.",
+    "We have made casual shoes here since 2015. We also source styles for wholesale buyers. Send us your styles, colours and sizes to discuss a mixed first order or a sample carrying your brand.",
   primaryCta: "Discuss your footwear project",
   primaryHref: "/sourcing-review/",
   proofLabel: "INSIDE BEIQIANG",
   proofTitle: "Take a look around our workshop.",
   proofCopy:
-    "Watch our factory video and see the stitching stations, shoe handling and packing areas. For a specific style, ask us about its materials, construction and sample arrangement.",
+    "See upper stitching at 0:40, shoes on the last at 1:25 and box packing at 2:05. Our production site covers over 3,000 square metres, with an annual output of 200,000 pairs. We have also produced footwear for brands in China.",
   images: [
     {
       src: "/factory-video-stills/factory-exterior.webp",
@@ -87,5 +82,5 @@ const data: CapabilityPageData = {
     "A reference, your target market and an estimated quantity are enough to start the conversation. We can work through the remaining details together.",
 };
 export default function FactoryPage() {
-  return <CapabilityPage data={data} />;
+  return <CapabilityPage data={data} heroAside={<WorkshopStyles locale="en" />} />;
 }

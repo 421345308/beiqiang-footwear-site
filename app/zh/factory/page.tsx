@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import ChineseCapabilityPage, { type ChineseCapabilityPageData } from "../../components/ChineseCapabilityPage";
 import { productCount } from "../../data/catalog-meta";
+import WorkshopStyles from "../../components/WorkshopStyles";
+import { pageAlternates } from "../../lib/public-locales";
 
-export const metadata: Metadata = { title: "泉州鞋类工厂｜贝强鞋业", description: "查看贝强鞋业真实工作区域、鞋品处理与包装证据，再讨论步行鞋样品和B2B采购需求。", alternates: { canonical: "https://www.beiqiang.online/zh/factory/", languages: { en: "https://www.beiqiang.online/factory/", "zh-CN": "https://www.beiqiang.online/zh/factory/", "x-default": "https://www.beiqiang.online/factory/" } } };
+export const metadata: Metadata = { title: "泉州鞋类工厂｜贝强鞋业", description: "查看两款贝强自产休闲鞋和泉州车间实拍，了解鞋面车缝、上楦和装盒，再按款号咨询混色混码或贴牌打样。", alternates: pageAlternates("/factory/", "zh") };
 const data: ChineseCapabilityPageData = {
-  englishHref: "/factory/", factoryReviewPackProductCount: productCount, eyebrow: "泉州鞋类工厂供应", title: "贝强鞋业：休闲鞋制造与品牌合作。", introduction: "贝强于2015年在福建泉州成立，制造场地超过3000平方米，年产20万双。公司面向批发商、进口商和品牌客户供应休闲鞋与纺织鞋，并有为国内成熟鞋类品牌提供生产支持的经验。", primaryCta: "提交采购需求", primaryHref: "/zh/sourcing-review/",
-  proofLabel: "工厂与生产", proofTitle: "了解生产与包装环节。", proofCopy: "工厂实拍视频展示鞋面车缝、鞋品处理和包装准备等工作区域。具体鞋款的材料、工艺与样品安排可按采购需求沟通。", evidenceVideo: true,
+  englishHref: "/factory/", factoryReviewPackProductCount: productCount, eyebrow: "泉州鞋类制造", title: "走进贝强的泉州制鞋车间", introduction: "贝强从 2015 年起在泉州制造休闲鞋，也按批发客户的需求配货。首单想混色混码，或在现有鞋型上做自己的品牌，可以发来款号、颜色和尺码，我们逐款确认可供组合与打样方案。", primaryCta: "提交采购需求", primaryHref: "/zh/sourcing-review/",
+  proofLabel: "工厂与生产", proofTitle: "从鞋面车缝到成鞋装盒", proofCopy: "视频 0:40 可见鞋面车缝，1:25 可见鞋楦上的鞋面整理，2:05 可见装盒准备。工厂场地超过 3,000 平方米，年产 20 万双，曾为国内鞋类品牌提供生产支持。", evidenceVideo: true,
   images: [{ src: "/factory-video-stills/factory-exterior.webp", alt: "贝强鞋业泉州工作场地外景", caption: "泉州工作场地" }, { src: "/factory-video-stills/stitching-line.webp", alt: "贝强工作区域内的鞋面车缝工位", caption: "鞋面车缝工位" }, { src: "/factory-video-stills/materials-storage.webp", alt: "整齐摆放的成品鞋存放与订单整理区域", caption: "成品鞋存放区域" }],
   stepsTitle: "从选款到看样，先把关键问题聊清楚。", steps: [
   {
@@ -33,4 +35,4 @@ const data: ChineseCapabilityPageData = {
 ], confirmTitle: "下单前一起确认", confirm: ["准确材料与结构", "可用尺码和颜色组合", "样品安排与定制可行性", "MOQ、价格、包装、交期和贸易条款"],
   closingTitle: "把您的选款想法发给我们。", closingCopy: "有参考款、销售市场和大致数量，就可以开始沟通。其他还没想好的细节，我们可以逐项梳理。",
 };
-export default function ChineseFactoryPage() { return <ChineseCapabilityPage data={data} />; }
+export default function ChineseFactoryPage() { return <ChineseCapabilityPage data={data} heroAside={<WorkshopStyles locale="zh" />} />; }

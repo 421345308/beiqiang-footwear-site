@@ -436,7 +436,7 @@ for (const [slug, expectedTitle, expectedBoundary] of [
 }
 
 for (const [pathname, expected] of [
-  ["/factory", /Meet the factory behind your next footwear order/i],
+  ["/factory", /Our Quanzhou workshop/i],
   ["/factory", /Bring a checkable factory brief into your sourcing meeting/i],
   ["/zh/factory", /把一份可核对的工厂简报带进采购会议/],
   ["/quality-packing", /Agree the checks before your shoes are packed/i],

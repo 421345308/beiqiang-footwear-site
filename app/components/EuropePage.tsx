@@ -32,6 +32,7 @@ import EuropeProductFinder from "./EuropeProductFinder";
 import EuropeProduct, { EuropeCard, EuropeHeroPhoto } from "./EuropeProduct";
 import EuropeInquiry from "./EuropeInquiry";
 import EuropePrivacyChoices from "./EuropePrivacyChoices";
+import WorkshopStyles from "./WorkshopStyles";
 import EuropeCollection from "./EuropeCollection";
 
 const titles: Record<string, CopyKey> = {
@@ -249,6 +250,7 @@ export default function EuropePage({
         {path === "/factory/" ? (
           <>
             <p className="europe-lead">{t(locale, "factoryText")}</p>
+            <WorkshopStyles locale={locale} />
             <video
               controls
               preload="metadata"

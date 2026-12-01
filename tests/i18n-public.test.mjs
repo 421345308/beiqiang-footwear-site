@@ -182,7 +182,7 @@ test("publishes Chinese factory trust, OEM, sample, buying-guide and line-sheet 
   for (const [path, heading, boundary] of [
     [
       "/zh/factory",
-      /休闲鞋制造与品牌合作/,
+      /走进贝强的泉州制鞋车间/,
       /宽鞋头信息以具体产品页为准/,
     ],
     [
