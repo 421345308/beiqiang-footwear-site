@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { products } from "../app/data/products.ts";
+import alibabaProductPaths from "../app/data/alibaba-product-paths.json" with { type: "json" };
 import { productTitle, productColour } from "../app/data/europe-products.ts";
 import { colorZh, productNameZh } from "../app/data/products-zh.ts";
 import { productPresentation } from "../app/lib/product-presentation.ts";
@@ -18,6 +19,18 @@ test("reviewed website links point to the chosen product identities", () => {
   for (const [code, id] of Object.entries(expected)) {
     assert.equal(products.find(p => p.code === code)?.alibabaProductId, id, code);
   }
+});
+
+test("each declared Alibaba listing has its official product path", () => {
+  const missing = [];
+  for (const { code, alibabaProductId } of products) {
+    if (!alibabaProductId) continue;
+    const path = alibabaProductPaths[alibabaProductId];
+    if (!path || !/^\/product-detail\/[^/?#]+\.html$/.test(path) || !path.endsWith(`_${alibabaProductId}.html`)) {
+      missing.push(`${code} (${alibabaProductId})`);
+    }
+  }
+  assert.deepEqual(missing, [], "Add or correct the official pc_detail_url path in app/data/alibaba-product-paths.json");
 });
 
 test("BQ-9002 publishes its own two source colours and five-language product copy", async () => {
