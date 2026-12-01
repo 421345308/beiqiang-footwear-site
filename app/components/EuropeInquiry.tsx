@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { t, type EuropeLocale, type CopyKey } from "../data/europe-copy";
+import { sourcingBrief } from "../data/europe-procurement";
 import { products, type Product } from "../data/products";
 import { productColours, galleryImage } from "../lib/product-colours";
 import { productTitle, productColour } from "../data/europe-products";
@@ -67,7 +68,7 @@ export function QuoteColourEditor({ line, product, locale, onChange }: { line: Q
   </fieldset>;
 }
 
-export default function EuropeInquiry({ locale }: { locale: EuropeLocale }) {
+export default function EuropeInquiry({ locale, sourcing = false }: { locale: EuropeLocale; sourcing?: boolean }) {
   const [lines, setLines] = useState<QuoteLine[]>([]);
   const [draft, setDraft] = useState<QuoteRequestDraft>(
     EMPTY_QUOTE_REQUEST_DRAFT,
@@ -209,8 +210,9 @@ export default function EuropeInquiry({ locale }: { locale: EuropeLocale }) {
   return (
     <section className="europe-content">
       <p className="eyebrow">BEIQIANG · B2B</p>
-      <h1>{t(locale, "quote")}</h1>
-      <p className="europe-lead">{t(locale, "quoteIntro")}</p>
+      <h1>{sourcing ? sourcingBrief[locale].title : t(locale, "quote")}</h1>
+      <p className="europe-lead">{sourcing ? sourcingBrief[locale].intro : t(locale, "quoteIntro")}</p>
+      {sourcing && <a className="button" href="#reference-brief">{sourcingBrief[locale].form} ↗</a>}
       <p className="europe-note">{t(locale, "draftNote")}</p>
       <ul className="europe-note">
         <li>{buyingCopy[locale].sample} <a href={localizedPath("/sample-order-process", locale)}>{t(locale, "processTitle")} ↗</a></li>
@@ -221,7 +223,7 @@ export default function EuropeInquiry({ locale }: { locale: EuropeLocale }) {
         noValidate
         onSubmit={submit}
         className="europe-inquiry"
-        aria-label={t(locale, "quote")}
+        aria-label={sourcing ? sourcingBrief[locale].form : t(locale, "quote")}
       >
         <fieldset
           disabled={state === "sending" || state === "success" || !ready}
@@ -357,6 +359,7 @@ export default function EuropeInquiry({ locale }: { locale: EuropeLocale }) {
           <label>
             {t(locale, "requirements")}
             <textarea
+              id="reference-brief"
               value={draft.requirements}
               rows={5}
               maxLength={2000}

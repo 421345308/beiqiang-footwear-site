@@ -16,6 +16,7 @@ import { products } from "../data/products";
 import { lineSheetProductCount } from "../data/line-sheet-selection";
 import { discoveryCategories } from "../data/product-discovery";
 import { europeCollection } from "../data/europe-collections";
+import { procurementGuides, sourcingBrief, termsSummary } from "../data/europe-procurement";
 import {
   localizedPath,
   pageAlternates,
@@ -65,14 +66,17 @@ function resolve(locale: string, path: string) {
 }
 export function europeMetadata(localeId: string, path: string): Metadata {
   const { locale, product, collection } = resolve(localeId, path);
+  const guidance = procurementGuides[locale][path];
+  const brief = path === "/sourcing-review/" ? sourcingBrief[locale] : undefined;
   const title = product
     ? `${product.code} · ${productTitle(product, locale)}`
     : collection ? europeCollection(collection, locale)!.title
-    : t(locale, titles[path]);
+    : guidance?.title ?? brief?.title ?? t(locale, titles[path]);
   const description = product
     ? productPresentation(product, locale)?.summary || `${productTitle(product, locale)}. ${t(locale, "availability")}`
     : collection ? europeCollection(collection, locale)!.description
-    : pageCopy(
+    : path === "/terms/" ? termsSummary[locale]
+    : guidance?.intro ?? brief?.intro ?? pageCopy(
         locale,
         path === "/"
           ? "intro"
@@ -115,6 +119,7 @@ export default function EuropePage({
   path: string;
 }) {
   const { locale, product, collection } = resolve(localeId, path);
+  const guidance = procurementGuides[locale][path];
   const href = (p: string) => localizedPath(p, locale);
   const steps = (
     <div className="europe-process">
@@ -166,7 +171,7 @@ export default function EuropePage({
       <EuropeCatalog locale={locale} />
     );
   else if (path === "/request-quote/" || path === "/sourcing-review/")
-    content = <EuropeInquiry locale={locale} />;
+    content = <EuropeInquiry locale={locale} sourcing={path === "/sourcing-review/"} />;
   else if (path === "/")
     content = (
       <>
@@ -244,7 +249,7 @@ export default function EuropePage({
     content = (
       <section className="europe-content europe-editorial">
         <p className="eyebrow">BEIQIANG</p>
-        <h1>{t(locale, titles[path])}</h1>
+        <h1>{guidance?.title ?? t(locale, titles[path])}</h1>
         {path === "/factory/" ? (
           <>
             <p className="europe-lead">{t(locale, "factoryText")}</p>
@@ -303,21 +308,26 @@ export default function EuropePage({
             </a>
             </article></div>
           </>
-        ) : (
+        ) : guidance ? (
           <>
-            <p className="europe-lead">
-              {t(
-                locale,
-                path === "/oem-odm/"
-                  ? "brandingText"
-                  : path === "/quality-packing/"
-                    ? "fitNote"
-                    : "samplesText",
-              )}
-            </p>
-            {steps}
+            <p className="europe-lead">{guidance.intro}</p>
+            {guidance.photoAlt && (
+              <a className="procurement-photo" href={href("/factory")}>
+                <img src="/factory-video-stills/shoe-packing.webp" alt={guidance.photoAlt} width={1600} height={900} loading="lazy" />
+                <span>{t(locale, "factoryTitle")} ↗</span>
+              </a>
+            )}
+            <div className="europe-process procurement-sections">
+              {guidance.sections.map(([title, body]) => <article key={title}><h2>{title}</h2><p>{body}</p></article>)}
+            </div>
+            {path === "/buyer-guide/" && (
+              <nav className="europe-actions">
+                <a href={href("/sample-order-process")}>{procurementGuides[locale]["/sample-order-process/"]?.title} ↗</a>
+                <a href={href("/quality-packing")}>{procurementGuides[locale]["/quality-packing/"]?.title} ↗</a>
+              </nav>
+            )}
           </>
-        )}
+        ) : null}
         <div className="europe-actions">
           <a className="button" href={`${href("/request-quote")}${path === "/oem-odm/" ? "?program=private-label-walking-shoes" : path === "/sample-order-process/" ? "?program=wholesale-walking-shoes" : ""}`}>
             {t(locale, path === "/oem-odm/" ? "custom" : path === "/sample-order-process/" ? "sampleRequest" : "quote")} ↗
