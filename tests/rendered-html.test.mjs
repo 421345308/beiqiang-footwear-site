@@ -300,7 +300,7 @@ test("server-renders the evidence-led BQ009 product page without legacy supplier
   assert.match(html, /Breathable Knit Lace-Up Sneakers/i);
   assert.doesNotMatch(html, /L1026/);
   assert.match(html, /1601825074604/);
-  assert.match(html, /View BQ009 on Alibaba\.com/);
+  assert.match(html, /Check minimum order and quantity pricing for BQ009 on Alibaba\.com/);
   assert.match(html, /Knitted stretch-fabric upper/i);
   assert.doesNotMatch(html, /material confirmed before quotation/i);
   assert.match(html, /Mesh lining in the listed configuration/i);
@@ -357,7 +357,7 @@ test("server-renders the verified BQ031 product page without legacy supplier cod
   assert.match(html, /EU 38-47/);
   assert.match(html, /Stretch knitted textile upper/i);
   assert.match(html, /10000046439033/);
-  assert.match(html, /View BQ031 on Alibaba\.com/);
+  assert.match(html, /Check minimum order and quantity pricing for BQ031 on Alibaba\.com/);
   assert.match(html, /wide toe box/i);
   assert.doesNotMatch(
     html,
@@ -369,7 +369,7 @@ test("links BQ014 to its confirmed Alibaba listing", async () => {
   const response = await render("/products/bq014");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /View BQ014 on Alibaba\.com/);
+  assert.match(html, /Check minimum order and quantity pricing for BQ014 on Alibaba\.com/);
   assert.match(html, /10000043732626/);
 });
 
