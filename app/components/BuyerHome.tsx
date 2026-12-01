@@ -33,7 +33,7 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
           <Link className="studio-text-link" href={href("/sourcing-review")}>{t("Send a reference", "发参考找款")} →</Link>
         </div>
         <Link className="workshop-film-link" href={href("/factory")}>
-          <img src="/factory-video-stills/upper-finishing.webp" width={192} height={108} alt={t("Hands shaping a shoe upper on the last", "工人正在鞋楦上整理鞋面")} />
+          <img src="/factory-video-stills/upper-finishing-preview.webp" width={192} height={108} alt={t("Hands shaping a shoe upper on the last", "工人正在鞋楦上整理鞋面")} />
           <span>{t("Upper finishing in our workshop", "车间实拍 · 楦上整理鞋面")}<small>{t("Watch the factory film", "观看工厂原片")} ↗</small></span>
         </Link>
       </div>
@@ -51,7 +51,7 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
     </nav>
     <SelectedStyles locale={locale} />
     <HomeProductDiscovery products={products} locale={locale} />
-    <section className="studio-factory" id="factory"><div className="studio-factory-video"><FactoryEvidenceVideo locale={locale} /></div><div className="studio-factory-copy"><p className="eyebrow">{t("INSIDE THE FACTORY","工厂与生产")}</p><h2>{t("A closer look at the work.","看见每一道工序")}</h2><p>{t("Beiqiang was established in Quanzhou in 2015. Watch the team prepare materials, stitch uppers, finish shoes on the last and pack pairs for shipment.","贝强于 2015 年在泉州成立。原片记录了备料、鞋面车缝、楦上整理和装盒的实际工序。")}</p><dl><div><dt>{t("Location","生产所在地")}</dt><dd>{t("Quanzhou, Fujian, China","中国 · 福建 · 泉州")}</dd></div><div><dt>{t("Business","合作业务")}</dt><dd>OEM / ODM · {t("Private label · Wholesale","品牌贴牌 · 批发")}</dd></div></dl><Link className="studio-text-link" href={href("/factory")}>{t("Factory & company profile","工厂与公司介绍")} ↗</Link></div></section>
+    <section className="studio-factory" id="factory"><div className="studio-factory-video"><FactoryEvidenceVideo locale={locale} lazy /></div><div className="studio-factory-copy"><p className="eyebrow">{t("INSIDE THE FACTORY","工厂与生产")}</p><h2>{t("A closer look at the work.","看见每一道工序")}</h2><p>{t("Beiqiang was established in Quanzhou in 2015. Watch the team prepare materials, stitch uppers, finish shoes on the last and pack pairs for shipment.","贝强于 2015 年在泉州成立。原片记录了备料、鞋面车缝、楦上整理和装盒的实际工序。")}</p><dl><div><dt>{t("Location","生产所在地")}</dt><dd>{t("Quanzhou, Fujian, China","中国 · 福建 · 泉州")}</dd></div><div><dt>{t("Business","合作业务")}</dt><dd>OEM / ODM · {t("Private label · Wholesale","品牌贴牌 · 批发")}</dd></div></dl><Link className="studio-text-link" href={href("/factory")}>{t("Factory & company profile","工厂与公司介绍")} ↗</Link></div></section>
     <section className="studio-section studio-custom" id="customization"><div className="studio-section-heading"><h2>{t("Private label and development","贴牌与新款开发")}</h2><p>{t("Sample an existing style, adapt it or develop a new construction. For existing styles, ask about your logo, insoles or labels, shoe boxes and upper colours. We confirm costs and quantities for your version.","现款取样、现款改样和新结构开发分别核价。现款可讨论商标、鞋垫或标签、鞋盒及鞋面颜色。我们逐款确认样品费用和起订数量。")}</p></div>
       <div className="studio-custom-grid">{[
         ["01",t("Select an existing style","现款选样"),t("Choose the style, colour and size. Receive a sample proposal with applicable charges, timing and the version to review.","选择款式、颜色和尺码，按对应版本明确样品费用、时间和评估内容。"),productMediaUrl("/catalog-thumbs/bq018.webp")],

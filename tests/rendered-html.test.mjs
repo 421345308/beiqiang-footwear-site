@@ -28,7 +28,7 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
     /Everyday casual footwear/,
   );
   assert.match(html, /Send a reference/);
-  assert.match(html, /upper-finishing\.webp/);
+  assert.match(html, /upper-finishing-preview\.webp/);
   assert.match(html, /href="#collections"/);
   assert.match(html, /id="collections"/);
   assert.match(html, /id="discovery-title"/);
@@ -40,6 +40,7 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
   assert.match(html, /\/catalog-web\/bq009\/01_main\.webp/i);
   assert.doesNotMatch(html, /\/videos\/beiqiang-factory-proof\.(?:webm|mp4)/i);
   assert.match(html, /\/videos\/beiqiang-factory-tour-poster\.jpg/i);
+  assert.match(html, /<video[^>]*loading="lazy"[^>]*width="1280"[^>]*height="720"/);
   assert.match(html, /"@type":"VideoObject"/i);
   assert.match(html, /"duration":"PT3M"/i);
   assert.match(html, /\/videos\/beiqiang-factory-tour\.mp4/i);

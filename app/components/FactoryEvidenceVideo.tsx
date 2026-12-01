@@ -1,6 +1,7 @@
 type FactoryEvidenceVideoProps = {
   compact?: boolean;
   locale?: "en" | "zh";
+  lazy?: boolean;
 };
 
 const chapters = {
@@ -30,7 +31,7 @@ const chapters = {
   ],
 } as const;
 
-export default function FactoryEvidenceVideo({ compact = false, locale = "en" }: FactoryEvidenceVideoProps) {
+export default function FactoryEvidenceVideo({ compact = false, locale = "en", lazy = false }: FactoryEvidenceVideoProps) {
   const zh = locale === "zh";
   const fullTour = !compact;
   return (
@@ -39,6 +40,7 @@ export default function FactoryEvidenceVideo({ compact = false, locale = "en" }:
         controls
         playsInline
         preload="none"
+        {...(lazy ? { loading: "lazy", width: 1280, height: 720 } : {})}
         poster={fullTour ? "/videos/beiqiang-factory-tour-poster.jpg" : "/videos/beiqiang-factory-proof-poster.jpg"}
         aria-label={zh ? "带英文配音、原创背景音乐和中英文同步字幕的贝强鞋业工作区域与鞋类生产流程实拍视频" : "Beiqiang footwear working-area and production footage with English narration, original background music and synchronized captions"}
       >
