@@ -16,6 +16,15 @@
   ],
   "headers": [
     {
+      "source": "/downloads/beiqiang-footwear-line-sheet-zh-2026.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.beiqiang.online/downloads/beiqiang-footwear-line-sheet-zh-2026.pdf>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
       "source": "/videos/beiqiang-factory-tour.en.vtt",
       "headers": [
         {

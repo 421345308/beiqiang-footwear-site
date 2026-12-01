@@ -55,8 +55,6 @@ test("keeps the EdgeOne static export and operator command wired to the release 
   ]);
   assert.match(exporter, /pathname:\s*"\/release\.json"/);
   assert.match(exporter, /output:\s*"release\.json"/);
-  assert.match(exporter, /source:\s*"\/videos\/beiqiang-factory-tour\.en\.vtt"/);
-  assert.match(exporter, /key:\s*"Content-Type",\s*value:\s*"text\/vtt; charset=utf-8"/);
   assert.doesNotMatch(exporter, /three-minute silent|3分钟无声/i);
   const parsedEdgeOneConfig = JSON.parse(edgeOneConfig);
   assert.ok(parsedEdgeOneConfig.headers.some((rule) => rule.source === "/videos/beiqiang-factory-tour.en.vtt"));
@@ -70,5 +68,12 @@ test("EdgeOne deployment and exported site both redirect the root host to www", 
     const config = JSON.parse(await readFile(new URL(file, import.meta.url), "utf8"));
     assert.deepEqual(config.redirects[0], { source: "$host", destination: "$wwwhost", statusCode: 301 }, file);
     assert.ok(config.redirects.some(rule => rule.source === "/index.html" && rule.destination === "/"), file);
+    const pdfPath = "/downloads/beiqiang-footwear-line-sheet-zh-2026.pdf";
+    const canonicalRules = config.headers.filter(rule => rule.headers.some(header => header.key.toLowerCase() === "link"));
+    assert.deepEqual(canonicalRules, [{
+      source: pdfPath,
+      headers: [{ key: "Link", value: `<https://www.beiqiang.online${pdfPath}>; rel="canonical"` }],
+    }], file);
+    assert.ok(!config.redirects.some(rule => rule.source === pdfPath), file);
   }
 });

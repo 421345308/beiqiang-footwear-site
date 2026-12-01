@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { productPageRoutes, publicLocales, europePages, europeCollectionSlugs, basePublicPath, localizedPath, supportsLocalePath } from "../app/lib/public-locales.ts";
 import { collections } from "../app/data/products.ts";
@@ -7,6 +7,7 @@ import { FINDER_STYLE_CODES } from "../edgeone-deploy/cloud-functions/api/catalo
 const projectRoot = resolve(import.meta.dirname, "..");
 const outputRoot = resolve(projectRoot, "edgeone-export-v1");
 const clientRoot = resolve(projectRoot, "dist", "client");
+const edgeoneConfig = JSON.parse(await readFile(resolve(projectRoot, "edgeone-deploy", "edgeone.json"), "utf8"));
 const siteOrigin = "https://www.beiqiang.online";
 const factoryVideo = {
   thumbnail: `${siteOrigin}/videos/beiqiang-factory-tour-poster.jpg`,
@@ -162,10 +163,7 @@ await writeFile(
 await writeFile(
   resolve(outputRoot, "edgeone.json"),
   `${JSON.stringify({
-    redirects: [
-      { source: "$host", destination: "$wwwhost", statusCode: 301 },
-      { source: "/index.html", destination: "/", statusCode: 301 },
-    ],
+    redirects: edgeoneConfig.redirects,
     headers: [
       {
         source: "/*",
@@ -208,14 +206,7 @@ await writeFile(
         source: "/downloads/*",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
       },
-      {
-        source: "/videos/beiqiang-factory-tour.en.vtt",
-        headers: [{ key: "Content-Type", value: "text/vtt; charset=utf-8" }],
-      },
-      {
-        source: "/videos/beiqiang-factory-tour.zh.vtt",
-        headers: [{ key: "Content-Type", value: "text/vtt; charset=utf-8" }],
-      },
+      ...edgeoneConfig.headers,
     ],
   }, null, 2)}\n`,
   "utf8",
