@@ -25,6 +25,7 @@ import { siteOrigin } from "../lib/public-locales";
 import { trackEvent } from "../lib/tracking";
 import { productPresentation, productOrderCopy } from "../lib/product-presentation";
 import ProductShareActions from "./ProductShareActions";
+import ProductAlibabaLink from "./ProductAlibabaLink";
 
 export function EuropeAdd({
   product,
@@ -401,6 +402,7 @@ export default function EuropeProduct({
           </a>
           <PrintProductSheetButton styleCode={product.code} locale={locale} />
           <ProductShareActions product={product} code={product.code} name={name} url={`${siteOrigin}${localizedPath(`/products/${product.slug}`, locale)}`} locale={locale} />
+          <p><ProductAlibabaLink className="studio-text-link" code={product.code} productId={product.alibabaProductId} locale={locale} /></p>
           <p className="europe-note">{t(locale, "availability")}</p>
         </div>
       </section>

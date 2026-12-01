@@ -46,7 +46,7 @@ test('three existing Alibaba styles are distinct website products with colour-aw
 test('two more existing Alibaba styles retain exact size labels and their own colour photos', () => {
   for (const [code,id,colours,size] of [
     ['BQ-LQ061','1601972965417',['Beige','Black','Tan'],'EU 36–48'],
-    ['BQ-W5998','1601969869242',['Beige','Camel'],'35–45'],
+    ['BQ-W5998',undefined,['Beige','Camel'],'35–45'],
   ]) {
     const product=products.find(p=>p.code===code);
     assert.ok(product,code);
@@ -162,6 +162,6 @@ test('four factory styles use their reviewed closure, size labels, colour photog
     }
   }
   const bq037 = products.find(product => product.code === 'BQ037');
-  assert.equal(bq037.alibabaProductId, undefined);
+  assert.equal(bq037.alibabaProductId, '1601924347721');
   assert.match(bq037.shortDescription, /no-tie round laces/);
 });
