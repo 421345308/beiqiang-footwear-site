@@ -4519,5 +4519,23 @@
       "role": "colour",
       "colour": "Black White"
     }
+  ],
+  "BQ060": [
+    {
+      "role": "colour",
+      "colour": "Dark Marled Black Sole"
+    },
+    {
+      "role": "colour",
+      "colour": "Dark Marled White Sole"
+    },
+    {
+      "role": "colour",
+      "colour": "Off White"
+    },
+    {
+      "role": "colour",
+      "colour": "Dark Marled Black Sole"
+    }
   ]
 }

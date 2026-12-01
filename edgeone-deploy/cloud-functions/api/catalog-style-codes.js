@@ -137,6 +137,7 @@ export const FINDER_STYLE_CODES = new Set([
   "BQ051",
   "BQ052",
   "BQ053",
+  "BQ060",
   "BQ061",
   "BQ1003",
   "BQ1005",

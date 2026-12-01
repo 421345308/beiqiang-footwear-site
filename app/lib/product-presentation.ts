@@ -4,6 +4,48 @@ import type { PublicLocale } from "./public-locales";
 // Buyer-facing wording of existing product facts; no inventory or market-size conversion.
 type Presentation = { summary: string; highlights: string[] };
 const copy: Record<string, Record<PublicLocale, Presentation>> = {
+  BQ060: {
+    "en": {
+      "summary": "Low-top knit sneakers with a marled pattern and a laced front. The two dark versions have different sole colours, and the off-white version is shown separately. Original size labels 35–45.",
+      "highlights": [
+        "Low-top knit upper",
+        "Dark marled upper with a choice of black or white sole",
+        "Off-white version photographed separately"
+      ]
+    },
+    "zh": {
+      "summary": "低帮针织休闲鞋，鞋面为混色织纹，前部有鞋带。两款深色按黑底与白底区分，米白版单列实拍。原尺码标签 35–45。",
+      "highlights": [
+        "低帮针织鞋面",
+        "深色混织鞋面分黑底与白底",
+        "米白版单独实拍"
+      ]
+    },
+    "de": {
+      "summary": "Niedrige Strick-Sneaker mit meliertem Muster und Schnürung vorne. Die dunklen Varianten unterscheiden sich durch schwarze und weiße Sohlen. Die cremeweiße Variante ist separat abgebildet. Größenkennzeichnung 35–45.",
+      "highlights": [
+        "Niedriger Schaft aus Strick",
+        "Dunkel melierte Varianten mit schwarzer oder weißer Sohle",
+        "Cremeweiße Variante separat fotografiert"
+      ]
+    },
+    "fr": {
+      "summary": "Baskets basses en maille chinée avec lacets à l’avant. Les deux versions foncées se distinguent par leur semelle noire ou blanche. Le coloris blanc cassé est présenté à part. Pointures d’origine 35 à 45.",
+      "highlights": [
+        "Tige basse en maille",
+        "Maille chinée foncée sur semelle noire ou blanche",
+        "Coloris blanc cassé photographié séparément"
+      ]
+    },
+    "es": {
+      "summary": "Zapatillas bajas de punto jaspeado con cordones en la parte delantera. Las dos versiones oscuras llevan suela negra o blanca. El tono blanco roto se muestra por separado. Tallas de origen 35 a 45.",
+      "highlights": [
+        "Empeine bajo de punto",
+        "Punto jaspeado oscuro con suela negra o blanca",
+        "Versión en blanco roto fotografiada por separado"
+      ]
+    }
+  },
   BQ051: {
     "en": {
       "summary": "A laceless knit upper with a heel pull loop and a white ribbed sole profile. Two photographed options: grey and black with a white sole. Original size labels 35–45.",

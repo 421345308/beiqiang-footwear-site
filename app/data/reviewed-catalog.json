@@ -5441,5 +5441,47 @@
       "Order quantity, packing and delivery requirements"
     ],
     "alibabaProductId": "10000047216427"
+  },
+  {
+    "code": "BQ060",
+    "slug": "bq060",
+    "sourceModel": "BQ060",
+    "name": "Marled Knit Casual Sneakers",
+    "nameZh": "织纹针织低帮休闲鞋",
+    "localizedNames": {
+      "de": "Melierte Freizeit-Sneaker aus Strick",
+      "fr": "Baskets basses en maille chinée",
+      "es": "Zapatillas bajas de punto jaspeado"
+    },
+    "shortDescription": "Low-top knit sneakers with a marled pattern and a laced front. The two dark versions have different sole colours, and the off-white version is shown separately. Original size labels 35–45.",
+    "summaryZh": "低帮针织休闲鞋，鞋面为混色织纹，前部有鞋带。两款深色按黑底与白底区分，米白版单列实拍。原尺码标签 35–45。",
+    "group": "Marled Knit Casual Sneakers",
+    "closure": "Lace-Up",
+    "upper": "",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Dark Marled Black Sole",
+      "Dark Marled White Sole",
+      "Off White"
+    ],
+    "collections": [
+      "casual-sneakers"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "highlights": [
+      "Low-top knit upper",
+      "Dark marled upper with a choice of black or white sole",
+      "Off-white version photographed separately"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000047396313"
   }
 ]

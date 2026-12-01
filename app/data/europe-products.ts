@@ -498,6 +498,8 @@ export const facts: Record<string, readonly [string, string, string]> = {
   ],
 };
 const colourWords: Record<string, readonly [string, string, string]> = {
+  "dark marled black sole": ["dunkel meliert, schwarze Sohle", "foncé chiné, semelle noire", "oscuro jaspeado, suela negra"],
+  "dark marled white sole": ["dunkel meliert, weiße Sohle", "foncé chiné, semelle blanche", "oscuro jaspeado, suela blanca"],
   "white sole": ["weiße Sohle", "semelle blanche", "suela blanca"],
   "all black": ["ganz schwarz", "noir intégral", "negro integral"],
   "all white": ["ganz weiß", "blanc intégral", "blanco integral"],

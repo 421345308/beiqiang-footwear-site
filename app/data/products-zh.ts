@@ -104,6 +104,8 @@ const colors: Record<string, string> = {
   Lavender: "薰衣草紫",
   "Mint Green": "薄荷绿",
   "Off White": "米白色",
+  "Dark Marled Black Sole": "深色混织黑底",
+  "Dark Marled White Sole": "深色混织白底",
   "Green White": "绿白",
   "All Black": "全黑",
   "All White": "全白",

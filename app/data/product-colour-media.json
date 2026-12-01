@@ -3508,5 +3508,24 @@
         3
       ]
     }
+  },
+  "BQ060": {
+    "images": {
+      "Dark Marled Black Sole": 0,
+      "Dark Marled White Sole": 1,
+      "Off White": 2
+    },
+    "views": {
+      "Dark Marled Black Sole": [
+        0,
+        3
+      ],
+      "Dark Marled White Sole": [
+        1
+      ],
+      "Off White": [
+        2
+      ]
+    }
   }
 }

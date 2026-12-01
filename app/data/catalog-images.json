@@ -1143,11 +1143,9 @@
   ],
   "bq060": [
     "01_main",
-    "02_upper",
-    "03_structure",
-    "04_sole",
-    "05_colors",
-    "06_scene"
+    "02_dark_white_sole",
+    "03_off_white",
+    "04_dark_black_sole_views"
   ],
   "bq061": [
     "01_main",
