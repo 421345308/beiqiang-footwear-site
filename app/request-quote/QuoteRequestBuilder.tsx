@@ -67,6 +67,7 @@ export default function QuoteRequestBuilder() {
   const [website, setWebsite] = useState("");
   const [consent, setConsent] = useState(false);
   const [draftReady, setDraftReady] = useState(false);
+  const [genericEntry, setGenericEntry] = useState(false);
   const [draftMessage, setDraftMessage] = useState("");
   const [shareImportMessage, setShareImportMessage] = useState("");
   const [status, setStatus] = useState<Status>({
@@ -140,6 +141,10 @@ export default function QuoteRequestBuilder() {
           setRequirements((current) => current || `Buyer prepared a private-label concept for ${concept.styleCode}. The visual is retained by the buyer and remains a target pending factory feasibility and sample review.${concept.notes ? ` Notes: ${concept.notes}` : ""}`.slice(0, 1000));
         }
       }
+      setGenericEntry(
+        !savedDraft && savedFinderBrief?.mode !== "matched_shortlist" &&
+        !requestedProgram && !requestedResource && !requestedPath && !requestedConcept && !sharedShortlist,
+      );
       setDraftReady(true);
     }, 0);
     return () => window.clearTimeout(timer);
@@ -316,7 +321,7 @@ export default function QuoteRequestBuilder() {
     }
   }
 
-  const showEmptyStart = draftReady && !lines.length && !draftMessage && !sourcingProgram && !finderBrief && projectPath === "base_style_adaptation";
+  const showEmptyStart = genericEntry && !lines.length && !accessDetails;
   return (
     <>
       <section className={`quote-builder-hero${showEmptyStart ? " quote-builder-hero-empty" : ""}`}>

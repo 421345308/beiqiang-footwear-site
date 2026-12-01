@@ -70,6 +70,7 @@ export default function ChineseQuoteRequestBuilder() {
   const [website, setWebsite] = useState("");
   const [consent, setConsent] = useState(false);
   const [draftReady, setDraftReady] = useState(false);
+  const [genericEntry, setGenericEntry] = useState(false);
   const [draftMessage, setDraftMessage] = useState("");
   const [shareImportMessage, setShareImportMessage] = useState("");
   const [status, setStatus] = useState<Status>({
@@ -142,6 +143,10 @@ export default function ChineseQuoteRequestBuilder() {
           setRequirements((current) => current || `买家已为${concept.styleCode}制作私标概念图；视觉文件由买家保留，所有内容仍是待工厂可行性与样品审核的目标。${concept.notes ? `说明：${concept.notes}` : ""}`.slice(0, 1000));
         }
       }
+      setGenericEntry(
+        !savedDraft && savedFinderBrief?.mode !== "matched_shortlist" &&
+        !requestedProgram && !requestedResource && !requestedPath && !requestedConcept && !sharedShortlist,
+      );
       setDraftReady(true);
     }, 0);
     return () => window.clearTimeout(timer);
@@ -307,7 +312,7 @@ export default function ChineseQuoteRequestBuilder() {
     }
   }
 
-  const showEmptyStart = draftReady && !lines.length && !draftMessage && !sourcingProgram && !finderBrief && projectPath === "base_style_adaptation";
+  const showEmptyStart = genericEntry && !lines.length && !accessDetails;
   return (
     <>
       <section className={`quote-builder-hero${showEmptyStart ? " quote-builder-hero-empty" : ""}`}>
