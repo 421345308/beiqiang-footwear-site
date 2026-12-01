@@ -113,6 +113,8 @@ const colors: Record<string, string> = {
   "Grey White": "灰白",
   "Grey Black": "灰黑",
   "Grey Green": "灰绿",
+  "Grey Brown": "灰棕",
+  "Blue Yellow": "蓝黄",
   "Grey Khaki": "灰卡其",
   "White Grey": "白灰",
   "White Green": "白绿",

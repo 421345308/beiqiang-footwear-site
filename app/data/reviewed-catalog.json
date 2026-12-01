@@ -5355,5 +5355,91 @@
       "Order quantity, packing and delivery requirements"
     ],
     "alibabaProductId": "10000047175212"
+  },
+  {
+    "code": "BQ061",
+    "slug": "bq061",
+    "sourceModel": "BQ061",
+    "name": "Panelled Knit Slip-On Sneakers",
+    "nameZh": "拼色针织套穿休闲鞋",
+    "localizedNames": {
+      "de": "Strick-Sneaker zum Hineinschlüpfen mit Farbakzenten",
+      "fr": "Baskets en maille à enfiler avec empiècements contrastés",
+      "es": "Zapatillas de punto sin atar con paneles de contraste"
+    },
+    "shortDescription": "Low-top knit slip-ons with a laced front detail, side panels and a heel pull loop. Photographed in blue/yellow, grey/brown, grey/green and white. Original size labels 35–45.",
+    "summaryZh": "低帮针织套穿鞋，前部有装饰鞋带，配侧面拼片和后跟提环。实拍蓝黄、灰棕、灰绿、白四种配色，原尺码标签 35–45。",
+    "group": "Panelled Knit Slip-On Sneakers",
+    "closure": "Slip-On",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Blue Yellow",
+      "Grey Brown",
+      "Grey Green",
+      "White"
+    ],
+    "collections": [
+      "knit-slip-on",
+      "casual-sneakers"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "highlights": [
+      "Laced front detail on a slip-on upper",
+      "Stitched side panels",
+      "Heel pull loop"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000047356491"
+  },
+  {
+    "code": "BQ051",
+    "slug": "bq051",
+    "sourceModel": "BQ051",
+    "name": "Laceless Knit Slip-On Sneakers with Ribbed Soles",
+    "nameZh": "立体纹路底针织套穿鞋",
+    "localizedNames": {
+      "de": "Strick-Slipper mit profilierter Sohle",
+      "fr": "Baskets en maille à enfiler à semelle profilée",
+      "es": "Zapatillas de punto sin cordones con suela perfilada"
+    },
+    "shortDescription": "A laceless knit upper with a heel pull loop and a white ribbed sole profile. Two photographed options: grey and black with a white sole. Original size labels 35–45.",
+    "summaryZh": "免系带针织鞋面，配后跟提环和白色立体纹路底。展示灰色、黑面白底两种实拍配色，原尺码标签 35–45。",
+    "group": "Laceless knit slip-on sneakers",
+    "closure": "Slip-On",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Grey",
+      "Black White"
+    ],
+    "collections": [
+      "knit-slip-on",
+      "casual-sneakers"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "highlights": [
+      "Laceless knit upper",
+      "Heel pull loop",
+      "White ribbed sole profile"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000047216427"
   }
 ]

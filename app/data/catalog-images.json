@@ -1115,11 +1115,9 @@
   ],
   "bq051": [
     "01_main",
-    "02_upper",
-    "03_structure",
-    "04_sole",
-    "05_colors",
-    "06_scene"
+    "02_black_white",
+    "03_grey_profile",
+    "04_black_white_side"
   ],
   "bq052": [
     "01_main",
@@ -1153,11 +1151,11 @@
   ],
   "bq061": [
     "01_main",
-    "02_upper",
-    "03_structure",
-    "04_sole",
-    "05_colors",
-    "06_scene"
+    "02_grey_brown",
+    "03_grey_green",
+    "04_white",
+    "05_blue_yellow_views",
+    "06_grey_green_views"
   ],
   "bq1003": [
     "01_main",

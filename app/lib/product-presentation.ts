@@ -4,6 +4,90 @@ import type { PublicLocale } from "./public-locales";
 // Buyer-facing wording of existing product facts; no inventory or market-size conversion.
 type Presentation = { summary: string; highlights: string[] };
 const copy: Record<string, Record<PublicLocale, Presentation>> = {
+  BQ051: {
+    "en": {
+      "summary": "A laceless knit upper with a heel pull loop and a white ribbed sole profile. Two photographed options: grey and black with a white sole. Original size labels 35–45.",
+      "highlights": [
+        "Laceless knit upper",
+        "Heel pull loop",
+        "White ribbed sole profile"
+      ]
+    },
+    "zh": {
+      "summary": "免系带针织鞋面，配后跟提环和白色立体纹路底。展示灰色、黑面白底两种实拍配色，原尺码标签 35–45。",
+      "highlights": [
+        "免系带针织鞋面",
+        "后跟提环",
+        "白色立体纹路底"
+      ]
+    },
+    "de": {
+      "summary": "Schnürloses Strickoberteil mit Fersenschlaufe und weißer profilierter Sohle. Fotografierte Farben: Grau sowie Schwarz mit weißer Sohle. Größenetiketten 35–45.",
+      "highlights": [
+        "Schnürloses Strickoberteil",
+        "Fersenschlaufe",
+        "Weiße profilierte Sohle"
+      ]
+    },
+    "fr": {
+      "summary": "Tige en maille sans lacets, tirette au talon et semelle blanche profilée. Deux options photographiées : gris et noir à semelle blanche. Étiquettes de taille 35–45.",
+      "highlights": [
+        "Tige en maille sans lacets",
+        "Tirette au talon",
+        "Semelle blanche profilée"
+      ]
+    },
+    "es": {
+      "summary": "Empeine de punto sin cordones, tirador de talón y suela blanca perfilada. Dos opciones fotografiadas: gris y negro con suela blanca. Etiquetas de talla 35–45.",
+      "highlights": [
+        "Empeine de punto sin cordones",
+        "Tirador en el talón",
+        "Suela blanca perfilada"
+      ]
+    }
+  },
+  BQ061: {
+    "en": {
+      "summary": "Low-top knit slip-ons with a laced front detail, side panels and a heel pull loop. Photographed in blue/yellow, grey/brown, grey/green and white. Original size labels 35–45.",
+      "highlights": [
+        "Laced front detail on a slip-on upper",
+        "Stitched side panels",
+        "Heel pull loop"
+      ]
+    },
+    "zh": {
+      "summary": "低帮针织套穿鞋，前部有装饰鞋带，配侧面拼片和后跟提环。实拍蓝黄、灰棕、灰绿、白四种配色，原尺码标签 35–45。",
+      "highlights": [
+        "套穿结构与前部装饰鞋带",
+        "侧面缝线拼片",
+        "后跟提环"
+      ]
+    },
+    "de": {
+      "summary": "Niedrige Strick-Sneaker zum Hineinschlüpfen mit Zierschnürung, Seitenteilen und Fersenschlaufe. Fotografiert in Blau/Gelb, Grau/Braun, Grau/Grün und Weiß. Größenetiketten 35–45.",
+      "highlights": [
+        "Zierschnürung an einem Schlupfschaft",
+        "Genähte Seitenteile",
+        "Fersenschlaufe"
+      ]
+    },
+    "fr": {
+      "summary": "Baskets basses en maille à enfiler, avec lacets décoratifs, empiècements latéraux et tirette au talon. Photographies en bleu/jaune, gris/marron, gris/vert et blanc. Étiquettes de taille 35–45.",
+      "highlights": [
+        "Lacets décoratifs sur une tige à enfiler",
+        "Empiècements latéraux cousus",
+        "Tirette au talon"
+      ]
+    },
+    "es": {
+      "summary": "Zapatillas bajas de punto para calzar sin atar, con cordones decorativos, paneles laterales y tirador en el talón. Fotografías en azul/amarillo, gris/marrón, gris/verde y blanco. Etiquetas de talla 35–45.",
+      "highlights": [
+        "Cordones decorativos sobre el empeine",
+        "Paneles laterales cosidos",
+        "Tirador en el talón"
+      ]
+    }
+  },
   BQ043: {
     "en": {
       "summary": "A low-top knit sneaker with front laces, a heel pull loop and an angular sculpted sole profile. Photographed in grey, black with a white sole, white and all black. Original size labels 35–45.",

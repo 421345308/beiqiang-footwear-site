@@ -3468,5 +3468,45 @@
         3
       ]
     }
+  },
+  "BQ061": {
+    "images": {
+      "Blue Yellow": 0,
+      "Grey Brown": 1,
+      "Grey Green": 2,
+      "White": 3
+    },
+    "views": {
+      "Blue Yellow": [
+        0,
+        4
+      ],
+      "Grey Brown": [
+        1
+      ],
+      "Grey Green": [
+        2,
+        5
+      ],
+      "White": [
+        3
+      ]
+    }
+  },
+  "BQ051": {
+    "images": {
+      "Grey": 0,
+      "Black White": 1
+    },
+    "views": {
+      "Grey": [
+        0,
+        2
+      ],
+      "Black White": [
+        1,
+        3
+      ]
+    }
   }
 }
