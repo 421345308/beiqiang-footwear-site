@@ -383,7 +383,7 @@ export const facts: Record<string, readonly [string, string, string]> = {
   "Mesh upper with overlays": ["Mesh-Obermaterial mit Besätzen", "Tige en mesh avec renforts", "Empeine de malla con superposiciones"],
   "Lace-up low-top construction": ["Niedrige Schnürung", "Modèle bas à lacets", "Modelo bajo con cordones"],
   "Contrast collar on the photographed styles": ["Kontrastierender Schaftrand bei den abgebildeten Modellen", "Col contrasté sur les modèles photographiés", "Cuello en contraste en los modelos fotografiados"],
-  "Slip-On": ["Zum Hineinschlüpfen", "À enfiler", "Sin cordones"],
+  "Slip-On": ["Zum Hineinschlüpfen", "À enfiler", "De calce directo"],
   "Lace-Up": ["Schnürung", "À lacets", "Con cordones"],
   "Zip-Up": ["Reißverschluss", "Fermeture zippée", "Cremallera"],
   "Dial": ["Drehverschluss", "Fermeture à molette", "Cierre de dial"],
@@ -547,6 +547,11 @@ export function productTitle(p: Product, locale: EuropeLocale) {
   return p.localizedNames?.[locale] || names[p.name]?.[europeLocales.indexOf(locale)] || p.code;
 }
 export function productSizeNote(note: string, locale: EuropeLocale) {
+  if (note === "Size labels by colour: Pink 35–40; all other pictured colours 35–45.") return {
+    de: "Größenetiketten: Rosa 35–40, andere abgebildete Farben 35–45.",
+    fr: "Étiquettes de taille : rose 35–40, autres coloris illustrés 35–45.",
+    es: "Etiquetas de talla: rosa 35–40, otros colores mostrados 35–45.",
+  }[locale];
   if (note === "Unconverted size labels; confirm the size system and sample measurements before ordering.") return {
     de: "Größenetiketten; Größensystem und Mustermaße prüfen.",
     fr: "Étiquettes de taille ; confirmer le système et les mesures de l'échantillon.",

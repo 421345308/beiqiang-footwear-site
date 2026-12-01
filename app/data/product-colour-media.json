@@ -3527,5 +3527,56 @@
         2
       ]
     }
+  },
+  "BQ042": {
+    "images": {
+      "Black White": 0
+    },
+    "views": {
+      "Black White": [
+        0
+      ]
+    }
+  },
+  "BQ044": {
+    "images": {
+      "White Green": 0,
+      "Black White": 1,
+      "White Pink": 2
+    },
+    "views": {
+      "White Green": [
+        0
+      ],
+      "Black White": [
+        1,
+        3
+      ],
+      "White Pink": [
+        2
+      ]
+    }
+  },
+  "BQ050": {
+    "images": {
+      "Red": 0,
+      "Grey": 1,
+      "All Black": 2,
+      "Pink": 3
+    },
+    "views": {
+      "Red": [
+        0
+      ],
+      "Grey": [
+        1
+      ],
+      "All Black": [
+        2
+      ],
+      "Pink": [
+        3
+      ]
+    }
   }
 }

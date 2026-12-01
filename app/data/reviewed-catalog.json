@@ -5483,5 +5483,130 @@
       "Order quantity, packing and delivery requirements"
     ],
     "alibabaProductId": "10000047396313"
+  },
+  {
+    "code": "BQ042",
+    "slug": "bq042",
+    "sourceModel": "BQ042",
+    "name": "Round-Toe Knit Slip-On Sneakers",
+    "nameZh": "圆头针织套脚休闲鞋",
+    "localizedNames": {
+      "de": "Runde Schlupf-Sneaker aus Strick",
+      "fr": "Baskets à enfiler en maille à bout rond",
+      "es": "Zapatillas sin cierre de punto con puntera redonda"
+    },
+    "shortDescription": "Low-top knit slip-on sneakers with a round toe, a rear pull loop and decorative laces. Shown in black with a white sole. Size labels 35–45.",
+    "summaryZh": "常规206低帮针织套脚休闲鞋，圆头、后跟提环及装饰鞋带。展示黑面白底实拍，原尺码标签35–45。",
+    "group": "Knit Slip-On Sneakers",
+    "closure": "Slip-On",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Black White"
+    ],
+    "collections": [
+      "knit-slip-on",
+      "casual-sneakers"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "highlights": [
+      "Low-top round-toe shape",
+      "Decorative laces and rear pull loop"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000047166193"
+  },
+  {
+    "code": "BQ044",
+    "slug": "bq044",
+    "sourceModel": "BQ044",
+    "name": "Colour-Panel Knit Slip-On Sneakers",
+    "nameZh": "拼色针织套脚休闲鞋",
+    "localizedNames": {
+      "de": "Schlupf-Sneaker aus Strick mit Farbflächen",
+      "fr": "Baskets à enfiler en maille bicolore",
+      "es": "Zapatillas sin cierre de punto bicolor"
+    },
+    "shortDescription": "Adult low-top knit slip-on sneakers with contrast panels and decorative laces. The photos show the white-green, black-white and white-pink versions. Size labels 35–45.",
+    "summaryZh": "成人811低帮针织套脚休闲鞋，鞋面拼色并带装饰鞋带。图示白绿、黑白和白粉，原尺码标签35–45。",
+    "group": "Colour-Panel Knit Slip-On Sneakers",
+    "closure": "Slip-On",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "White Green",
+      "Black White",
+      "White Pink"
+    ],
+    "collections": [
+      "knit-slip-on",
+      "casual-sneakers"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "highlights": [
+      "Contrast panels on the knit upper",
+      "Decorative laces and rear pull loop"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000047221334"
+  },
+  {
+    "code": "BQ050",
+    "slug": "bq050",
+    "sourceModel": "BQ050",
+    "name": "Knit Slip-On Sneakers with Decorative Laces",
+    "nameZh": "装饰鞋带针织套脚休闲鞋",
+    "localizedNames": {
+      "de": "Schlupf-Sneaker aus Strick mit Ziersenkeln",
+      "fr": "Baskets à enfiler en maille à lacets décoratifs",
+      "es": "Zapatillas sin cierre de punto con cordones decorativos"
+    },
+    "shortDescription": "Low-top knit slip-on sneakers with decorative laces and a rear pull loop. Original size labels: pink 35–40; red, grey and all black 35–45.",
+    "summaryZh": "A828低帮针织套脚休闲鞋，带装饰鞋带和后跟提环。原尺码标签：粉色35–40，红色、灰色和全黑35–45。",
+    "group": "Knit Slip-On Sneakers with Decorative Laces",
+    "closure": "Slip-On",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Size labels by colour: Pink 35–40; all other pictured colours 35–45.",
+    "colors": [
+      "Red",
+      "Grey",
+      "All Black",
+      "Pink"
+    ],
+    "collections": [
+      "knit-slip-on",
+      "casual-sneakers"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "highlights": [
+      "Knitted upper with decorative laces",
+      "Rear pull loop"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000047196608"
   }
 ]

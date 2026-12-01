@@ -6,13 +6,14 @@ import { t, type EuropeLocale, type CopyKey } from "../data/europe-copy";
 import { sourcingBrief } from "../data/europe-procurement";
 import { products, type Product } from "../data/products";
 import { productColours, galleryImage } from "../lib/product-colours";
-import { productTitle, productColour } from "../data/europe-products";
+import { productTitle, productColour, productSizeNote } from "../data/europe-products";
 import { localizedPath } from "../lib/public-locales";
 import {
   readQuoteList,
   saveQuoteList,
   QUOTE_LIST_EVENT,
   quoteProductHref,
+  quoteProductSizeNote,
   type QuoteLine,
 } from "../lib/quote-list";
 import {
@@ -232,6 +233,7 @@ export default function EuropeInquiry({ locale, sourcing = false }: { locale: Eu
           {!lines.length && <p>{t(locale, "empty")}</p>}
           {lines.map((line, index) => {
             const p = products.find((p) => p.code === line.code);
+            const sizeNote = quoteProductSizeNote(line);
             return (
               <article className="europe-quote-item" key={line.code}>
                 <img
@@ -254,6 +256,7 @@ export default function EuropeInquiry({ locale, sourcing = false }: { locale: Eu
                       .map((c) => productColour(c.trim(), locale))
                       .join(", ") || "—"}
                   </p>
+                  {sizeNote && <p>{productSizeNote(sizeNote, locale)}</p>}
                   {p && <QuoteColourEditor line={line} product={p} locale={locale} onChange={next => editLine(index, { colors: next.colors, image: next.image })} />}
                   <div className="europe-form-grid">
                     {(

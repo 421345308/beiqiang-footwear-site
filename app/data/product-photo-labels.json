@@ -4537,5 +4537,47 @@
       "role": "colour",
       "colour": "Dark Marled Black Sole"
     }
+  ],
+  "BQ042": [
+    {
+      "role": "colour",
+      "colour": "Black White"
+    }
+  ],
+  "BQ044": [
+    {
+      "role": "colour",
+      "colour": "White Green"
+    },
+    {
+      "role": "colour",
+      "colour": "Black White"
+    },
+    {
+      "role": "colour",
+      "colour": "White Pink"
+    },
+    {
+      "role": "colour",
+      "colour": "Black White"
+    }
+  ],
+  "BQ050": [
+    {
+      "role": "colour",
+      "colour": "Red"
+    },
+    {
+      "role": "colour",
+      "colour": "Grey"
+    },
+    {
+      "role": "colour",
+      "colour": "All Black"
+    },
+    {
+      "role": "colour",
+      "colour": "Pink"
+    }
   ]
 }

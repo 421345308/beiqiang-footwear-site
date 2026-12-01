@@ -1045,12 +1045,7 @@
     "06_scene"
   ],
   "bq042": [
-    "01_main",
-    "02_upper",
-    "03_structure",
-    "04_sole",
-    "05_colors",
-    "06_scene"
+    "01_main"
   ],
   "bq043": [
     "01_main",
@@ -1061,11 +1056,9 @@
   ],
   "bq044": [
     "01_main",
-    "02_upper",
-    "03_structure",
-    "04_sole",
-    "05_colors",
-    "06_scene"
+    "02_black_white",
+    "03_white_pink",
+    "04_black_white_side"
   ],
   "bq045": [
     "01_main",
@@ -1107,11 +1100,9 @@
   ],
   "bq050": [
     "01_main",
-    "02_upper",
-    "03_structure",
-    "04_sole",
-    "05_colors",
-    "06_scene"
+    "02_grey",
+    "03_all_black",
+    "04_pink"
   ],
   "bq051": [
     "01_main",

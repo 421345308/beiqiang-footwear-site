@@ -14,13 +14,14 @@ import AdaptationBriefFields, { EMPTY_ADAPTATION_BRIEF, type AdaptationBrief } f
 import BuyerQuoteReadiness from "../../components/BuyerQuoteReadiness";
 import CommercialStartingPoints from "../../components/CommercialStartingPoints";
 import QuoteListShare from "../../components/QuoteListShare";
-import { productNameZh } from "../../data/products-zh";
+import { factZh, productNameZh } from "../../data/products-zh";
 import { products } from "../../data/products";
 import { getAttribution, trackEvent } from "../../lib/tracking";
 import {
   readQuoteList,
   saveQuoteList,
   quoteProductHref,
+  quoteProductSizeNote,
   type QuoteLine,
 } from "../../lib/quote-list";
 import { assessBuyerQuoteReadiness } from "../../lib/buyer-quote-readiness";
@@ -346,6 +347,7 @@ export default function ChineseQuoteRequestBuilder() {
           {lines.length ? (
             lines.map((line, index) => {
               const product = products.find((item) => item.code === line.code);
+              const sizeNote = quoteProductSizeNote(line);
               return (
                 <article className="quote-line" key={line.code}>
                   <img
@@ -357,6 +359,7 @@ export default function ChineseQuoteRequestBuilder() {
                       {line.code}
                     </small>
                     <h3>{product ? productNameZh(product) : line.name}</h3>
+                    {sizeNote && <p>{factZh(sizeNote)}</p>}
                     <Link href={quoteProductHref(line, "zh")}>
                       查看产品详情
                     </Link>

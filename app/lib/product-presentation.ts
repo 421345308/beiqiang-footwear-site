@@ -4,6 +4,117 @@ import type { PublicLocale } from "./public-locales";
 // Buyer-facing wording of existing product facts; no inventory or market-size conversion.
 type Presentation = { summary: string; highlights: string[] };
 const copy: Record<string, Record<PublicLocale, Presentation>> = {
+  BQ050: {
+    "en": {
+      "summary": "Low-top knit slip-on sneakers with decorative laces and a rear pull loop. Original size labels: pink 35–40; red, grey and all black 35–45.",
+      "highlights": [
+        "Knitted upper with decorative laces",
+        "Rear pull loop"
+      ]
+    },
+    "zh": {
+      "summary": "A828低帮针织套脚休闲鞋，带装饰鞋带和后跟提环。原尺码标签：粉色35–40，红色、灰色和全黑35–45。",
+      "highlights": [
+        "针织鞋面搭配装饰鞋带",
+        "后跟提环"
+      ]
+    },
+    "de": {
+      "summary": "Niedrige Schlupf-Sneaker aus Strick mit Ziersenkeln und Fersenschlaufe. Größenetiketten: Rosa 35–40; Rot, Grau und Ganzschwarz 35–45.",
+      "highlights": [
+        "Obermaterial aus Strick mit Ziersenkeln",
+        "Fersenschlaufe"
+      ]
+    },
+    "fr": {
+      "summary": "Baskets basses à enfiler en maille avec lacets décoratifs et tirette au talon. Étiquettes de taille : rose 35–40 ; rouge, gris et noir intégral 35–45.",
+      "highlights": [
+        "Tige en maille à lacets décoratifs",
+        "Tirette au talon"
+      ]
+    },
+    "es": {
+      "summary": "Zapatillas bajas sin cierre de punto, con cordones decorativos y tirador trasero. Etiquetas de talla: rosa 35–40; rojo, gris y negro integral 35–45.",
+      "highlights": [
+        "Empeine de punto con cordones decorativos",
+        "Tirador trasero"
+      ]
+    }
+  },
+  BQ044: {
+    "en": {
+      "summary": "Adult low-top knit slip-on sneakers with contrast panels and decorative laces. The photos show the white-green, black-white and white-pink versions. Size labels 35–45.",
+      "highlights": [
+        "Contrast panels on the knit upper",
+        "Decorative laces and rear pull loop"
+      ]
+    },
+    "zh": {
+      "summary": "成人811低帮针织套脚休闲鞋，鞋面拼色并带装饰鞋带。图示白绿、黑白和白粉，原尺码标签35–45。",
+      "highlights": [
+        "针织鞋面拼色",
+        "装饰鞋带和后跟提环"
+      ]
+    },
+    "de": {
+      "summary": "Niedrige Schlupf-Sneaker für Erwachsene aus Strick mit Kontrastpartien und Ziersenkeln. Abgebildet in Weiß-Grün, Schwarz-Weiß und Weiß-Rosa. Größenetiketten 35–45.",
+      "highlights": [
+        "Kontrastpartien am Obermaterial aus Strick",
+        "Ziersenkel und Fersenschlaufe"
+      ]
+    },
+    "fr": {
+      "summary": "Baskets basses à enfiler pour adultes, en maille à empiècements contrastants et lacets décoratifs. Photos en blanc-vert, noir-blanc et blanc-rose. Étiquettes de taille 35 à 45.",
+      "highlights": [
+        "Empiècements contrastants sur la tige en maille",
+        "Lacets décoratifs et tirette au talon"
+      ]
+    },
+    "es": {
+      "summary": "Zapatillas bajas de punto para adultos, con paneles de contraste y cordones decorativos. Fotos en blanco-verde, negro-blanco y blanco-rosa. Etiquetas de talla 35–45.",
+      "highlights": [
+        "Paneles de contraste en el empeine de punto",
+        "Cordones decorativos y tirador trasero"
+      ]
+    }
+  },
+  BQ042: {
+    "en": {
+      "summary": "Low-top knit slip-on sneakers with a round toe, a rear pull loop and decorative laces. Shown in black with a white sole. Size labels 35–45.",
+      "highlights": [
+        "Low-top round-toe shape",
+        "Decorative laces and rear pull loop"
+      ]
+    },
+    "zh": {
+      "summary": "常规206低帮针织套脚休闲鞋，圆头、后跟提环及装饰鞋带。展示黑面白底实拍，原尺码标签35–45。",
+      "highlights": [
+        "低帮圆头",
+        "装饰鞋带和后跟提环"
+      ]
+    },
+    "de": {
+      "summary": "Niedrige Schlupf-Sneaker aus Strick mit runder Zehenpartie, Fersenschlaufe und Ziersenkeln. Abgebildet in Schwarz mit weißer Sohle. Größenetiketten 35–45.",
+      "highlights": [
+        "Niedriger Schnitt mit runder Zehenpartie",
+        "Ziersenkel und Fersenschlaufe"
+      ]
+    },
+    "fr": {
+      "summary": "Baskets basses à enfiler en maille, avec bout rond, tirette au talon et lacets décoratifs. Modèle noir à semelle blanche sur la photo. Étiquettes de taille 35 à 45.",
+      "highlights": [
+        "Coupe basse à bout rond",
+        "Lacets décoratifs et tirette au talon"
+      ]
+    },
+    "es": {
+      "summary": "Zapatillas bajas de punto para calzar sin abrochar, con puntera redonda, tirador trasero y cordones decorativos. Modelo negro con suela blanca en la foto. Etiquetas de talla 35–45.",
+      "highlights": [
+        "Corte bajo con puntera redonda",
+        "Cordones decorativos y tirador trasero"
+      ]
+    }
+  },
   BQ060: {
     "en": {
       "summary": "Low-top knit sneakers with a marled pattern and a laced front. The two dark versions have different sole colours, and the off-white version is shown separately. Original size labels 35–45.",

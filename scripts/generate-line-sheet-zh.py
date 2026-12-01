@@ -171,6 +171,8 @@ def product_page(c: canvas.Canvas, products: list[dict], page_number: int, batch
             facts_y -= 7 * mm
         if product["sizeZh"]:
             size_text = product["sizeZh"] + ("；尺码因颜色而异" if product.get("sizeNote", "").startswith("Sizes vary by colour:") else "")
+            if product.get("sizeNote") == "Size labels by colour: Pink 35–40; all other pictured colours 35–45.":
+                size_text = f"{product['sizeZh']}（粉色35–40）"
             if product.get("sizeNote", "").startswith("Unconverted size labels;"):
                 size_text += "（尺码标签）"
             if product.get("sizeNote", "").startswith("Supplier size labels;"):

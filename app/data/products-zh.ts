@@ -227,6 +227,8 @@ export function colorZh(color: string) {
 export function factZh(value: string) {
   if ((reviewedFactsZh as Record<string,string>)[value]) return (reviewedFactsZh as Record<string,string>)[value];
   const exact: Record<string, string> = {
+    "Size labels by colour: Pink 35–40; all other pictured colours 35–45.": "原尺码标签按配色：粉色35–40，其他图示配色35–45。",
+    "Unconverted size labels; confirm the size system and sample measurements before ordering.": "尺码为原标签数字，订购前请确认码制与样品尺寸。",
     "Knit textile upper recorded in the product package": "针织织物鞋面",
     "Leather and Mesh": "皮革与网布",
     "Synthetic Leather + Mesh": "合成革与网布",

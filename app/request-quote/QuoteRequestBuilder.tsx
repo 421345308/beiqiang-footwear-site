@@ -10,6 +10,7 @@ import {
   readQuoteList,
   saveQuoteList,
   quoteProductHref,
+  quoteProductSizeNote,
   type QuoteLine,
 } from "../lib/quote-list";
 import InquiryAttachmentUploader from "../components/InquiryAttachmentUploader";
@@ -357,71 +358,75 @@ export default function QuoteRequestBuilder() {
           </div>
           <QuoteListShare lines={lines} importMessage={shareImportMessage} />
           {lines.length ? (
-            lines.map((line, index) => (
-              <article className="quote-line" key={line.code}>
-                <img src={line.image} alt={`${line.code} ${line.name}`} />
-                <div className="quote-line-copy">
-                  <small>
-                    {line.code}
-                  </small>
-                  <h3>{line.name}</h3>
-                  <Link href={quoteProductHref(line, "en")}>
-                    Review product evidence
-                  </Link>
-                </div>
-                <div className="quote-line-fields">
-                  <label>
-                    Expected pairs
-                    <input
-                      inputMode="numeric"
-                      value={line.quantity}
-                      onChange={(event) =>
-                        updateLine(index, "quantity", event.target.value)
-                      }
-                      placeholder="e.g. 300"
-                    />
-                  </label>
-                  <label>
-                    Colors
-                    <input
-                      value={line.colors}
-                      onChange={(event) =>
-                        updateLine(index, "colors", event.target.value)
-                      }
-                      placeholder="e.g. black, white"
-                    />
-                  </label>
-                  <label>
-                    Sizes / ratio
-                    <input
-                      value={line.sizes}
-                      onChange={(event) =>
-                        updateLine(index, "sizes", event.target.value)
-                      }
-                      placeholder="e.g. EU 39-45"
-                    />
-                  </label>
-                  <label>
-                    Line note
-                    <input
-                      value={line.notes}
-                      onChange={(event) =>
-                        updateLine(index, "notes", event.target.value)
-                      }
-                      placeholder="Packing or change request"
-                    />
-                  </label>
-                </div>
-                <button
-                  className="quote-remove"
-                  type="button"
-                  onClick={() => removeLine(line.code)}
-                  aria-label={`Remove ${line.code}`}
-                >
-                  Remove
-                </button>
-              </article>
-            ))
+            lines.map((line, index) => {
+              const sizeNote = quoteProductSizeNote(line);
+              return (
+                <article className="quote-line" key={line.code}>
+                  <img src={line.image} alt={`${line.code} ${line.name}`} />
+                  <div className="quote-line-copy">
+                    <small>
+                      {line.code}
+                    </small>
+                    <h3>{line.name}</h3>
+                    {sizeNote && <p>{sizeNote}</p>}
+                    <Link href={quoteProductHref(line, "en")}>
+                      Review product evidence
+                    </Link>
+                  </div>
+                  <div className="quote-line-fields">
+                    <label>
+                      Expected pairs
+                      <input
+                        inputMode="numeric"
+                        value={line.quantity}
+                        onChange={(event) =>
+                          updateLine(index, "quantity", event.target.value)
+                        }
+                        placeholder="e.g. 300"
+                      />
+                    </label>
+                    <label>
+                      Colors
+                      <input
+                        value={line.colors}
+                        onChange={(event) =>
+                          updateLine(index, "colors", event.target.value)
+                        }
+                        placeholder="e.g. black, white"
+                      />
+                    </label>
+                    <label>
+                      Sizes / ratio
+                      <input
+                        value={line.sizes}
+                        onChange={(event) =>
+                          updateLine(index, "sizes", event.target.value)
+                        }
+                        placeholder="e.g. EU 39-45"
+                      />
+                    </label>
+                    <label>
+                      Line note
+                      <input
+                        value={line.notes}
+                        onChange={(event) =>
+                          updateLine(index, "notes", event.target.value)
+                        }
+                        placeholder="Packing or change request"
+                      />
+                    </label>
+                  </div>
+                  <button
+                    className="quote-remove"
+                    type="button"
+                    onClick={() => removeLine(line.code)}
+                    aria-label={`Remove ${line.code}`}
+                  >
+                    Remove
+                  </button>
+                </article>
+              );
+            })
           ) : (
             <div className="quote-empty">
               <p>

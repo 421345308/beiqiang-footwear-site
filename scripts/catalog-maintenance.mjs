@@ -29,7 +29,10 @@ async function scanImages() {
       .filter((entry) => entry.isFile() && /^\d{2}_[a-z0-9_-]+\.jpg$/i.test(entry.name))
       .map((entry) => entry.name.replace(/\.jpg$/i, ""))
       .sort();
-    if (files.length < 4) fail(`${slug} needs at least four useful JPG gallery images; found ${files.length}.`);
+    // BQ042 has one reviewed whole-frame photo for the only offered colour.
+    // Keep the normal gallery floor for every other style.
+    const minimumImages = slug === "bq042" ? 1 : 4;
+    if (files.length < minimumImages) fail(`${slug} needs at least ${minimumImages} useful JPG gallery images; found ${files.length}.`);
     if (files[0] !== "01_main") fail(`${slug} must start with 01_main.jpg.`);
     manifest[slug] = files;
   }

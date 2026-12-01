@@ -23,6 +23,11 @@ export function quoteProductHref(line: QuoteLine, locale: PublicLocale) {
   return withColour(localizedPath(`/products/${line.slug}/`, locale), colour?.id || "");
 }
 
+export function quoteProductSizeNote(line: QuoteLine) {
+  const note = products.find(product => product.code === line.code && product.slug === line.slug)?.sizeNote;
+  return note?.startsWith("Size labels by colour:") ? note : undefined;
+}
+
 const STORAGE_KEY = "beiqiang_quote_list_v1";
 export const QUOTE_LIST_EVENT = "beiqiang-quote-list-change";
 
