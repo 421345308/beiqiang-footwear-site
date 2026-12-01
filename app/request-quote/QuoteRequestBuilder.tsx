@@ -11,6 +11,7 @@ import {
   saveQuoteList,
   quoteProductHref,
   quoteProductSizeNote,
+  quoteUsesOriginalSizeLabels,
   type QuoteLine,
 } from "../lib/quote-list";
 import InquiryAttachmentUploader from "../components/InquiryAttachmentUploader";
@@ -402,7 +403,7 @@ export default function QuoteRequestBuilder() {
                         onChange={(event) =>
                           updateLine(index, "sizes", event.target.value)
                         }
-                        placeholder="e.g. EU 39-45"
+                        placeholder={quoteUsesOriginalSizeLabels(line) ? "Original size labels" : "e.g. EU 39-45"}
                       />
                     </label>
                     <label>

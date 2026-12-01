@@ -22,6 +22,7 @@ import {
   saveQuoteList,
   quoteProductHref,
   quoteProductSizeNote,
+  quoteUsesOriginalSizeLabels,
   type QuoteLine,
 } from "../../lib/quote-list";
 import { assessBuyerQuoteReadiness } from "../../lib/buyer-quote-readiness";
@@ -393,7 +394,7 @@ export default function ChineseQuoteRequestBuilder() {
                         onChange={(event) =>
                           updateLine(index, "sizes", event.target.value)
                         }
-                        placeholder="例如EU 39-45"
+                        placeholder={quoteUsesOriginalSizeLabels(line) ? "填写原尺码标签" : "例如EU 39-45"}
                       />
                     </label>
                     <label>

@@ -28,6 +28,11 @@ export function quoteProductSizeNote(line: QuoteLine) {
   return note?.startsWith("Size labels by colour:") ? note : undefined;
 }
 
+export function quoteUsesOriginalSizeLabels(line: QuoteLine) {
+  const product = products.find(item => item.code === line.code && item.slug === line.slug);
+  return /^\d/.test(product?.size || "");
+}
+
 const STORAGE_KEY = "beiqiang_quote_list_v1";
 export const QUOTE_LIST_EVENT = "beiqiang-quote-list-change";
 
