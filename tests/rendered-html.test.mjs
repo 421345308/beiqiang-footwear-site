@@ -125,7 +125,8 @@ test("server-renders the complete searchable product catalogue", async () => {
   assert.match(html, /BQ001/);
   assert.match(html, /BQ030/);
   assert.match(html, /BQ031/);
-  assert.doesNotMatch(html, /BQ061/);
+  assert.match(html, /BQ061/);
+  assert.doesNotMatch(html, /BQ038/);
   assert.doesNotMatch(html, /Tier [A-E]/i);
   assert.doesNotMatch(html, /orthopedic|medical|podiatrist|bunion friendly/i);
   assert.doesNotMatch(html, /INTERNAL SOURCING REVIEW|Evidence-led highlights/i);

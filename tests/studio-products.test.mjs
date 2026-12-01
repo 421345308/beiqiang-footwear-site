@@ -58,7 +58,7 @@ test('published product identity survives quote sharing and inquiry validation',
     assert.equal(result.error,undefined,JSON.stringify(result));
     assert.equal(result.inquiry.styleCode,code);
   }
-  assert.deepEqual(parseSharedQuoteCodes('BQ-LQ999,BQ061,BQ-LQ059',products.map(p=>p.code)),['BQ-LQ059']);
+  assert.deepEqual(parseSharedQuoteCodes('BQ-LQ999,BQ038,BQ061,BQ-LQ059',products.map(p=>p.code)),['BQ061','BQ-LQ059']);
 });
 
 test('BQ001 and BQ002 sizes match current product data in every presentation', () => {

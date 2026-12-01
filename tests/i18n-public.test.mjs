@@ -53,7 +53,8 @@ test("publishes a factory-first Chinese B2B homepage and current online catalog"
   assert.match(catalogHtml, /BQ001/);
   assert.match(catalogHtml, /BQ030/);
   assert.match(catalogHtml, /BQ031/);
-  assert.doesNotMatch(catalogHtml, /BQ061/);
+  assert.match(catalogHtml, /BQ061/);
+  assert.doesNotMatch(catalogHtml, /BQ038/);
   assert.match(catalogHtml, /比较/);
   assert.doesNotMatch(
     catalogHtml,

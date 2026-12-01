@@ -27,7 +27,7 @@ test('public products match the publication registry without exposing internal s
 });
 
 test('held source pages return 404 and are absent from sitemap, catalogue and machine summary', async () => {
-  for (const path of ['/products/bq038','/zh/products/bq061']) assert.equal((await render(path)).status,404,path);
+  for (const path of ['/products/bq038','/zh/products/bq038']) assert.equal((await render(path)).status,404,path);
   const text = (await (await render('/sitemap.xml')).text()) + (await (await render('/products')).text()) + await readFile(new URL('../public/llms.txt',import.meta.url),'utf8');
   for (const held of heldSourceProducts) assert.ok(!text.includes(`/products/${held.slug}/`),held.code);
 });
