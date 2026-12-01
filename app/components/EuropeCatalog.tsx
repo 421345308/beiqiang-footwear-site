@@ -110,7 +110,9 @@ export default function EuropeCatalog({
         <input
           value={selection.q}
           disabled={!ready}
-          placeholder={!ready ? { de: "Suche wird geladen…", fr: "Chargement de la recherche…", es: "Cargando búsqueda…" }[locale] : undefined}
+          placeholder={ready
+            ? { de: "Modell, Farbe oder EU-Größe", fr: "Modèle, couleur ou pointure EU", es: "Modelo, color o talla EU" }[locale]
+            : { de: "Suche wird geladen…", fr: "Chargement de la recherche…", es: "Cargando búsqueda…" }[locale]}
           onChange={(e) => update({ q: e.target.value })}
           maxLength={80}
         />

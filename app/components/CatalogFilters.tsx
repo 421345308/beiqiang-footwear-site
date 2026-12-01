@@ -21,7 +21,7 @@ export default function CatalogFilters({ products, selection, update, reset, cou
     catch { setMessage(t("Copy this page’s address to share the selection.","复制浏览器地址即可分享当前选款条件。")); }
   }
   return <section className="catalog-selection" aria-label={t("Find products","产品筛选")} aria-busy={!ready}>
-    <div className="catalog-selection-top"><label className="catalog-search"><span>{t("Search the collection","搜索产品")}</span><input type="search" maxLength={80} value={selection.q} disabled={!ready} onChange={e=>update({q:e.target.value})} placeholder={ready ? t("Style code, product or colour","款号、产品名称或颜色") : t("Loading search…","搜索加载中…")} /></label>
+    <div className="catalog-selection-top"><label className="catalog-search"><span>{t("Search the collection","搜索产品")}</span><input type="search" maxLength={80} value={selection.q} disabled={!ready} onChange={e=>update({q:e.target.value})} placeholder={ready ? t("Style, colour or EU size","款号、鞋款、颜色或 EU 尺码") : t("Loading search…","搜索加载中…")} /></label>
       <button className="catalog-filter-toggle" type="button" disabled={!ready} aria-expanded={open} aria-controls="catalog-filter-panel" onClick={()=>setOpen(!open)}>{t("Filters","筛选条件")}{selected.length ? ` · ${selected.length}` : ""} {open ? "−" : "+"}</button>
       <label className="catalog-sort"><span>{t("Sort by","排序")}</span><select value={selection.sort} disabled={!ready} onChange={e=>update({sort:e.target.value})}><option value="code_asc">{t("Style code: ascending","款号升序")}</option><option value="code_desc">{t("Style code: descending","款号降序")}</option><option value="slip_on">{t("Slip-ons first","套穿款优先")}</option><option value="lace_up">{t("Lace-ups first","系带款优先")}</option></select></label>
     </div>

@@ -46,11 +46,55 @@ export function matchingColour(product: Product, family: string) {
   const choices = productColours(product);
   return (choices.find(c => c.id === family || c.id === `all-${family}`) || choices.find(c => rule.pattern.test(c.name)))?.id || "";
 }
+
+function searchText(value: string) {
+  return value.normalize("NFKC").toLowerCase()
+    .replace(/[-‐‑–—]/g, " ")
+    .replace(/\b(?:trainers?|sneakers?)\b/g, "sneaker");
+}
+
+function catalogSearchMatcher(products: Product[], query: string, localizedText?: (p: Product) => string): (product: Product) => boolean {
+  const text = searchText(query).trim();
+  if (!text) return () => true;
+
+  // Buyers copy model numbers from PDFs and messages with different spacing.
+  if (/^bq[\da-z\s]+$/.test(text) && /\d/.test(text)) {
+    const code = text.replace(/\s/g, "");
+    const exact = products.filter(p => searchText(p.code).replace(/\s/g, "") === code);
+    if (exact.length === 1) return (p: Product) => p.code === exact[0].code;
+  }
+
+  // Treat standalone size requests exactly like the catalogue's EU filter.
+  // Numbers inside a style code or a US/UK label are not European sizes.
+  if (/^(?:us|uk)\s*(?:size\s*)?\d/i.test(text)) return () => false;
+  const sizeText = text.replace(/^eu\s*/, "")
+    .replace(/^(?:sizes?|grö(?:ß|ss)e|pointures?|tailles?|tallas?|尺码|尺碼)\s*/, "")
+    .replace(/^eu\s*/, "");
+  const sizeQuery = sizeText.match(/^(\d{2}(?:\s*[,/]\s*\d{2})*)\s*(?:码|碼)?$/u);
+  if (sizeQuery) {
+    const wanted = [...new Set(sizeQuery[1].split(/[,/]/).map(Number))];
+    return (p: Product) => {
+      const offered = documentedSizes(p);
+      return wanted.every(size => offered.includes(size));
+    };
+  }
+
+  const words = text.split(/\s+/);
+  return (p: Product) => {
+    const fields = [
+      p.code, p.name, productNameZh(p), p.group, p.upper, p.closure, closureZh(p.closure),
+      ...p.colors, ...p.colors.map(colorZh), localizedText?.(p) || "",
+    ];
+    if (productMatchesCatalogDirection(p, "wide-toe-box")) fields.push("wide toe box");
+    const available = searchText(fields.join(" "));
+    return words.every(word => available.includes(word));
+  };
+}
+
 export function filterCatalog(products: Product[], state: CatalogSelection, localizedText?: (product: Product) => string) {
-  const words = state.q.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  const matches = catalogSearchMatcher(products, state.q, localizedText);
   return products.filter(p => {
-    const haystack = [p.code, p.name, productNameZh(p), p.group, p.upper, p.closure, closureZh(p.closure), ...p.colors, ...p.colors.map(colorZh), localizedText?.(p) || ""].join(" ").toLocaleLowerCase();
-    return words.every(word => haystack.includes(word)) && (!state.direction || productMatchesCatalogDirection(p, state.direction))
+    return matches(p) && (!state.direction || productMatchesCatalogDirection(p, state.direction))
       && (!state.closure || p.closure === state.closure) && (!state.colour || Boolean(matchingColour(p, state.colour)))
       && (!state.size || documentedSizes(p).includes(+state.size));
   }).sort((a,b) => {

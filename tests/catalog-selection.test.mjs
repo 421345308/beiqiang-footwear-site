@@ -108,3 +108,33 @@ test('unconverted BQ1017 labels do not enter the EU-size filter',()=>{
  assert.ok(filterCatalog(products,{...defaultSelection,q:'BQ1017'}).includes(p));
  assert.ok(!filterCatalog(products,{...defaultSelection,q:'BQ1017',size:'40'}).includes(p));
 });
+
+test('buyer-entered sizes use documented EU options and preserve the other filters', () => {
+  const find = q => filterCatalog(products, {...defaultSelection, q}).map(p => p.code);
+  const eligible = filterCatalog(products, {...defaultSelection, size: '47'}).map(p => p.code);
+  assert.ok(eligible.length > 1);
+  for (const query of ['47', 'ＥＵ４７', 'EU 47', 'size 47', 'Größe 47', 'EU-Größe 47', 'pointure EU 47', 'talla EU 47', '47码']) {
+    assert.deepEqual(find(query), eligible, query);
+  }
+  assert.deepEqual(find('47,48,48'), eligible.filter(code => {
+    const product = products.find(p => p.code === code);
+    return documentedSizes(product).includes(48);
+  }));
+  assert.deepEqual(find('US 47'), []);
+  assert.deepEqual(find('UK 10'), []);
+  assert.ok(!find('40').includes('BQ1017'));
+  assert.deepEqual(filterCatalog(products, {...defaultSelection, q:'EU 47', colour:'black'}),
+    filterCatalog(products, {...defaultSelection, size:'47', colour:'black'}));
+});
+
+test('search recognises formatted model numbers and established footwear spellings', () => {
+  const find = q => filterCatalog(products, {...defaultSelection, q}).map(p => p.code);
+  for (const q of ['BQ032','BQ-032','BQ 032','ＢＱ０３２']) assert.deepEqual(find(q), ['BQ032']);
+  assert.deepEqual(find('BQ M858'), ['BQ-M858']);
+  assert.deepEqual(find('trainers'), find('sneakers'));
+  assert.ok(find('trainers').length > 1);
+  assert.deepEqual(find('wide-toe-box'), find('wide toe box'));
+  for (const p of products.filter(p => p.collections.includes('wide-toe-box'))) assert.ok(find('wide toe box').includes(p.code));
+  const shapeOnly = { ...products[0], code: "TEST", name: "Round toe shoe", group: "Walking", collections: ["wide-toe-box"] };
+  assert.deepEqual(filterCatalog([shapeOnly], {...defaultSelection, q:'wide fit'}), []);
+});
