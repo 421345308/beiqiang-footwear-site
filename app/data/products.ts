@@ -495,7 +495,7 @@ const originalProducts: Product[] = [
       ...commonConfirm,
     ],
     images: images("bq016"),
-    alibabaProductId: "10000044021584",
+    alibabaProductId: "1601939608691",
   },
   {
     code: "BQ017",

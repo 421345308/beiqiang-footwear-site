@@ -5,11 +5,11 @@ import type { PublicLocale } from "../lib/public-locales";
 import { trackEvent } from "../lib/tracking";
 
 const labels = {
-  en: { product: "View {code} on Alibaba.com", store: "Visit Beiqiang’s Alibaba.com store" },
-  zh: { product: "查看 {code} 国际站商品", store: "查看贝强国际站店铺" },
-  de: { product: "{code} auf Alibaba.com ansehen", store: "Beiqiangs Shop auf Alibaba.com besuchen" },
-  fr: { product: "Voir {code} sur Alibaba.com", store: "Visiter la boutique Beiqiang sur Alibaba.com" },
-  es: { product: "Ver {code} en Alibaba.com", store: "Visitar la tienda Beiqiang en Alibaba.com" },
+  en: { product: "Check minimum order and quantity pricing for {code} on Alibaba.com", store: "Visit Beiqiang’s Alibaba.com store" },
+  zh: { product: "查看 {code} 在阿里国际站的起订量和阶梯价", store: "查看贝强国际站店铺" },
+  de: { product: "Mindestbestellmenge und Staffelpreise für {code} auf Alibaba.com ansehen", store: "Beiqiangs Shop auf Alibaba.com besuchen" },
+  fr: { product: "Voir le minimum de commande et les tarifs dégressifs de {code} sur Alibaba.com", store: "Visiter la boutique Beiqiang sur Alibaba.com" },
+  es: { product: "Consultar el pedido mínimo y los precios por volumen de {code} en Alibaba.com", store: "Visitar la tienda Beiqiang en Alibaba.com" },
 };
 
 const storeHref = "https://cn1576227362luzl.en.alibaba.com/productlist.html";

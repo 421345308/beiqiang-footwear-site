@@ -5,6 +5,13 @@ import { getProductBuyingGuide, getRelatedProducts } from "../app/lib/product-bu
 
 const product = (code) => products.find((item) => item.code === code);
 
+test("links the kids' style 201 to the listing that offers its three colours in EU 31–40", () => {
+  const kids = product("BQ016");
+  assert.equal(kids.size, "EU 31-40");
+  assert.deepEqual(kids.colors, ["Black", "Pink", "Zebra Stripe"]);
+  assert.equal(kids.alibabaProductId, "1601939608691");
+});
+
 test("sample guidance follows each style's recorded construction, not universal fit claims", () => {
   for (const locale of ["en", "zh"]) {
     for (const item of products) {
