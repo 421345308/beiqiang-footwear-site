@@ -4,9 +4,9 @@ import ChineseSiteFooter from "../../components/ChineseSiteFooter";
 import ChineseSiteHeader from "../../components/ChineseSiteHeader";
 
 export const metadata: Metadata = {
-  title: "私标鞋Logo概念工作台｜贝强鞋业",
+  title: "鞋类私标与定制标识工作台｜贝强鞋业",
   description:
-    "选择贝强真实产品款号，加入买家Logo概念，下载视觉简报，并把品牌要求带入结构化B2B询价。",
+    "选择真实鞋款，标记品牌标识位置，整理概念图和询价需求，交由工厂审核。",
   alternates: {
     canonical: "https://www.beiqiang.online/zh/private-label-concept/",
     languages: {
@@ -25,7 +25,7 @@ export default function ChinesePrivateLabelConceptPage() {
         <p className="eyebrow">私标买家工具</p>
         <h1>把一款真实鞋型变成更清楚的品牌需求。</h1>
         <p>
-          选择贝强已整理产品，加入Logo或品牌文字，标记期望位置，并把买家目标带入结构化询价。预览只用于沟通，不是生产可行性或样品批准。
+          选择基础鞋款，加入 Logo 或品牌文字，标记期望位置。把鞋款、标识和包装要求整理成概念图并带入询价，供工厂评估工艺与样品。
         </p>
       </section>
       <section className="section concept-studio">

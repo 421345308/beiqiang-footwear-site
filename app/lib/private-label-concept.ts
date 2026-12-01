@@ -60,15 +60,19 @@ export function savePrivateLabelConcept(concept: PrivateLabelConcept) {
   }));
 }
 
-export function addConceptProductToQuote(product: Product, concept: PrivateLabelConcept) {
+export function addConceptProductToQuote(product: Product, concept: PrivateLabelConcept, locale: "en" | "zh" = "en") {
   const lines = readQuoteList();
-  const summary = `Private-label concept target: ${concept.placement || "placement to review"}${concept.brandText ? `; brand text ${concept.brandText}` : ""}${concept.notes ? `; ${concept.notes}` : ""}`.slice(0, 600);
+  const zh = locale === "zh";
+  const markers = ["Private-label concept target:", "私标概念目标："];
+  const summary = (zh
+    ? `私标概念目标：${concept.placement || "位置待审核"}${concept.brandText ? `；品牌文字：${concept.brandText}` : ""}${concept.notes ? `；${concept.notes}` : ""}`
+    : `Private-label concept target: ${concept.placement || "placement to review"}${concept.brandText ? `; brand text ${concept.brandText}` : ""}${concept.notes ? `; ${concept.notes}` : ""}`).slice(0, 600);
   const existing = lines.findIndex((line) => line.code === product.code);
   if (existing >= 0) {
     const current = lines[existing];
-    lines[existing] = { ...current, notes: current.notes.includes("Private-label concept target:") ? current.notes : [current.notes, summary].filter(Boolean).join(" | ").slice(0, 800) };
+    lines[existing] = { ...current, notes: markers.some(marker => current.notes.includes(marker)) ? current.notes : [current.notes, summary].filter(Boolean).join(" | ").slice(0, 800) };
   } else if (lines.length < 12) {
-    lines.push({ code: product.code, slug: product.slug, sourceModel: product.sourceModel, name: product.name, image: `/catalog-thumbs/${product.slug}.webp`, quantity: "", colors: "", sizes: "", notes: summary });
+    lines.push({ code: product.code, slug: product.slug, sourceModel: product.sourceModel, name: concept.styleName || product.name, image: `/catalog-thumbs/${product.slug}.webp`, quantity: "", colors: "", sizes: "", notes: summary });
   }
   saveQuoteList(lines);
 }

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { products } from "../app/data/products.ts";
+import { productNameZh } from "../app/data/products-zh.ts";
 import { addConceptProductToQuote, PRIVATE_LABEL_CONCEPT_KEY, readPrivateLabelConcept, savePrivateLabelConcept } from "../app/lib/private-label-concept.ts";
 
 function browserStorage() {
@@ -25,4 +26,20 @@ test("adds the selected product and buyer-target summary to the existing RFQ lis
   addConceptProductToQuote(products[8], concept);
   const lines = JSON.parse(values.get("beiqiang_quote_list_v1"));
   assert.equal(lines.length, 1); assert.equal(lines[0].code, "BQ009"); assert.match(lines[0].notes, /Private-label concept target: Tongue label/); assert.match(lines[0].notes, /Buyer target only/);
+});
+
+test("keeps the same Chinese style name and placement when saving the RFQ draft", () => {
+  const values = browserStorage();
+  const product = products.find(item => item.code === "BQ001");
+  const concept = { styleCode: product.code, styleSlug: product.slug, sourceModel: product.sourceModel, styleName: productNameZh(product), placement: "鞋舌标签", artworkStatus: "reference_only", brandText: "样例品牌", notes: "请先核包装", createdAt: "2026-08-28T10:00:00.000Z" };
+  savePrivateLabelConcept(concept);
+  addConceptProductToQuote(product, concept, "zh");
+  addConceptProductToQuote(product, concept, "zh");
+
+  assert.equal(readPrivateLabelConcept().placement, "鞋舌标签");
+  const [line, duplicate] = JSON.parse(values.get("beiqiang_quote_list_v1"));
+  assert.equal(duplicate, undefined);
+  assert.equal(line.code, "BQ001");
+  assert.equal(line.name, "宽鞋头针织套穿步行鞋");
+  assert.equal(line.notes, "私标概念目标：鞋舌标签；品牌文字：样例品牌；请先核包装");
 });

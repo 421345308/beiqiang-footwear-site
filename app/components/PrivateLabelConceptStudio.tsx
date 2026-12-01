@@ -4,6 +4,7 @@ import { productMediaUrl } from "../lib/product-media-url";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { products } from "../data/products";
+import { productNameZh } from "../data/products-zh";
 import { addConceptProductToQuote, savePrivateLabelConcept, type PrivateLabelConcept } from "../lib/private-label-concept";
 import { trackEvent } from "../lib/tracking";
 
@@ -11,6 +12,11 @@ const placements = {
   en: ["Outer upper", "Tongue label", "Heel area", "Insole", "Shoebox / packing"],
   zh: ["鞋面外侧", "鞋舌标签", "后跟位置", "鞋垫", "鞋盒／包装"],
 };
+
+const artworkLabels = {
+  en: { not_ready: "Not ready", reference_only: "Reference image only", vector_ready: "Vector artwork ready" },
+  zh: { not_ready: "只有想法，尚无图稿", reference_only: "有参考图或位图", vector_ready: "已有矢量图稿" },
+} satisfies Record<"en" | "zh", Record<PrivateLabelConcept["artworkStatus"], string>>;
 
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
@@ -52,6 +58,7 @@ export default function PrivateLabelConceptStudio({ locale = "en" }: { locale?: 
   const [message, setMessage] = useState(zh ? "Logo只在本浏览器处理，不会自动上传。" : "Your logo stays in this browser and is not uploaded automatically.");
   const dragging = useRef(false);
   const product = useMemo(() => products.find((item) => item.code === selectedCode) || products[0], [selectedCode]);
+  const styleName = zh ? productNameZh(product) : product.name;
   const productImage = productMediaUrl(`/catalog-thumbs/${product.slug}.webp`);
 
   useEffect(() => {
@@ -82,7 +89,7 @@ export default function PrivateLabelConceptStudio({ locale = "en" }: { locale?: 
   }
 
   function concept(): PrivateLabelConcept {
-    return { styleCode: product.code, styleSlug: product.slug, sourceModel: product.sourceModel, styleName: product.name, placement, artworkStatus, brandText: brandText.trim().slice(0, 80), notes: notes.trim().slice(0, 500), createdAt: new Date().toISOString() };
+    return { styleCode: product.code, styleSlug: product.slug, sourceModel: product.sourceModel, styleName, placement, artworkStatus, brandText: brandText.trim().slice(0, 80), notes: notes.trim().slice(0, 500), createdAt: new Date().toISOString() };
   }
 
   async function download() {
@@ -96,9 +103,9 @@ export default function PrivateLabelConceptStudio({ locale = "en" }: { locale?: 
       const context = canvas.getContext("2d");
       if (!context) throw new Error("Canvas unavailable");
       context.fillStyle = "#f6f2e8"; context.fillRect(0, 0, canvas.width, canvas.height);
-      context.fillStyle = "#17221d"; context.font = "700 30px Arial"; context.fillText("BEIQIANG FOOTWEAR · PRIVATE-LABEL CONCEPT", 70, 72);
+      context.fillStyle = "#17221d"; context.font = "700 30px Arial"; context.fillText(zh ? "贝强鞋业 · 私标概念图" : "BEIQIANG FOOTWEAR · PRIVATE-LABEL CONCEPT", 70, 72);
       context.font = "700 50px Arial"; context.fillText(`${product.code}`, 70, 140);
-      context.font = "24px Arial"; context.fillStyle = "#54615a"; wrapText(context, product.name, 70, 184, 920, 32, 2);
+      context.font = "24px Arial"; context.fillStyle = "#54615a"; wrapText(context, styleName, 70, 184, 920, 32, 2);
       const shoe = await loadImage(productImage);
       const box = { x: 70, y: 245, width: 1000, height: 700 };
       context.fillStyle = "#fff"; context.fillRect(box.x, box.y, box.width, box.height);
@@ -116,7 +123,7 @@ export default function PrivateLabelConceptStudio({ locale = "en" }: { locale?: 
       context.fillStyle = "#17221d"; context.font = "700 24px Arial"; context.fillText(zh ? "买家概念目标" : "BUYER CONCEPT TARGET", 1120, 285);
       context.font = "22px Arial"; context.fillStyle = "#46534c";
       wrapText(context, `${zh ? "示意位置" : "Placement"}: ${placement}`, 1120, 335, 410, 32, 3);
-      wrapText(context, `${zh ? "图稿状态" : "Artwork"}: ${artworkStatus.replaceAll("_", " ")}`, 1120, 450, 410, 32, 3);
+      wrapText(context, `${zh ? "图稿状态" : "Artwork"}: ${artworkLabels[locale][artworkStatus]}`, 1120, 450, 410, 32, 3);
       wrapText(context, `${zh ? "说明" : "Notes"}: ${notes || (zh ? "未填写" : "Not supplied")}`, 1120, 565, 410, 32, 7);
       context.fillStyle = "#fff3d5"; context.fillRect(70, 980, 1460, 75);
       context.fillStyle = "#6d4b00"; context.font = "700 20px Arial";
@@ -130,10 +137,10 @@ export default function PrivateLabelConceptStudio({ locale = "en" }: { locale?: 
   }
 
   function continueToQuote() {
-    const value = concept(); savePrivateLabelConcept(value); addConceptProductToQuote(product, value);
+    const value = concept(); savePrivateLabelConcept(value); addConceptProductToQuote(product, value, locale);
     trackEvent("private_label_concept_to_quote", { context: "private_label_concept", styleCode: product.code });
     router.push(`${zh ? "/zh" : ""}/request-quote/?path=base_style_adaptation&concept=1`);
   }
 
-  return <div className="concept-studio-grid"><section className="concept-controls"><label>{zh ? "基础款" : "Base style"}<select value={selectedCode} onChange={(event) => setSelectedCode(event.target.value)}>{products.map((item) => <option key={item.code} value={item.code}>{item.code} · {item.name}</option>)}</select></label><div className="concept-upload-row"><label className="concept-file">{zh ? "上传Logo" : "Upload logo"}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => handleLogo(event.target.files?.[0])} /></label>{logoUrl && <button type="button" className="button button-secondary" onClick={() => setLogoUrl("")}>{zh ? "移除Logo" : "Remove logo"}</button>}</div><label>{zh ? "没有文件时输入品牌文字" : "Brand text when no file is available"}<input value={brandText} onChange={(event) => setBrandText(event.target.value)} maxLength={80} placeholder={zh ? "例如：YOUR BRAND" : "Example: YOUR BRAND"} /></label><label>{zh ? "期望位置" : "Requested placement"}<select value={placement} onChange={(event) => setPlacement(event.target.value)}>{placements[locale].map((item) => <option key={item}>{item}</option>)}</select></label><label>{zh ? "图稿准备状态" : "Artwork readiness"}<select value={artworkStatus} onChange={(event) => setArtworkStatus(event.target.value as PrivateLabelConcept["artworkStatus"])}><option value="not_ready">{zh ? "尚未准备" : "Not ready"}</option><option value="reference_only">{zh ? "仅有参考图" : "Reference image only"}</option><option value="vector_ready">{zh ? "已有矢量图稿" : "Vector artwork ready"}</option></select></label><label>{zh ? "预览标识大小" : "Preview mark size"}<input type="range" min="8" max="42" value={size} onChange={(event) => setSize(Number(event.target.value))} /></label><label>{zh ? "品牌、颜色、标签或包装说明" : "Branding, color, label or packing notes"}<textarea value={notes} onChange={(event) => setNotes(event.target.value)} maxLength={500} rows={5} placeholder={zh ? "只写买家目标；工艺、颜色和位置由工厂审核。" : "State buyer targets only; method, color and placement remain subject to factory review."} /></label></section><section className="concept-preview-panel"><div className="concept-preview-heading"><div><small>{product.code}</small><h2>{product.name}</h2></div><span>{zh ? "拖动标识调整示意位置" : "Drag the mark to adjust the visual position"}</span></div><div className="concept-stage" onPointerMove={move} onPointerUp={() => { dragging.current = false; }} onPointerLeave={() => { dragging.current = false; }}><img className="concept-shoe" src={productImage} alt={`${product.code} ${product.name}`} /><button type="button" aria-label={zh ? "拖动品牌标识" : "Drag branding mark"} className="concept-mark" style={{ left: `${x}%`, top: `${y}%`, width: `${size}%` }} onPointerDown={(event) => { dragging.current = true; event.currentTarget.setPointerCapture(event.pointerId); }} onPointerUp={() => { dragging.current = false; }}>{logoUrl ? <img src={logoUrl} alt="" /> : <span>{brandText.trim() || (zh ? "品牌" : "BRAND")}</span>}</button></div><p className="concept-boundary"><strong>{zh ? "重要：" : "Important: "}</strong>{zh ? "这是买家概念示意，不代表Logo能够按图中工艺、位置、比例或颜色生产。每一项都需要款式、数量、材料、工艺和样品审核。" : "This is a buyer concept illustration. It does not prove that the logo can be produced with the shown method, location, scale or color. Style, quantity, material, process and sample review are required."}</p><p className="form-status">{message}</p><div className="concept-actions"><button type="button" className="button button-secondary" onClick={download}>{zh ? "下载概念图PNG" : "Download concept PNG"}</button><button type="button" className="button" onClick={continueToQuote}>{zh ? "把需求带入询价单" : "Continue with this RFQ brief"}</button></div></section></div>;
+  return <div className="concept-studio-grid"><section className="concept-controls"><label>{zh ? "基础款" : "Base style"}<select value={selectedCode} onChange={(event) => setSelectedCode(event.target.value)}>{products.map((item) => <option key={item.code} value={item.code}>{item.code} · {zh ? productNameZh(item) : item.name}</option>)}</select></label><div className="concept-upload-row"><label className="concept-file">{zh ? "上传Logo" : "Upload logo"}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => handleLogo(event.target.files?.[0])} /></label>{logoUrl && <button type="button" className="button button-secondary" onClick={() => setLogoUrl("")}>{zh ? "移除Logo" : "Remove logo"}</button>}</div><label>{zh ? "没有文件时输入品牌文字" : "Brand text when no file is available"}<input value={brandText} onChange={(event) => setBrandText(event.target.value)} maxLength={80} placeholder={zh ? "例如：品牌名称" : "Example: YOUR BRAND"} /></label><label>{zh ? "期望位置" : "Requested placement"}<select value={placement} onChange={(event) => setPlacement(event.target.value)}>{placements[locale].map((item) => <option key={item}>{item}</option>)}</select></label><label>{zh ? "图稿准备状态" : "Artwork readiness"}<select value={artworkStatus} onChange={(event) => setArtworkStatus(event.target.value as PrivateLabelConcept["artworkStatus"])}><option value="not_ready">{artworkLabels[locale].not_ready}</option><option value="reference_only">{artworkLabels[locale].reference_only}</option><option value="vector_ready">{artworkLabels[locale].vector_ready}</option></select></label><label>{zh ? "预览标识大小" : "Preview mark size"}<input type="range" min="8" max="42" value={size} onChange={(event) => setSize(Number(event.target.value))} /></label><label>{zh ? "品牌、颜色、标签或包装说明" : "Branding, color, label or packing notes"}<textarea value={notes} onChange={(event) => setNotes(event.target.value)} maxLength={500} rows={5} placeholder={zh ? "只写买家目标；工艺、颜色和位置由工厂审核。" : "State buyer targets only; method, color and placement remain subject to factory review."} /></label></section><section className="concept-preview-panel"><div className="concept-preview-heading"><div><small>{product.code}</small><h2>{styleName}</h2></div><span>{zh ? "拖动标识调整示意位置" : "Drag the mark to adjust the visual position"}</span></div><div className="concept-stage" onPointerMove={move} onPointerUp={() => { dragging.current = false; }} onPointerLeave={() => { dragging.current = false; }}><img className="concept-shoe" src={productImage} alt={`${product.code} ${styleName}`} /><button type="button" aria-label={zh ? "拖动品牌标识" : "Drag branding mark"} className="concept-mark" style={{ left: `${x}%`, top: `${y}%`, width: `${size}%` }} onPointerDown={(event) => { dragging.current = true; event.currentTarget.setPointerCapture(event.pointerId); }} onPointerUp={() => { dragging.current = false; }}>{logoUrl ? <img src={logoUrl} alt="" /> : <span>{brandText.trim() || (zh ? "品牌" : "BRAND")}</span>}</button></div><p className="concept-boundary"><strong>{zh ? "重要：" : "Important: "}</strong>{zh ? "这是买家概念示意，不代表Logo能够按图中工艺、位置、比例或颜色生产。每一项都需要款式、数量、材料、工艺和样品审核。" : "This is a buyer concept illustration. It does not prove that the logo can be produced with the shown method, location, scale or color. Style, quantity, material, process and sample review are required."}</p><p className="form-status">{message}</p><div className="concept-actions"><button type="button" className="button button-secondary" onClick={download}>{zh ? "下载概念图PNG" : "Download concept PNG"}</button><button type="button" className="button" onClick={continueToQuote}>{zh ? "把需求带入询价单" : "Continue with this RFQ brief"}</button></div></section></div>;
 }
