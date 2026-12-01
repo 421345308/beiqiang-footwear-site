@@ -12,6 +12,11 @@
       "source": "/index.html",
       "destination": "/",
       "statusCode": 301
+    },
+    {
+      "source": "/_edgeone-qa-20261202-cf87",
+      "destination": "/products/bq-lq02503/",
+      "statusCode": 302
     }
   ],
   "headers": [
@@ -30,6 +35,45 @@
         {
           "key": "Content-Type",
           "value": "text/vtt; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/_edgeone-qa-20261202-cf87",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/_edgeone-qa-20261202-cf87/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/_edgeone-qa-20261202-cf87/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }

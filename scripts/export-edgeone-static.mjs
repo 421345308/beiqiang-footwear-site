@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { productPageRoutes, publicLocales, europePages, europeCollectionSlugs, basePublicPath, localizedPath, supportsLocalePath } from "../app/lib/public-locales.ts";
 import { collections } from "../app/data/products.ts";
@@ -159,13 +159,11 @@ await writeFile(
     .replace(/<link[^>]*rel="canonical"[^>]*>/g, ""),
   "utf8",
 );
+const deploymentConfig = JSON.parse(await readFile(resolve(projectRoot, "edgeone-deploy", "edgeone.json"), "utf8"));
 await writeFile(
   resolve(outputRoot, "edgeone.json"),
   `${JSON.stringify({
-    redirects: [
-      { source: "$host", destination: "$wwwhost", statusCode: 301 },
-      { source: "/index.html", destination: "/", statusCode: 301 },
-    ],
+    redirects: deploymentConfig.redirects,
     headers: [
       {
         source: "/*",
@@ -208,14 +206,7 @@ await writeFile(
         source: "/downloads/*",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
       },
-      {
-        source: "/videos/beiqiang-factory-tour.en.vtt",
-        headers: [{ key: "Content-Type", value: "text/vtt; charset=utf-8" }],
-      },
-      {
-        source: "/videos/beiqiang-factory-tour.zh.vtt",
-        headers: [{ key: "Content-Type", value: "text/vtt; charset=utf-8" }],
-      },
+      ...deploymentConfig.headers,
     ],
   }, null, 2)}\n`,
   "utf8",
