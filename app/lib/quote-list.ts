@@ -1,6 +1,7 @@
 import { productMediaUrl } from "./product-media-url.ts";
 import { products, type Product } from "../data/products.ts";
-import { selectedColourName, colourId, colourImage, galleryImage } from "./product-colours.ts";
+import { selectedColourName, colourId, colourImage, galleryImage, productColours, withColour } from "./product-colours.ts";
+import { localizedPath, type PublicLocale } from "./public-locales.ts";
 
 export type QuoteLine = {
   code: string;
@@ -13,6 +14,14 @@ export type QuoteLine = {
   sizes: string;
   notes: string;
 };
+
+export function quoteProductHref(line: QuoteLine, locale: PublicLocale) {
+  const product = products.find(item => item.code === line.code && item.slug === line.slug);
+  const options = product ? productColours(product) : [];
+  const names = String(line.colors || "").split(",").map(name => name.trim()).reverse();
+  const colour = names.map(name => options.find(option => option.name === name)).find(Boolean);
+  return withColour(localizedPath(`/products/${line.slug}/`, locale), colour?.id || "");
+}
 
 const STORAGE_KEY = "beiqiang_quote_list_v1";
 export const QUOTE_LIST_EVENT = "beiqiang-quote-list-change";

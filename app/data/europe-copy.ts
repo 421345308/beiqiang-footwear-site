@@ -3,6 +3,7 @@ export const europeLocales = ["de", "fr", "es"] as const;
 export type EuropeLocale = (typeof europeLocales)[number];
 export const copy = {
   startingPoint: ["Wie möchten Sie starten?", "Comment souhaitez-vous commencer ?", "¿Cómo desea empezar?"],
+  sampleRequest: ["Muster anfragen", "Demander un échantillon", "Solicitar una muestra"],
   existingTitle: ["Bestehende Modelle einkaufen", "Acheter des modèles existants", "Comprar modelos existentes"],
   existingText: ["Starten Sie mit kleineren Mengen und kombinieren Sie Farben und Größen. Die gewählte Zusammenstellung und der Versand werden für Ihren Auftrag abgestimmt.", "Commencez par de petites quantités en panachant les coloris et les pointures. La composition et l’expédition sont définies pour votre commande.", "Empiece con cantidades pequeñas, combinando colores y tallas. La combinación elegida y el envío se acuerdan para su pedido."],
   brandTitle: ["Eine bestehende Form für Ihre Marke", "Un modèle existant pour votre marque", "Un modelo existente para su marca"],
@@ -326,9 +327,9 @@ export const copy = {
     "Código de acceso privado",
   ],
   receiptNote: [
-    "Bewahren Sie Nummer und Zugangscode vertraulich auf. Die Eingangsbestätigung wird in Ihrer gewählten Sprache versendet. Der geschützte Projektbereich ist derzeit auf Englisch und Chinesisch verfügbar. Ihre gewünschte Antwortsprache wird mitgesendet.",
-    "Conservez la référence et le code en lieu sûr. L’accusé de réception est envoyé dans la langue choisie. L’espace projet sécurisé est actuellement en anglais et en chinois. Votre langue de réponse souhaitée est transmise avec la demande.",
-    "Guarde la referencia y el código de forma privada. El acuse de recibo se envía en el idioma elegido. El área de proyecto protegida está disponible actualmente en inglés y chino. Se transmite el idioma de respuesta solicitado.",
+    "Bewahren Sie Nummer und Zugangscode vertraulich auf. Wenn Sie eine E-Mail-Adresse angeben, kann die Eingangsbestätigung in Ihrer gewählten Sprache dorthin gesendet werden. Der geschützte Projektbereich ist auf Englisch und Chinesisch verfügbar. Ihre gewünschte Antwortsprache wird mitgesendet.",
+    "Conservez la référence et le code en lieu sûr. Si vous indiquez une adresse e-mail, l’accusé de réception peut vous être envoyé dans la langue choisie. L’espace projet sécurisé est disponible en anglais et en chinois. Votre langue de réponse souhaitée est transmise avec la demande.",
+    "Guarde la referencia y el código de forma privada. Si indica una dirección de correo electrónico, el acuse de recibo puede enviarse en el idioma elegido. El área protegida del proyecto está disponible en inglés y chino. Se transmite su idioma de respuesta preferido.",
   ],
   statusEnglish: [
     "Projektstatus ansehen (Englisch)",

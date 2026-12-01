@@ -9,6 +9,7 @@ import { getAttribution, trackEvent } from "../lib/tracking";
 import {
   readQuoteList,
   saveQuoteList,
+  quoteProductHref,
   type QuoteLine,
 } from "../lib/quote-list";
 import InquiryAttachmentUploader from "../components/InquiryAttachmentUploader";
@@ -356,7 +357,7 @@ export default function QuoteRequestBuilder() {
                     {line.code}
                   </small>
                   <h3>{line.name}</h3>
-                  <Link href={`/products/${line.slug}/`}>
+                  <Link href={quoteProductHref(line, "en")}>
                     Review product evidence
                   </Link>
                 </div>

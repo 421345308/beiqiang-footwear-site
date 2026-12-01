@@ -179,7 +179,7 @@ export default function EuropePage({
               <a className="button" href="#selected-styles">
                 {t(locale, "selectedBrowse")} ↗
               </a>
-              <a className="studio-text-link" href={href("/request-quote")}>
+              <a className="studio-text-link" href={`${href("/request-quote")}?program=private-label-walking-shoes`}>
                 {t(locale, "custom")} →
               </a>
             </div>
@@ -319,8 +319,8 @@ export default function EuropePage({
           </>
         )}
         <div className="europe-actions">
-          <a className="button" href={href("/request-quote")}>
-            {t(locale, "custom")} ↗
+          <a className="button" href={`${href("/request-quote")}${path === "/oem-odm/" ? "?program=private-label-walking-shoes" : path === "/sample-order-process/" ? "?program=wholesale-walking-shoes" : ""}`}>
+            {t(locale, path === "/oem-odm/" ? "custom" : path === "/sample-order-process/" ? "sampleRequest" : "quote")} ↗
           </a>
           <a href={href("/products")}>{t(locale, "browse")}</a>
         </div>

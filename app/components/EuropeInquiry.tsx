@@ -11,6 +11,7 @@ import {
   readQuoteList,
   saveQuoteList,
   QUOTE_LIST_EVENT,
+  quoteProductHref,
   type QuoteLine,
 } from "../lib/quote-list";
 import {
@@ -30,6 +31,12 @@ const colourEditorCopy = {
   de: { hint: "Wählen Sie eine oder mehrere Farben. Mengen, Größen und Notizen bleiben erhalten.", clear: "Farbauswahl aufheben" },
   fr: { hint: "Sélectionnez un ou plusieurs coloris. Les quantités, pointures et notes sont conservées.", clear: "Effacer les coloris sélectionnés" },
   es: { hint: "Seleccione uno o varios colores. Se conservan las cantidades, tallas y notas.", clear: "Borrar la selección de colores" },
+};
+
+const buyingCopy = {
+  de: { sample: "Für ein vorhandenes Modell: Modellnummer, Farbe, Größen und gewünschte Musterstückzahl angeben.", custom: "Für Ihre Marke: Basismodell oder Referenz, gewünschte Änderungen und geschätzte Bestellmenge angeben.", reply: "Vermerken Sie im Textfeld, wie Sie Ihr Angebot erhalten möchten." },
+  fr: { sample: "Pour un modèle existant, indiquez la référence, le coloris, les pointures et le nombre d’échantillons souhaités.", custom: "Pour votre marque, indiquez le modèle de base ou la référence, les modifications souhaitées et la quantité prévue.", reply: "Précisez dans votre message comment vous souhaitez recevoir le devis." },
+  es: { sample: "Para un modelo existente, indique la referencia, el color, las tallas y la cantidad de muestras que necesita.", custom: "Para su marca, indique el modelo base o la referencia, los cambios y la cantidad estimada del pedido.", reply: "Indique en el mensaje cómo prefiere recibir el presupuesto." },
 };
 
 export function editQuoteColours(line: QuoteLine, product: Product, name: string, checked: boolean): QuoteLine {
@@ -84,10 +91,13 @@ export default function EuropeInquiry({ locale }: { locale: EuropeLocale }) {
     started.current = Date.now();
     const load = () => setLines(readQuoteList());
     const frame = requestAnimationFrame(() => {
-      setDraft(readQuoteRequestDraft() || EMPTY_QUOTE_REQUEST_DRAFT);
+      const saved = readQuoteRequestDraft() || EMPTY_QUOTE_REQUEST_DRAFT;
       setReady(true);
       const current = readQuoteList();
       const url = new URL(window.location.href);
+      const program = url.searchParams.get("program");
+      setDraft(program === "wholesale-walking-shoes" || program === "private-label-walking-shoes"
+        ? { ...saved, sourcingProgram: program } : saved);
       const shared = url.searchParams.get("shortlist");
       if (shared !== null) {
         const codes = parseSharedQuoteCodes(shared, products.map(product => product.code));
@@ -202,6 +212,10 @@ export default function EuropeInquiry({ locale }: { locale: EuropeLocale }) {
       <h1>{t(locale, "quote")}</h1>
       <p className="europe-lead">{t(locale, "quoteIntro")}</p>
       <p className="europe-note">{t(locale, "draftNote")}</p>
+      <ul className="europe-note">
+        <li>{buyingCopy[locale].sample} <a href={localizedPath("/sample-order-process", locale)}>{t(locale, "processTitle")} ↗</a></li>
+        <li>{buyingCopy[locale].custom} <a href={localizedPath("/oem-odm", locale)}>{t(locale, "branding")} ↗</a></li>
+      </ul>
       <QuoteListShare lines={lines} locale={locale} importMessage={shareMessage} />
       <form
         noValidate
@@ -228,6 +242,9 @@ export default function EuropeInquiry({ locale }: { locale: EuropeLocale }) {
                   <h2>
                     {line.code} · {p ? productTitle(p, locale) : line.code}
                   </h2>
+                  {p && <a className="europe-quote-return" href={quoteProductHref(line, locale)}>
+                    {t(locale, "view")} · {line.code} ↗
+                  </a>}
                   <p>
                     {t(locale, "colour")}:{" "}
                     {line.colors
@@ -336,7 +353,7 @@ export default function EuropeInquiry({ locale }: { locale: EuropeLocale }) {
               />
             </label>
           </div>
-          <p>{t(locale, "contactHint")}</p>
+          <p>{t(locale, "contactHint")} {buyingCopy[locale].reply}</p>
           <label>
             {t(locale, "requirements")}
             <textarea

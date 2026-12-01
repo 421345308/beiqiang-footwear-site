@@ -20,6 +20,7 @@ import { getAttribution, trackEvent } from "../../lib/tracking";
 import {
   readQuoteList,
   saveQuoteList,
+  quoteProductHref,
   type QuoteLine,
 } from "../../lib/quote-list";
 import { assessBuyerQuoteReadiness } from "../../lib/buyer-quote-readiness";
@@ -348,7 +349,7 @@ export default function ChineseQuoteRequestBuilder() {
                       {line.code}
                     </small>
                     <h3>{product ? productNameZh(product) : line.name}</h3>
-                    <Link href={`/zh/products/${line.slug}/`}>
+                    <Link href={quoteProductHref(line, "zh")}>
                       查看产品详情
                     </Link>
                   </div>

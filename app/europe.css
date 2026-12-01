@@ -408,6 +408,11 @@
   font-size: 22px;
   margin: 0;
 }
+.europe-quote-return {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .europe-quote-item button {
   margin: 12px 0;
   background: transparent;

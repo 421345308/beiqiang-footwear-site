@@ -637,7 +637,7 @@ footer a:hover { color: var(--forest); }
 .quote-line-copy { min-width: 0; padding-right: 54px; overflow-wrap: anywhere; }
 .quote-line-copy small { color: var(--terracotta); font-weight: 800; letter-spacing: .08em; }
 .quote-line-copy h3 { margin: 10px 0; font-family: Georgia, serif; font-size: 21px; }
-.quote-line-copy a { font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.quote-line-copy a { display: inline-flex; align-items: center; min-height: 44px; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
 .quote-line-fields { grid-column: 1 / -1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .quote-line-fields label { min-width: 0; }
 .quote-line-fields label, .quote-request-form label { display: grid; gap: 7px; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
