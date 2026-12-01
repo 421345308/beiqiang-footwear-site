@@ -19,6 +19,7 @@ import ProductBuyingGuide from "./ProductBuyingGuide";
 import { getRelatedProducts } from "../lib/product-buying-guide";
 import ProductColourOptions from "./ProductColourOptions";
 import { productPresentation, productOrderCopy } from "../lib/product-presentation";
+import { sampleAvailabilityNotice } from "../data/sample-availability";
 
 export default function StudioProductDetail({ product, locale = "en" }: { product: Product; locale?: LegacyLocale }) {
   const zh=locale === "zh";
@@ -36,6 +37,7 @@ export default function StudioProductDetail({ product, locale = "en" }: { produc
     .replace(/来源资料已记录EVA鞋底/g, "EVA鞋底")
     .replace(/来源资料已记录 EVA \+ PEBA 发泡结构/g, "EVA + PEBA 发泡结构");
   const presentation=productPresentation(product, locale);
+  const availability=sampleAvailabilityNotice(product.code,locale);
   const details=presentation?.highlights || product.highlights.filter(value=>!/hero direction|reviewed color|verified product-level/i.test(value)).map(productFact).filter(value=>!zh || /[\u4e00-\u9fff]/.test(value));
   const sole=fact(product.sole);
   const description=presentation?.summary || (zh ? productSummaryZh(product) : product.shortDescription);
@@ -53,7 +55,7 @@ export default function StudioProductDetail({ product, locale = "en" }: { produc
         <h1>{name}</h1><p className="studio-product-description">{description}</p>
         <dl className="studio-specs">{product.upper && <div><dt>{t("Upper","鞋面")}</dt><dd>{fact(product.upper)}</dd></div>}{sole && <div><dt>{t("Sole","鞋底")}</dt><dd>{sole}</dd></div>}{product.size && <div><dt>{t("Size range","尺码范围")}</dt><dd>{product.size}{product.sizeNote && <small className="studio-size-note">{fact(product.sizeNote)}</small>}</dd></div>}<div><dt>{t("Closure","穿脱结构")}</dt><dd>{zh ? closureZh(product.closure) : product.closure}</dd></div></dl>
         <ProductColourOptions product={product} locale={locale} detail />
-        <div className="studio-supply"><span className="supply-dot" /><p>{t("Beiqiang footwear.","贝强鞋款。")}<small>{t("Discuss wholesale, samples and branding for this style.","欢迎咨询现款采购、样品及品牌定制。")}</small></p></div>
+        <div className="studio-supply" data-sample-review={availability ? "true" : undefined}><span className="supply-dot" /><p>{availability?.title ?? t("Beiqiang footwear.","贝强鞋款。")}<small>{availability?.detail ?? t("Discuss wholesale, samples and branding for this style.","欢迎咨询现款采购、样品及品牌定制。")}</small></p></div>
         <div className="studio-product-actions"><AddToQuoteButton product={product} locale={locale} /><a className="button button-secondary" href="#inquiry">{t("Enquire about this style","咨询此款产品")} ↗</a></div>
         <p className="studio-commercial-note">{productOrderCopy[locale].text}</p>
         <div className="studio-secondary-actions"><PrintProductSheetButton styleCode={product.code} locale={locale} /><ProductShareActions product={product} code={product.code} name={name} url={schema.url} locale={locale} /></div>

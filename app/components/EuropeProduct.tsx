@@ -26,6 +26,7 @@ import { trackEvent } from "../lib/tracking";
 import { productPresentation, productOrderCopy } from "../lib/product-presentation";
 import ProductShareActions from "./ProductShareActions";
 import ProductAlibabaLink from "./ProductAlibabaLink";
+import { sampleAvailabilityNotice } from "../data/sample-availability";
 
 export function EuropeAdd({
   product,
@@ -247,6 +248,7 @@ export default function EuropeProduct({
   locale: EuropeLocale;
 }) {
   const { id, select, colour, ready } = useProductColour(product);
+  const availability = sampleAvailabilityNotice(product.code, locale);
   const [view, setSelectedView] = useState({
     colour: "",
     index: 0,
@@ -393,6 +395,7 @@ export default function EuropeProduct({
               ? productColour(colour.name, locale)
               : t(locale, "chooseColour")}
           </p>
+          {availability && <div className="studio-supply" data-sample-review="true"><span className="supply-dot" /><p>{availability.title}<small>{availability.detail}</small></p></div>}
           <EuropeAdd product={product} locale={locale} />
           <a
             className="button button-secondary"

@@ -3,6 +3,7 @@
 import publicPaths from "../data/alibaba-product-paths.json" with { type: "json" };
 import type { PublicLocale } from "../lib/public-locales";
 import { trackEvent } from "../lib/tracking";
+import { sampleAvailabilityNotice } from "../data/sample-availability";
 
 const labels = {
   en: { product: "Check minimum order and quantity pricing for {code} on Alibaba.com", store: "Visit Beiqiang’s Alibaba.com store" },
@@ -22,6 +23,7 @@ export default function ProductAlibabaLink({ code, productId, locale, className 
 }) {
   const productPath = productId && (publicPaths as Record<string, string>)[productId];
   const linkType = productPath ? "product" : "store";
+  const label = productPath ? (sampleAvailabilityNotice(code, locale)?.reference ?? labels[locale].product) : labels[locale].store;
   const productHost = locale === "de" ? "germany.alibaba.com" : "www.alibaba.com";
   const href = productPath ? `https://${productHost}${productPath}` : storeHref;
   return (
@@ -33,7 +35,7 @@ export default function ProductAlibabaLink({ code, productId, locale, className 
       data-alibaba-link={linkType}
       onClick={() => trackEvent("alibaba_click", { context: `${code.toLowerCase()}_inquiry`, styleCode: code, linkType })}
     >
-      {labels[locale][linkType].replace("{code}", code)}
+      {label.replace("{code}", code)}
     </a>
   );
 }
