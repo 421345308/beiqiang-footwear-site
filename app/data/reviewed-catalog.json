@@ -5182,5 +5182,92 @@
       "Order quantity, packing and delivery requirements"
     ],
     "alibabaProductId": "10000046653813"
+  },
+  {
+    "code": "BQ048",
+    "slug": "bq048",
+    "sourceModel": "BQ048",
+    "name": "Fleece-Lined Knit Slip-On Sneakers",
+    "nameZh": "加绒针织套穿休闲鞋",
+    "localizedNames": {
+      "de": "Gefütterte Strick-Sneaker zum Hineinschlüpfen",
+      "fr": "Baskets en maille à enfiler, doublées en polaire",
+      "es": "Zapatillas de punto sin cordones con forro afelpado"
+    },
+    "shortDescription": "This fleece-lined version pairs a laceless knit upper with a ribbed opening and heel pull loop. Photographed in black with a white sole and in all black. Original size labels 35–45.",
+    "summaryZh": "本页展示加绒版，针织鞋面无鞋带，配罗纹鞋口和后跟提环。实拍黑面白底、全黑两色，原尺码标签 35–45。",
+    "group": "Fleece-Lined Knit Slip-On Sneakers",
+    "closure": "Slip-On",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "35–45",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Black White",
+      "All Black"
+    ],
+    "collections": [
+      "knit-slip-on",
+      "fleece-lined-shoes",
+      "casual-sneakers"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "highlights": [
+      "Laceless knit upper",
+      "Ribbed opening and heel pull loop",
+      "Fleece-lined version"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000047198577"
+  },
+  {
+    "code": "BQ052",
+    "slug": "bq052",
+    "sourceModel": "BQ052",
+    "name": "Knit Lace-Up Sneakers with Sculpted Soles",
+    "nameZh": "立体纹路厚底针织系带休闲鞋",
+    "localizedNames": {
+      "de": "Strick-Sneaker mit Schnürung und strukturierter Sohle",
+      "fr": "Baskets en maille à lacets et semelle sculptée",
+      "es": "Zapatillas de punto con cordones y suela esculpida"
+    },
+    "shortDescription": "Lace-up knit sneakers with raised rounded forms across the sole and a rear pull loop. Four colour options are photographed. Original size labels 38–47.",
+    "summaryZh": "针织系带鞋配后跟提环，鞋底有圆形立体轮廓。实拍黑杏、白、杏、全黑四种配色，原尺码标签 38–47。",
+    "group": "Knit Lace-Up Sneakers with Sculpted Soles",
+    "closure": "Lace-Up",
+    "upper": "Knitted textile upper",
+    "sole": "",
+    "size": "38–47",
+    "sizeNote": "Unconverted size labels; confirm the size system and sample measurements before ordering.",
+    "colors": [
+      "Black Apricot",
+      "White",
+      "Apricot",
+      "All Black"
+    ],
+    "collections": [
+      "casual-sneakers",
+      "breathable-lace-up"
+    ],
+    "fitEvidence": "unconfirmed",
+    "tier": "New",
+    "buyerFit": "Footwear retailers, importers and assortment buyers",
+    "highlights": [
+      "Knit upper with front laces",
+      "Rounded forms on the sole",
+      "Heel pull loop"
+    ],
+    "confirmBeforeQuote": [
+      "Current colour-size availability",
+      "Sample fit and material specifications",
+      "Order quantity, packing and delivery requirements"
+    ],
+    "alibabaProductId": "10000047201716"
   }
 ]

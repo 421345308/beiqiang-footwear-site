@@ -3389,5 +3389,45 @@
         5
       ]
     }
+  },
+  "BQ048": {
+    "images": {
+      "Black White": 0,
+      "All Black": 1
+    },
+    "views": {
+      "Black White": [
+        0,
+        2,
+        3
+      ],
+      "All Black": [
+        1
+      ]
+    }
+  },
+  "BQ052": {
+    "images": {
+      "Black Apricot": 0,
+      "White": 1,
+      "Apricot": 2,
+      "All Black": 3
+    },
+    "views": {
+      "Black Apricot": [
+        0,
+        4
+      ],
+      "White": [
+        1
+      ],
+      "Apricot": [
+        2
+      ],
+      "All Black": [
+        3,
+        5
+      ]
+    }
   }
 }

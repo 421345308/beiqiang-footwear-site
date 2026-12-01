@@ -4391,5 +4391,49 @@
       "role": "colour",
       "colour": "All Black"
     }
+  ],
+  "BQ048": [
+    {
+      "role": "colour",
+      "colour": "Black White"
+    },
+    {
+      "role": "colour",
+      "colour": "All Black"
+    },
+    {
+      "role": "colour",
+      "colour": "Black White"
+    },
+    {
+      "role": "colour",
+      "colour": "Black White"
+    }
+  ],
+  "BQ052": [
+    {
+      "role": "colour",
+      "colour": "Black Apricot"
+    },
+    {
+      "role": "colour",
+      "colour": "White"
+    },
+    {
+      "role": "colour",
+      "colour": "Apricot"
+    },
+    {
+      "role": "colour",
+      "colour": "All Black"
+    },
+    {
+      "role": "outsole",
+      "colour": "Black Apricot"
+    },
+    {
+      "role": "outsole",
+      "colour": "All Black"
+    }
   ]
 }

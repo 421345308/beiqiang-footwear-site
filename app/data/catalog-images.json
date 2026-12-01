@@ -1094,11 +1094,9 @@
   ],
   "bq048": [
     "01_main",
-    "02_upper",
-    "03_structure",
-    "04_sole",
-    "05_colors",
-    "06_scene"
+    "02_all_black",
+    "03_black_white_pair",
+    "04_black_white_on_foot"
   ],
   "bq049": [
     "01_main",
@@ -1126,11 +1124,11 @@
   ],
   "bq052": [
     "01_main",
-    "02_upper",
-    "03_structure",
-    "04_sole",
-    "05_colors",
-    "06_scene"
+    "02_white",
+    "03_apricot",
+    "04_all_black",
+    "05_black_apricot_sole",
+    "06_all_black_sole"
   ],
   "bq053": [
     "01_main",

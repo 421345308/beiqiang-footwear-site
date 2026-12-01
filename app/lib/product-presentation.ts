@@ -4,6 +4,90 @@ import type { PublicLocale } from "./public-locales";
 // Buyer-facing wording of existing product facts; no inventory or market-size conversion.
 type Presentation = { summary: string; highlights: string[] };
 const copy: Record<string, Record<PublicLocale, Presentation>> = {
+  BQ052: {
+    "en": {
+      "summary": "Lace-up knit sneakers with raised rounded forms across the sole and a rear pull loop. Four colour options are photographed. Original size labels 38–47.",
+      "highlights": [
+        "Knit upper with front laces",
+        "Rounded forms on the sole",
+        "Heel pull loop"
+      ]
+    },
+    "zh": {
+      "summary": "针织系带鞋配后跟提环，鞋底有圆形立体轮廓。实拍黑杏、白、杏、全黑四种配色，原尺码标签 38–47。",
+      "highlights": [
+        "针织鞋面与前部鞋带",
+        "圆形立体鞋底",
+        "后跟提环"
+      ]
+    },
+    "de": {
+      "summary": "Strick-Sneaker mit Schnürung, erhabenen runden Formen an der Sohle und Fersenschlaufe. Vier fotografierte Farben. Größenetiketten 38–47.",
+      "highlights": [
+        "Strickschaft mit Schnürung",
+        "Runde Formen auf der Sohle",
+        "Fersenschlaufe"
+      ]
+    },
+    "fr": {
+      "summary": "Baskets en maille à lacets avec reliefs arrondis sur la semelle et tirette au talon. Quatre coloris photographiés. Étiquettes de taille 38–47.",
+      "highlights": [
+        "Tige en maille avec lacets",
+        "Reliefs arrondis sur la semelle",
+        "Tirette au talon"
+      ]
+    },
+    "es": {
+      "summary": "Zapatillas de punto con cordones, relieves redondeados en la suela y tirador en el talón. Cuatro colores fotografiados. Etiquetas de talla 38–47.",
+      "highlights": [
+        "Empeine de punto con cordones delanteros",
+        "Relieves redondeados en la suela",
+        "Tirador en el talón"
+      ]
+    }
+  },
+  BQ048: {
+    "en": {
+      "summary": "This fleece-lined version pairs a laceless knit upper with a ribbed opening and heel pull loop. Photographed in black with a white sole and in all black. Original size labels 35–45.",
+      "highlights": [
+        "Laceless knit upper",
+        "Ribbed opening and heel pull loop",
+        "Fleece-lined version"
+      ]
+    },
+    "zh": {
+      "summary": "本页展示加绒版，针织鞋面无鞋带，配罗纹鞋口和后跟提环。实拍黑面白底、全黑两色，原尺码标签 35–45。",
+      "highlights": [
+        "无鞋带针织鞋面",
+        "罗纹鞋口与后跟提环",
+        "加绒版"
+      ]
+    },
+    "de": {
+      "summary": "Diese gefütterte Ausführung hat einen Strickschaft ohne Schnürung, einen gerippten Einstieg und eine Fersenschlaufe. Fotografiert in Schwarz mit weißer Sohle und in Ganzschwarz. Größenetiketten 35–45.",
+      "highlights": [
+        "Strickschaft ohne Schnürung",
+        "Gerippter Einstieg und Fersenschlaufe",
+        "Gefütterte Ausführung"
+      ]
+    },
+    "fr": {
+      "summary": "Cette version doublée en polaire associe une tige en maille sans lacets, une ouverture côtelée et une tirette au talon. Photographiée en noir avec semelle blanche et en noir intégral. Étiquettes de taille 35–45.",
+      "highlights": [
+        "Tige en maille sans lacets",
+        "Ouverture côtelée et tirette au talon",
+        "Version doublée en polaire"
+      ]
+    },
+    "es": {
+      "summary": "Esta versión con forro afelpado combina un empeine de punto sin cordones, una abertura acanalada y un tirador en el talón. Fotografías en negro con suela blanca y negro integral. Etiquetas de talla 35–45.",
+      "highlights": [
+        "Empeine de punto sin cordones",
+        "Abertura acanalada y tirador en el talón",
+        "Versión con forro afelpado"
+      ]
+    }
+  },
   BQ032: {
     "en": {
       "summary": "A low-cut knit sneaker with front laces, a heel pull loop and a patterned outsole. Photographed in six colours. Original size labels 38–47.",
