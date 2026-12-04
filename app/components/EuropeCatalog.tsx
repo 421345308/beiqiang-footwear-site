@@ -1,7 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { products, type Product } from "../data/products";
-import { lineSheetProductCount } from "../data/line-sheet-selection";
 import {
   t,
   categories,
@@ -61,6 +60,7 @@ export default function EuropeCatalog({
     products,
     searchText,
   );
+  const filtered = Boolean(selection.q || selection.direction || selection.closure || selection.colour || selection.size);
   const [compare, setCompare] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const filters = useRef<HTMLDetailsElement>(null);
@@ -186,6 +186,7 @@ export default function EuropeCatalog({
           disabled={!ready}
           onChange={(e) => update({ sort: e.target.value })}
         >
+          <option value="featured">{{ de: "Empfohlene Modelle", fr: "Modèles en vedette", es: "Modelos destacados" }[locale]}</option>
           <option value="code_asc">{t(locale, "ascending")}</option>
           <option value="code_desc">{t(locale, "descending")}</option>
         </select>
@@ -194,19 +195,19 @@ export default function EuropeCatalog({
   );
   return (
     <section className="europe-content europe-catalog" aria-busy={!ready}>
-      <p className="eyebrow">BEIQIANG · {products.length}</p>
+      <p className="eyebrow">BEIQIANG · CATALOGUE</p>
       <h1>{t(locale, finder ? "finder" : "products")}</h1>
       <p className="europe-lead">
         {t(locale, finder ? "finderIntro" : "catalogIntro")}
       </p>
-      {!finder && <a className="catalog-download-link" href={versionedCatalogueUrl(`/downloads/beiqiang-footwear-line-sheet-${locale}-2026.pdf`)} download>{t(locale, "downloadPdf")} ({lineSheetProductCount}) ↓</a>}
+      {!finder && <a className="catalog-download-link" href={versionedCatalogueUrl(`/downloads/beiqiang-footwear-line-sheet-${locale}-2026.pdf`)} download>{t(locale, "downloadPdf")} ↓</a>}
       <details className="europe-filters" ref={filters}>
         <summary>{t(locale, "filters")}</summary>
         <div className="europe-filter-grid">{fields}</div>
       </details>
       <div className="europe-result-bar">
         <strong role="status">
-          {visible.length} {t(locale, visible.length === 1 ? "oneResult" : "results")}
+          {filtered ? visible.length : shown.length} {t(locale, filtered ? (visible.length === 1 ? "oneResult" : "results") : "styleCount")}
         </strong>
         <button disabled={!ready} onClick={reset}>{t(locale, "reset")}</button>
         <button
@@ -290,7 +291,7 @@ export default function EuropeCatalog({
           disabled={!ready}
           onClick={() => update({ limit: selection.limit + 12 })}
         >
-          {t(locale, "more")} ({shown.length}/{visible.length})
+          {t(locale, "more")} {filtered && `(${shown.length}/${visible.length})`}
         </button>
       )}
     </section>

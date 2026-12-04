@@ -18,13 +18,13 @@ const chapters = {
     ["02:40", "Equipment-assisted finishing"],
   ],
   zh: [
-    ["00:00", "泉州工作场地外景"],
+    ["00:00", "泉州厂区外景"],
     ["00:08", "材料裁切准备"],
-    ["00:30", "部件整理架"],
+    ["00:30", "鞋材分区摆放"],
     ["00:40", "车缝与鞋面制作"],
-    ["01:03", "成品鞋存放与订单整理"],
-    ["01:25", "鞋楦上的鞋面整理"],
-    ["01:40", "生产线处理与配对检查"],
+    ["01:03", "成品入库与订单备货"],
+    ["01:25", "鞋面上楦整理"],
+    ["01:40", "车间生产线与配对检查"],
     ["02:05", "鞋盒包装准备"],
     ["02:13", "生产线整理工作"],
     ["02:40", "设备辅助整理"],
@@ -42,7 +42,7 @@ export default function FactoryEvidenceVideo({ compact = false, locale = "en", l
         preload="none"
         {...(lazy ? { loading: "lazy", width: 1280, height: 720 } : {})}
         poster={fullTour ? "/videos/beiqiang-factory-tour-poster.jpg" : "/videos/beiqiang-factory-proof-poster.jpg"}
-        aria-label={zh ? "带英文配音、原创背景音乐和中英文同步字幕的贝强鞋业工作区域与鞋类生产流程实拍视频" : "Beiqiang footwear working-area and production footage with English narration, original background music and synchronized captions"}
+        aria-label={zh ? "贝强泉州厂区与制鞋车间实拍，英文配音，中英双语字幕" : "Beiqiang footwear working-area and production footage with English narration, original background music and synchronized captions"}
       >
         {fullTour ? (
           <>
@@ -63,8 +63,8 @@ export default function FactoryEvidenceVideo({ compact = false, locale = "en", l
         <strong>{zh ? "工厂实拍" : "Factory-side footage"}</strong>
         <span>
           {fullTour
-            ? (zh ? "Alibaba.com 3分钟完整工厂视频 · 英文配音 · 原创背景音乐 · 中英文同步字幕" : "Full 3-minute Alibaba.com factory tour · English narration · original background music · synchronized English and Chinese captions")
-            : (zh ? "35秒预览 · 查看工厂页的3分钟完整版" : "35-second preview · watch the full 3-minute tour on the factory page")}
+            ? (zh ? "3 分钟泉州工厂实拍导览 · 英文配音 · 中英双语字幕" : "Full 3-minute Quanzhou factory tour · English narration · synchronized English and Chinese captions")
+            : (zh ? "35 秒车间预览 · 到工厂页看 3 分钟完整导览" : "35-second preview · watch the full 3-minute tour on the factory page")}
         </span>
         {compact ? <a href={zh ? "/zh/factory/" : "/factory/"}>{zh ? "观看完整版 →" : "Watch full tour →"}</a> : null}
       </figcaption>
@@ -74,7 +74,7 @@ export default function FactoryEvidenceVideo({ compact = false, locale = "en", l
           <ol>
             {chapters[locale].map(([time, label]) => <li key={time}><time>{time}</time><span>{label}</span></li>)}
           </ol>
-          <p>{zh ? "说明文字只描述视频中可见内容，不代表所有款式都采用完全相同的工艺或设备。" : "Scene descriptions cover only what is visible in this footage; they do not imply every style uses the same process or equipment."}</p>
+          <p>{zh ? "以上为工厂产线实拍片段，具体款式的工艺与材料配置将按单款需求确认。" : "Scene descriptions cover only what is visible in this footage; they do not imply every style uses the same process or equipment."}</p>
         </details>
       ) : null}
     </figure>

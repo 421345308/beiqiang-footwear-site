@@ -99,10 +99,10 @@ export default async function ChineseSourcingProgramPage({ params }: Props) {
           <p>{program.description}</p>
           <div className="hero-actions">
             <SourcingProgramCta slug={program.slug} href={quoteHref}>
-              建立项目需求
+              提交采购需求
             </SourcingProgramCta>
             <Link className="text-link" href="/zh/products/">
-              浏览当前在线选款 <span aria-hidden="true">→</span>
+              浏览常备鞋款 <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default async function ChineseSourcingProgramPage({ params }: Props) {
         <div className="section-heading">
           <div>
             <p className="eyebrow">合作内容</p>
-            <h2>我们会和您一起解决什么。</h2>
+            <h2>可以怎样合作</h2>
           </div>
           <p>{program.evidenceBoundary}</p>
         </div>
@@ -150,7 +150,7 @@ export default async function ChineseSourcingProgramPage({ params }: Props) {
             <p className="eyebrow">相关产品参考</p>
             <h2>先看看这些基础鞋款。</h2>
           </div>
-          <p>打开产品页查看真实图库、当前已整理事实和报价前仍需确认的项目。</p>
+          <p>点开款号，看鞋款实拍、材料、配色和尺码，再把想打样或核价的款式加入询价单。</p>
         </div>
         <div className="product-grid catalog-grid">
           {selectedProducts.map((product) => (
@@ -208,7 +208,7 @@ export default async function ChineseSourcingProgramPage({ params }: Props) {
             href={quoteHref}
             className="button button-light"
           >
-            进入这条采购路径
+            咨询这项采购方案
           </SourcingProgramCta>
           <a
             href="https://wa.me/8618959805256"

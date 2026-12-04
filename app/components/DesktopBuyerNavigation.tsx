@@ -1,6 +1,5 @@
 import Link from "next/link";
 import CollectionMenu from "./CollectionMenu";
-import { productCount } from "../data/catalog-meta";
 import LanguageSelector from "./LanguageSelector";
 
 type Props = {
@@ -13,7 +12,7 @@ const englishGroups = [
     label: "Products",
     wide: true,
     links: [
-      [`All ${productCount} products`, "/products/", "Search, filter and compare the current online catalogue."],
+      ["All wholesale styles", "/products/", "Search, filter and compare the current online catalogue."],
       ["Find styles", "/product-finder/", "Answer a few sourcing questions to narrow the current range."],
       ["Download line sheet", "/line-sheet/", "Preview selected styles or open the PDF catalogue."],
     ],
@@ -51,8 +50,8 @@ const chineseGroups = [
     label: "产品选款",
     wide: true,
     links: [
-      [`全部${productCount}款产品`, "/zh/products/", "搜索、筛选和比较当前已上线产品。"],
-      ["采购选款助手", "/zh/product-finder/", "按采购问题缩小当前选款范围。"],
+      ["全部产品目录", "/zh/products/", "按鞋型、颜色和尺码筛选，选中款式可并排比较。"],
+      ["采购选款助手", "/zh/product-finder/", "选好销售渠道和鞋型偏好，快速找到合适款式。"],
       ["浏览产品目录", "/zh/line-sheet/", "预览精选款式或打开PDF产品目录。"],
     ],
   },
@@ -61,17 +60,17 @@ const chineseGroups = [
     links: [
       ["步行鞋批发", "/zh/solutions/wholesale-walking-shoes/", "整理多款批发采购需求。"],
       ["品牌贴牌鞋", "/zh/solutions/private-label-walking-shoes/", "准备品牌与目标市场资料。"],
-      ["OEM针织鞋开发", "/zh/solutions/oem-knit-shoes/", "区分买家目标和已确认能力。"],
-      ["OEM / ODM概览", "/zh/oem-odm/", "查看定制资料与确认节点。"],
-      ["Logo概念工作台", "/zh/private-label-concept/", "生成非生产确认的图稿沟通简报。"],
+      ["OEM针织鞋开发", "/zh/solutions/oem-knit-shoes/", "从鞋面织法、配色到打样，和工厂一起开发。"],
+      ["OEM / ODM概览", "/zh/oem-odm/", "了解贴牌起订量、打样和包装选择。"],
+      ["Logo概念工作台", "/zh/private-label-concept/", "在鞋图上标出 Logo 位置，和我们讨论打样。"],
     ],
   },
   {
     label: "了解工厂",
     links: [
       ["工厂与实拍", "/zh/factory/", "查看工厂实拍与公司资料。"],
-      ["检查与包装", "/zh/quality-packing/", "了解检查和包装确认点。"],
-      ["样品与订单流程", "/zh/sample-order-process/", "了解大货订单前的推进路径。"],
+      ["检查与包装", "/zh/quality-packing/", "看出货前如何质检、配码和装箱。"],
+      ["样品与订单流程", "/zh/sample-order-process/", "了解寄样、核价和大货排期。"],
     ],
   },
   {
@@ -79,7 +78,7 @@ const chineseGroups = [
     links: [
       ["B2B采购指南", "/zh/buyer-guide/", "从选款到订单交接逐步核对。"],
       ["采购知识与清单", "/zh/resources/", "使用买家清单和决策指南。"],
-      ["产品与定制咨询", "/zh/sourcing-review/", "让贝强业务员审核完整采购需求。"],
+      ["产品与定制咨询", "/zh/sourcing-review/", "发来参考图、目标市场和数量，和我们直接聊。"],
     ],
   },
 ] as const;
@@ -103,8 +102,8 @@ export default function DesktopBuyerNavigation({ locale = "en", alternateHref }:
           </div>
         </details>
       ))}
-      <Link href={zh ? "/zh/buyer-workspace/" : "/buyer-workspace/"}>
-        {zh ? "买家工作台" : "Buyer workspace"}
+      <Link href={zh ? "/zh/request-quote/" : "/request-quote/"}>
+        {zh ? "联系我们" : "Contact us"}
       </Link>
       <LanguageSelector locale={locale} alternateHref={alternateHref} />
     </nav>

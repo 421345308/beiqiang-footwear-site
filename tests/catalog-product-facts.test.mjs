@@ -34,7 +34,7 @@ test("renders the newly verified facts in buyer-readable Chinese", () => {
   assert.equal(factZh("EVA + PEBA foamed sole structure"), "EVA + PEBA 发泡鞋底结构");
   assert.equal(factZh("Mesh lining recorded in the product package"), "网布内里");
   assert.equal(factZh("Knit textile upper recorded in the product package"), "针织织物鞋面");
-  assert.equal(factZh("Exact material execution for the selected order"), "所选订单的准确材料执行");
+  assert.equal(factZh("Exact material execution for the selected order"), "该款大货的具体用料");
   assert.equal(productNameZh(product("BQ003")), "夏季弹力织物系带休闲鞋");
 });
 
@@ -96,7 +96,7 @@ test("keeps K6212 free of unsupported winter and fleece positioning", () => {
 test("renders the second-batch material facts in buyer-readable Chinese", () => {
   assert.equal(factZh("Knitted stretch-fabric upper"), "针织弹力织物鞋面");
   assert.equal(factZh("Hollow-knit stretch-fabric upper"), "镂空针织弹力织物鞋面");
-  assert.equal(factZh("Mesh lining recorded in Alibaba trunk"), "Alibaba线上正本已记录网布内里");
+  assert.equal(factZh("Mesh lining recorded in Alibaba trunk"), "所列配置采用网布内里");
   assert.equal(productNameZh(product("BQ009")), "透气针织系带运动鞋");
 });
 
@@ -126,7 +126,7 @@ test("keeps M8811 source-recorded EVA attached to BQ006 only", () => {
   assert.match(bq006.confirmBeforeQuote.join(" "), /Fleece option by selected color/);
   assert.match(bq006.confirmBeforeQuote.join(" "), /Lining material and exact upper composition/);
   assert.doesNotMatch(bq006.confirmBeforeQuote.join(" "), /Outsole and lining materials/);
-  assert.equal(factZh("EVA sole recorded in the source package"), "来源资料已记录EVA鞋底");
+  assert.equal(factZh("EVA sole recorded in the source package"), "EVA鞋底");
 
   assert.equal(product("BQ008").sole, "");
   assert.equal(product("BQ011").sole, "");

@@ -7,7 +7,7 @@ export default function SiteHeader({ chineseHref = "/zh/" }: { chineseHref?: str
   return (
     <>
       <div className="top-note">
-        <span>FOOTWEAR MANUFACTURING · QUANZHOU, CHINA</span>
+        <span>Quanzhou Direct Factory · Est. 2015</span>
         <span>OEM / ODM · PRIVATE LABEL · WHOLESALE</span>
       </div>
       <header className="site-header">

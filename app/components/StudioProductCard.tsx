@@ -2,6 +2,7 @@
 "use client";
 import { useEffect } from "react";
 import { productMediaUrl } from "../lib/product-media-url";
+import { CardFobReference } from "./ProductFobReference";
 import type { Product } from "../data/products";
 import { closureZh, productNameZh } from "../data/products-zh";
 import { localizedPath, type LegacyLocale } from "../lib/public-locales";
@@ -24,6 +25,7 @@ export default function StudioProductCard({ product, locale = "en", collectionSl
     <div className="product-meta"><span className="product-code">{product.code}</span><span>{zh ? closureZh(product.closure) : product.closure}</span></div>
     <h3><CollectionProductLink slug={collectionSlug} styleCode={product.code} href={href}>{name}</CollectionProductLink></h3>
     {product.size && <p className="card-size">{product.size}</p>}
+    <CardFobReference code={product.code} locale={locale} />
     <ProductColourOptions product={product} locale={locale} />
     <div className="product-card-actions"><CollectionProductLink slug={collectionSlug} styleCode={product.code} className="product-detail-link" href={href}>{zh ? "查看详情" : "View details"} <span aria-hidden="true">↗</span></CollectionProductLink><AddToQuoteButton product={product} compact locale={locale} /></div>
   </article>;

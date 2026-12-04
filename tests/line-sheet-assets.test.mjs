@@ -35,12 +35,13 @@ test("keeps current line-sheet documentation and Chinese evidence rendering alig
   assert.doesNotMatch(chineseGenerator, /paragraph\(c, product\["summaryZh"\]/);
 });
 
-test("the site footer reports the downloadable catalogue count, not the website total", async () => {
+test("the site footer links to the downloadable catalogue without a total", async () => {
   const {default:worker}=await import('../dist/server/index.js');
   const response=await worker.fetch(new Request('https://www.beiqiang.online/products/bq-lq061'),{ASSETS:{fetch:async()=>new Response('',{status:404})}},{waitUntil(){}});
   assert.equal(response.status,200);
   const html=(await response.text()).replaceAll('<!-- -->','');
-  const lineSheetCount=selectLineSheetProducts(products).length;
-  assert.ok(html.includes(`${lineSheetCount}-style line sheet`));
-  if (lineSheetCount!==products.length) assert.ok(!html.includes(`${products.length}-style line sheet`));
+  const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
+  assert.ok(footer);
+  assert.match(footer, /href="\/line-sheet\/"[^>]*>Wholesale line sheet/);
+  assert.doesNotMatch(footer, /\d+-style line sheet/i);
 });

@@ -221,7 +221,7 @@ export default function BuyerSampleRequest({
                 </option>
                 <option value="branding_adaptation">
                   {zh
-                    ? "品牌 / 私标调整样品"
+                    ? "品牌贴牌样品"
                     : "Branding / private-label adaptation"}
                 </option>
                 <option value="technical_development">

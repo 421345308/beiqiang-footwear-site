@@ -4,8 +4,8 @@ export const metadata: Metadata = { title: "Footwear Checking & Packing | Beiqia
 const data: CapabilityPageData = {
   chineseHref: "/zh/quality-packing/",
   eyebrow: "PRODUCT CHECKING & PACKING", title: "Agree the checks before your shoes are packed.", introduction: "For a wholesale order, the right shoes need to arrive in the right sizes, colors and packaging. Share your requirements early so the product checks and packing instructions can be agreed before an order is placed.", primaryCta: "Prepare an order brief",
-  proofLabel: "CHECKING & PACKING", proofTitle: "See how shoes are handled before packing.", proofCopy: "These scenes from our factory video show shoe handling and packing preparation. For your order, we agree the inspection points and packaging details separately; a workshop video is not a test report.",
-  images: [{ src: "/factory-video-stills/shoe-packing.webp", alt: "A worker handling a finished pair before packing", caption: "Pair handling before packing" }, { src: "/factory-video-stills/packing-preparation.webp", alt: "Shoe-box wrapping and packing preparation", caption: "Shoe-box packing preparation" }, { src: "/factory-video-stills/assembly-line.webp", alt: "Shoes moving through a production-line handling station", caption: "Production-line handling" }],
+  proofLabel: "CHECKING & PACKING", proofTitle: "See how shoes are handled before packing.", proofCopy: "Our factory photos show the quality station, order staging area and production floor. We agree inspection points and packing details for each order.",
+  images: [{ src: "/factory-video-stills/shoe-packing.webp", alt: "Operator at the quality station", caption: "Manual quality station" }, { src: "/factory-video-stills/packing-preparation.webp", alt: "Boxed orders in the dispatch area", caption: "Order staging" }, { src: "/factory-video-stills/assembly-line.webp", alt: "Production stations on the workshop floor", caption: "Production-line handling" }],
   stepsTitle: "What to put on your order checklist.", steps: [
   {
     "title": "Agree the reference",

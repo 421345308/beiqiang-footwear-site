@@ -7,7 +7,7 @@ import { chineseBuyerResources } from "../../data/resources-zh";
 export const metadata: Metadata = {
   title: "鞋类B2B采购知识与清单 | 贝强鞋业",
   description:
-    "面向进口商、批发商、线上卖家和品牌买家的鞋类询价、样品审核与私标采购指南。",
+    "面向进口商、批发商、线上卖家和品牌买家的鞋类询价、样品审核与品牌贴牌采购指南。",
   alternates: {
     canonical: "https://www.beiqiang.online/zh/resources/",
     languages: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "鞋类B2B采购知识与清单",
     description:
-      "准备更清晰的询价、控制样品审核，并把私标鞋类项目推进到正式订单。",
+      "准备更清晰的询价、控制样品审核，并把品牌贴牌鞋类项目推进到正式订单。",
     url: "https://www.beiqiang.online/zh/resources/",
     type: "website",
     locale: "zh_CN",
@@ -114,11 +114,11 @@ export default function ChineseResourcesPage() {
           <Link href="/zh/products/">打开产品目录 →</Link>
         </article>
         <article>
-          <small>私标项目</small>
+          <small>品牌贴牌项目</small>
           <h3>准备定制范围</h3>
           <p>把Logo和包装与需要可行性审核或打样的改动分开。</p>
           <Link href="/zh/solutions/private-label-walking-shoes/">
-            打开私标路径 →
+            打开品牌贴牌路径 →
           </Link>
         </article>
         <article>

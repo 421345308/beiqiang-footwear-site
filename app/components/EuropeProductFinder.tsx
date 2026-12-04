@@ -62,7 +62,7 @@ export default function EuropeProductFinder({ locale }: { locale: EuropeLocale }
   }
   return <section className="europe-content europe-finder">
     <h1>{text("title")}</h1><p className="europe-lead">{text("intro")}</p>
-    <a className="studio-text-link" href={href("/products")}>{t(locale, "browseAll")} ({products.length}) ↗</a>
+    <a className="studio-text-link" href={href("/products")}>{t(locale, "browseAll")} ↗</a>
     <form className="europe-finder-form" onSubmit={event => { event.preventDefault(); setSubmitted({ ...answers }); setMessage(""); }}>
       <label>{text("channel")}<select value={answers.buyerChannel} onChange={event => setAnswers({ ...answers, buyerChannel: event.target.value as FinderAnswers["buyerChannel"] })}>{(Object.keys(channels) as (keyof typeof channels)[]).map(key => <option key={key} value={key}>{channels[key][index]}</option>)}</select></label>
       <label>{text("priority")}<select value={answers.priority} onChange={event => setAnswers({ ...answers, priority: event.target.value as FinderAnswers["priority"] })}>{(Object.keys(priorities) as (keyof typeof priorities)[]).map(key => <option key={key} value={key}>{priorities[key][index]}</option>)}</select></label>

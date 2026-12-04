@@ -5,6 +5,8 @@ import { productColours } from "./product-colours.ts";
 import { documentedSizes } from "./documented-sizes.ts";
 export { documentedSizes } from "./documented-sizes.ts";
 
+import { compareFactoryPriority } from "../data/product-discovery.ts";
+
 export const colourFamilies = [
   { id: "black", en: "Black", zh: "黑色", pattern: /black/i },
   { id: "white", en: "White", zh: "白色", pattern: /white/i },
@@ -16,7 +18,7 @@ export const colourFamilies = [
   { id: "warm", en: "Red, orange & yellow", zh: "红色、橙色与黄色", pattern: /red|orange|yellow|burgundy|wine/i },
 ] as const;
 export type CatalogSelection = { q: string; direction: string; closure: string; colour: string; size: string; sort: string; limit: number };
-export const defaultSelection: CatalogSelection = { q: "", direction: "", closure: "", colour: "", size: "", sort: "code_asc", limit: 12 };
+export const defaultSelection: CatalogSelection = { q: "", direction: "", closure: "", colour: "", size: "", sort: "featured", limit: 12 };
 export function parseSelection(params: URLSearchParams, productCount: number): CatalogSelection {
   const closure = params.get("closure") || "";
   const size = params.get("size") || "";
@@ -29,7 +31,7 @@ export function parseSelection(params: URLSearchParams, productCount: number): C
     closure: ["Slip-On", "Lace-Up", "Zip-Up", "Dial", "Hook & Loop", "Toggle"].includes(closure) ? closure : "",
     colour: colourFamilies.some(c => c.id === params.get("colour")) ? params.get("colour")! : "",
     size: /^\d{2}$/.test(size) && +size >= 20 && +size <= 55 ? size : "",
-    sort: ["code_asc", "code_desc", "slip_on", "lace_up"].includes(sort) ? sort : "code_asc",
+    sort: ["code_asc", "code_desc", "slip_on", "lace_up"].includes(sort) ? sort : defaultSelection.sort,
     limit: Math.min(productCount, limit) };
 }
 export function selectionParams(state: CatalogSelection, existing = new URLSearchParams()) {
@@ -98,6 +100,7 @@ export function filterCatalog(products: Product[], state: CatalogSelection, loca
       && (!state.closure || p.closure === state.closure) && (!state.colour || Boolean(matchingColour(p, state.colour)))
       && (!state.size || documentedSizes(p).includes(+state.size));
   }).sort((a,b) => {
+    if (state.sort === "featured") return compareFactoryPriority(a, b);
     if (state.sort === "code_desc") return b.code.localeCompare(a.code, undefined, {numeric:true});
     if (state.sort === "slip_on" || state.sort === "lace_up") {
       const target = state.sort === "slip_on" ? "Slip-On" : "Lace-Up";

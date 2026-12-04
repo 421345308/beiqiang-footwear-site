@@ -27,7 +27,7 @@ const reasonZh: Record<string, string> = {
   "Slip-On preference matched": "符合套穿偏好",
   "Lace-Up preference matched": "符合系带偏好",
   "Zip-Up preference matched": "符合拉链偏好",
-  "Dial preference matched": "符合旋钮闭合偏好",
+  "Dial preference matched": "旋钮扣款",
 };
 
 export default function ProductFinder({
@@ -82,7 +82,7 @@ export default function ProductFinder({
           ? `已根据当前选择生成${next.length}款候选。`
           : `${next.length} product candidates generated from the current catalogue.`
         : zh
-          ? "当前条件互相冲突或当前目录没有匹配款，请调整产品方向或穿脱结构。"
+          ? "这组条件暂时没有匹配的鞋款，试试其他鞋型或穿脱方式。"
           : "The current requirements conflict or have no match in this catalogue. Adjust the direction or closure.",
     );
     trackEvent("product_finder_result", {
@@ -151,8 +151,8 @@ export default function ProductFinder({
           </h2>
           <p>
             {zh
-              ? `根据采购方向、穿脱方式和销售渠道，从${products.length}款鞋中寻找适合您的款式。`
-              : `Find suitable styles among ${products.length} shoes by product direction, fastening and sales channel.`}
+              ? "按鞋型、穿脱方式与销售渠道，快速筛选合适款式。"
+              : "Filter styles by direction, fastening and sales channel."}
           </p>
         </div>
         <label>
@@ -172,7 +172,7 @@ export default function ProductFinder({
                 : "Amazon / TikTok / online seller"}
             </option>
             <option value="brand_private_label">
-              {zh ? "品牌／私标买家" : "Brand / private-label buyer"}
+              {zh ? "品牌客户" : "Brand / private-label buyer"}
             </option>
             <option value="sourcing_agent">
               {zh ? "采购代理／尚未确定" : "Sourcing agent / not decided"}
@@ -203,10 +203,10 @@ export default function ProductFinder({
                 ? "透气／镂空纺织系带鞋"
                 : "Breathable / open-textile lace-up"}
             </option>
-            <option value="mens">{zh ? "男鞋系列方向" : "Men's range"}</option>
-            <option value="kids">{zh ? "童鞋系列方向" : "Kids range"}</option>
+            <option value="mens">{zh ? "男鞋" : "Men's range"}</option>
+            <option value="kids">{zh ? "童鞋" : "Kids range"}</option>
             <option value="cold_weather">
-              {zh ? "冬季／加绒选项方向" : "Winter / fleece-option direction"}
+              {zh ? "秋冬加绒鞋" : "Winter / fleece-option direction"}
             </option>
           </select>
         </label>
@@ -226,7 +226,7 @@ export default function ProductFinder({
           </select>
         </label>
         <label>
-          {zh ? "候选数量" : "Shortlist size"}
+          {zh ? "推荐款数" : "Shortlist size"}
           <select
             value={resultCount}
             onChange={(event) =>
@@ -239,11 +239,11 @@ export default function ProductFinder({
           </select>
         </label>
         <button className="button" type="submit">
-            {zh ? "生成产品候选清单" : "Build product shortlist"}
+            {zh ? "查看匹配鞋款" : "Build product shortlist"}
         </button>
         <small>
           {zh
-            ? "您的选择只在当前页面用于匹配，不会自动建立询盘或订单。"
+            ? "您可以随时调整筛选条件，选好款式后再提交询价。"
             : "Your choices are used on this page only. They do not create an inquiry or order."}
         </small>
       </form>
@@ -255,10 +255,10 @@ export default function ProductFinder({
               {submitted
                 ? matches.length
                   ? zh
-                    ? "从真实款号开始比较。"
+                    ? "对比为您选出的款式"
                     : "Compare from real product codes."
                   : zh
-                    ? "没有强行推荐。"
+                    ? "暂无匹配款式"
                     : "No forced recommendation."
                 : zh
                   ? "候选款将在这里显示。"

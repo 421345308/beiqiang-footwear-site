@@ -8,24 +8,25 @@ import { trackEvent } from "../lib/tracking";
 
 export default function ContextContactDock() {
   const pathname = usePathname() || "/";
-  const [mediaInView, setMediaInView] = useState(false);
+  const [contentInView, setContentInView] = useState(false);
 
   useEffect(() => {
-    const media = Array.from(document.querySelectorAll(".factory-evidence-video video"));
-    if (!media.length || typeof IntersectionObserver === "undefined") return;
+    setContentInView(false);
+    const protectedContent = document.querySelectorAll(".factory-evidence-video video, .capability-hero .factory-order-card");
+    if (!protectedContent.length || typeof IntersectionObserver === "undefined") return;
 
     const visible = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.18) visible.add(entry.target);
+          if (entry.isIntersecting) visible.add(entry.target);
           else visible.delete(entry.target);
         });
-        setMediaInView(visible.size > 0);
+        setContentInView(visible.size > 0);
       },
-      { threshold: [0, 0.18, 0.5] },
+      { threshold: 0 },
     );
-    media.forEach((element) => observer.observe(element));
+    protectedContent.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, [pathname]);
 
@@ -34,8 +35,8 @@ export default function ContextContactDock() {
   const context = pathname.slice(0, 80);
   return (
     <aside
-      className={`context-contact-dock${mediaInView ? " context-contact-dock-media-hidden" : ""}`}
-      aria-hidden={mediaInView || undefined}
+      className={`context-contact-dock${contentInView ? " context-contact-dock-media-hidden" : ""}`}
+      aria-hidden={contentInView || undefined}
       aria-label={links.zh ? "带当前页面信息联系贝强" : "Contact Beiqiang with this page context"}
     >
       <span>{links.zh ? "需要采购协助？" : "Need sourcing help?"}</span>

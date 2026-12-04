@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 const data: CapabilityPageData = {
   chineseHref: "/zh/oem-odm/",
-  eyebrow: "OEM / ODM DISCUSSION",
+  eyebrow: "QUANZHOU DIRECT FACTORY · OEM / ODM",
   title: "Build your footwear range from a suitable starting style.",
   introduction:
     "Want your own branding, a different color or a new design? Start with a Beiqiang catalogue style, or send your reference. We review the requested changes, quantity and sample needs before agreeing what can be made.",
@@ -26,22 +26,22 @@ const data: CapabilityPageData = {
   proofLabel: "FROM IDEA TO SAMPLE",
   proofTitle: "Your design needs a practical production plan.",
   proofCopy:
-    "These factory video stills show material preparation, upper stitching and finishing. The work needed for your project depends on the selected construction and requested changes.",
+    "Our workshop photos show the production floor, finishing equipment and quality station. The work needed for your project depends on the selected construction and requested changes.",
   images: [
     {
       src: "/factory-video-stills/material-cutting.webp",
-      alt: "Material cutting preparation in the footwear working area",
-      caption: "Material preparation",
+      alt: "Operator at the footwear finishing line",
+      caption: "Finishing line",
     },
     {
       src: "/factory-video-stills/stitching-line.webp",
-      alt: "Footwear upper stitching stations",
-      caption: "Upper stitching",
+      alt: "Footwear workshop and production stations",
+      caption: "Workshop floor",
     },
     {
       src: "/factory-video-stills/upper-finishing.webp",
-      alt: "Manual upper finishing on a shoe last",
-      caption: "Upper finishing",
+      alt: "Operator inspecting footwear at the quality station",
+      caption: "Manual quality station",
     },
   ],
   stepsTitle: "What we need to discuss your project.",

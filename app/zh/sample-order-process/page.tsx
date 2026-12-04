@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import ChineseCapabilityPage, { type ChineseCapabilityPageData } from "../../components/ChineseCapabilityPage";
 
-export const metadata: Metadata = { title: "鞋类样品与订单流程｜贝强鞋业", description: "了解从产品选款和规格核对，到样品、订单确认、包装与发运协调的B2B鞋类采购流程。", alternates: { canonical: "https://www.beiqiang.online/zh/sample-order-process/", languages: { en: "https://www.beiqiang.online/sample-order-process/", "zh-CN": "https://www.beiqiang.online/zh/sample-order-process/", "x-default": "https://www.beiqiang.online/sample-order-process/" } } };
+export const metadata: Metadata = { title: "鞋类样品与订单流程｜贝强鞋业", description: "从挑款寄样、确认码比与报价，到大货质检、装箱发运，了解贝强鞋厂如何跟进每一步。", alternates: { canonical: "https://www.beiqiang.online/zh/sample-order-process/", languages: { en: "https://www.beiqiang.online/sample-order-process/", "zh-CN": "https://www.beiqiang.online/zh/sample-order-process/", "x-default": "https://www.beiqiang.online/sample-order-process/" } } };
 const data: ChineseCapabilityPageData = {
-  englishHref: "/sample-order-process/", eyebrow: "先样品、后大货", title: "先看样品，再决定大货。", introduction: "您可以从几款感兴趣的鞋开始，也可以提供自己的参考。我们先了解用途和要求，再确认是否能安排合适的样品、费用是多少，以及这次看样要解决哪些问题。", primaryCta: "建立询价单", primaryHref: "/zh/request-quote/",
-  proofLabel: "从选款到下单", proofTitle: "图片用来选款，样品用来做决定。", proofCopy: "先用产品图片缩小范围，再通过样品检查合脚性、脚感和做工是否符合约定。样品订单与大货订单分开确认，收到样品并不代表必须采购大货。", images: [{ src: "/catalog/bq002/01_main.jpg", alt: "BQ002样品选款产品证据", caption: "产品选款" }, { src: "/factory/sole-check.jpg", alt: "产品评审过程中的鞋底检查", caption: "规格检查" }, { src: "/factory/stock-boxes.jpg", alt: "鞋品纸箱与订单处理", caption: "订单准备" }],
+  englishHref: "/sample-order-process/", eyebrow: "泉州源头鞋厂直供 · 样品与大货", title: "先看样品，再决定大货。", introduction: "您可以从几款感兴趣的鞋开始，也可以提供自己的参考。我们先了解用途和要求，再确认是否能安排合适的样品、费用是多少，以及这次看样要解决哪些问题。", primaryCta: "建立询价单", primaryHref: "/zh/request-quote/",
+  proofLabel: "从选款到下单", proofTitle: "先看鞋图，再试穿样品", proofCopy: "先按鞋图挑款，再拿样试穿，看看前掌宽度、脚感和做工。样品满意后，再商量大货数量和排期。", images: [{ src: "/catalog/bq002/01_main.jpg", alt: "BQ002 休闲鞋产品实拍", caption: "产品选款" }, { src: "/factory/sole-check.jpg", alt: "工人在质检工位检查鞋底", caption: "规格检查" }, { src: "/factory/stock-boxes.jpg", alt: "备货区按订单堆放的鞋箱", caption: "订单准备" }],
   stepsTitle: "从第一次咨询到出货，通常这样推进。", steps: [
   {
     "title": "说明想找什么鞋",
@@ -27,11 +27,11 @@ const data: ChineseCapabilityPageData = {
     "copy": "按双方约定的样品和订单要求检查、包装，再确认发运单据和货物交接方式。"
   }
 ],
-  confirmedTitle: "现在就能在网站上开始", confirmed: [
+  confirmedTitle: "选款和询价", confirmed: [
   "浏览和比较现有鞋款",
   "咨询单款，或合并多款提交询价",
   "保存询盘编号，私密查询和补充需求",
-  "通过邮件、WhatsApp或阿里巴巴国际站联系"
+  "通过站内询价单、邮件或 WhatsApp 联系工厂"
 ], confirmTitle: "支付样品费用前，先确认", confirm: [
   "具体款式、尺码与颜色",
   "是否包含所提修改，哪些仍需开发",

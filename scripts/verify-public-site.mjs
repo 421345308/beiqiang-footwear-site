@@ -6,12 +6,12 @@ const ROUTES = [
   {
     path: "/",
     label: "English home",
-    required: [/Quanzhou Beiqiang Footwear/i, />Products</i, />Programs</i, />Verify</i, />How to buy</i, /Buyer workspace/i, /context-contact-dock/i, /Full inquiry/i, /\/request-quote\//i, /shepeiqiang@gmail\.com/i, /<link rel="icon"/i, /favicon\.ico/i, /brand\/logo-512\.png/i, /"@type":"ImageObject"/i],
+    required: [/Quanzhou Beiqiang Footwear/i, />Products</i, />Programs</i, />Verify</i, />How to buy</i, /Contact us/i, /context-contact-dock/i, /Full inquiry/i, /\/request-quote\//i, /shepeiqiang@gmail\.com/i, /<link rel="icon"/i, /favicon\.ico/i, /brand\/logo-512\.png/i, /"@type":"ImageObject"/i],
   },
   {
     path: "/zh/",
     label: "Chinese home",
-    required: [/泉州鞋类工厂供应商/, />产品选款</, />采购方案</, />了解工厂</, />如何采购</, /买家工作台/, /context-contact-dock/i, /完整询价/, /\/zh\/request-quote\//i, /泉州贝强鞋业服饰有限公司/],
+    required: [/泉州鞋类工厂供应商/, />产品选款</, />采购方案</, />了解工厂</, />如何采购</, /联系我们/, /context-contact-dock/i, /完整询价/, /\/zh\/request-quote\//i, /泉州贝强鞋业服饰有限公司/],
   },
   {
     path: "/brand/logo-512.png",
@@ -75,7 +75,7 @@ const ROUTES = [
   {
     path: "/zh/collections/extended-size-shoes/",
     label: "Chinese extended-size collection",
-    required: [/延伸至较大欧码/, /不是现货/, /collection-extended-size-shoes/i],
+    required: [/大码休闲步行鞋/, /不是现货/, /collection-extended-size-shoes/i],
   },
   {
     path: "/collections/fleece-lined-shoes/",
@@ -85,7 +85,7 @@ const ROUTES = [
   {
     path: "/zh/collections/fleece-lined-shoes/",
     label: "Chinese fleece-lined collection",
-    required: [/已有加绒颜色方向/, /可能只适用于个别颜色/, /collection-fleece-lined-shoes/i],
+    required: [/秋冬保暖加绒系列/, /仅指定配色提供加绒内里/, /collection-fleece-lined-shoes/i],
   },
   {
     path: "/robots.txt",

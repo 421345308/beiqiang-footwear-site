@@ -3,11 +3,11 @@ import type { Product } from "../data/products";
 import { localizedPath, type PublicLocale } from "../lib/public-locales";
 
 const labels = {
-  en: { summary: "Browse all {count} current product codes", navigation: "All current product pages" },
-  zh: { summary: "浏览全部{count}个当前产品款号", navigation: "全部当前产品页" },
-  de: { summary: "Alle {count} Modellnummern anzeigen", navigation: "Alle aktuellen Produktseiten" },
-  fr: { summary: "Voir les {count} références", navigation: "Toutes les fiches produits actuelles" },
-  es: { summary: "Ver las {count} referencias", navigation: "Todas las fichas de producto actuales" },
+  en: { summary: "Browse all product codes", navigation: "All current product pages" },
+  zh: { summary: "查看全部款号索引", navigation: "全部当前产品页" },
+  de: { summary: "Alle Modellnummern anzeigen", navigation: "Alle aktuellen Produktseiten" },
+  fr: { summary: "Voir toutes les références", navigation: "Toutes les fiches produits actuelles" },
+  es: { summary: "Ver todas las referencias", navigation: "Todas las fichas de producto actuales" },
 };
 
 export default function CatalogStyleIndex({ products, locale }: {
@@ -17,7 +17,7 @@ export default function CatalogStyleIndex({ products, locale }: {
   const { summary, navigation } = labels[locale];
   return (
     <details className="catalog-style-index">
-      <summary>{summary.replace("{count}", String(products.length))}</summary>
+      <summary>{summary}</summary>
       <nav aria-label={navigation}>
         {products.map(({ code, slug }) => (
           <Link key={code} href={localizedPath(`/products/${slug}/`, locale)}>{code}</Link>

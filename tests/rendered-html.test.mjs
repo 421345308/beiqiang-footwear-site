@@ -37,7 +37,7 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
   assert.match(html, /Open buyer menu/i);
   assert.match(html, /aria-controls="mobile-buyer-menu"/i);
   assert.doesNotMatch(html, /CURRENT LEAD STYLE/i);
-  assert.match(html, /\/catalog-web\/bq009\/01_main\.webp/i);
+  assert.match(html, /\/catalog-web\/bq008\/01_main\.webp/i);
   assert.doesNotMatch(html, /\/videos\/beiqiang-factory-proof\.(?:webm|mp4)/i);
   assert.match(html, /\/videos\/beiqiang-factory-tour-poster\.jpg/i);
   assert.match(html, /<video[^>]*loading="lazy"[^>]*width="1280"[^>]*height="720"/);
@@ -46,12 +46,16 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
   assert.match(html, /\/videos\/beiqiang-factory-tour\.mp4/i);
   assert.match(html, /\/videos\/beiqiang-factory-tour\.webm/i);
   assert.match(html, /English synchronized captions/i);
-  assert.match(html, /Full 3-minute Alibaba\.com factory tour/i);
+  assert.match(html, /Full 3-minute Quanzhou factory tour/i);
   assert.match(html, /INSIDE THE FACTORY/i);
+  const cover = html.match(/class="studio-product-cover"([\s\S]*?)<\/section>/)[1];
+  assert.deepEqual([...cover.matchAll(/>(BQ\d+)<\/button>/g)].map(m => m[1]), ["BQ008", "BQ009", "BQ006", "BQ002", "BQ031"]);
+  assert.ok(cover.includes("FOB Ref. $9.00–$12.00 / pair"));
+  assert.match(html, /Pair-by-Pair Quality Check/);
   assert.match(html, /\/factory-video-stills\/stitching-line\.webp/i);
   assert.match(html, /\/factory-video-stills\/stitching-line\.webp/i);
   assert.match(html, /\/factory-video-stills\/material-cutting\.webp/i);
-  assert.match(html, /Feasibility, sample scope, quantities and costs are agreed/i);
+  assert.match(html, /Door-to-Door or Delivery to Any China Forwarder Warehouse/i);
   assert.match(html, /\/og\.jpg/i);
   assert.doesNotMatch(html, /orthopedic|medical|podiatrist|bunion friendly/i);
 });
@@ -59,7 +63,8 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
 test("groups bilingual buyer navigation by sourcing stage without hiding commercial paths", async () => {
   const english = await render("/");
   const englishHtml = await english.text();
-  for (const label of ["Products", "Programs", "Verify", "How to buy", "Buyer workspace"]) {
+  assert.match(englishHtml, /href="\/request-quote\/"[^>]*>Contact us<\/a>/);
+  for (const label of ["Products", "Programs", "Verify", "How to buy", "Contact us"]) {
     assert.match(englishHtml, new RegExp(`>${label}<`), label);
   }
   for (const slug of ["wide-toe-box", "knit-slip-on", "breathable-lace-up", "high-top-shoes", "kids-shoes", "extended-size-shoes", "fleece-lined-shoes"]) {
@@ -70,7 +75,8 @@ test("groups bilingual buyer navigation by sourcing stage without hiding commerc
 
   const chinese = await render("/zh");
   const chineseHtml = await chinese.text();
-  for (const label of ["产品选款", "采购方案", "了解工厂", "如何采购", "买家工作台"]) {
+  assert.match(chineseHtml, /href="\/zh\/request-quote\/"[^>]*>联系我们<\/a>/);
+  for (const label of ["产品选款", "采购方案", "了解工厂", "如何采购", "联系我们"]) {
     assert.match(chineseHtml, new RegExp(`>${label}<`), label);
   }
   for (const slug of ["wide-toe-box", "knit-slip-on", "breathable-lace-up", "high-top-shoes", "kids-shoes", "extended-size-shoes", "fleece-lined-shoes"]) {
@@ -78,8 +84,22 @@ test("groups bilingual buyer navigation by sourcing stage without hiding commerc
   }
   assert.match(chineseHtml, /样品与订单流程/);
   assert.match(chineseHtml, /工厂与生产/);
-  assert.match(chineseHtml, /现款取样、现款改样和新结构开发/);
+  assert.match(chineseHtml, /直接拿现款试穿，也可以在现款上换色、加标/);
   assert.match(chineseHtml, /href="\/zh\/request-quote\/"[^>]*>询价单/);
+});
+
+test("product detail shows the verified ladder directly before the quote actions", async () => {
+  for (const [path, expected] of [
+    ["/products/bq008", ["2–49", "50–99", "100+", "$12.00", "$9.50", "$9.00"]],
+    ["/zh/products/bq019", ["2–49", "50+", "$11.50", "$9.00", "书面核定"]],
+  ]) {
+    const html = await (await render(path)).text();
+    const strip = html.match(/class="fob-tier-strip"([\s\S]*?)class="studio-product-actions"/)?.[1];
+    assert.ok(strip, path);
+    for (const term of expected) assert.ok(strip.includes(term), term);
+  }
+  const unpriced = await (await render("/products/bq1031")).text();
+  assert.doesNotMatch(unpriced, /class="fob-tier-strip"/);
 });
 
 test("renders contextual public contact actions without exposing them on private work areas", async () => {
@@ -93,7 +113,7 @@ test("renders contextual public contact actions without exposing them on private
   const chinese = await render("/zh/collections/fleece-lined-shoes");
   const chineseHtml = await chinese.text();
   assert.match(chineseHtml, /class="context-contact-dock"/);
-  assert.match(chineseHtml, /%E5%8A%A0%E7%BB%92%E4%BA%A7%E5%93%81%E6%96%B9%E5%90%91/);
+  assert.match(chineseHtml, /%E7%A7%8B%E5%86%AC%E5%8A%A0%E7%BB%92%E7%B3%BB%E5%88%97/);
   assert.match(chineseHtml, /完整询价/);
 
   for (const path of ["/admin/inquiries", "/buyer-workspace", "/inquiry-status", "/request-quote"]) {
@@ -110,16 +130,17 @@ test("server-renders the complete searchable product catalogue", async () => {
   assert.match(html, /Explore styles, compare specifications/i);
   assert.match(html, /Compare styles/i);
   assert.match(html, /THE FOOTWEAR COLLECTION/i);
-  assert.match(html, /styles in the collection/i);
+  assert.match(html, /MOQ · Stock \/ Private Label \/ OEM/i);
   assert.match(html, /High-top shoes/i);
   assert.match(html, /Kids(?:’|&#x27;|&apos;)? shoes/i);
   assert.match(html, /Extended sizes/i);
   assert.match(html, /Fleece-lined/i);
   assert.match(html, /collections\/kids-shoes\//i);
   assert.match(html, /collections\/fleece-lined-shoes\//i);
-  assert.match(html, new RegExp(`${SITE_RELEASE.productCount} matching styles · 12 shown`, "i"));
+  assert.match(html, /Showing 12 styles/i);
+  assert.doesNotMatch(html, new RegExp(`All ${SITE_RELEASE.productCount} products|\\b${SITE_RELEASE.productCount}-style PDF`, "i"));
   assert.match(html, /Show more products/i);
-  assert.match(html, new RegExp(`Browse all\\s*(?:<!-- -->)?${SITE_RELEASE.productCount}(?:<!-- -->)?\\s*current product codes`, "i"));
+  assert.match(html, /Browse all product codes/i);
   assert.match(html, /studio-card/);
   assert.match(html, /EU 36-45/);
   assert.match(html, /BQ-LQ2597/);
@@ -438,9 +459,9 @@ for (const [slug, expectedTitle, expectedBoundary] of [
 }
 
 for (const [pathname, expected] of [
-  ["/factory", /Our Quanzhou workshop/i],
+  ["/factory", /Meet the factory behind your next footwear order/i],
   ["/factory", /Bring a checkable factory brief into your sourcing meeting/i],
-  ["/zh/factory", /把一份可核对的工厂简报带进采购会议/],
+  ["/zh/factory", /给采购团队的工厂简报/],
   ["/quality-packing", /Agree the checks before your shoes are packed/i],
   ["/oem-odm", /Build your footwear range from a suitable starting style/i],
   ["/sample-order-process", /Try the sample before you commit to a bulk order/i],

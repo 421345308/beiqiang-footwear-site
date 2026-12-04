@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import ChineseCapabilityPage, { type ChineseCapabilityPageData } from "../../components/ChineseCapabilityPage";
 
-export const metadata: Metadata = { title: "鞋类检查与包装｜贝强鞋业", description: "查看真实鞋品检查、整理与纸箱准备证据，并了解大货订单前应确认的检查和包装资料。", alternates: { canonical: "https://www.beiqiang.online/zh/quality-packing/", languages: { en: "https://www.beiqiang.online/quality-packing/", "zh-CN": "https://www.beiqiang.online/zh/quality-packing/", "x-default": "https://www.beiqiang.online/quality-packing/" } } };
+export const metadata: Metadata = { title: "鞋类检查与包装｜贝强鞋业", description: "查看车间质检与装箱实景，了解大货出厂前怎样核对尺码配比、鞋盒标签和外箱唛头。", alternates: { canonical: "https://www.beiqiang.online/zh/quality-packing/", languages: { en: "https://www.beiqiang.online/quality-packing/", "zh-CN": "https://www.beiqiang.online/zh/quality-packing/", "x-default": "https://www.beiqiang.online/quality-packing/" } } };
 const data: ChineseCapabilityPageData = {
   englishHref: "/quality-packing/", eyebrow: "产品检查与包装", title: "先说清怎么检查，再安排装箱。", introduction: "批量采购不只是款式选对，尺码、颜色和包装也要与订单一致。请尽早说明您的检查和包装要求，方便双方在下单前确认执行方式。", primaryCta: "准备订单需求",
-  proofLabel: "检查与包装", proofTitle: "看看鞋品装箱前的处理过程。", proofCopy: "这些画面截取自工厂实拍视频，展示鞋品处理和包装准备。具体订单的检查项目与包装要求需要另行约定；车间画面不能代替检测报告。", images: [{ src: "/factory-video-stills/shoe-packing.webp", alt: "包装前人工处理成品鞋", caption: "包装前鞋品处理" }, { src: "/factory-video-stills/packing-preparation.webp", alt: "鞋品包纸与鞋盒包装准备", caption: "鞋盒包装准备" }, { src: "/factory-video-stills/assembly-line.webp", alt: "鞋品通过生产线处理工位", caption: "生产线处理" }],
+  proofLabel: "检查与包装", proofTitle: "一双鞋装箱前要检查什么", proofCopy: "工厂实拍展示人工质检、订单备货区和制鞋车间。每笔订单均按约定的检查项目与包装要求执行。", images: [{ src: "/factory-video-stills/shoe-packing.webp", alt: "质检工位上的操作人员", caption: "人工质检" }, { src: "/factory-video-stills/packing-preparation.webp", alt: "发货区的整齐鞋盒", caption: "订单备货区" }, { src: "/factory-video-stills/assembly-line.webp", alt: "车间内的制鞋工位", caption: "车间生产线" }],
   stepsTitle: "下单前，建议把这四项写清楚。", steps: [
   {
     "title": "确定对照标准",
@@ -27,8 +27,8 @@ const data: ChineseCapabilityPageData = {
   "人工处理与检查鞋品的场景",
   "装箱前的鞋品整理",
   "鞋盒与外箱的包装准备",
-  "现有鞋款的产品实拍图"
-], confirmTitle: "您的订单还需确认", confirm: ["检查标准与容差", "单只、鞋盒、标签和外箱要求", "尺码配比与颜色分配", "箱唛、发运单据与交接时间"],
+  "常备鞋款实拍"
+], confirmTitle: "您的订单还需确认", confirm: ["检查标准与容差", "单鞋包装、鞋盒、标签和外箱要求", "尺码配比与颜色分配", "箱唛、发运单据与交接时间"],
   closingTitle: "有自己的包装说明或验货清单？", closingCopy: "询价时可以先说明。提交成功后，可凭询盘编号和私密查询码上传文件，继续补充具体要求。",
 };
 export default function ChineseQualityPackingPage() { return <ChineseCapabilityPage data={data} />; }

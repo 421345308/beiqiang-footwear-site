@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 const data: CapabilityPageData = {
   chineseHref: "/zh/factory/",
   factoryReviewPackProductCount: productCount,
-  eyebrow: "QUANZHOU FOOTWEAR SUPPLY",
-  title: "Our Quanzhou workshop",
+  eyebrow: "QUANZHOU DIRECT FACTORY",
+  title: "Meet the factory behind your next footwear order.",
   introduction:
-    "We have made casual shoes here since 2015. We also source styles for wholesale buyers. Send us your styles, colours and sizes to discuss a mixed first order or a sample carrying your brand.",
+    "Our Quanzhou factory has made casual shoes for wholesalers, importers and brands since 2015. Send us your styles, colours and sizes to discuss a mixed first order or a sample carrying your brand.",
   primaryCta: "Discuss your footwear project",
   primaryHref: "/sourcing-review/",
   proofLabel: "INSIDE BEIQIANG",
@@ -29,18 +29,18 @@ const data: CapabilityPageData = {
   images: [
     {
       src: "/factory-video-stills/factory-exterior.webp",
-      alt: "Exterior of the Beiqiang Footwear working site in Quanzhou",
-      caption: "Quanzhou working site",
+      alt: "Exterior of the Beiqiang Footwear factory in Quanzhou",
+      caption: "Quanzhou factory entrance",
     },
     {
       src: "/factory-video-stills/stitching-line.webp",
-      alt: "Footwear upper stitching stations in the Beiqiang working area",
-      caption: "Upper stitching stations",
+      alt: "Production stations on the Beiqiang workshop floor",
+      caption: "Workshop floor",
     },
     {
       src: "/factory-video-stills/materials-storage.webp",
       alt: "Organized finished-shoe storage and order staging area",
-      caption: "Finished-shoe storage",
+      caption: "Orders staged for dispatch",
     },
   ],
   evidenceVideo: true,
@@ -68,7 +68,7 @@ const data: CapabilityPageData = {
     "Casual shoe styles with product photos and size information",
     "Slip-on and lace-up options, with wide toe box details on the relevant styles",
     "Our factory video and workshop photographs",
-    "Direct contact by email, WhatsApp or Alibaba.com",
+    "Direct inquiries by email, WhatsApp or quote list",
   ],
   confirmTitle: "What we agree before an order",
   confirm: [

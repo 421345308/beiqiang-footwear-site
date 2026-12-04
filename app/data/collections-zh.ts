@@ -51,9 +51,9 @@ export const chineseCollections: ChineseCollection[] = [
     slug: "wide-toe-box",
     name: "宽鞋头系列",
     title: "宽楦与宽鞋头步行鞋批发选款",
-    description: "面向舒适鞋进口商、批发商和线上卖家的宽楦与宽鞋头候选款；只对资料已确认的具体款式使用宽版描述，宽度需逐款确认。",
+    description: "为舒适鞋批发和零售挑选前掌空间较宽的步行鞋。可先按鞋型、配色和尺码选款，再拿样试穿。",
     buyerIntent: "希望建立差异化宽版或加宽舒适鞋产品线的B2B买家，把宽度当作选款决策项，而不只是看尺码。",
-    proofBoundary: "本系列只包含当前资料已确认的具体款式，不代表所有贝强鞋款均为宽楦，也不构成医疗或矫形声明。此处的「宽楦／宽版」仅指所列款式的鞋头结构方向。",
+    proofBoundary: "本系列按加宽鞋头选款。整鞋楦宽、脚背空间和具体宽度等级，请按款核对样品。",
     guideSlug: "wide-fit-shoes-sourcing-guide",
     guideAnchor: "宽版与加宽鞋的采购确认方法",
     faq: [
@@ -63,7 +63,7 @@ export const chineseCollections: ChineseCollection[] = [
       },
       {
         question: "你们有加宽（extra wide）或宽版尺码的鞋吗？",
-        answer: "系列中部分款式的资料记录了鞋头加宽方向，每个产品页会写明该款自己的方向。全系列不存在统一的宽度等级，请把您需要的宽度告我们，我们会确认哪些款式可以按这个要求来审核。",
+        answer: "部分款式采用加宽鞋头。请提供目标宽度等级或样品尺寸，我们按款核对前掌、腰围和脚背空间。",
       },
       {
         question: "下单前可以确认宽度吗？",
@@ -85,7 +85,7 @@ export const chineseCollections: ChineseCollection[] = [
     title: "针织与织物套穿步行鞋",
     description: "用于日常步行、旅行和休闲产品组合的易穿脱候选款，可比较不同鞋面、尺码与颜色方向。",
     buyerIntent: "重视穿脱便利、产品组合宽度，并希望先通过样品测试市场方向的B2B买家。",
-    proofBoundary: "套穿结构和已整理外观来自产品资料；材料、可用颜色、尺码、包装与商业条件仍按具体款式确认。",
+    proofBoundary: "点开款号查看鞋口和鞋面细节。告诉我们配色、尺码和双数，我们按款确认用料、包装和报价。",
   },
   {
     slug: "breathable-lace-up",
@@ -93,7 +93,7 @@ export const chineseCollections: ChineseCollection[] = [
     title: "针织、网布与织物系带步行鞋",
     description: "覆盖夏季、运动休闲及日常休闲方向的系带候选款，帮助采购团队按结构与视觉差异建立选款清单。",
     buyerIntent: "采购夏季、运动休闲或日常系带鞋产品组合的进口商、批发商和线上渠道买家。",
-    proofBoundary: "透气方向以对应产品的鞋面结构和资料为依据，不代表防水、医疗、测试性能或无条件材料承诺。",
+    proofBoundary: "可先按网孔、织法和鞋带结构挑款。对材料或透气测试有具体要求，请在打样前告诉我们。",
   },
   {
     slug: "high-top-shoes",
@@ -114,7 +114,7 @@ export const chineseCollections: ChineseCollection[] = [
   {
     slug: "extended-size-shoes",
     name: "扩展尺码",
-    title: "资料中延伸至较大欧码的步行鞋款",
+    title: "大码休闲步行鞋",
     description: "浏览尺码范围达到 EU 46 及以上的鞋款，在报价前确认可供尺码与订单码比。",
     buyerIntent: "寻找较宽欧码方向的步行鞋和休闲鞋候选款，并愿意先核实样品与尺码的B2B买家。",
     proofBoundary: "资料中的尺码方向不是现货或已确认生产尺码段；准确尺码、模具、版型、码比和可用状态仍按项目确认。",
@@ -122,10 +122,10 @@ export const chineseCollections: ChineseCollection[] = [
   {
     slug: "fleece-lined-shoes",
     name: "加绒选项",
-    title: "已有加绒颜色方向的步行鞋款",
-    description: "这些款式的原始资料中有加绒版本。准备秋冬选款时，可以先沟通内里和可选颜色，再安排样品。",
+    title: "秋冬保暖加绒系列",
+    description: "这些鞋款有加绒配色可选。请告诉我们目标市场和需要的尺码，我们按款核对内里、颜色和样品。",
     buyerIntent: "希望先比较秋冬候选款，再确认样品、材料和当前可用状态的进口商、批发商与线上卖家。",
-    proofBoundary: "加绒方向可能只适用于个别颜色；准确内里材料、保暖表现、当前可用颜色、尺码和商业条件必须在报价前确认。",
+    proofBoundary: "部分款式仅指定配色提供加绒内里；准确内里材料、保暖表现、当前可用颜色、尺码和商业条件必须在报价前确认。",
   },
 ];
 

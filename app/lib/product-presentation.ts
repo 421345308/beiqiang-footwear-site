@@ -1545,7 +1545,7 @@ export function productPresentation(product: Product, locale: PublicLocale): Pre
 }
 export const productOrderCopy: Record<PublicLocale, { title: string; text: string }> = {
   en: { title: "Order options", text: "Ask about small mixed-size orders for existing styles, or branding and packaging for your label. Share your colours, size mix, quantity and destination so we can confirm the available configuration, pricing and delivery." },
-  zh: { title: "采购与品牌化", text: "现款可咨询小量混码，也可讨论品牌标识与包装方案。提供颜色、尺码配比、数量和目的地，便于确认可供配置、报价与交期。" },
+  zh: { title: "批发与品牌定制", text: "现货试单 2 双起。想做自己的品牌，可以从鞋垫 Logo、吊牌或鞋盒开始。告诉我们款号、配色、码比、双数和收货地，我们按款核价、确认交期。" },
   de: { title: "Bestellmöglichkeiten", text: "Fragen Sie nach kleinen Bestellungen bestehender Modelle mit gemischten Größen oder nach Markenkennzeichnung und Verpackung für Ihre Marke. Nennen Sie Farben, Größenverteilung, Menge und Zielort, damit wir Ausführung, Preis und Lieferzeit bestätigen können." },
   fr: { title: "Options de commande", text: "Renseignez-vous sur les petites commandes de modèles existants en pointures assorties, ou sur le marquage et l’emballage pour votre marque. Précisez les coloris, la répartition des pointures, la quantité et la destination pour confirmer la configuration, le prix et le délai." },
   es: { title: "Opciones de pedido", text: "Consulte sobre pedidos pequeños de modelos existentes con tallas combinadas, o sobre la marca y el embalaje para su propia etiqueta. Indique colores, distribución de tallas, cantidad y destino para confirmar la configuración, el precio y el plazo de entrega." },

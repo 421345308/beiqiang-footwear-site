@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
-import { products } from "../app/data/products.ts";
 
 async function render(pathname) {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -41,15 +40,15 @@ test("publishes a factory-first Chinese B2B homepage and current online catalog"
   assert.equal(catalog.status, 200);
   assert.match(catalogHtml, /搜索产品/);
   assert.match(catalogHtml, /鞋履产品系列/);
-  assert.match(catalogHtml, /款产品可供选型/);
+  assert.match(catalogHtml, /起订 · 现货 \/ 轻度贴牌 \/ 深度定制/);
   assert.match(catalogHtml, /高帮鞋/);
   assert.match(catalogHtml, /童鞋/);
-  assert.match(catalogHtml, /扩展尺码/);
+  assert.match(catalogHtml, /大码鞋 EU 46\+/);
   assert.match(catalogHtml, /加绒款/);
   assert.match(catalogHtml, /zh\/collections\/kids-shoes\//i);
-  assert.match(catalogHtml, new RegExp(`${products.length} 款符合条件 · 已显示 12 款`));
+  assert.match(catalogHtml, /已显示 12 款/);
   assert.match(catalogHtml, /查看更多产品/);
-  assert.match(catalogHtml, new RegExp(`浏览全部(?:<!-- -->)?${products.length}(?:<!-- -->)?个当前产品款号`));
+  assert.match(catalogHtml, /查看全部款号索引/);
   assert.match(catalogHtml, /BQ001/);
   assert.match(catalogHtml, /BQ030/);
   assert.match(catalogHtml, /BQ031/);
@@ -66,7 +65,7 @@ test("keeps Chinese product evidence SKU-specific and provides conversion action
   const wide = await render("/zh/products/bq001");
   const wideHtml = await wide.text();
   assert.equal(wide.status, 200);
-  assert.match(wideHtml, /本款采用宽鞋头设计/);
+  assert.match(wideHtml, /这款前掌较宽/);
   assert.match(wideHtml, /加入询价单/);
   assert.match(wideHtml, /分享给采购团队/);
   assert.match(wideHtml, /提交样品 \/ 报价需求/);
@@ -131,11 +130,11 @@ test("publishes the Chinese private-label concept studio with an English equival
   const response = await render("/zh/private-label-concept");
   const html = await response.text();
   assert.equal(response.status, 200);
-  assert.match(html, /把一款真实鞋型变成更清楚的品牌需求/);
+  assert.match(html, /在鞋款上预览自己的品牌标识/);
   assert.match(html, /把需求带入询价单/);
-  assert.match(html, /供工厂评估打样工艺/);
+  assert.match(html, /示意图带入询价，我们再一起确认工艺和打样做法/);
+  assert.match(html, /实际尺寸、材料和工艺在打样时确认/);
   assert.match(html, /量产规格以双方确认的实物样品为准/);
-  assert.match(html, /不把目标写成已经可生产/);
   assert.match(html, /hrefLang="en"[^>]+\/private-label-concept\//i);
   assert.doesNotMatch(html, />保证定制可行<|>立即付款</);
 });
@@ -145,8 +144,8 @@ test("publishes a bilingual evidence-led product finder", async () => {
   const html = await response.text();
   assert.equal(response.status, 200);
   assert.match(html, /找到适合您市场的鞋款/);
-  assert.match(html, /生成产品候选清单/);
-  assert.match(html, /根据采购方向、穿脱方式和销售渠道/);
+  assert.match(html, /查看匹配鞋款/);
+  assert.match(html, /按鞋型、穿脱方式与销售渠道/);
   assert.match(html, /hrefLang="en"[^>]+\/product-finder\//i);
   assert.doesNotMatch(html, /保证畅销|保证库存|立即付款/);
   const english = await render("/product-finder");
@@ -158,7 +157,7 @@ test("publishes a bilingual evidence-led product finder", async () => {
   );
   assert.match(
     englishHtml,
-    /Find suitable styles among/i,
+    /Filter styles by direction, fastening and sales channel/i,
   );
   assert.doesNotMatch(englishHtml, /evidence-led candidates/i);
 });
@@ -169,8 +168,8 @@ test("publishes a bilingual human sourcing review path", async () => {
   assert.equal(chinese.status, 200);
   assert.match(chineseHtml, /href="#sourcing-review-form">填写找款需求/);
   assert.match(chineseHtml, /id="sourcing-review-form"/);
-  assert.match(chineseHtml, /有合适选项时，可以建议2至4款/);
-  assert.match(chineseHtml, /不是下单/);
+  assert.match(chineseHtml, /挑出 2 至 4 款供您比较/);
+  assert.match(chineseHtml, /无需下单/);
   assert.match(chineseHtml, /hrefLang="en"[^>]+\/sourcing-review\//i);
   const english = await render("/sourcing-review");
   const englishHtml = await english.text();
@@ -186,7 +185,7 @@ test("publishes Chinese factory trust, OEM, sample, buying-guide and line-sheet 
   for (const [path, heading, boundary] of [
     [
       "/zh/factory",
-      /走进贝强的泉州制鞋车间/,
+      /泉州贝强休闲鞋工厂/,
       /宽鞋头信息以具体产品页为准/,
     ],
     [
@@ -194,7 +193,7 @@ test("publishes Chinese factory trust, OEM, sample, buying-guide and line-sheet 
       /先说清怎么检查，再安排装箱/,
       /检查标准与容差/,
     ],
-    ["/zh/oem-odm", /从合适的基础款开始，做自己的鞋款系列/, /目标参数不等于打样后的实际结果/],
+    ["/zh/oem-odm", /从一双基础款，做出自己的品牌系列/, /收到样品后，对照图稿核对配色、标位和上脚效果/],
     [
       "/zh/sample-order-process",
       /先看样品，再决定大货/,
@@ -202,10 +201,10 @@ test("publishes Chinese factory trust, OEM, sample, buying-guide and line-sheet 
     ],
     [
       "/zh/buyer-guide",
-      /在大货开始前，弄清每一个关键决定/,
+      /第一次向贝强订鞋，怎么开始/,
       /网站不收集银行卡、网银密码或验证码/,
     ],
-    ["/zh/line-sheet", /从有区分的款式开始/, /提交选款需求/],
+    ["/zh/line-sheet", /按鞋型和尺码挑选/, /提交选款需求/],
   ]) {
     const response = await render(path);
     const html = await response.text();
@@ -298,17 +297,17 @@ test("publishes seven Chinese product collections with product-level boundaries"
     [
       "/zh/collections/wide-toe-box",
       /宽楦与宽鞋头步行鞋批发选款/,
-      /不代表所有贝强鞋款均为宽楦/,
+      /整鞋楦宽、脚背空间和具体宽度等级，请按款核对样品/,
     ],
     [
       "/zh/collections/knit-slip-on",
       /针织与织物套穿步行鞋/,
-      /材料、可用颜色、尺码、包装与商业条件/,
+      /按款确认用料、包装和报价/,
     ],
     [
       "/zh/collections/breathable-lace-up",
       /针织、网布与织物系带步行鞋/,
-      /不代表防水、医疗、测试性能/,
+      /对材料或透气测试有具体要求，请在打样前告诉我们/,
     ],
     [
       "/zh/collections/high-top-shoes",
@@ -322,13 +321,13 @@ test("publishes seven Chinese product collections with product-level boundaries"
     ],
     [
       "/zh/collections/extended-size-shoes",
-      /延伸至较大欧码/,
+      /大码休闲步行鞋/,
       /不是现货/,
     ],
     [
       "/zh/collections/fleece-lined-shoes",
-      /已有加绒颜色方向/,
-      /可能只适用于个别颜色/,
+      /秋冬保暖加绒系列/,
+      /仅指定配色提供加绒内里/,
     ],
   ]) {
     const response = await render(path);
@@ -366,7 +365,7 @@ test("publishes Chinese privacy and terms boundaries", async () => {
   assert.match(privacyHtml, /回复偏好与站外沟通记录/);
   assert.match(privacyHtml, /同事访问申请/);
   assert.match(privacyHtml, /不会自动开通权限/);
-  assert.match(privacyHtml, /私标概念工作台/);
+  assert.match(privacyHtml, /品牌贴牌概念工作台/);
   assert.match(privacyHtml, /B2B采购选款助手/);
   assert.match(privacyHtml, /不会把具体选择标签保存成买家画像/);
   assert.match(privacyHtml, /采购会议申请/);
@@ -380,7 +379,7 @@ test("publishes Chinese privacy and terms boundaries", async () => {
   assert.match(termsHtml, /网站帮助双方准备订单，但不自动创建正式交易/);
   assert.match(termsHtml, /Alibaba Trade Assurance/);
   assert.match(termsHtml, /采购会议/);
-  assert.match(termsHtml, /私标概念预览/);
+  assert.match(termsHtml, /品牌贴牌概念预览/);
   assert.match(termsHtml, /会议讨论、屏幕共享、聊天或会议摘要不确认规格/);
 });
 

@@ -6,19 +6,18 @@ import CollectionMenu from "./CollectionMenu";
 import { createPortal } from "react-dom";
 import LanguageSelector from "./LanguageSelector";
 import { trackEvent } from "../lib/tracking";
-import { productCount } from "../data/catalog-meta";
 
 const shopping = [
   ["中文首页", "/zh/"],
-  [`全部${productCount}款产品`, "/zh/products/"],
+  ["全部产品目录", "/zh/products/"],
   ["B2B采购选款助手", "/zh/product-finder/"],
-  ["产品目录 Line Sheet", "/zh/line-sheet/"],
+  ["PDF 产品册", "/zh/line-sheet/"],
 ] as const;
 
 const links = [
   ["采购知识与清单", "/zh/resources/"],
   ["步行鞋批发方案", "/zh/solutions/wholesale-walking-shoes/"],
-  ["私标步行鞋方案", "/zh/solutions/private-label-walking-shoes/"],
+  ["品牌贴牌步行鞋方案", "/zh/solutions/private-label-walking-shoes/"],
   ["Logo概念工作台", "/zh/private-label-concept/"],
   ["OEM针织鞋开发", "/zh/solutions/oem-knit-shoes/"],
   ["工厂实拍", "/zh/factory/"],
@@ -26,8 +25,7 @@ const links = [
   ["OEM / ODM", "/zh/oem-odm/"],
   ["样品与订单流程", "/zh/sample-order-process/"],
   ["B2B采购指南", "/zh/buyer-guide/"],
-  ["建立询价单", "/zh/request-quote/"],
-  ["买家工作台", "/zh/buyer-workspace/"],
+  ["联系我们", "/zh/request-quote/"],
   ["查询项目进度", "/zh/inquiry-status/"],
   ["隐私说明", "/zh/privacy/"],
 ] as const;

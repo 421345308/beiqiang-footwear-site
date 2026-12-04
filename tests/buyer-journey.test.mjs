@@ -26,8 +26,8 @@ test("a buyer without a selected SKU can find the direct inquiry route in either
     const direct = await render(`${prefix}/sourcing-review/`);
     assert.ok(direct.includes('class="inquiry-form"'), "form renders on the server without requiring finder storage");
     assert.ok(direct.includes('CATALOG-2026'), "generic inquiry uses the existing server-validated context");
-    assert.ok(direct.includes(prefix ? "保密协议" : "NDA terms"), "confidential-file warning remains visible");
-    assert.ok(direct.includes(prefix ? "不是下单" : "not an order"));
+    assert.ok(direct.includes(prefix ? "保密条款" : "NDA terms"), "confidential-file warning remains visible");
+    assert.ok(direct.includes(prefix ? "无需下单" : "not an order"));
     assert.ok(!direct.includes('sourcing-review-loading'));
     assert.ok(direct.includes(`href="https://www.beiqiang.online${prefix}/sourcing-review/"`), "canonical remains on the main domain");
   }

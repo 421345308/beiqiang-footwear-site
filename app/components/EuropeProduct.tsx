@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
+import { CardFobReference, FobTierStrip } from "./ProductFobReference";
+import FactoryOrderCard from "./FactoryOrderCard";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "../data/products";
 import { t, type EuropeLocale } from "../data/europe-copy";
@@ -162,6 +164,7 @@ export function EuropeCard({
         <a href={href}>{productTitle(product, locale)}</a>
       </h3>
       {product.size && <p>{productFact(product.size, locale)}</p>}
+      <CardFobReference code={product.code} locale={locale} />
       <EuropeColours product={product} locale={locale} />
       <div className="europe-card-actions">
         <a href={href}>{t(locale, "view")} ↗</a>
@@ -373,6 +376,7 @@ export default function EuropeProduct({
               <button onClick={() => change(1)}>{t(locale, "next")}</button>
             </div>
           </dialog>
+          <FactoryOrderCard locale={locale} />
         </div>
         <div className="studio-product-copy">
           <p className="eyebrow">{product.code} · BEIQIANG</p>
@@ -396,6 +400,7 @@ export default function EuropeProduct({
               : t(locale, "chooseColour")}
           </p>
           {availability && <div className="studio-supply" data-sample-review="true"><span className="supply-dot" /><p>{availability.title}<small>{availability.detail}</small></p></div>}
+          <FobTierStrip code={product.code} locale={locale} />
           <EuropeAdd product={product} locale={locale} />
           <a
             className="button button-secondary"

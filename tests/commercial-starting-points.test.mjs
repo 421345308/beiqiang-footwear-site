@@ -14,7 +14,7 @@ test("publishes buyer-readable commercial screening references in both languages
   assert.match(component, /USD 8–15 \/ pair/);
   assert.match(component, /Most wholesale styles/);
   assert.match(component, /agreed trade terms/);
-  assert.match(component, /2双/);
+  assert.match(component, /2 双起/);
   assert.match(component, /8–15美元 \/ 双/);
   assert.match(component, /多数批发款/);
 });

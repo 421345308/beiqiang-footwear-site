@@ -16,7 +16,7 @@ export const procurementGuides: Record<EuropeLocale, Guides> = {
       intro: "So stellen Sie eine erste Auswahl zusammen und sagen uns, welche Modelle als Muster oder für eine Bestellung infrage kommen.",
       sections: [
         ["Modelle vergleichen", "Merken Sie sich die BQ-Modellnummer und die gewünschte Farbe. Prüfen Sie den Größenbereich je Farbe. Für die Passform ist ein Muster in der benötigten Größe aussagekräftiger als ein Foto."],
-        ["Den Bedarf nennen", "Geben Sie Musterpaare und voraussichtliche Bestellmenge getrennt an. Nennen Sie Zielland, Größenverteilung und gewünschte Ankunft. Bei zugelieferten Modellen prüfen wir die aktuelle Verfügbarkeit beim Lieferanten."],
+        ["Den Bedarf nennen", "Geben Sie Musterpaare und voraussichtliche Bestellmenge getrennt an. Nennen Sie Zielland, Größenverteilung und gewünschte Ankunft. Wir bestätigen die Verfügbarkeit der gewünschten Farb- und Größenkombination für Ihre Bestellung."],
       ],
     },
     "/oem-odm/": {
@@ -51,7 +51,7 @@ export const procurementGuides: Record<EuropeLocale, Guides> = {
       intro: "Préparez une première sélection et indiquez quels modèles vous souhaitez essayer ou commander en série.",
       sections: [
         ["Comparer les modèles", "Notez chaque référence BQ et le coloris souhaité. Vérifiez les pointures proposées pour ce coloris. Pour juger du chaussant, demandez un échantillon dans la pointure à essayer."],
-        ["Préciser les quantités", "Distinguez le nombre de paires à essayer du volume envisagé pour la commande. Indiquez la destination, la répartition par pointure et la date d’arrivée souhaitée. Pour les modèles sourcés, nous vérifions la disponibilité auprès du fournisseur."],
+        ["Préciser les quantités", "Distinguez le nombre de paires à essayer du volume envisagé pour la commande. Indiquez la destination, la répartition par pointure et la date d’arrivée souhaitée. Nous confirmons la disponibilité des coloris et des pointures demandés pour votre commande."],
       ],
     },
     "/oem-odm/": {
@@ -86,7 +86,7 @@ export const procurementGuides: Record<EuropeLocale, Guides> = {
       intro: "Prepare una primera selección e indique qué modelos quiere probar como muestra y cuáles contempla para un pedido.",
       sections: [
         ["Comparar modelos", "Anote la referencia BQ y el color que le interesa. Compruebe qué tallas se ofrecen en ese color. Para valorar el ajuste, pruebe una muestra en la talla que necesita."],
-        ["Definir las cantidades", "Separe los pares de muestra del volumen previsto para el pedido. Indique el destino, el reparto por tallas y la fecha de llegada deseada. En los modelos de proveedores externos comprobamos la disponibilidad con el proveedor."],
+        ["Definir las cantidades", "Separe los pares de muestra del volumen previsto para el pedido. Indique el destino, el reparto por tallas y la fecha de llegada deseada. Confirmamos la disponibilidad de los colores y las tallas que necesita para su pedido."],
       ],
     },
     "/oem-odm/": {

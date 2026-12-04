@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import FactoryOrderCard from "./FactoryOrderCard";
 import type { Metadata } from "next";
 import {
   t,
@@ -13,7 +14,6 @@ import { selectedAssortment, selectedCatalogue } from "../data/selected-assortme
 import { productMatchesCatalogDirection } from "../lib/catalog-filtering";
 import { productTitle } from "../data/europe-products";
 import { products } from "../data/products";
-import { lineSheetProductCount } from "../data/line-sheet-selection";
 import { discoveryCategories } from "../data/product-discovery";
 import { europeCollection } from "../data/europe-collections";
 import { procurementGuides, sourcingBrief, termsSummary } from "../data/europe-procurement";
@@ -51,8 +51,8 @@ const titles: Record<string, CopyKey> = {
   "/sample-order-process/": "processTitle",
   "/sourcing-review/": "custom",
 };
-function pageCopy(locale: EuropeLocale, key: CopyKey, count = products.length) {
-  return t(locale, key).replaceAll("{count}", String(count))
+function pageCopy(locale: EuropeLocale, key: CopyKey) {
+  return t(locale, key)
     .replaceAll("{selected}", String(selectedCatalogue.styleCount))
     .replaceAll("{pages}", String(selectedCatalogue.pageCount));
 }
@@ -91,7 +91,6 @@ export function europeMetadata(localeId: string, path: string): Metadata {
                 : path === "/privacy/"
                   ? "privacyText"
                   : "samplesText",
-        path === "/line-sheet/" ? lineSheetProductCount : products.length,
       );
   return {
     title: `${title} | Beiqiang`,
@@ -223,7 +222,7 @@ export default function EuropePage({
               return count ? <a key={key} href={target}><strong>{translatedCategory(locale, key)}</strong><span>{count} {t(locale, "styleCount")} ↗</span></a> : null;
             })}
           </nav>
-          <a className="button button-secondary europe-more" href={href("/products")}>{t(locale, "browseAll")} ({products.length}) ↗</a>
+          <a className="button button-secondary europe-more" href={href("/products")}>{t(locale, "browseAll")} ↗</a>
         </section>
         <section className="europe-content europe-purchase-paths">
           <h2>{t(locale, "startingPoint")}</h2>
@@ -237,6 +236,7 @@ export default function EuropePage({
           <h2>{t(locale, "factoryRange")}</h2>
           <p className="europe-lead">{t(locale, "supplyIntro")}</p>
           <p>{t(locale, "factoryText")}</p>
+          <FactoryOrderCard locale={locale} />
           <a href={href("/factory")}>{t(locale, "factory")} ↗</a>
         </section>
         <section className="europe-content">
@@ -293,12 +293,12 @@ export default function EuropePage({
           <p>{t(locale, "termsText")}</p>
         ) : path === "/line-sheet/" ? (
           <>
-            <p className="europe-lead">{pageCopy(locale, "catalogueSummary", lineSheetProductCount)}</p>
+            <p className="europe-lead">{pageCopy(locale, "catalogueSummary")}</p>
             <div className="europe-catalogue-options">
             <article><h2>{pageCopy(locale, "selectedCatalogue")}</h2><p>{pageCopy(locale, "selectedPdfNote")}</p>
             <a className="button" href={versionedCatalogueUrl(selectedCatalogue.path)} download>{t(locale, "selectedDownload")} ↗</a>
             <Link className="studio-text-link" href="/line-sheet/">{t(locale, "selectedPreview")} ↗</Link></article>
-            <article><h2>{pageCopy(locale, "fullCatalogue", lineSheetProductCount)}</h2>
+            <article><h2>{pageCopy(locale, "fullCatalogue")}</h2>
             <p>{t(locale, "pdfNote")}</p>
             <a className="button" href={versionedCatalogueUrl(`/downloads/beiqiang-footwear-line-sheet-${locale}-2026.pdf`)} download>
               {t(locale, "downloadPdf")}
@@ -328,6 +328,7 @@ export default function EuropePage({
             )}
           </>
         ) : null}
+        {["/factory/", "/oem-odm/", "/quality-packing/", "/sample-order-process/"].includes(path) && <FactoryOrderCard locale={locale} />}
         <div className="europe-actions">
           <a className="button" href={`${href("/request-quote")}${path === "/oem-odm/" ? "?program=private-label-walking-shoes" : path === "/sample-order-process/" ? "?program=wholesale-walking-shoes" : ""}`}>
             {t(locale, path === "/oem-odm/" ? "custom" : path === "/sample-order-process/" ? "sampleRequest" : "quote")} ↗

@@ -31,8 +31,8 @@ export default function WorkshopStyles({ locale }: { locale: PublicLocale }) {
       {(locale === "en" || locale === "zh") && (
         <figure className="workshop-photo">
           <img src="/factory-video-stills/upper-finishing.webp" width={1600} height={900}
-            alt={locale === "zh" ? "贝强工人在鞋楦上整理已缝合的鞋面" : "A Beiqiang shoemaker adjusts a stitched upper on the last"} />
-          <figcaption>{locale === "zh" ? "泉州车间 · 鞋面上楦" : "Upper finishing on the last · Quanzhou"}</figcaption>
+            alt={locale === "zh" ? "泉州工厂的人工质检工位" : "Quality inspection station at the Beiqiang factory"} />
+          <figcaption>{locale === "zh" ? "泉州车间 · 人工质检" : "Quality inspection · Quanzhou"}</figcaption>
         </figure>
       )}
       <h2 id="workshop-styles-title">{heading[locale]}</h2>

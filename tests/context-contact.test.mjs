@@ -25,7 +25,7 @@ test("builds bilingual contact links with a bounded public pathname and no priva
 
   const chinese = buildContextContactLinks("/zh/collections/fleece-lined-shoes/?token=PRIVATE");
   assert.equal(chinese.zh, true);
-  assert.equal(chinese.context, "加绒产品方向");
+  assert.equal(chinese.context, "秋冬加绒系列");
   assert.match(decodeURIComponent(chinese.whatsappHref), /目标市场／销售渠道/);
   assert.doesNotMatch(decodeURIComponent(chinese.whatsappHref), /PRIVATE|token/);
   assert.equal(chinese.quoteHref, "/zh/request-quote/");

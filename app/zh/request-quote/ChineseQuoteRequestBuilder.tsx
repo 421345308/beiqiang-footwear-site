@@ -142,7 +142,7 @@ export default function ChineseQuoteRequestBuilder() {
         if (concept) {
           setProjectPath("base_style_adaptation");
           setAdaptationBrief({ intent: "private_label", artworkStatus: concept.artworkStatus, brandingPlacement: `${concept.placement}${concept.brandText ? `；品牌文字：${concept.brandText}` : ""}`.slice(0, 300), colorDirection: "", packingLabeling: concept.notes });
-          setRequirements((current) => current || `买家已为${concept.styleCode}制作私标概念图；视觉文件由买家保留，所有内容仍是待工厂可行性与样品审核的目标。${concept.notes ? `说明：${concept.notes}` : ""}`.slice(0, 1000));
+          setRequirements((current) => current || `买家已为${concept.styleCode}制作品牌贴牌概念图；视觉文件由买家保留，所有内容仍是待工厂可行性与样品审核的目标。${concept.notes ? `说明：${concept.notes}` : ""}`.slice(0, 1000));
         }
       }
       setGenericEntry(
@@ -524,7 +524,7 @@ export default function ChineseQuoteRequestBuilder() {
                 <option value="Amazon / TikTok seller">
                   Amazon / TikTok卖家
                 </option>
-                <option value="Brand / private label">品牌 / 私标买家</option>
+                <option value="Brand / private label">品牌客户</option>
                 <option value="Sourcing agent">采购代理</option>
               </select>
             </label>

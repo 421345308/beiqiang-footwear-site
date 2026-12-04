@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
+import { fobReferencePrices } from '../app/data/fob-reference-prices.ts';
+import { isOwnFactoryCoreStyle } from '../app/data/product-discovery.ts';
 import React from 'react';
-import { products } from '../app/data/products.ts';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 const source = fs.readFileSync(new URL('../app/components/BuyerHome.tsx', import.meta.url), 'utf8')
@@ -21,9 +22,19 @@ test('English and Chinese home buying routes are readable without client executi
     assert.match(html, new RegExp(`href="${prefix}/products/?"`));
     assert.match(html, new RegExp(`href="${prefix}/oem-odm/?"`));
     assert.ok(html.includes('href="#collections"'));
-    assert.ok(html.includes(locale === 'zh' ? `全部 ${products.length} 款` : `all ${products.length} styles`));
-    assert.ok(html.includes(locale === 'zh' ? '小量混色码采购' : 'small orders with mixed colours and sizes'));
-    assert.ok(html.includes(locale === 'zh' ? '鞋垫或标签、鞋盒及鞋面颜色' : 'insoles or labels, shoe boxes and upper colours'));
+    const references = Object.entries(fobReferencePrices).filter(([code]) => isOwnFactoryCoreStyle(code));
+    const priceAt = (qty) => references.map(([, ref]) => ref.tiers.filter(t => t.minQty <= qty).at(-1).priceUsd);
+    const trial = priceAt(2);
+    const wholesale = priceAt(100);
+    assert.ok(html.includes(`$${Math.min(...trial).toFixed(2)}–$${Math.max(...trial).toFixed(2)}`));
+    assert.ok(html.includes(`$${Math.min(...wholesale).toFixed(2)}`));
+    assert.ok(html.includes(locale === 'zh' ? '浏览线上常备款式，自由挑选现货试单配色与尺码。' : 'Browse our wholesale catalogue and choose your trial colours and sizes.'));
+    assert.ok(html.includes(locale === 'zh' ? '小量混色混码试单' : 'small orders with mixed colours and sizes'));
+    for (const term of locale === 'zh'
+      ? ['2 双起', '3–5 个工作日', '100 双', '300 双/款', '鞋垫 Logo、吊牌与外箱标', '500 双/色', '彩盒、织唛 Logo', '中国境内任意货代仓']
+      : ['2 pairs', '3–5 working days', '100 pairs', '300 pairs/style', 'insole logo, hangtags and outer carton labels', '500 pairs/colour', 'woven logo labels', 'Any China Forwarder Warehouse']) {
+      assert.ok(html.includes(term), term);
+    }
     assert.ok(html.includes('data-component="SelectedStyles"'));
     assert.ok(html.includes('data-component="HomeProductDiscovery"'));
     assert.ok(html.includes('application/ld+json'));

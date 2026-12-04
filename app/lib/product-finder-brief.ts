@@ -55,7 +55,7 @@ export function finderBriefLabels(brief: ProductFinderBrief, locale: "en" | "zh"
   const buyer = {
     importer_wholesaler: zh ? "进口商／批发商" : "Importer / wholesaler",
     online_seller: zh ? "Amazon／TikTok／在线卖家" : "Amazon / TikTok / online seller",
-    brand_private_label: zh ? "品牌／私标买家" : "Brand / private-label buyer",
+    brand_private_label: zh ? "品牌客户" : "Brand / private-label buyer",
     sourcing_agent: zh ? "采购代理／尚未确定" : "Sourcing agent / undecided",
   }[brief.buyerChannel];
   const priority = {
@@ -63,9 +63,9 @@ export function finderBriefLabels(brief: ProductFinderBrief, locale: "en" | "zh"
     wide_toe: zh ? "宽鞋头款式" : "Wide-toe styles",
     easy_on: zh ? "容易穿脱的套穿鞋" : "Easy-on slip-on shoes",
     breathable_lace_up: zh ? "透气／镂空纺织系带鞋" : "Breathable / open-textile lace-up",
-    mens: zh ? "男鞋系列方向" : "Men's range",
-    kids: zh ? "童鞋系列方向" : "Kids range",
-    cold_weather: zh ? "冬季／加绒选项方向" : "Winter / fleece-option direction",
+    mens: zh ? "男鞋" : "Men's range",
+    kids: zh ? "童鞋" : "Kids range",
+    cold_weather: zh ? "秋冬加绒鞋" : "Winter / fleece-option direction",
   }[brief.priority];
   const closures: Record<ClosurePreference, string> = {
     any: zh ? "不限" : "No preference",

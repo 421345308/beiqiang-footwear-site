@@ -6,16 +6,14 @@ import CollectionMenu from "./CollectionMenu";
 import { createPortal } from "react-dom";
 import LanguageSelector from "./LanguageSelector";
 import { trackEvent } from "../lib/tracking";
-import { productCount } from "../data/catalog-meta";
-import { lineSheetProductCount } from "../data/line-sheet-selection";
 
 const groups = [
   {
     label: "Products",
     links: [
-      [`All ${productCount} products`, "/products/"],
+      ["All wholesale styles", "/products/"],
       ["B2B product finder", "/product-finder/"],
-      [`${lineSheetProductCount}-style line sheet`, "/line-sheet/"],
+      ["Wholesale line sheet", "/line-sheet/"],
     ],
   },
   {
@@ -91,7 +89,7 @@ export default function MobileNavigation({ chineseHref = "/zh/" }: { chineseHref
             {group.label === "Products" && <CollectionMenu locale="en" onSelect={follow} />}
           </Fragment>
         ))}
-        <section className="mobile-menu-contact"><h3>Start a conversation</h3><Link className="button" href="/request-quote/" onClick={() => follow("request_quote")}>Build a quote request</Link><a href="https://wa.me/8618959805256" target="_blank" rel="noreferrer" onClick={() => follow("whatsapp")}>WhatsApp +86 189 5980 5256</a><a href="mailto:shepeiqiang@gmail.com" onClick={() => follow("email")}>shepeiqiang@gmail.com</a><p>Samples, specifications and commercial terms are confirmed before bulk orders.</p></section>
+        <section className="mobile-menu-contact"><h3>Start a conversation</h3><Link className="button" href="/request-quote/" onClick={() => follow("request_quote")}>Contact us</Link><a href="https://wa.me/8618959805256" target="_blank" rel="noreferrer" onClick={() => follow("whatsapp")}>WhatsApp +86 189 5980 5256</a><a href="mailto:shepeiqiang@gmail.com" onClick={() => follow("email")}>shepeiqiang@gmail.com</a><p>Samples, specifications and commercial terms are confirmed before bulk orders.</p></section>
       </div>
     </div></div>, document.body)}
   </div>;

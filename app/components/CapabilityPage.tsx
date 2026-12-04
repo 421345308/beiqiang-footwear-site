@@ -1,3 +1,4 @@
+import FactoryOrderCard from "./FactoryOrderCard";
 import Link from "next/link";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
@@ -31,7 +32,7 @@ export type CapabilityPageData = {
 export default function CapabilityPage({ data, heroAside }: { data: CapabilityPageData; heroAside?: ReactNode }) {
   const webImage = (src: string) => src.startsWith("/factory/") ? src.replace("/factory/", "/factory-web/").replace(/\.(?:jpe?g|png)$/i, ".webp") : src;
   return (
-    <main>
+    <main lang="en" className="capability-page">
       <SiteHeader chineseHref={data.chineseHref} />
       <section className="capability-hero">
         <div>
@@ -43,13 +44,9 @@ export default function CapabilityPage({ data, heroAside }: { data: CapabilityPa
             <Link className="text-link" href="/products/">Shortlist products <span aria-hidden="true">→</span></Link>
           </div>
         </div>
-        {heroAside ?? <aside className="capability-brief">
-          <small>NOT SURE WHERE TO START?</small>
-          <strong>A reference, your market and an estimated quantity will help us get started.</strong>
-          <p>You can ask for help choosing a style before building a quote list.</p>
-          <Link className="text-link" href="/sourcing-review/">Ask for sourcing help →</Link>
-        </aside>}
+        <FactoryOrderCard locale="en" />
       </section>
+      {heroAside}
 
       <section className="section capability-proof">
         <div className="section-heading">
@@ -57,7 +54,7 @@ export default function CapabilityPage({ data, heroAside }: { data: CapabilityPa
           <p>{data.proofCopy}</p>
         </div>
         {data.evidenceVideo && <FactoryEvidenceVideo />}
-        <div className="capability-gallery">
+        <div className={data.evidenceVideo ? "capability-gallery factory-tour-gallery" : "capability-gallery"}>
           {data.images.map((image, index) => (
             <figure key={image.src} className={index === 0 ? "capability-gallery-lead" : ""}>
               <img src={webImage(image.src)} alt={image.alt} loading={index > 0 ? "lazy" : undefined} decoding="async" />

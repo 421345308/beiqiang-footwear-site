@@ -14,8 +14,8 @@ const collectionLabels: Record<string, [string, string]> = {
   "breathable-lace-up": ["breathable lace-up collection", "透气系带系列"],
   "high-top-shoes": ["high-top and sock-style collection", "高帮与袜套系列"],
   "kids-shoes": ["kids footwear collection", "儿童鞋系列"],
-  "extended-size-shoes": ["extended-size collection", "扩展尺码系列"],
-  "fleece-lined-shoes": ["fleece-lined options", "加绒产品方向"],
+  "extended-size-shoes": ["extended-size collection", "大码鞋系列"],
+  "fleece-lined-shoes": ["fleece-lined options", "秋冬加绒系列"],
 };
 
 export function cleanPublicPath(pathname: string) {

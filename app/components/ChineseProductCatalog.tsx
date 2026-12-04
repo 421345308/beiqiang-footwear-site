@@ -158,7 +158,7 @@ export default function ChineseProductCatalog({
             <div>
               <p className="eyebrow">采购选款</p>
               <h2>对比所选鞋款</h2>
-              <p>先用现有产品资料筛选候选款；数量、颜色、材料执行和时间等信息按您的具体需求确认。</p>
+              <p>先对比鞋型、用料和尺码。选定款号后，我们再按颜色和数量核价、确认交期。</p>
             </div>
             <div>
               <button
@@ -301,12 +301,12 @@ export default function ChineseProductCatalog({
       ) : (
         <div className="catalog-empty">
           <button className="button button-secondary" type="button" onClick={reset}>{"清除筛选，查看全部鞋款"}</button>
-          <p>当前在线选款中没有匹配产品。</p>
+          <p>暂时没有符合条件的鞋款，可换个尺码或鞋型再试。</p>
           <Link
             className="text-link"
             href="/zh/request-quote/?program=reference-style"
           >
-            提交目标款给工厂审核 →
+            发参考款，请工厂帮忙选款 →
           </Link>
         </div>
       )}
