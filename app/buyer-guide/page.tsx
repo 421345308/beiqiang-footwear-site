@@ -1,3 +1,4 @@
+import { factoryOrders } from "../data/factory-orders";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "../components/SiteFooter";
@@ -42,7 +43,7 @@ export default function BuyerGuidePage() {
 
     <section className="section buyer-guide-steps"><div className="section-heading"><div><p className="eyebrow">FROM SHORTLIST TO HANDOVER</p><h2>Six decisions, one traceable sourcing record.</h2></div><p>The website keeps product evidence, messages, quotation versions, transaction references and buyer-safe progress connected to the original inquiry.</p></div><div>{buyingSteps.map(([title, copy], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
 
-    <section className="buyer-guide-brief"><div><p className="eyebrow eyebrow-light">BEFORE ASKING FOR FREIGHT</p><h2>Send the facts that change a logistics quotation.</h2><p>A target market is not always the delivery destination. Give the actual country, city, port, postal code or FBA warehouse direction when available.</p></div><ul><li>Selected style codes and quantities</li><li>Sample or bulk shipment</li><li>Destination and delivery type</li><li>Size ratio and packing direction</li><li>Requested shipping window</li><li>Buyer forwarder or factory-arranged quote</li></ul></section>
+    <section className="buyer-guide-brief"><div><p className="eyebrow eyebrow-light">BEFORE ASKING FOR FREIGHT</p><h2>Send the facts that change a logistics quotation.</h2><p>{factoryOrders.en.delivery} Give the actual country, city, port, postal code or FBA warehouse direction when available.</p></div><ul><li>Selected style codes and quantities</li><li>Sample or bulk shipment</li><li>Destination and delivery type</li><li>Size ratio and packing direction</li><li>Requested shipping window</li><li>Buyer forwarder or factory-arranged quote</li></ul></section>
 
     <section className="section buyer-guide-terms"><div className="section-heading compact"><div><p className="eyebrow">TRADE-TERM STARTING POINTS</p><h2>Choose a preference, then confirm the named place.</h2></div></div><div className="trade-term-table"><div><strong>Preference</strong><strong>What it means for the first review</strong></div>{tradeTerms.map(([term, explanation]) => <div key={term}><strong>{term}</strong><p>{explanation}</p></div>)}</div><p className="buyer-guide-boundary">These summaries support an initial inquiry and do not replace the final Incoterm, named place, forwarder instruction, customs advice or signed commercial document.</p></section>
 

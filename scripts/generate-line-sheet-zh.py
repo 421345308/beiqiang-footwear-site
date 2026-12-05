@@ -199,13 +199,14 @@ def closing_page(c: canvas.Canvas, page_number: int) -> None:
     c.drawString(16 * mm, PAGE_H - 42 * mm, "从选款到正式订单")
     paragraph(c, "在大货生产前，用结构化采购资料减少产品、规格和商业条款风险。", 16 * mm, PAGE_H - 50 * mm, 174 * mm, 22 * mm, 10, 14, MUTED)
 
+    terms = json.loads(DATA.with_name("factory-orders.json").read_text(encoding="utf-8"))["zh"]
     steps = [
         ("01", "选款", "提供款号、目标市场、渠道、样品数量和预计大货数量。"),
         ("02", "规格", "核对颜色、尺码、材料、包装、Logo方向和买家目标。"),
-        ("03", "样品", "安排实物样品审核；参考图片不等于已批准样品。"),
+        ("03", "样品", terms["tiers"][0]["detail"]),
         ("04", "报价", "书面确认数量、价格、贸易术语、交期、付款和包装。"),
         ("05", "正式订单", "通过约定的Alibaba Trade Assurance订单或双方合同承接。"),
-        ("06", "履约", "按已确认订单跟进生产、检查、包装和发运。"),
+        ("06", "履约", terms["delivery"]),
     ]
     start_y = PAGE_H - 82 * mm
     for index, (number, title, body) in enumerate(steps):

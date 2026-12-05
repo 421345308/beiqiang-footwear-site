@@ -22,7 +22,7 @@ export default function HomeProductDiscovery({ products, locale }: { products: P
 
   return <section className="studio-section studio-discovery" id="collections" aria-labelledby="discovery-title">
     <div className="studio-section-heading">
-      <div><p className="eyebrow">{t("FIND YOUR PRODUCT","按需求选款")}</p><h2 id="discovery-title">{t("Start with the shoes you need.","按鞋型挑选休闲鞋")}</h2></div>
+      <div><h2 id="discovery-title">{t("Start with the shoes you need.","按鞋型挑选休闲鞋")}</h2></div>
       <p>{t("Browse by construction, fit or size range. Select a category to preview its styles, then open a product for full specifications.","按鞋型、鞋头宽度或尺码选一个系列，点开鞋款就能看配色和规格。")}</p>
     </div>
     <nav className="discovery-categories" aria-label={t("Choose a product category","选择产品方向")}>

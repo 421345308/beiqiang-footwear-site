@@ -27,7 +27,7 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
   const html = await response.text();
   assert.match(
     html,
-    /Everyday casual footwear/,
+    /Wide-toe comfort &amp; knit walking shoes, direct from our Quanzhou factory/,
   );
   assert.match(html, /Send a reference/);
   assert.match(html, /upper-finishing-preview\.webp/);
@@ -49,7 +49,9 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
   assert.match(html, /\/videos\/beiqiang-factory-tour\.webm/i);
   assert.match(html, /English synchronized captions/i);
   assert.match(html, /Full 3-minute Quanzhou factory tour/i);
-  assert.match(html, /INSIDE THE FACTORY/i);
+  assert.match(html, /Inside our Quanzhou factory/i);
+  assert.match(html, /She Peiqiang/);
+  assert.doesNotMatch(html, /sample fee credited|door-to-door/i);
   const cover = html.match(/class="studio-product-cover"([\s\S]*?)<\/section>/)[1];
   assert.deepEqual([...cover.matchAll(/>(BQ\d+)<\/button>/g)].map(m => m[1]), ["BQ008", "BQ009", "BQ006", "BQ002", "BQ031"]);
   assert.ok(cover.includes("FOB Ref. $9.00–$12.00 / pair"));
@@ -57,7 +59,7 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
   assert.match(html, /\/factory-video-stills\/stitching-line\.webp/i);
   assert.match(html, /\/factory-video-stills\/stitching-line\.webp/i);
   assert.match(html, /\/factory-video-stills\/material-cutting\.webp/i);
-  assert.match(html, /Door-to-Door or Delivery to Any China Forwarder Warehouse/i);
+  assert.match(html, /Delivery to your designated China forwarder warehouse, or international freight options quoted based on destination and order volume/i);
   assert.match(html, /\/og\.jpg/i);
   assert.doesNotMatch(html, /orthopedic|medical|podiatrist|bunion friendly/i);
 });
@@ -85,7 +87,7 @@ test("groups bilingual buyer navigation by sourcing stage without hiding commerc
     assert.match(chineseHtml, new RegExp(`/zh/collections/${slug}/`), slug);
   }
   assert.match(chineseHtml, /样品与订单流程/);
-  assert.match(chineseHtml, /工厂与生产/);
+  assert.match(chineseHtml, /走进泉州制鞋车间/);
   assert.match(chineseHtml, /直接拿现款试穿，也可以在现款上换色、加标/);
   assert.match(chineseHtml, /href="\/zh\/request-quote\/"[^>]*>询价单/);
 });

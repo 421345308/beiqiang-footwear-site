@@ -73,7 +73,10 @@ test('selected-colour galleries never borrow a detail photograph from another co
     const views = colourViews(product, colour.id);
     assert.ok(views.includes(colour.imageIndex));
     assert.equal(new Set(views).size, views.length);
-    for (const index of views) assert.equal(labels[product.code][index].colour,colour.name,`${product.code} ${colour.name} ${index}`);
+    for (const index of views) {
+      const photo = labels[product.code][index];
+      assert.ok(photo.colour === colour.name || (photo.role === 'overview' && photo.colours?.includes(colour.name)), `${product.code} ${colour.name} ${index}`);
+    }
   }
   const product=products.find(p=>p.code==='BQ018');
   const purple=colourViews(product,'lavender');

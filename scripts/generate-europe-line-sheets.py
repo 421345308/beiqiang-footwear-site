@@ -66,7 +66,7 @@ def generate(s):
     base(c,s,math.ceil(len(s['products'])/4)+2)
     text(c,s['contact'],34,H-110,W-68,29,True,80)
     y=H-220
-    for value in [s['intro'],s['supply'],s['boundary']]:y-=text(c,value,34,y,W-68,12,max_height=100)+35
+    for value in [s['sample'],s['delivery'],s['boundary']]:y-=text(c,value,34,y,W-68,12,max_height=100)+35
     url=f"https://www.beiqiang.online/{s['locale']}/request-quote/"
     text(c,url,34,210,W-68,11,True);c.linkURL(url,(34,185,W-34,215),relative=0)
     text(c,'Quanzhou Beiqiang Footwear & Apparel Co., Ltd.',34,150,W-68,10)

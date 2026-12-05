@@ -335,6 +335,11 @@ export const names: Record<string, readonly [string, string, string]> = {
   ],
 };
 export const facts: Record<string, readonly [string, string, string]> = {
+  "MD and rubber sole": ["MD- und Gummisohle", "Semelle en MD et caoutchouc", "Suela de MD y caucho"],
+  "Mesh or microfiber": ["Mesh oder Mikrofaser", "Mesh ou microfibre", "Malla o microfibra"],
+  "Microfiber": ["Mikrofaser", "Microfibre", "Microfibra"],
+  "Microfiber leather": ["Mikrofaserleder", "Cuir microfibre", "Cuero de microfibra"],
+  "Synthetic leather and mesh": ["Kunstleder und Mesh", "Cuir synthétique et mesh", "Cuero sintético y malla"],
   "PU": ["PU", "PU", "PU"],
   "Thong strap": ["Zehentrenner-Riemen", "Bride entre-doigts", "Tira de dedo"],
   "Rivet detail": ["Nietendetail", "Détail de rivets", "Detalle de remaches"],
@@ -498,6 +503,14 @@ export const facts: Record<string, readonly [string, string, string]> = {
   ],
 };
 const colourWords: Record<string, readonly [string, string, string]> = {
+  "light caramel brown": ["helles Karamellbraun", "brun caramel clair", "marrón caramelo claro"],
+  "stone grey/olive": ["steingrau/oliv", "gris pierre/olive", "gris piedra/oliva"],
+  "caramel gold/blue": ["karamellgold/blau", "or caramel/bleu", "dorado caramelo/azul"],
+  "yellow/camel": ["kamelgelb", "jaune camel", "amarillo camello"],
+  "dark brown/black": ["dunkelbraun/schwarz", "marron foncé/noir", "marrón oscuro/negro"],
+  "taupe/black": ["taupe/schwarz", "taupe/noir", "topo/negro"],
+  "cream beige": ["cremebeige", "beige crème", "beige crema"],
+  "silver grey": ["silbergrau", "gris argenté", "gris plateado"],
   "dark marled black sole": ["dunkel meliert, schwarze Sohle", "foncé chiné, semelle noire", "oscuro jaspeado, suela negra"],
   "dark marled white sole": ["dunkel meliert, weiße Sohle", "foncé chiné, semelle blanche", "oscuro jaspeado, suela blanca"],
   "white sole": ["weiße Sohle", "semelle blanche", "suela blanca"],

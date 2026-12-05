@@ -31,6 +31,20 @@ export default function InquiryForm({ styleCode, styleLabel, context, locale = "
   const [buyerType, setBuyerType] = useState(initialBuyerType);
   const [market, setMarket] = useState(initialMarket);
   const [quantity, setQuantity] = useState("");
+  const [selectedRoute, setSelectedRoute] = useState<string>("");
+  const orderRoutes = zh
+    ? [
+        { id: "sample", label: "2 双拿样", qty: "2 双现货拿样" },
+        { id: "label", label: "300 双轻贴牌", qty: "300 双/款轻度贴牌" },
+        { id: "oem", label: "500 双深度 OEM", qty: "500 双/色深度 OEM" },
+        { id: "custom", label: "定制报价", qty: "待讨论" },
+      ]
+    : [
+        { id: "sample", label: "2-Pair Sample", qty: "2 pairs ready-stock sample" },
+        { id: "label", label: "300+ Private Label", qty: "300 pairs/style light private label" },
+        { id: "oem", label: "500+ Full OEM", qty: "500 pairs/color full OEM" },
+        { id: "custom", label: "Custom Quote", qty: "To discuss" },
+      ];
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [contactPreferences, setContactPreferences] = useState<ContactPreferences>(EMPTY_CONTACT_PREFERENCES);
@@ -105,6 +119,26 @@ export default function InquiryForm({ styleCode, styleLabel, context, locale = "
   return (
     <form className="inquiry-form" aria-label={zh ? `${styleCode}样品和报价需求` : `${styleCode} sample and quotation request`} onSubmit={submitInquiry} onFocus={markStarted}>
       {selectedColour && <p className="form-full selected-colour-summary" role="status">{zh ? "本次咨询配色" : "Colour in this enquiry"}：<strong>{zh ? colorZh(selectedColour) : selectedColour}</strong></p>}
+      <div className="form-full inquiry-route-selector" role="group" aria-label={zh ? "快速选择合作起点" : "Quick order route"}>
+        <span className="inquiry-route-label">{zh ? "合作方式快捷选择" : "Select order route"}</span>
+        <div className="inquiry-route-buttons">
+          {orderRoutes.map((route) => (
+            <button
+              key={route.id}
+              type="button"
+              className={selectedRoute === route.id ? "is-active" : ""}
+              aria-pressed={selectedRoute === route.id}
+              onClick={() => {
+                markStarted();
+                setSelectedRoute(route.id);
+                setQuantity(route.qty);
+              }}
+            >
+              {route.label}
+            </button>
+          ))}
+        </div>
+      </div>
       <p className="form-instructions">{zh ? "姓名、公司、市场和预计数量为必填；数量未定可写“待讨论”。邮箱与WhatsApp至少填写一项。" : "Name, company, market and estimated quantity are required; you can write “To discuss” for quantity. Please add either email or WhatsApp."}</p>
       <label>{zh ? "联系人姓名" : "Contact name"}<input required value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" maxLength={100} placeholder={zh ? "您的姓名" : "Your name"} /></label>
       <label>{zh ? "公司名称" : "Company name"}<input required value={company} onChange={(event) => setCompany(event.target.value)} autoComplete="organization" maxLength={160} placeholder={zh ? "公司或品牌名称" : "Your company or brand"} /></label>

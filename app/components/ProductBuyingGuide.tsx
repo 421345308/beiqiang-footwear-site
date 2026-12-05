@@ -8,7 +8,6 @@ export default function ProductBuyingGuide({ product, locale = "en" }: { product
   const guide = getProductBuyingGuide(product, locale);
   return <section className="section buyer-use-section product-buying-guide" aria-labelledby={`buying-guide-${product.code}`}>
     <div className="section-heading compact"><div>
-      <p className="eyebrow">{zh ? `${product.code} 选款与看样` : `${product.code} SELECTION & SAMPLING`}</p>
       <h2 id={`buying-guide-${product.code}`}>{zh ? "这款鞋适合您的产品线吗？" : "Could this style suit your range?"}</h2>
     </div></div>
     <div className="buyer-grid">
@@ -17,7 +16,6 @@ export default function ProductBuyingGuide({ product, locale = "en" }: { product
       </article>
       <article><span>02</span><h3>{zh ? "拿到样品，重点看这几项" : "What to check in the sample"}</h3>
         <ul>{guide.checks.map((check) => <li key={check}>{check}</li>)}</ul>
-        <p className="sample-check-note">{zh ? "这是看样建议，不是本款已通过检测的声明。" : "These are suggested checks, not test results for this style."}</p>
         <Link className="text-link" href={`${prefix}/sample-order-process/`}>{zh ? "了解样品安排 →" : "See the sample process →"}</Link>
       </article>
       <article><span>03</span><h3>{zh ? "把数量和改动说清楚" : "Plan the order and any changes"}</h3><p>{guide.order}</p>

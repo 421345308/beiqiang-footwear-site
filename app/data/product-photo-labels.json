@@ -4579,5 +4579,270 @@
       "role": "colour",
       "colour": "Pink"
     }
+  ],
+  "BQ-LQ2676": [
+    {
+      "role": "pair",
+      "colour": "Black/White"
+    },
+    {
+      "role": "top"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Black/White",
+        "Light Caramel Brown"
+      ]
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Black/White",
+        "Light Caramel Brown"
+      ]
+    }
+  ],
+  "BQ-LQ069": [
+    {
+      "role": "pair",
+      "colour": "Black"
+    },
+    {
+      "role": "top"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Khaki"
+      ]
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Khaki"
+      ]
+    }
+  ],
+  "BQ-LQ2660": [
+    {
+      "role": "pair",
+      "colour": "Black"
+    },
+    {
+      "role": "top",
+      "colour": "Black"
+    },
+    {
+      "role": "overview",
+      "colour": "Black"
+    },
+    {
+      "role": "upper",
+      "colour": "Black"
+    },
+    {
+      "role": "overview",
+      "colour": "Black"
+    }
+  ],
+  "BQ-LQ068": [
+    {
+      "role": "pair",
+      "colour": "Khaki"
+    },
+    {
+      "role": "top"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Khaki"
+      ]
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Khaki"
+      ]
+    }
+  ],
+  "BQ-LQ062-1": [
+    {
+      "role": "pair",
+      "colour": "Yellow/Camel"
+    },
+    {
+      "role": "top"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Khaki",
+        "Yellow/Camel"
+      ]
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Khaki",
+        "Yellow/Camel"
+      ]
+    }
+  ],
+  "BQ-LQ071": [
+    {
+      "role": "pair"
+    },
+    {
+      "role": "top",
+      "colour": "Black"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Taupe/Black"
+      ]
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Taupe/Black"
+      ]
+    }
+  ],
+  "BQ-LQ2678": [
+    {
+      "role": "pair",
+      "colour": "White/Green"
+    },
+    {
+      "role": "top"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Dark Grey",
+        "Dark Brown/Black",
+        "White/Green"
+      ]
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Dark Grey",
+        "Dark Brown/Black",
+        "White/Green"
+      ]
+    }
+  ],
+  "BQ-LQ2677": [
+    {
+      "role": "pair",
+      "colour": "Caramel Gold/Blue"
+    },
+    {
+      "role": "top"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Caramel Gold/Blue",
+        "Stone Grey/Olive"
+      ]
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Caramel Gold/Blue",
+        "Stone Grey/Olive"
+      ]
+    }
+  ],
+  "BQ-LQ238": [
+    {
+      "role": "pair",
+      "colour": "Silver Grey"
+    },
+    {
+      "role": "top",
+      "colour": "Black"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Silver Grey",
+        "Cream Beige"
+      ]
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black",
+        "Silver Grey",
+        "Cream Beige"
+      ]
+    }
+  ],
+  "BQ-LQ2667-1": [
+    {
+      "role": "pair",
+      "colour": "Black"
+    },
+    {
+      "role": "top",
+      "colour": "Black"
+    },
+    {
+      "role": "overview",
+      "colour": "Black"
+    },
+    {
+      "role": "upper",
+      "colour": "Black"
+    },
+    {
+      "role": "overview",
+      "colour": "Black"
+    }
   ]
 }

@@ -3,8 +3,58 @@ import type { PublicLocale } from "../lib/public-locales";
 export type FobTier = { minQty: number; priceUsd: number };
 type FobReference = { receiptSku: string; tiers: readonly FobTier[] };
 
-// Alibaba receipts, 2026-12-03. Preserve the last recorded quantity break for each SKU.
+// Alibaba listing receipts. Preserve the last recorded quantity break for each SKU.
 export const fobReferencePrices: Readonly<Partial<Record<string, FobReference>>> = {
+  "BQ-LQ2676": { receiptSku: "BQ-LQ2676", tiers: [
+    { minQty: 2, priceUsd: 14.90 },
+    { minQty: 100, priceUsd: 12.90 },
+    { minQty: 300, priceUsd: 11.50 },
+  ] },
+  "BQ-LQ069": { receiptSku: "BQ-LQ069", tiers: [
+    { minQty: 2, priceUsd: 19.90 },
+    { minQty: 100, priceUsd: 17.50 },
+    { minQty: 300, priceUsd: 15.90 },
+  ] },
+  "BQ-LQ2660": { receiptSku: "BQ-LQ2660", tiers: [
+    { minQty: 2, priceUsd: 19.90 },
+    { minQty: 100, priceUsd: 17.50 },
+    { minQty: 300, priceUsd: 15.90 },
+  ] },
+  "BQ-LQ068": { receiptSku: "BQ-LQ068", tiers: [
+    { minQty: 2, priceUsd: 16.50 },
+    { minQty: 100, priceUsd: 14.50 },
+    { minQty: 300, priceUsd: 12.90 },
+  ] },
+  "BQ-LQ062-1": { receiptSku: "BQ-LQ062-1", tiers: [
+    { minQty: 2, priceUsd: 14.90 },
+    { minQty: 100, priceUsd: 12.90 },
+    { minQty: 300, priceUsd: 11.50 },
+  ] },
+  "BQ-LQ071": { receiptSku: "BQ-LQ071", tiers: [
+    { minQty: 2, priceUsd: 11.90 },
+    { minQty: 100, priceUsd: 10.20 },
+    { minQty: 300, priceUsd: 8.90 },
+  ] },
+  "BQ-LQ2678": { receiptSku: "BQ-LQ2678", tiers: [
+    { minQty: 2, priceUsd: 14.90 },
+    { minQty: 100, priceUsd: 12.90 },
+    { minQty: 300, priceUsd: 11.50 },
+  ] },
+  "BQ-LQ2677": { receiptSku: "BQ-LQ2677", tiers: [
+    { minQty: 2, priceUsd: 14.90 },
+    { minQty: 100, priceUsd: 12.90 },
+    { minQty: 300, priceUsd: 11.50 },
+  ] },
+  "BQ-LQ238": { receiptSku: "BQ-LQ238", tiers: [
+    { minQty: 2, priceUsd: 16.50 },
+    { minQty: 100, priceUsd: 14.50 },
+    { minQty: 300, priceUsd: 12.90 },
+  ] },
+  "BQ-LQ2667-1": { receiptSku: "BQ-LQ2667-1", tiers: [
+    { minQty: 2, priceUsd: 18.50 },
+    { minQty: 100, priceUsd: 16.20 },
+    { minQty: 300, priceUsd: 14.50 },
+  ] },
   "BQ-LQ2588-1": { receiptSku: "BQ-LQ2588-1", tiers: [
     { minQty: 2, priceUsd: 18.90 },
     { minQty: 50, priceUsd: 16.19 },

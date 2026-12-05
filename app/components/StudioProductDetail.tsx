@@ -53,7 +53,7 @@ export default function StudioProductDetail({ product, locale = "en" }: { produc
     <section className="studio-product-hero product-detail-hero">
       <div className="studio-product-media"><ProductGallery product={product} name={name} locale={locale} /><FactoryOrderCard locale={locale} /></div>
       <div className="studio-product-copy">
-        <p className="eyebrow">{product.code} <span> / </span> {t("FOOTWEAR COLLECTION","产品系列")}</p>
+        <p className="studio-style-code-meta">{product.code}</p>
         <h1>{name}</h1><p className="studio-product-description">{description}</p>
         <dl className="studio-specs">{product.upper && <div><dt>{t("Upper","鞋面")}</dt><dd>{fact(product.upper)}</dd></div>}{sole && <div><dt>{t("Sole","鞋底")}</dt><dd>{sole}</dd></div>}{product.size && <div><dt>{t("Size range","尺码范围")}</dt><dd>{product.size}{product.sizeNote && <small className="studio-size-note">{fact(product.sizeNote)}</small>}</dd></div>}<div><dt>{t("Closure","穿脱结构")}</dt><dd>{zh ? closureZh(product.closure) : product.closure}</dd></div></dl>
           <ProductSizeChart product={product} locale={locale} />
@@ -66,19 +66,19 @@ export default function StudioProductDetail({ product, locale = "en" }: { produc
         <div className="studio-secondary-actions"><PrintProductSheetButton styleCode={product.code} locale={locale} /><ProductShareActions product={product} code={product.code} name={name} url={url} locale={locale} /></div>
       </div>
     </section>
-    <aside className="studio-product-proof"><div><p className="eyebrow">{t("WORK WITH BEIQIANG","与贝强合作")}</p><h2>{t("Explore Beiqiang","了解贝强")}</h2><p>{t("See our company profile and production footage, then discuss samples and branding requirements for this style.","查看公司介绍与生产实拍，再结合本款讨论样品及品牌定制要求。")}</p></div><div><Link className="studio-text-link" href={href("/factory")}>{t("Factory & production","查看工厂与生产")} ↗</Link><a className="studio-text-link" href="#inquiry">{t(`Discuss ${product.code} samples`, `咨询 ${product.code} 样品`)} ↗</a></div></aside>
+    <aside className="studio-product-proof"><div><h2>{t("Explore Beiqiang","了解贝强")}</h2><p>{t("See our company profile and production footage, then discuss samples and branding requirements for this style.","查看公司介绍与生产实拍，再结合本款讨论样品及品牌定制要求。")}</p></div><div><Link className="studio-text-link" href={href("/factory")}>{t("Factory & production","查看工厂与生产")} ↗</Link><a className="studio-text-link" href="#inquiry">{t(`Discuss ${product.code} samples`, `咨询 ${product.code} 样品`)} ↗</a></div></aside>
     <section className="studio-order-details">
-      <div><p className="eyebrow">{t("PRODUCT & ORDER DETAILS","产品与订单信息")}</p><h2>{t("From selection to specification.","从选款到订单确认")}</h2></div>
+      <div><h2>{t("From selection to specification.","从选款到订单确认")}</h2></div>
       <div className="studio-accordions">
         <details open><summary>{t("Product specifications","产品规格")}<span>+</span></summary><p>{t("Style reference","产品款号")}: {product.code}.</p><p>{product.fitEvidence==="wide_toe_verified" ? t("This style has a wide toe box. Ask us about samples to assess the overall fit.","这款前掌较宽，可以先拿样试穿，确认鞋楦是否合脚。") : t("Ask us about colours, sizes, samples and branding for this style.","欢迎咨询本款的颜色、尺码、样品和品牌定制。")}</p></details>
         <details><summary>{t("Construction details","产品细节")}<span>+</span></summary><ul>{details.map(item=><li key={item}>{item}</li>)}</ul></details>
         <details><summary>{t("Branding & packaging","品牌与包装")}<span>+</span></summary><p>{t("Submit your logo placement, colour and packaging brief. Feasibility, minimum quantities and sample costs are assessed for this specific style.","把商标位置、配色和包装要求发给我们，我们按这款鞋的做法确认起订量和打样费用。")}</p><Link href={href("/sourcing-review")}>{t("Submit a customization brief","提交定制需求")} ↗</Link></details>
-        <details><summary>{t("Samples & delivery","样品与交付")}<span>+</span></summary><p>{t("Include the required colours, sizes, quantities and destination in your inquiry. The quotation will specify sample availability, charges and the proposed delivery schedule.","询盘请注明颜色、尺码、数量和目的地。我们会在报价中写明可寄的色码、样品费和预计发货时间。")}</p></details>
+        <details><summary>{t("Samples & delivery","样品与交付")}<span>+</span></summary><p>{t("Include the required colours, sizes, quantities and destination in your inquiry. The quotation will specify sample availability, charges and the proposed delivery schedule.","询盘请注明颜色、尺码、数量和目的地。我们会在报价中写明可寄的色码、样品费和预计发货时间。")}</p><p className="export-packing-note">{t("Standard export packing: typically 10–12 pairs per carton depending on style and size run. Exact carton dimensions, gross weight, and CBM are confirmed per quotation.","常规外贸装箱参考：通常 10–12 双/箱（视鞋型与码段而定），具体外箱尺寸、毛重与立方数按实单报价单核准。")}</p></details>
         <details><summary>{t("Sample evaluation guide","样品评估要点")}<span>+</span></summary><ProductBuyingGuide product={product} locale={locale} /></details>
       </div>
     </section>
     <section className="inquiry-section studio-inquiry" id="inquiry"><ProductInquiry product={product} code={product.code} label={`${product.code} — ${name}`} productName={product.name} alibabaProductId={product.alibabaProductId} locale={locale} /></section>
-    <section className="studio-section"><div className="studio-section-heading"><div><p className="eyebrow">{t("EXPLORE THE COLLECTION","更多鞋款")}</p><h2>{t("Related styles","相关产品")}</h2></div><Link className="text-link" href={href("/products")}>{t("All products","全部产品")} ↗</Link></div><div className="studio-product-grid">{related.map(item=><StudioProductCard key={item.code} product={item} locale={locale} />)}</div></section>
+    <section className="studio-section"><div className="studio-section-heading"><div><h2>{t("Related styles","相关产品")}</h2></div><Link className="text-link" href={href("/products")}>{t("All products","全部产品")} ↗</Link></div><div className="studio-product-grid">{related.map(item=><StudioProductCard key={item.code} product={item} locale={locale} />)}</div></section>
     <StudioProductPrintSheet product={product} name={name} description={description} upper={fact(product.upper)} sole={sole} sizeNote={product.sizeNote ? fact(product.sizeNote) : undefined} url={url} locale={locale} />
     {zh ? <ChineseSiteFooter /> : <SiteFooter />}
   </main>;

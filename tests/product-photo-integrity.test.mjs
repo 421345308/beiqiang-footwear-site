@@ -14,13 +14,21 @@ test('published photos have valid files, captions and matching colour galleries'
       assert.ok(statSync(`public${path}`).size>0,`${product.code} ${path}`);
       const photo=photos[index];
       assert.ok(photo.role,`${product.code} photo ${index}`);
+      if (photo.colours) {
+        assert.equal(photo.role, 'overview');
+        assert.ok(photo.colours.length > 1);
+        for (const name of photo.colours) {
+          assert.ok(product.colors.includes(name));
+          assert.ok(media[product.code].views[name].includes(index));
+        }
+      }
       if (photo.colour) {
         assert.ok(product.colors.includes(photo.colour),`${product.code} ${photo.colour}`);
         assert.ok(media[product.code].views[photo.colour].includes(index),`${product.code} ${photo.colour} ${index}`);
       }
     }
     for (const [colour,index] of Object.entries(media[product.code].images)) {
-      assert.equal(photos[index].colour,colour,`${product.code} ${colour}`);
+      assert.ok(photos[index].colour === colour || (photos[index].role === "overview" && photos[index].colours?.includes(colour)),`${product.code} ${colour}`);
     }
   }
 });

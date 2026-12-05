@@ -28,7 +28,7 @@ test("publishes a factory-first Chinese B2B homepage and current online catalog"
   const home = await render("/zh");
   const homeHtml = await home.text();
   assert.equal(home.status, 200);
-  assert.match(homeHtml, /日常休闲鞋系列/);
+  assert.match(homeHtml, /泉州源头鞋厂直供，专注宽鞋头与透气针织步行鞋/);
   assert.match(homeHtml, /品牌贴牌/);
   assert.doesNotMatch(homeHtml, /当前重点候选|用30款真实产品资料/);
   assert.match(homeHtml, /English/);

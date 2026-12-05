@@ -81,7 +81,8 @@ test("bilingual product pages expose sampling checks and sourcing links as serve
       }
       if (code === "bq1021") assert.match(guide, prefix ? /魔术贴/ : /Hook-and-loop straps/);
       if (code === "bq-lq2633") assert.match(guide, prefix ? /抽绳扣/ : /Toggle cord/);
-      assert.ok(guide.includes(prefix ? "不是本款已通过检测的声明" : "not test results for this style"));
+      assert.ok(guide.includes(prefix ? "了解样品安排" : "See the sample process"));
+      assert.ok(!guide.includes(prefix ? "不是本款已通过检测的声明" : "not test results for this style"));
       assert.ok(guide.includes('href="#inquiry"'));
       for (const slug of ["wholesale-walking-shoes", "private-label-walking-shoes", "oem-knit-shoes"]) {
         assert.ok(guide.includes(`href="${prefix}/solutions/${slug}/"`));

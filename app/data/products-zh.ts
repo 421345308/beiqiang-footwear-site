@@ -3,6 +3,16 @@ import reviewedCatalog from "./reviewed-catalog.json" with { type: "json" };
 import type { Product } from "./products";
 
 const names: Record<string, string> = {
+    "BQ-LQ2667-1": "全黑厚底宽鞋头步行鞋",
+    "BQ-LQ238": "男女同款超纤宽鞋头复古运动鞋",
+    "BQ-LQ2677": "宽鞋头拼接防撞包头复古运动鞋",
+    "BQ-LQ2678": "男女同款四色宽鞋头复古运动鞋",
+    "BQ-LQ071": "宽鞋头轻量 EVA 底步行鞋",
+    "BQ-LQ062-1": "加绒宽鞋头冬季步行鞋",
+    "BQ-LQ068": "宽鞋头超纤套脚鞋",
+    "BQ-LQ2660": "全黑宽鞋头步行鞋",
+    "BQ-LQ069": "6E 超宽楦加绒冬靴",
+    "BQ-LQ2676": "宽鞋头复古运动鞋",
   "BQ1009": "低帮系带休闲鞋",
   "BQ-C2627": "厚底后跟带洞洞鞋",
   "BQ-CA67": "包跟镂空套穿休闲鞋",
@@ -70,6 +80,14 @@ const names: Record<string, string> = {
 };
 
 const colors: Record<string, string> = {
+  "Light Caramel Brown": "浅焦糖棕",
+  "Stone Grey/Olive": "石灰拼橄榄绿",
+  "Caramel Gold/Blue": "焦糖金拼蓝",
+  "Yellow/Camel": "黄驼色",
+  "Dark Brown/Black": "深棕拼黑",
+  "Taupe/Black": "灰褐拼黑",
+  "Cream Beige": "奶油米色",
+  "Silver Grey": "银灰色",
   "Silver": "银色", "Tan": "棕黄色", "Army Green": "军绿色", "Olive Grey": "橄榄灰", "White/Navy/Orange": "白藏青橙", "White/Orange": "白橙", "Navy/Brown": "藏青棕",
   "White/Black": "白黑", "Black/Brown": "黑棕", "Black/Grey": "黑灰",
   "Grey/Black": "灰黑", "Grey/Blue": "灰蓝", "Grey/Yellow": "灰黄",
@@ -227,6 +245,10 @@ export function colorZh(color: string) {
 export function factZh(value: string) {
   if ((reviewedFactsZh as Record<string,string>)[value]) return (reviewedFactsZh as Record<string,string>)[value];
   const exact: Record<string, string> = {
+  "MD and rubber sole": "MD 与橡胶复合底",
+  "Mesh or microfiber": "网布或超纤",
+  "Microfiber leather": "超纤革",
+  "Synthetic leather and mesh": "合成革与网布",
     "Size labels by colour: Pink 35–40; all other pictured colours 35–45.": "原尺码标签按配色：粉色35–40，其他图示配色35–45。",
     "Unconverted size labels; confirm the size system and sample measurements before ordering.": "尺码为原标签数字，订购前请确认码制与样品尺寸。",
     "Knit textile upper recorded in the product package": "针织织物鞋面",
@@ -284,6 +306,16 @@ export function productSummaryZh(product: Product) {
   const reviewed = reviewedCatalog.find(item => item.code === product.code);
   if (reviewed) return reviewed.summaryZh;
   const descriptions: Record<string, string> = {
+    "BQ-LQ2667-1": "全黑厚底鞋身可选网纱单里或短绒内里。",
+    "BQ-LQ238": "超纤鞋面配系带与纹理橡胶底。",
+    "BQ-LQ2677": "牛绒面革拼片与前部包边围合宽鞋头。",
+    "BQ-LQ2678": "四种配色，均为系带合成革鞋面和橡胶底。",
+    "BQ-LQ071": "系带合成革鞋面，搭配轻量 EVA 外底。",
+    "BQ-LQ062-1": "低帮系带冬鞋，三款配色均采用绒里。",
+    "BQ-LQ068": "超纤鞋面配可调弹力绳扣与 EVA 缓震鞋底。",
+    "BQ-LQ2660": "全黑鞋身可选网面、超纤或加绒超纤版本，均配橡胶底。",
+    "BQ-LQ069": "系带及踝靴，6E 超宽前掌配厚绒内里。",
+    "BQ-LQ2676": "合成革与网布拼接，搭配纹理橡胶底。",
   "BQ1009": "低帮系带休闲鞋，搭配撞色鞋口。",
   "BQ-C2627": "包头镂空鞋面，搭配厚底轮廓和可转动后跟带，提供五种实拍配色。",
   "BQ-CA67": "EVA鞋面搭配包跟结构与侧面开孔；鞋面为模压仿鞋带装饰，采用套穿结构。",

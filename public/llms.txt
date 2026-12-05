@@ -39,7 +39,7 @@
 
 ## Important commercial boundaries
 
-- The website currently contains 180 organized product pages; this is not the factory's entire product range.
+- The website currently contains 190 organized product pages; this is not the factory's entire product range.
 - Product pages show reviewed product images and available product-package facts.
 - Wide-toe claims apply only to individually identified styles. The catalogue presents Beiqiang footwear for wholesale and OEM/ODM discussions.
 - Price, MOQ, materials, color and size availability, packing, samples, lead time, testing and trade terms require project-specific written confirmation.
@@ -85,6 +85,16 @@
 - BQ-LQ059: Panelled Lace-Up Casual Shoes — https://www.beiqiang.online/products/bq-lq059/
 - BQ-LQ060: Mesh-Panel Lace-Up Casual Shoes — https://www.beiqiang.online/products/bq-lq060/
 - BQ-LQ2597: Wide Toe Box Mesh Lace-Up Casual Shoes — https://www.beiqiang.online/products/bq-lq2597/
+- BQ-LQ2676: Wide Toe Box Retro Trainers — https://www.beiqiang.online/products/bq-lq2676/
+- BQ-LQ069: 6E Extra Wide Plush-Lined Winter Boots — https://www.beiqiang.online/products/bq-lq069/
+- BQ-LQ2660: All-Black Wide Toe Box Walking Shoes — https://www.beiqiang.online/products/bq-lq2660/
+- BQ-LQ068: Wide Toe Box Microfiber Slip-On — https://www.beiqiang.online/products/bq-lq068/
+- BQ-LQ062-1: Plush-Lined Wide-Toe Winter Walking Shoes — https://www.beiqiang.online/products/bq-lq062-1/
+- BQ-LQ071: Wide Toe Box Lightweight EVA Walking Shoes — https://www.beiqiang.online/products/bq-lq071/
+- BQ-LQ2678: Unisex Wide-Toe Retro Trainers in Four Colours — https://www.beiqiang.online/products/bq-lq2678/
+- BQ-LQ2677: Panelled Wide-Toe Retro Trainers with Toe Bumper — https://www.beiqiang.online/products/bq-lq2677/
+- BQ-LQ238: Unisex Microfiber Wide-Toe Retro Trainers — https://www.beiqiang.online/products/bq-lq238/
+- BQ-LQ2667-1: All-Black Chunky Wide-Toe Walking Shoes — https://www.beiqiang.online/products/bq-lq2667-1/
 - BQ1024: Mesh Panel Casual Sneakers — https://www.beiqiang.online/products/bq1024/
 - BQ1029: Layered Mesh Lace-Up Sneakers — https://www.beiqiang.online/products/bq1029/
 - BQ1031: Chunky Sole Derby Shoes — https://www.beiqiang.online/products/bq1031/

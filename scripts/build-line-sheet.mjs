@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { join, resolve } from "node:path";
+import { factoryOrders } from "../app/data/factory-orders.ts";
 import { products } from "../app/data/products.ts";
 import { selectLineSheetProducts } from "../app/data/line-sheet-selection.ts";
 import { buyerFitZh, closureZh, colorZh, factZh, productNameZh, productSummaryZh } from "../app/data/products-zh.ts";
@@ -12,6 +13,7 @@ const selectedProducts = selectLineSheetProducts(products);
 const dataFile = resolve(projectRoot, "tmp", "pdfs", "line-sheet-products.json");
 const chineseDataFile = resolve(projectRoot, "tmp", "pdfs", "line-sheet-products-zh.json");
 await mkdir(resolve(projectRoot, "tmp", "pdfs"), { recursive: true });
+await writeFile(resolve(projectRoot, "tmp", "pdfs", "factory-orders.json"), JSON.stringify(factoryOrders), "utf8");
 await writeFile(dataFile, `${JSON.stringify(selectedProducts, null, 2)}\n`, "utf8");
 await writeFile(chineseDataFile, `${JSON.stringify(selectedProducts.map((product) => ({
   ...product,

@@ -29,10 +29,12 @@ test('English and Chinese home buying routes are readable without client executi
     assert.ok(html.includes(`$${Math.min(...trial).toFixed(2)}–$${Math.max(...trial).toFixed(2)}`));
     assert.ok(html.includes(`$${Math.min(...wholesale).toFixed(2)}`));
     assert.ok(html.includes(locale === 'zh' ? '浏览线上常备款式，自由挑选现货试单配色与尺码。' : 'Browse our wholesale catalogue and choose your trial colours and sizes.'));
-    assert.ok(html.includes(locale === 'zh' ? '小量混色混码试单' : 'small orders with mixed colours and sizes'));
+    assert.ok(html.includes(locale === 'zh' ? '现货 2 双拿样' : 'Paid 2-pair samples'));
+    assert.ok(html.includes('She Peiqiang') || html.includes('佘培强'));
+    assert.ok(!/sample fee credited|抵扣样费|door-to-door|门到门/i.test(html), 'obsolete commercial promises must not appear');
     for (const term of locale === 'zh'
-      ? ['2 双起', '3–5 个工作日', '100 双', '300 双/款', '鞋垫 Logo、吊牌与外箱标', '500 双/色', '彩盒、织唛 Logo', '中国境内任意货代仓']
-      : ['2 pairs', '3–5 working days', '100 pairs', '300 pairs/style', 'insole logo, hangtags and outer carton labels', '500 pairs/colour', 'woven logo labels', 'Any China Forwarder Warehouse']) {
+      ? ['2 双起', '3–5 个工作日', '300 双/款', '鞋垫 Logo、吊牌与外箱标', '500 双/色', '彩盒、织唛 Logo', '中国境内货代仓']
+      : ['2 pairs', '3–5 working days', '300 pairs/style', 'insole logo, hangtags and outer carton labels', '500 pairs/colour', 'woven logo labels', 'designated China forwarder warehouse']) {
       assert.ok(html.includes(term), term);
     }
     assert.ok(html.includes('data-component="SelectedStyles"'));

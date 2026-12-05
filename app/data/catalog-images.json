@@ -231,6 +231,34 @@
     "03_tan",
     "04_beige"
   ],
+  "bq-lq062-1": [
+    "01_main",
+    "02_fit",
+    "03_options",
+    "04_detail",
+    "05_gallery"
+  ],
+  "bq-lq068": [
+    "01_main",
+    "02_fit",
+    "03_options",
+    "04_detail",
+    "05_gallery"
+  ],
+  "bq-lq069": [
+    "01_main",
+    "02_fit",
+    "03_options",
+    "04_detail",
+    "05_gallery"
+  ],
+  "bq-lq071": [
+    "01_main",
+    "02_fit",
+    "03_options",
+    "04_detail",
+    "05_gallery"
+  ],
   "bq-lq1026": [
     "01_main",
     "02_black",
@@ -266,6 +294,13 @@
     "05_view",
     "06_view",
     "07_view"
+  ],
+  "bq-lq238": [
+    "01_main",
+    "02_fit",
+    "03_options",
+    "04_detail",
+    "05_gallery"
   ],
   "bq-lq2413": [
     "01_main",
@@ -529,6 +564,41 @@
     "02_view",
     "03_view",
     "04_view"
+  ],
+  "bq-lq2660": [
+    "01_main",
+    "02_fit",
+    "03_options",
+    "04_detail",
+    "05_gallery"
+  ],
+  "bq-lq2667-1": [
+    "01_main",
+    "02_fit",
+    "03_options",
+    "04_detail",
+    "05_gallery"
+  ],
+  "bq-lq2676": [
+    "01_main",
+    "02_fit",
+    "03_options",
+    "04_detail",
+    "05_gallery"
+  ],
+  "bq-lq2677": [
+    "01_main",
+    "02_fit",
+    "03_options",
+    "04_detail",
+    "05_gallery"
+  ],
+  "bq-lq2678": [
+    "01_main",
+    "02_fit",
+    "03_options",
+    "04_detail",
+    "05_gallery"
   ],
   "bq-lq2772": [
     "01_main",

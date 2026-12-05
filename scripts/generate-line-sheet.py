@@ -192,13 +192,14 @@ def closing_page(c: canvas.Canvas, products: list[dict], page_number: int) -> No
     c.drawString(16 * mm, PAGE_H - 42 * mm, "FROM SHORTLIST TO ORDER")
     paragraph(c, "A practical B2B path for reducing product, specification and commercial risk before bulk production.", 16 * mm, PAGE_H - 50 * mm, 174 * mm, 22 * mm, 10, 14, MUTED)
 
+    terms = json.loads(DATA.with_name("factory-orders.json").read_text(encoding="utf-8"))["en"]
     steps = [
         ("01", "SHORTLIST", "Select styles and state market, channel, sample quantity and estimated bulk quantity."),
         ("02", "SPECIFICATION", "Confirm colors, sizes, materials, packing, logo direction and any buyer target values."),
-        ("03", "SAMPLE", "Arrange a sample for physical review. A reference image is not an approved sample."),
+        ("03", "SAMPLE", terms["tiers"][0]["detail"]),
         ("04", "QUOTATION", "Confirm quantity, price, trade term, lead time, payment and packing in writing."),
         ("05", "ORDER", "Proceed through the agreed Alibaba Trade Assurance order or bilateral contract."),
-        ("06", "FULFILLMENT", "Track production, checking, packing and shipment against the confirmed order."),
+        ("06", "FULFILLMENT", terms["delivery"]),
     ]
     start_y = PAGE_H - 82 * mm
     for index, (number, title, body) in enumerate(steps):

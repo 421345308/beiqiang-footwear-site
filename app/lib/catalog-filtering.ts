@@ -31,7 +31,7 @@ export function productMatchesCatalogDirection(
     return documentedSizes(product).some(size => size >= 46) || /large size/i.test(product.group);
   }
   if (direction === "fleece") {
-    return /fleece-lined/i.test([product.shortDescription, ...product.colors].join(" "));
+    return product.collections.includes("fleece-lined-shoes") || /fleece-lined/i.test([product.shortDescription, ...product.colors].join(" "));
   }
   return product.collections.includes(
     direction as Product["collections"][number],
