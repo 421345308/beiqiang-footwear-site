@@ -251,7 +251,7 @@ export default function ChineseProductCatalog({
           <footer className="comparison-print-footer">
             <strong>泉州贝强鞋业服饰有限公司</strong>
             <span>
-              shepeiqiang@gmail.com · WhatsApp +86 189 5980 5256 ·
+              sales@beiqiang.online · WhatsApp +86 189 5980 5256 ·
               www.beiqiang.online
             </span>
             <p>

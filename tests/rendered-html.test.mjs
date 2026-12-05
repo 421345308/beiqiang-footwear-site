@@ -34,7 +34,7 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
   assert.match(html, /href="#collections"/);
   assert.match(html, /id="collections"/);
   assert.match(html, /id="discovery-title"/);
-  assert.match(html, /shepeiqiang@gmail\.com/);
+  assert.match(html, /sales@beiqiang\.online/);
   assert.match(html, /8618959805256/);
   assert.match(html, /Open buyer menu/i);
   assert.match(html, /aria-controls="mobile-buyer-menu"/i);
@@ -473,7 +473,7 @@ for (const [pathname, expected] of [
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, expected);
-    assert.match(html, /shepeiqiang@gmail\.com/);
+    assert.match(html, /sales@beiqiang\.online/);
     assert.doesNotMatch(
       html,
       /certified|million pairs|medical|orthopedic|guaranteed customization/i,

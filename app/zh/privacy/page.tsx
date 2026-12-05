@@ -103,7 +103,7 @@ export default function ChinesePrivacyPage() {
           <h2>联系我们</h2>
           <p>
             隐私或资料请求请联系{" "}
-            <a href="mailto:shepeiqiang@gmail.com">shepeiqiang@gmail.com</a>
+            <a href="mailto:sales@beiqiang.online">sales@beiqiang.online</a>
             ，并提供足以核验项目与代表权限的信息。
           </p>
         </section>
@@ -148,7 +148,7 @@ export default function ChinesePrivacyPage() {
           <p>
             泉州贝强鞋业服饰有限公司（地址：中国福建省泉州市洛江区马甲镇彭殊村溪头26号，邮编
             362014）负责处理本说明中所述的业务联系信息。对本说明有疑问，或需要查询某一条询盘记录的处理情况，可发送邮件至{" "}
-            <a href="mailto:shepeiqiang@gmail.com">shepeiqiang@gmail.com</a>。
+            <a href="mailto:sales@beiqiang.online">sales@beiqiang.online</a>。
           </p>
         </section>
       </article>

@@ -5,18 +5,18 @@
   "files": {
     "de": {
       "name": "beiqiang-footwear-line-sheet-de-2026.pdf",
-      "bytes": 2176764,
-      "sha256": "e7af378e8737739ac8746992248f433aaf96e580b6dce866f706ca69428c4ec3"
+      "bytes": 2176491,
+      "sha256": "86945e0da056ee30b1ecc3d57f1580a7d907470ccc2199637b474f97b656262c"
     },
     "fr": {
       "name": "beiqiang-footwear-line-sheet-fr-2026.pdf",
-      "bytes": 2176300,
-      "sha256": "186b00ce317260dfd22a05a14b617a76678a2af16a6be9ebcd336386428c5954"
+      "bytes": 2176024,
+      "sha256": "71108f069a8bfe7cfb8db7ce0e5b3f7ece01677903c504f98123f581f8b5535b"
     },
     "es": {
       "name": "beiqiang-footwear-line-sheet-es-2026.pdf",
-      "bytes": 2175920,
-      "sha256": "875a178142c1b4649d172f7a81ba379d77060a5d96ddc91a416538b4fd023726"
+      "bytes": 2175649,
+      "sha256": "2bdff0f742a338c722f34220ef293a7165e9558d0f688abc865c8d4ae0e65a47"
     }
   }
 }

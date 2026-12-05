@@ -6,7 +6,7 @@ const ROUTES = [
   {
     path: "/",
     label: "English home",
-    required: [/Quanzhou Beiqiang Footwear/i, />Products</i, />Programs</i, />Verify</i, />How to buy</i, /Contact us/i, /context-contact-dock/i, /Full inquiry/i, /\/request-quote\//i, /shepeiqiang@gmail\.com/i, /<link rel="icon"/i, /favicon\.ico/i, /brand\/logo-512\.png/i, /"@type":"ImageObject"/i],
+    required: [/Quanzhou Beiqiang Footwear/i, />Products</i, />Programs</i, />Verify</i, />How to buy</i, /Contact us/i, /context-contact-dock/i, /Full inquiry/i, /\/request-quote\//i, /sales@beiqiang\.online/i, /<link rel="icon"/i, /favicon\.ico/i, /brand\/logo-512\.png/i, /"@type":"ImageObject"/i],
   },
   {
     path: "/zh/",
@@ -118,7 +118,7 @@ const ROUTES = [
       /31 organized product pages/i,
       /BQ031 \/ ZX2116/i,
       /Alibaba Trade Assurance or a signed bilateral contract/i,
-      /shepeiqiang@gmail\.com/i,
+      /sales@beiqiang\.online/i,
     ],
   },
 ];

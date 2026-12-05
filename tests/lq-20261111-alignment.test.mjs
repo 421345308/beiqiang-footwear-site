@@ -31,7 +31,7 @@ const cases = {
     ],
   },
   "BQ-LQ2578": {
-    id: "1601974917344", size: "EU 39–46", upper: "Jacquard fabric", sole: "Rubber-plastic outsole",
+    id: undefined, size: "EU 39–46", upper: "Jacquard fabric", sole: "Rubber-plastic outsole",
     colors: ["Beige", "Light Grey", "Black"],
     hashes: [
       "6034bf0a47430a26a0662e1f573108835180bfa47777a31e703d00a83b3514c6",

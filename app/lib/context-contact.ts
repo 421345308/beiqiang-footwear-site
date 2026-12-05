@@ -61,7 +61,7 @@ export function buildContextContactLinks(pathname: string) {
     zh, locale,
     context,
     whatsappHref: `https://wa.me/8618959805256?text=${encodeURIComponent(message)}`,
-    emailHref: `mailto:shepeiqiang@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`,
+    emailHref: `mailto:sales@beiqiang.online?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`,
     quoteHref: localizedPath("/request-quote", locale),
   };
 }

@@ -30,7 +30,7 @@ def base(c,s,page):
     text(c,'BEIQIANG',34,H-28,300,17,True)
     text(c,s['locale'].upper(),W-65,H-31,40,10)
     c.setStrokeColor(LINE);c.line(34,36,W-34,36)
-    text(c,'www.beiqiang.online | shepeiqiang@gmail.com',34,27,W-100,8)
+    text(c,'www.beiqiang.online | sales@beiqiang.online',34,27,W-100,8)
     text(c,str(page),W-55,27,25,8)
 def generate(s):
     name=f"beiqiang-footwear-line-sheet-{s['locale']}-2026.pdf"
@@ -70,7 +70,7 @@ def generate(s):
     url=f"https://www.beiqiang.online/{s['locale']}/request-quote/"
     text(c,url,34,210,W-68,11,True);c.linkURL(url,(34,185,W-34,215),relative=0)
     text(c,'Quanzhou Beiqiang Footwear & Apparel Co., Ltd.',34,150,W-68,10)
-    text(c,'shepeiqiang@gmail.com | WhatsApp +86 189 5980 5256',34,125,W-68,10)
+    text(c,'sales@beiqiang.online | WhatsApp +86 189 5980 5256',34,125,W-68,10)
     c.showPage();c.save()
     target=ROOT/'public/downloads'/name;shutil.copyfile(out,target);print(target)
 for sheet in json.loads(Path(sys.argv[1]).read_text('utf-8')):generate(sheet)

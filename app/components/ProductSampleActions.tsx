@@ -30,7 +30,7 @@ export default function ProductSampleActions({ product, locale, children }: {
   const model = product.code + " · " + colourLabel;
   const message = [c.message, model, c.sizes + ": " + quantity, contact && (c.contact + ": " + contact)].filter(Boolean).join("\n");
   const whatsapp = "https://wa.me/8618959805256?text=" + encodeURIComponent(message);
-  const mailto = "mailto:shepeiqiang@gmail.com?subject=" + encodeURIComponent(c.order + " · " + product.code) + "&body=" + encodeURIComponent(message);
+  const mailto = "mailto:sales@beiqiang.online?subject=" + encodeURIComponent(c.order + " · " + product.code) + "&body=" + encodeURIComponent(message);
   const openSample = () => dialog.current?.showModal();
   const whatsappClick = () => trackEvent("whatsapp_click", { styleCode: product.code, linkType: "sample" });
   const mobileSlot = ready ? document.getElementById("mobile-product-actions") : null;

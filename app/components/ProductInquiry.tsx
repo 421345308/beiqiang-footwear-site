@@ -27,7 +27,7 @@ export default function ProductInquiry({ product, code, label, productName, alib
 
   const brief = `Hello Beiqiang, I am interested in ${code} ${productName}.${colour ? ` Requested colour: ${colour.name}.` : ""} Please discuss sample availability and quotation requirements.`;
   const whatsappHref = `https://wa.me/8618959805256?text=${encodeURIComponent(brief)}`;
-  const emailHref = `mailto:shepeiqiang@gmail.com?subject=${encodeURIComponent(`${code} sample / quotation request`)}&body=${encodeURIComponent(brief)}`;
+  const emailHref = `mailto:sales@beiqiang.online?subject=${encodeURIComponent(`${code} sample / quotation request`)}&body=${encodeURIComponent(brief)}`;
   return (
     <div className="product-inquiry-grid">
       <div className="product-inquiry-copy">
@@ -36,7 +36,7 @@ export default function ProductInquiry({ product, code, label, productName, alib
         <p>{zh ? "请注明目标市场、预计数量及具体要求，我们将确认本款样品与报价方案。" : "Provide your target market, estimated quantity and specifications. We will confirm sample options and prepare a quotation for this style."}</p>
         <div className="contact-links" aria-label={`Contact Beiqiang Footwear about ${code}`}>
           <a className="button button-light" href={whatsappHref} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_click", { context, styleCode: code })}>{zh ? "通过 WhatsApp 咨询" : "Enquire on WhatsApp"} · {code}</a>
-          <a className="contact-text-link" href={emailHref} onClick={() => trackEvent("email_click", { context, styleCode: code })}>Email shepeiqiang@gmail.com</a>
+          <a className="contact-text-link" href={emailHref} onClick={() => trackEvent("email_click", { context, styleCode: code })}>Email sales@beiqiang.online</a>
           <ProductAlibabaLink className="contact-text-link" code={code} productId={alibabaProductId} locale={locale} />
         </div>
       </div>

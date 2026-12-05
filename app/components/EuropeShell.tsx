@@ -131,7 +131,7 @@ export default function EuropeShell({
           ))}
         </nav>
         <div>
-          <a href="mailto:shepeiqiang@gmail.com">shepeiqiang@gmail.com</a>
+          <a href="mailto:sales@beiqiang.online">sales@beiqiang.online</a>
           <a
             href="https://wa.me/8618959805256"
             target="_blank"

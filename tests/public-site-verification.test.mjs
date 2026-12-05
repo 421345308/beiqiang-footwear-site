@@ -25,7 +25,7 @@ test("reports required and forbidden content independently", () => {
 
 test("checks every public acquisition route and produces an actionable failure report", async () => {
   const content = {
-    "/": 'Quanzhou Beiqiang Footwear >Products< >Programs< >Verify< >How to buy< Contact us context-contact-dock Full inquiry /request-quote/ shepeiqiang@gmail.com <link rel="icon" href="/favicon.ico"/> /brand/logo-512.png "@type":"ImageObject"',
+    "/": 'Quanzhou Beiqiang Footwear >Products< >Programs< >Verify< >How to buy< Contact us context-contact-dock Full inquiry /request-quote/ sales@beiqiang.online <link rel="icon" href="/favicon.ico"/> /brand/logo-512.png "@type":"ImageObject"',
     "/zh/": "泉州鞋类工厂供应商 >产品选款< >采购方案< >了解工厂< >如何采购< 联系我们 context-contact-dock 完整询价 /zh/request-quote/ 泉州贝强鞋业服饰有限公司",
     "/products/": "Walking and casual shoes for wholesale BQ031 START BY SOURCING DIRECTION",
     "/zh/products/": "31 BQ031 采购方向",
@@ -40,7 +40,7 @@ test("checks every public acquisition route and produces an actionable failure r
     "/zh/collections/fleece-lined-shoes/": "秋冬保暖加绒系列 仅指定配色提供加绒内里 collection-fleece-lined-shoes",
     "/robots.txt": "User-agent: Googlebot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nDisallow: /admin/\nDisallow: /buyer-workspace/\nDisallow: /inquiry-status/\nSitemap: https://www.beiqiang.online/sitemap.xml",
     "/sitemap.xml": '<loc>https://www.beiqiang.online/products/bq031/</loc><xhtml:link hreflang="zh-CN"/><image:loc>x</image:loc><video:content_loc>x</video:content_loc>',
-    "/llms.txt": "31 organized product pages BQ031 / ZX2116 Alibaba Trade Assurance or a signed bilateral contract shepeiqiang@gmail.com",
+    "/llms.txt": "31 organized product pages BQ031 / ZX2116 Alibaba Trade Assurance or a signed bilateral contract sales@beiqiang.online",
   };
   const binary = { "/brand/logo-512.png": "image/png", "/favicon.ico": "image/x-icon", "/apple-touch-icon.png": "image/png" };
   const fetchImpl = async (url) => {

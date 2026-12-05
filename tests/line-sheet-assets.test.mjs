@@ -37,7 +37,7 @@ test("keeps current line-sheet documentation and Chinese evidence rendering alig
 
 test("the site footer links to the downloadable catalogue without a total", async () => {
   const {default:worker}=await import('../dist/server/index.js');
-  const response=await worker.fetch(new Request('https://www.beiqiang.online/products/bq-lq061'),{ASSETS:{fetch:async()=>new Response('',{status:404})}},{waitUntil(){}});
+  const response=await worker.fetch(new Request('https://www.beiqiang.online/products/bq-lq061/'),{ASSETS:{fetch:async()=>new Response('',{status:404})}},{waitUntil(){}});
   assert.equal(response.status,200);
   const html=(await response.text()).replaceAll('<!-- -->','');
   const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];

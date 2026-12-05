@@ -66,7 +66,7 @@ export default function FactoryReviewPack({ productCount, locale = "en" }: { pro
     <details className="factory-review-text"><summary>{zh ? "展开可复制的完整简报" : "Open the complete copyable brief"}</summary><pre>{reviewText}</pre></details>
     <div className="factory-review-pack-footer">
       <p>{factoryOrders[locale].confirmation}</p>
-      <div className="hero-actions"><Link className="button" href={zh ? "/zh/request-quote/" : "/request-quote/"}>{zh ? "提交采购需求" : "Send a sourcing brief"}</Link><a className="text-link" href="mailto:shepeiqiang@gmail.com">shepeiqiang@gmail.com</a></div>
+      <div className="hero-actions"><Link className="button" href={zh ? "/zh/request-quote/" : "/request-quote/"}>{zh ? "提交采购需求" : "Send a sourcing brief"}</Link><a className="text-link" href="mailto:sales@beiqiang.online">sales@beiqiang.online</a></div>
     </div>
     <p className="factory-review-pack-message" aria-live="polite">{message}</p>
   </section>;

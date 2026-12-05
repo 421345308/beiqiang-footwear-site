@@ -110,10 +110,10 @@ The current private API has SMTP configured; in proxy mode the following variabl
 - `SMTP_HOST=smtp.qq.com`
 - `SMTP_PORT=465`
 - `SMTP_SECURE=true`
-- `SMTP_USER=shepeiqiang@gmail.com`
+- `SMTP_USER=sales@beiqiang.online`
 - `SMTP_PASS=<QQ mailbox SMTP authorization code>`
-- `SMTP_FROM=shepeiqiang@gmail.com`
-- `INQUIRY_NOTIFY_TO=shepeiqiang@gmail.com`
+- `SMTP_FROM=sales@beiqiang.online`
+- `INQUIRY_NOTIFY_TO=sales@beiqiang.online`
 
 After changing environment variables, create a new deployment because existing deployments do not inherit later environment changes. Test with a clearly marked internal inquiry and confirm both the on-page reference number and the received email.
 

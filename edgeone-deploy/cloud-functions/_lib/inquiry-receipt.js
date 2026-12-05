@@ -13,6 +13,6 @@ export function buildInquiryReceipt(inquiry, reference, accessCode) {
   return {locale,subject:`${t.subject} · ${reference}`,heading:t.heading,lines:[
     `${t.hello} ${inquiry.name},`,'',t.received,`${t.reference}: ${reference}`,`${t.access}: ${accessCode}`,`${t.status}: ${statusUrl}`,t.private,'',
     `${t.styles}: ${inquiry.styleCode}`,`${t.quantity}: ${inquiry.quantity}`,`${t.target}: ${inquiry.buyerTargetCost || t.pending} (${t.targetNote})`,`${t.trade}: ${inquiry.preferredTradeTerm}`,`${t.destination}: ${inquiry.deliveryDestination || t.pending}`,'',t.boundary,'',
-    'Quanzhou Beiqiang Footwear & Apparel Co., Ltd.','shepeiqiang@gmail.com','WhatsApp: +86 189 5980 5256',
+    'Quanzhou Beiqiang Footwear & Apparel Co., Ltd.','sales@beiqiang.online','WhatsApp: +86 189 5980 5256',
   ]};
 }

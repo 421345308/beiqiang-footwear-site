@@ -56,5 +56,5 @@ export default function ChineseMobileNavigation({ englishHref = "/" }: { english
         </nav>
       </section>
       <CollectionMenu locale="zh" onSelect={follow} />
-      <section><h3>采购与联系</h3><nav aria-label="中文采购导航">{links.map(([label, href]) => <Link key={href} href={href} onClick={() => follow(label)}><span>{label}</span><b aria-hidden="true">→</b></Link>)}</nav></section><section className="mobile-menu-contact"><h3>联系贝强</h3><a href="https://wa.me/8618959805256" target="_blank" rel="noreferrer" onClick={() => follow("whatsapp")}>WhatsApp +86 189 5980 5256</a><a href="mailto:shepeiqiang@gmail.com" onClick={() => follow("email")}>shepeiqiang@gmail.com</a><p>大货订单前逐项确认样品、规格与商业条款。</p></section></div></div></div>, document.body)}</div>;
+      <section><h3>采购与联系</h3><nav aria-label="中文采购导航">{links.map(([label, href]) => <Link key={href} href={href} onClick={() => follow(label)}><span>{label}</span><b aria-hidden="true">→</b></Link>)}</nav></section><section className="mobile-menu-contact"><h3>联系贝强</h3><a href="https://wa.me/8618959805256" target="_blank" rel="noreferrer" onClick={() => follow("whatsapp")}>WhatsApp +86 189 5980 5256</a><a href="mailto:sales@beiqiang.online" onClick={() => follow("email")}>sales@beiqiang.online</a><p>大货订单前逐项确认样品、规格与商业条款。</p></section></div></div></div>, document.body)}</div>;
 }

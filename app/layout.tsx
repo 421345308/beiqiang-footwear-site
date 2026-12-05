@@ -48,10 +48,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     url: "https://www.beiqiang.online/",
     logo: { "@type": "ImageObject", url: "https://www.beiqiang.online/brand/logo-512.png", contentUrl: "https://www.beiqiang.online/brand/logo-512.png", width: 512, height: 512, caption: "Beiqiang Footwear" },
     image: "https://www.beiqiang.online/brand/logo-512.png",
-    email: "shepeiqiang@gmail.com",
+    email: "sales@beiqiang.online",
     telephone: "+86 189 5980 5256",
     address: { "@type": "PostalAddress", streetAddress: "No. 26, Xitou, Pengshu Village, Majia Town, Luojiang District", addressLocality: "Quanzhou", addressRegion: "Fujian", postalCode: "362014", addressCountry: "CN" },
-    contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: "shepeiqiang@gmail.com", telephone: "+86 189 5980 5256", availableLanguage: ["en", "zh-CN"] }],
+    contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: "sales@beiqiang.online", telephone: "+86 189 5980 5256", availableLanguage: ["en", "zh-CN"] }],
     // Layer-1 brand profiles. Append each URL here as the profile goes live so the
     // entity graph stays truthful - never list a profile that does not exist yet.
     sameAs: ["https://cn1576227362luzl.m.en.alibaba.com/"],

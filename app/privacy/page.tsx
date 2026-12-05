@@ -284,7 +284,7 @@ export default function PrivacyPage() {
           <p>
             To ask about, correct or request deletion of website inquiry
             information, email{" "}
-            <a href="mailto:shepeiqiang@gmail.com">shepeiqiang@gmail.com</a> and include
+            <a href="mailto:sales@beiqiang.online">sales@beiqiang.online</a> and include
             the inquiry reference. We may request reasonable identity or
             authority verification and assess active orders, disputes, claims
             and record-retention duties before changing or deleting a record.
@@ -391,7 +391,7 @@ export default function PrivacyPage() {
             362014, China, is the company that handles the personal data
             described in this notice. Questions about this notice, or a request
             about a specific inquiry record, can be sent to{" "}
-            <a href="mailto:shepeiqiang@gmail.com">shepeiqiang@gmail.com</a>.
+            <a href="mailto:sales@beiqiang.online">sales@beiqiang.online</a>.
           </p>
         </section>
       </article>
