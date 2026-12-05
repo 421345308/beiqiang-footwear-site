@@ -232,6 +232,83 @@ test("persists a valid inquiry before returning success", async () => {
   assert.notEqual(writes[0].value.accessTokenHash, body.accessCode);
 });
 
+const botUrl = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=test-only";
+
+async function submitWithBot(env, fetchImpl, overrides = {}) {
+  let stored;
+  const handler = createInquiryHandler({
+    getStoreImpl: () => ({
+      setJSON: async (_key, record) => { stored = structuredClone(record); },
+      patchJSON: async (_key, fields) => { Object.assign(stored, fields); },
+    }),
+    createTransportImpl: () => ({ sendMail: async () => {} }),
+    fetchImpl,
+  });
+  const payload = validPayload(overrides);
+  const request = new Request("https://www.beiqiang.online/api/inquiries", {
+    method: "POST", body: JSON.stringify(payload),
+  });
+  const result = await handler({ request, env });
+  assert.equal(result.status, 201);
+  const { reference } = await result.json();
+  assert.equal(stored.reference, reference);
+  return { stored, payload };
+}
+
+test("missing and invalid WeCom endpoints skip fetch", async () => {
+  for (const url of [undefined, "invalid", botUrl.replace("https:", "http:"),
+    botUrl.replace("qq.com", "qq.com.example.org"), botUrl.replace("/send", "/other"),
+    botUrl.replace("test-only", "%20"), botUrl.split("?")[0], botUrl.replace(".com/", ".com:8443/")]) {
+    let calls = 0;
+    const { stored } = await submitWithBot({ WECOM_WEBHOOK_URL: url }, async () => { calls++; });
+    assert.equal(calls, 0);
+    assert.equal(stored.wecomNotificationSent, false);
+  }
+});
+
+test("WeCom receives a bounded markdown summary even with SMTP disabled", async () => {
+  const calls = [];
+  const { stored, payload } = await submitWithBot({ WECOM_WEBHOOK_URL: botUrl }, async (url, options) => {
+    calls.push({ url, options });
+    return Response.json({ errcode: 0 });
+  }, { requirements: "  " + "x".repeat(401), preferredTradeTerm: "FOB", deliveryDestination: "Shanghai" });
+  assert.equal(calls.length, 1);
+  const [{ url, options }] = calls;
+  assert.equal(url, botUrl);
+  assert.equal(options.method, "POST");
+  assert.equal(options.redirect, "error");
+  assert.ok(options.signal instanceof AbortSignal);
+  assert.equal(new Headers(options.headers).get("content-type"), "application/json");
+  const { msgtype, markdown } = JSON.parse(options.body);
+  assert.equal(msgtype, "markdown");
+  for (const value of [stored.reference, payload.styleCode, payload.styleLabel, payload.company, payload.name,
+    payload.market, payload.quantity, payload.email, payload.whatsapp, payload.preferredTradeTerm,
+    payload.deliveryDestination, "https://www.beiqiang.online/admin/inquiries/"]) {
+    assert.ok(markdown.content.includes(value), value);
+  }
+  assert.match(markdown.content, /^Requirements: x{400}$/m);
+  assert.equal(stored.wecomNotificationSent, true);
+  assert.equal(stored.notificationSent, false);
+});
+
+for (const [reason, fetchImpl] of [
+  ["HTTP 500", async () => new Response(null, { status: 500 })],
+  ["timeout rejection", async () => { throw new DOMException("Timed out", "TimeoutError"); }],
+  ["bot error", async () => Response.json({ errcode: 93000 })],
+]) {
+  test(`WeCom ${reason} preserves the inquiry and SMTP outcomes`, async () => {
+    let calls = 0;
+    const { stored } = await submitWithBot({ WECOM_WEBHOOK_URL: botUrl, SMTP_PASS: "fixture" }, (...args) => {
+      calls++;
+      return fetchImpl(...args);
+    });
+    assert.equal(calls, 1);
+    assert.equal(stored.wecomNotificationSent, false);
+    assert.equal(stored.notificationSent, true);
+    assert.equal(stored.buyerConfirmationSent, true);
+  });
+}
+
 test("sends separate internal and buyer receipt messages without confirming commercial terms", async () => {
   const mails = []; const writes = [];
   const handler = createInquiryHandler({

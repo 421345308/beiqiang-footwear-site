@@ -176,7 +176,40 @@ async function sendNotifications(inquiry, reference, accessCode, env, createTran
   return { notificationSent, buyerConfirmationSent };
 }
 
-export function createInquiryHandler({ getStoreImpl = getStore, createTransportImpl = nodemailer.createTransport } = {}) {
+async function sendWeComNotification(inquiry, reference, env, fetchImpl) {
+  if (!env?.WECOM_WEBHOOK_URL) return false;
+  try {
+    const url = new URL(env.WECOM_WEBHOOK_URL);
+    if (url.protocol !== "https:" || url.hostname !== "qyapi.weixin.qq.com" ||
+        url.port || url.username || url.password || url.pathname !== "/cgi-bin/webhook/send" ||
+        !url.searchParams.get("key")?.trim()) return false;
+
+    // Keep buyer text on its own field line and bound the mobile preview.
+    const preview = (value, limit) => value.replace(/\s+/g, " ").trim().slice(0, limit) || "-";
+    const content = [
+      `**New inquiry**\nReference: ${reference}`,
+      `Style: ${preview(inquiry.styleCode, 100)} / ${preview(inquiry.styleLabel, 96)}`,
+      `Company: ${preview(inquiry.company, 100)}\nName: ${preview(inquiry.name, 80)}`,
+      `Market: ${preview(inquiry.market, 80)}\nQuantity: ${preview(inquiry.quantity, 60)}`,
+      `Email: ${preview(inquiry.email, 180)}\nWhatsApp: ${preview(inquiry.whatsapp, 80)}`,
+      `Trade term: ${inquiry.preferredTradeTerm}\nDestination: ${preview(inquiry.deliveryDestination, 100)}`,
+      `Requirements: ${preview(inquiry.requirements, 400)}`,
+      "https://www.beiqiang.online/admin/inquiries/",
+    ].join("\n");
+    const result = await fetchImpl(url.href, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ msgtype: "markdown", markdown: { content } }),
+      redirect: "error",
+      signal: AbortSignal.timeout(5000),
+    });
+    return result.ok && (await result.json()).errcode === 0;
+  } catch {
+    return false;
+  }
+}
+
+export function createInquiryHandler({ getStoreImpl = getStore, createTransportImpl = nodemailer.createTransport, fetchImpl = fetch } = {}) {
   return async function onRequestPost(context) {
     const request = context.request;
     const origin = request.headers.get("origin");
@@ -194,20 +227,25 @@ export function createInquiryHandler({ getStoreImpl = getStore, createTransportI
     const accessCode = randomUUID().replaceAll("-", "").slice(0, 20).toUpperCase();
     const accessTokenHash = createHash("sha256").update(accessCode).digest("hex");
     const ipHash = createHash("sha256").update(`${receivedAt.slice(0, 10)}:${context.clientIp || "unknown"}`).digest("hex").slice(0, 16);
-    const record = { ...validation.inquiry, reference, receivedAt, status: "new", pipelineHistory: [{ from: "", to: "new", changedAt: receivedAt, actor: "system", reason: "Inquiry saved" }], lostReason: "", owner: "", nextAction: "", internalNote: "", buyerUpdate: "", lastContactedAt: "", notificationSent: false, buyerConfirmationSent: false, accessTokenHash, requestId: context.uuid || "", ipHash };
+    const record = { ...validation.inquiry, reference, receivedAt, status: "new", pipelineHistory: [{ from: "", to: "new", changedAt: receivedAt, actor: "system", reason: "Inquiry saved" }], lostReason: "", owner: "", nextAction: "", internalNote: "", buyerUpdate: "", lastContactedAt: "", notificationSent: false, buyerConfirmationSent: false, wecomNotificationSent: false, accessTokenHash, requestId: context.uuid || "", ipHash };
 
     try {
       const store = getStoreImpl("beiqiang-inquiries");
       const key = `inquiries/${receivedAt.slice(0, 10)}/${reference}.json`;
       await store.setJSON(key, record, { onlyIfNew: true, cacheControl: null });
       try {
-        const notification = await sendNotifications(validation.inquiry, reference, accessCode, context.env || {}, createTransportImpl);
-        record.notificationSent = notification.notificationSent;
-        record.buyerConfirmationSent = notification.buyerConfirmationSent;
-        if (record.notificationSent || record.buyerConfirmationSent) {
+        const [mail, wecomNotificationSent] = await Promise.all([
+          sendNotifications(validation.inquiry, reference, accessCode, context.env, createTransportImpl).catch(error => {
+            console.error("Inquiry email notification failed", reference, error);
+            return { notificationSent: false, buyerConfirmationSent: false };
+          }),
+          sendWeComNotification(validation.inquiry, reference, context.env, fetchImpl),
+        ]);
+        const fields = { ...mail, wecomNotificationSent };
+        Object.assign(record, fields);
+        if (record.notificationSent || record.buyerConfirmationSent || wecomNotificationSent) {
           // The self-hosted adapter merges under an object lock so a sales
           // update made during SMTP is not replaced by this older snapshot.
-          const fields = { notificationSent: record.notificationSent, buyerConfirmationSent: record.buyerConfirmationSent };
           if (store.patchJSON) await store.patchJSON(key, fields);
           else await store.setJSON(key, record, { cacheControl: null });
         }

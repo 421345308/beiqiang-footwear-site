@@ -105,15 +105,16 @@ Tests: `node --test tests/workbench-private.test.mjs`. Confirm production no-ses
 
 The production form posts to `/api/inquiries`; the EdgeOne function proxies the request to the private self-hosted API. The `beiqiang-inquiries` logical store currently persists records in PostgreSQL; the server-side store remains the source of truth. A separate `beiqiang-events` logical store holds conversion events. Blob remains an alternative deployment mode, not evidence of the current production writer.
 
-The current private API has SMTP configured; in proxy mode the following variables belong to its protected runtime environment. Never commit the QQ authorization code to GitHub:
+The current private API has SMTP configured. In proxy mode, set these variables in its protected runtime environment and keep the mail password and webhook key private.
 
-- `SMTP_HOST=smtp.qq.com`
+- `SMTP_HOST=smtp.exmail.qq.com`
 - `SMTP_PORT=465`
 - `SMTP_SECURE=true`
 - `SMTP_USER=sales@beiqiang.online`
-- `SMTP_PASS=<QQ mailbox SMTP authorization code>`
+- `SMTP_PASS=<WeCom Enterprise Mail client app password (客户端专用密码)>`
 - `SMTP_FROM=sales@beiqiang.online`
 - `INQUIRY_NOTIFY_TO=sales@beiqiang.online`
+- Optional `WECOM_WEBHOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=<group-bot-key>` sends instant mobile inquiry alerts to the configured WeCom group. Choose a group authorized to receive buyer contact details.
 
 After changing environment variables, create a new deployment because existing deployments do not inherit later environment changes. Test with a clearly marked internal inquiry and confirm both the on-page reference number and the received email.
 
