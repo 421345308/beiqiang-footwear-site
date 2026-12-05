@@ -26,4 +26,14 @@ for (const locale of release.publicLanguages) {
 }
 console.log(`Verified deployment output for ${release.publicLanguages.join(", ")} (${release.releaseId})`);
 
+// Free intermediate Vite build output before EdgeOne copies dist/ into .edgeone/assets on /dev/shm.
+const projectRoot = path.resolve(deployDirectory, "..");
+await rm(path.join(projectRoot, "dist"), { recursive: true, force: true });
+if (deployDirectory.startsWith("/dev/shm/")) {
+  // Inside EdgeOne's ephemeral /dev/shm container, remove duplicated source assets and git objects
+  // once dist/ is verified so EdgeOne has ample tmpfs headroom for asset copy and function bundling.
+  await rm(path.join(projectRoot, "public"), { recursive: true, force: true });
+  await rm(path.join(projectRoot, ".git"), { recursive: true, force: true });
+}
+
 console.log(outputDirectory);
