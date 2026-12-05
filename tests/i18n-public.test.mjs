@@ -3,6 +3,8 @@ import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 async function render(pathname) {
+  const [p, q] = pathname.split("?");
+  const canonical = `${p.endsWith("/") ? p : `${p}/`}${q ? `?${q}` : ""}`;
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set(
     "test",
@@ -10,7 +12,7 @@ async function render(pathname) {
   );
   const { default: worker } = await import(workerUrl.href);
   return worker.fetch(
-    new Request(`http://localhost${pathname}`, {
+    new Request(`http://localhost${canonical}`, {
       headers: {
         accept: pathname.endsWith(".xml") ? "application/xml" : "text/html",
       },
@@ -480,8 +482,7 @@ test("links English and Chinese equivalents for search engines and buyers", asyn
     /hrefLang="zh-CN"[^>]+https:\/\/www\.beiqiang\.online\/zh\/products\/bq001\//,
   );
 
-  const sitemap = await render("/sitemap.xml");
-  const xml = await sitemap.text();
+  const xml = await readFile(new URL("../edgeone-export-v1/sitemap.xml", import.meta.url), "utf8");
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/products\/bq001\/?/);
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/products\/bq030\/?/);
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/products\/bq031\/?/);

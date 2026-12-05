@@ -1,11 +1,10 @@
+import { basePublicPath, localizedPath, publicLocales } from "./public-locales.ts";
+
 const PRIVATE_OR_DUPLICATE_PREFIXES = [
   "/admin",
   "/buyer-workspace",
   "/inquiry-status",
   "/request-quote",
-  "/zh/buyer-workspace",
-  "/zh/inquiry-status",
-  "/zh/request-quote",
 ] as const;
 
 const collectionLabels: Record<string, [string, string]> = {
@@ -25,7 +24,7 @@ export function cleanPublicPath(pathname: string) {
 }
 
 export function shouldShowContextContact(pathname: string) {
-  const path = cleanPublicPath(pathname);
+  const path = basePublicPath(cleanPublicPath(pathname));
   return !PRIVATE_OR_DUPLICATE_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 }
 
@@ -45,17 +44,24 @@ export function describeContactPage(pathname: string, zh: boolean) {
 
 export function buildContextContactLinks(pathname: string) {
   const path = cleanPublicPath(pathname);
-  const zh = path === "/zh" || path.startsWith("/zh/");
+  const locale = publicLocales.find(item => item.prefix && (path === item.prefix || path.startsWith(item.prefix + "/")))?.id || "en";
+  const zh = locale === "zh";
   const context = describeContactPage(path, zh);
-  const message = zh
+  const european = {
+    de: ["Anfrage zu", "Guten Tag, ich interessiere mich für diese Seite und bitte um Informationen zu Mustern und Preisen."],
+    fr: ["Demande concernant", "Bonjour, je consulte cette page et souhaite connaître les échantillons disponibles et vos tarifs."],
+    es: ["Consulta sobre", "Hola, estoy viendo esta página y quisiera consultar las muestras disponibles y sus precios."],
+  };
+  const translated = locale === "en" || zh ? undefined : european[locale];
+  const message = translated ? translated[1] + " " + path : zh
     ? `您好，贝强鞋业。我正在查看${context}（页面：${path}）。我的目标市场／销售渠道是：[请填写]，预计采购数量是：[请填写]。请协助确认合适款式、样品方向，以及准备有效报价还需要哪些资料。`
     : `Hello Beiqiang, I am reviewing the ${context} (page: ${path}). My target market / sales channel is [please add], and my expected quantity is [please add]. Please help me confirm suitable styles, sample options and the information needed for a useful quotation.`;
-  const subject = zh ? `贝强鞋业采购沟通｜${context}` : `Beiqiang sourcing discussion | ${context}`;
+  const subject = translated ? translated[0] + " " + path : zh ? `贝强鞋业采购沟通｜${context}` : `Beiqiang sourcing discussion | ${context}`;
   return {
-    zh,
+    zh, locale,
     context,
     whatsappHref: `https://wa.me/8618959805256?text=${encodeURIComponent(message)}`,
     emailHref: `mailto:shepeiqiang@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`,
-    quoteHref: zh ? "/zh/request-quote/" : "/request-quote/",
+    quoteHref: localizedPath("/request-quote", locale),
   };
 }

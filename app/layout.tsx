@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./studio.css";
 import "./europe.css";
+import OptionalAnalytics from "./components/OptionalAnalytics";
 import ConsentBanner from "./components/ConsentBanner";
 import ContextContactDock from "./components/ContextContactDock";
 
@@ -56,5 +57,21 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     sameAs: ["https://cn1576227362luzl.m.en.alibaba.com/"],
   };
 
-  return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationData) }} />{children}<ContextContactDock /><ConsentBanner /></body></html>;
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID?.trim();
+  const ga = gaId && /^G-[A-Z0-9]+$/.test(gaId) ? gaId : undefined;
+  const clarity = clarityId && /^[a-z0-9]+$/i.test(clarityId) ? clarityId : undefined;
+  return <html lang="en"><head>
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+  </head><body>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationData) }} />
+    {children}
+    <div className="contact-stack">
+      <ContextContactDock />
+      <ConsentBanner providers={[ga && "Google Analytics 4", clarity && "Microsoft Clarity"].filter(Boolean).join(" · ")} />
+      <div id="mobile-product-actions" />
+    </div>
+    {(ga || clarity) && <OptionalAnalytics ga={ga} clarity={clarity} />}
+  </body></html>;
 }

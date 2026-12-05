@@ -26,7 +26,7 @@ export default function HeroProductPreview({ styles, locale }: { styles: Product
         onClick={() => setActive(index)}>{style.code}</button>)}
     </div>
     <a className="cover-main" href={withColour(localizedPath(`/products/${product.slug}`, locale), id)}>
-      <img src={galleryImage(product.images[colourImage(product, id)])} alt={name} width={1000} height={1000} fetchPriority="high" />
+      <img className="featured-shoe" src={galleryImage(product.images[colourImage(product, id)])} alt={name} width={1000} height={1000} fetchPriority="high" />
       <span>{name}<b aria-hidden="true">↗</b></span>
     </a>
     <div className="cover-order-facts"><span>{product.size}</span><strong>{formatFobRange(product.code, locale)}</strong></div>

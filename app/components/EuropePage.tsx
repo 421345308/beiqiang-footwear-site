@@ -24,6 +24,7 @@ import {
   europeCollectionSlugs,
   siteOrigin,
 } from "../lib/public-locales";
+import { productSchema } from "../lib/product-schema";
 import { productMediaUrl } from "../lib/product-media-url";
 import { productPresentation } from "../lib/product-presentation";
 import { versionedCatalogueUrl } from "../lib/catalog-downloads";
@@ -132,26 +133,16 @@ export default function EuropePage({
   );
   let content;
   if (product) {
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: productTitle(product, locale),
-      description: productPresentation(product, locale)?.summary || `${productTitle(product, locale)}. ${t(locale, "availability")}`,
-      sku: product.code,
-      model: product.code,
-      url: `${siteOrigin}${href(path)}`,
-      image: product.images.map(
-        (img) => `${siteOrigin}${productMediaUrl(img)}`,
-      ),
-    };
+    const name = productTitle(product, locale);
+    const schema = productSchema(product, name, productPresentation(product, locale)?.summary || name, siteOrigin + href(path));
     content = (
       <>
-        <script
+        {schema && <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
           }}
-        />
+        />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org", "@type": "BreadcrumbList",
           itemListElement: [["/", t(locale, "home")], ["/products/", t(locale, "products")], [path, product.code]].map(([route, name], i) => ({

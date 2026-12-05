@@ -103,7 +103,7 @@ const routes = [
 
 for (const route of routes) {
   const response = await worker.fetch(
-    new Request(`https://www.beiqiang.online${route.pathname}`, {
+    new Request(siteOrigin + localizedPath(route.pathname), {
       headers: {
         accept: "text/html",
         host: "www.beiqiang.online",
@@ -133,7 +133,7 @@ for (const route of routes) {
 // EdgeOne serves 404.html for unmatched paths. Render the app's not-found route so
 // buyers who follow an old link land on a branded page instead of the platform default.
 const notFoundProbe = await worker.fetch(
-  new Request(`${siteOrigin}/__not-found-probe__`, {
+  new Request(`${siteOrigin}/__not-found-probe__/`, {
     headers: {
       accept: "text/html",
       host: "www.beiqiang.online",

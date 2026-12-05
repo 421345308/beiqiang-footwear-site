@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
+import ProductSampleActions from "./ProductSampleActions";
+import ProductSizeChart from "./ProductSizeChart";
 import { CardFobReference, FobTierStrip } from "./ProductFobReference";
 import FactoryOrderCard from "./FactoryOrderCard";
 import { useEffect, useRef, useState } from "react";
@@ -390,6 +392,7 @@ export default function EuropeProduct({
               </div>
             ))}
           </dl>
+          <ProductSizeChart product={product} locale={locale} />
           {product.sizeNote && (
             <p className="europe-note">{productSizeNote(product.sizeNote, locale)}</p>
           )}
@@ -401,7 +404,7 @@ export default function EuropeProduct({
           </p>
           {availability && <div className="studio-supply" data-sample-review="true"><span className="supply-dot" /><p>{availability.title}<small>{availability.detail}</small></p></div>}
           <FobTierStrip code={product.code} locale={locale} />
-          <EuropeAdd product={product} locale={locale} />
+          <div className="studio-product-actions"><ProductSampleActions product={product} locale={locale}><EuropeAdd product={product} locale={locale} /></ProductSampleActions></div>
           <a
             className="button button-secondary"
             href={localizedPath("/request-quote", locale)}

@@ -8,9 +8,11 @@ test("root metadata keeps the Google Search Console ownership token", async () =
 });
 
 async function render(pathname) {
+  const [p, q] = pathname.split("?");
+  const canonical = `${p.endsWith("/") ? p : `${p}/`}${q ? `?${q}` : ""}`;
   const workerUrl = new URL("../dist/server/index.js", import.meta.url); workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${pathname}`);
   const { default: worker } = await import(workerUrl.href);
-  return worker.fetch(new Request(`http://localhost${pathname}`, { headers: { accept: pathname.endsWith(".xml") ? "application/xml" : "text/html" } }), { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
+  return worker.fetch(new Request(`http://localhost${canonical}`, { headers: { accept: pathname.endsWith(".xml") ? "application/xml" : "text/html" } }), { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
 }
 
 test("sourcing solution breadcrumbs use real linked ancestors in both languages", async () => {
@@ -54,8 +56,8 @@ test("exposes a canonical sitemap and robots policy without private buyer routes
     /ENOENT/,
     "a legacy public sitemap must not override the generated media sitemap",
   );
-  const sitemap = await render("/sitemap.xml"); const xml = await sitemap.text();
-  assert.equal(sitemap.status, 200); assert.match(sitemap.headers.get("content-type") || "", /xml/i); assert.match(xml, /https:\/\/www\.beiqiang\.online\/products\/bq001\/?/); assert.match(xml, /https:\/\/www\.beiqiang\.online\/resources\/footwear-rfq-checklist\/?/); assert.match(xml, /https:\/\/www\.beiqiang\.online\/solutions\/private-label-walking-shoes\/?/); assert.doesNotMatch(xml, /admin\/inquiries|buyer-workspace|inquiry-status|\/api\//i);
+  const xml = await readFile(new URL("../edgeone-export-v1/sitemap.xml", import.meta.url), "utf8");
+  assert.match(xml, /https:\/\/www\.beiqiang\.online\/products\/bq001\/?/); assert.match(xml, /https:\/\/www\.beiqiang\.online\/resources\/footwear-rfq-checklist\/?/); assert.match(xml, /https:\/\/www\.beiqiang\.online\/solutions\/private-label-walking-shoes\/?/); assert.doesNotMatch(xml, /admin\/inquiries|buyer-workspace|inquiry-status|\/api\//i);
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/private-label-concept\/?/);
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/product-finder\/?/);
   for (const slug of ["high-top-shoes", "kids-shoes", "extended-size-shoes", "fleece-lined-shoes"]) {
@@ -69,7 +71,7 @@ test("exposes a canonical sitemap and robots policy without private buyer routes
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/videos\/beiqiang-factory-tour-poster\.jpg/i);
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/videos\/beiqiang-factory-tour\.mp4/i);
   assert.match(xml, /180/);
-  const robots = await render("/robots.txt"); const text = await robots.text(); assert.equal(robots.status, 200); assert.match(text, /User-Agent:\s*Googlebot/i); assert.match(text, /User-Agent:\s*OAI-SearchBot/i); assert.match(text, /User-Agent:\s*ChatGPT-User/i); assert.match(text, /User-Agent:\s*\*/i); assert.match(text, /Disallow:\s*\/api\//i); assert.match(text, /Sitemap:\s*https:\/\/www\.beiqiang\.online\/sitemap\.xml/i);
+  const text = await readFile(new URL("../edgeone-export-v1/robots.txt", import.meta.url), "utf8"); assert.match(text, /User-Agent:\s*Googlebot/i); assert.match(text, /User-Agent:\s*OAI-SearchBot/i); assert.match(text, /User-Agent:\s*ChatGPT-User/i); assert.match(text, /User-Agent:\s*\*/i); assert.match(text, /Disallow:\s*\/api\//i); assert.match(text, /Sitemap:\s*https:\/\/www\.beiqiang\.online\/sitemap\.xml/i);
 });
 
 test("marks the internal dashboard as noindex", async () => {

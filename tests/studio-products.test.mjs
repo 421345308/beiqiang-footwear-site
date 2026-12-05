@@ -1,3 +1,4 @@
+import { fobReferencePrices } from "../app/data/fob-reference-prices.ts";
 import { productFact } from "../app/data/europe-products.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -86,17 +87,27 @@ test('published locale registry emits matching canonical and reciprocal product 
 
 test('product pages use one customer-facing presentation without disclosing internal supply categories',async()=>{
   const {default:worker}=await import('../dist/server/index.js');
-  for (const code of ADDITIONAL_PRODUCT_CODES) for (const locale of publicLocales) {
+  for (const code of new Set([...ADDITIONAL_PRODUCT_CODES, ...Object.keys(fobReferencePrices)])) for (const locale of publicLocales) {
     const product=products.find(p=>p.code===code);
     const path=`${locale.prefix}/products/${product.slug}`;
-    const response=await worker.fetch(new Request(`https://www.beiqiang.online${path}`),{ASSETS:{fetch:async()=>new Response('',{status:404})}},{waitUntil(){}});
+    const response=await worker.fetch(new Request(`https://www.beiqiang.online${path}/`),{ASSETS:{fetch:async()=>new Response('',{status:404})}},{waitUntil(){}});
     assert.equal(response.status,200);
     const html=await response.text();
     const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
     const schema=schemas.find(s=>s['@type']==='Product');
-    assert.equal(schema.sku,code);
-    assert.equal(schema.manufacturer,undefined);
-    assert.equal(schema.offers,undefined);
+    const reference = fobReferencePrices[code];
+    if (reference) {
+      const prices = reference.tiers.map(tier => tier.priceUsd);
+      assert.equal(schema.sku, code);
+      assert.deepEqual(schema.brand, { "@type": "Brand", name: "Beiqiang Footwear" });
+      assert.deepEqual(schema.offers, {
+        "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...prices),
+        highPrice: Math.max(...prices), offerCount: prices.length,
+        availability: "https://schema.org/InStock", url: schema.url,
+      });
+    } else {
+      assert.equal(schema, undefined, "quote-only styles have no eligible product snippet");
+    }
     assert.doesNotMatch(html,/Supplier-sourced|manufacturing partner|贝强自有工厂鞋款|对接供应商供货|Modell aus der Beiqiang-Fertigung|Modèle fabriqué par Beiqiang|Modelo de fabricación Beiqiang/i);
     if (product.sole) assert.ok(html.includes(product.sole) || (["de", "fr", "es"].includes(locale.id) && html.includes(productFact(product.sole, locale.id))) || /橡胶|EVA|PVC|PU|TPR/.test(html));
     assert.match(html,/product-print-sheet/);

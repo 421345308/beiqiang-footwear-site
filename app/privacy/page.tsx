@@ -146,7 +146,8 @@ export default function PrivacyPage() {
           </p>
         </section>
         <section>
-          <h2>Optional first-party analytics</h2>
+          <h2>Optional website analytics</h2>
+          <p>When enabled, Google Analytics 4 measures page visits and Microsoft Clarity records interactions such as scrolling and clicks. These services load after you accept analytics. The consent banner names the enabled services.</p>
           <p>
             If you choose “Accept analytics,” the site records limited events
             such as product and collection view, comparison,

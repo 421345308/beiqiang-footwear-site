@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { productPageRoutes, pageAlternates, europeCollectionSlugs, basePublicPath, localizedPath } from "./lib/public-locales.ts";
+import { europePages, productPageRoutes, pageAlternates, europeCollectionSlugs, basePublicPath, localizedPath } from "./lib/public-locales.ts";
 import { collections, products } from "./data/products";
 import { buyerResources } from "./data/resources";
 import { sourcingPrograms } from "./data/sourcing-programs";
@@ -60,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const routes = [
     ...staticRoutes,
+    ...europePages.flatMap(path => (["de", "fr", "es"] as const).map(locale => localizedPath(path, locale).replace(/\/$/, ""))),
     ...productPageRoutes(products.map(product => product.slug)).map(route => route.pathname),
     ...collections.flatMap((collection) => [
       `/collections/${collection.slug}`,

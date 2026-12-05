@@ -68,7 +68,7 @@ test("bilingual product pages expose sampling checks and sourcing links as serve
   const { default: worker } = await import("../dist/server/index.js");
   for (const prefix of ["", "/zh"]) {
     for (const code of ["bq001", "bq006", "bq016", "bq029", "bq031", "bq-lq052", "bq1021", "bq-lq2633"]) {
-      const response = await worker.fetch(new Request(`http://localhost${prefix}/products/${code}`, { headers: { accept: "text/html" } }), {
+      const response = await worker.fetch(new Request(`http://localhost${prefix}/products/${code}/`, { headers: { accept: "text/html" } }), {
         ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) },
       }, { waitUntil() {}, passThroughOnException() {} });
       assert.equal(response.status, 200);

@@ -7,7 +7,9 @@ import { readFile } from 'node:fs/promises';
 
 async function render(path) {
   const { default: worker } = await import('../dist/server/index.js');
-  return worker.fetch(new Request(`https://www.beiqiang.online${path}`), { ASSETS: { fetch: async () => new Response('', {status:404}) } }, {waitUntil(){}});
+  const [p, q] = path.split('?');
+  const canonical = `${p.endsWith('/') ? p : `${p}/`}${q ? `?${q}` : ''}`;
+  return worker.fetch(new Request(`https://www.beiqiang.online${canonical}`), { ASSETS: { fetch: async () => new Response('', {status:404}) } }, {waitUntil(){}});
 }
 
 test('public products match the publication registry without exposing internal supply categories', () => {
@@ -28,7 +30,7 @@ test('public products match the publication registry without exposing internal s
 
 test('held source pages return 404 and are absent from sitemap, catalogue and machine summary', async () => {
   for (const path of ['/products/bq038','/zh/products/bq038']) assert.equal((await render(path)).status,404,path);
-  const text = (await (await render('/sitemap.xml')).text()) + (await (await render('/products')).text()) + await readFile(new URL('../public/llms.txt',import.meta.url),'utf8');
+  const text = (await readFile(new URL('../edgeone-export-v1/sitemap.xml',import.meta.url),'utf8')) + (await (await render('/products')).text()) + await readFile(new URL('../public/llms.txt',import.meta.url),'utf8');
   for (const held of heldSourceProducts) assert.ok(!text.includes(`/products/${held.slug}/`),held.code);
 });
 

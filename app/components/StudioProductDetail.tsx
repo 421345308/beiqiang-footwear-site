@@ -1,4 +1,6 @@
-import { productMediaUrl } from "../lib/product-media-url";
+import ProductSampleActions from "./ProductSampleActions";
+import ProductSizeChart from "./ProductSizeChart";
+import { productSchema } from "../lib/product-schema";
 import Link from "next/link";
 import { FobTierStrip } from "./ProductFobReference";
 import type { Product } from "../data/products";
@@ -41,10 +43,11 @@ export default function StudioProductDetail({ product, locale = "en" }: { produc
   const sole=fact(product.sole);
   const description=presentation?.summary || (zh ? productSummaryZh(product) : product.shortDescription);
   const related=getRelatedProducts(product, products, 4);
-  const schema={"@context":"https://schema.org","@type":"Product",name,sku:product.code,model:product.code,description,url:`${siteOrigin}${href(`/products/${product.slug}`)}`,image:product.images.map(img=>`${siteOrigin}${productMediaUrl(img)}`)};
-  const breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{ "@type":"ListItem",position:1,name:t("Home","首页"),item:`${siteOrigin}${href("/")}`},{"@type":"ListItem",position:2,name:t("Products","产品系列"),item:`${siteOrigin}${href("/products")}`},{"@type":"ListItem",position:3,name:product.code,item:schema.url}]};
+  const url = siteOrigin + href(`/products/${product.slug}`);
+  const schema = productSchema(product, name, description, url);
+  const breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{ "@type":"ListItem",position:1,name:t("Home","首页"),item:`${siteOrigin}${href("/")}`},{"@type":"ListItem",position:2,name:t("Products","产品系列"),item:`${siteOrigin}${href("/products")}`},{"@type":"ListItem",position:3,name:product.code,item:url}]};
   return <main lang={zh ? "zh-CN" : "en"} className="studio-page studio-product-page">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}} /><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumb)}} />
+    {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g, "\\u003c")}} />}<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumb)}} />
     {zh ? <ChineseSiteHeader englishHref={localizedPath(`/products/${product.slug}`,"en")} /> : <SiteHeader chineseHref={localizedPath(`/products/${product.slug}`,"zh")} />}
     <nav className="studio-breadcrumb" aria-label={t("Breadcrumb","当前位置")}><Link href={href("/")}>{t("Home","首页")}</Link><span>/</span><Link href={href("/products")}>{t("Products","产品系列")}</Link><span>/</span><span>{product.code}</span></nav>
     <section className="studio-product-hero product-detail-hero">
@@ -53,13 +56,14 @@ export default function StudioProductDetail({ product, locale = "en" }: { produc
         <p className="eyebrow">{product.code} <span> / </span> {t("FOOTWEAR COLLECTION","产品系列")}</p>
         <h1>{name}</h1><p className="studio-product-description">{description}</p>
         <dl className="studio-specs">{product.upper && <div><dt>{t("Upper","鞋面")}</dt><dd>{fact(product.upper)}</dd></div>}{sole && <div><dt>{t("Sole","鞋底")}</dt><dd>{sole}</dd></div>}{product.size && <div><dt>{t("Size range","尺码范围")}</dt><dd>{product.size}{product.sizeNote && <small className="studio-size-note">{fact(product.sizeNote)}</small>}</dd></div>}<div><dt>{t("Closure","穿脱结构")}</dt><dd>{zh ? closureZh(product.closure) : product.closure}</dd></div></dl>
+          <ProductSizeChart product={product} locale={locale} />
         {availability ? <div className="studio-supply" data-sample-review="true"><span className="supply-dot" /><p>{availability.title}<small>{availability.detail}</small></p></div> :
         <p className="studio-factory-trust">{t("Quanzhou Direct Factory · Est. 2015 · 3–5 Day Sample Dispatch","泉州源头鞋厂直供 · 始于 2015 年 · 现货试单 3–5 个工作日发货")}</p>}
         <FobTierStrip code={product.code} locale={locale} />
-        <div className="studio-product-actions"><AddToQuoteButton product={product} locale={locale} /><a className="button button-secondary" href="#inquiry">{t("Enquire about this style","咨询此款产品")} ↗</a></div>
+        <div className="studio-product-actions"><ProductSampleActions product={product} locale={locale}><AddToQuoteButton product={product} locale={locale} /></ProductSampleActions><a className="button button-secondary" href="#inquiry">{t("Enquire about this style","咨询此款产品")} ↗</a></div>
         <ProductColourOptions product={product} locale={locale} detail />
         <p className="studio-commercial-note">{productOrderCopy[locale].text}</p>
-        <div className="studio-secondary-actions"><PrintProductSheetButton styleCode={product.code} locale={locale} /><ProductShareActions product={product} code={product.code} name={name} url={schema.url} locale={locale} /></div>
+        <div className="studio-secondary-actions"><PrintProductSheetButton styleCode={product.code} locale={locale} /><ProductShareActions product={product} code={product.code} name={name} url={url} locale={locale} /></div>
       </div>
     </section>
     <aside className="studio-product-proof"><div><p className="eyebrow">{t("WORK WITH BEIQIANG","与贝强合作")}</p><h2>{t("Explore Beiqiang","了解贝强")}</h2><p>{t("See our company profile and production footage, then discuss samples and branding requirements for this style.","查看公司介绍与生产实拍，再结合本款讨论样品及品牌定制要求。")}</p></div><div><Link className="studio-text-link" href={href("/factory")}>{t("Factory & production","查看工厂与生产")} ↗</Link><a className="studio-text-link" href="#inquiry">{t(`Discuss ${product.code} samples`, `咨询 ${product.code} 样品`)} ↗</a></div></aside>
@@ -75,7 +79,7 @@ export default function StudioProductDetail({ product, locale = "en" }: { produc
     </section>
     <section className="inquiry-section studio-inquiry" id="inquiry"><ProductInquiry product={product} code={product.code} label={`${product.code} — ${name}`} productName={product.name} alibabaProductId={product.alibabaProductId} locale={locale} /></section>
     <section className="studio-section"><div className="studio-section-heading"><div><p className="eyebrow">{t("EXPLORE THE COLLECTION","更多鞋款")}</p><h2>{t("Related styles","相关产品")}</h2></div><Link className="text-link" href={href("/products")}>{t("All products","全部产品")} ↗</Link></div><div className="studio-product-grid">{related.map(item=><StudioProductCard key={item.code} product={item} locale={locale} />)}</div></section>
-    <StudioProductPrintSheet product={product} name={name} description={description} upper={fact(product.upper)} sole={sole} sizeNote={product.sizeNote ? fact(product.sizeNote) : undefined} url={schema.url} locale={locale} />
+    <StudioProductPrintSheet product={product} name={name} description={description} upper={fact(product.upper)} sole={sole} sizeNote={product.sizeNote ? fact(product.sizeNote) : undefined} url={url} locale={locale} />
     {zh ? <ChineseSiteFooter /> : <SiteFooter />}
   </main>;
 }

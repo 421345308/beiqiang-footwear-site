@@ -417,7 +417,7 @@ export default function EuropeInquiry({ locale, sourcing = false }: { locale: Eu
             ))}
           </details>
           <p className="europe-note">{t(locale, "receiptNote")}</p>
-          <button type="submit" className="button">
+          <button type="submit" className="button btn-primary">
             {t(
               locale,
               state === "sending"

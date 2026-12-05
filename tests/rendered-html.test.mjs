@@ -5,11 +5,13 @@ import { stat } from "node:fs/promises";
 import { SITE_RELEASE } from "../app/data/site-release.ts";
 
 async function render(pathname = "/") {
+  const [p, q] = pathname.split("?");
+  const canonical = `${p.endsWith("/") ? p : `${p}/`}${q ? `?${q}` : ""}`;
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
   return worker.fetch(
-    new Request(`http://localhost${pathname}`, {
+    new Request(`http://localhost${canonical}`, {
       headers: { accept: "text/html" },
     }),
     {
@@ -108,13 +110,13 @@ test("renders contextual public contact actions without exposing them on private
   assert.match(factoryHtml, /class="context-contact-dock"/);
   assert.match(factoryHtml, /factory%20and%20company%20information/);
   assert.match(factoryHtml, /page%3A%20%2Ffactory/);
-  assert.match(factoryHtml, /Full inquiry/);
+  assert.match(factoryHtml, /Quick inquiry/);
 
   const chinese = await render("/zh/collections/fleece-lined-shoes");
   const chineseHtml = await chinese.text();
   assert.match(chineseHtml, /class="context-contact-dock"/);
   assert.match(chineseHtml, /%E7%A7%8B%E5%86%AC%E5%8A%A0%E7%BB%92%E7%B3%BB%E5%88%97/);
-  assert.match(chineseHtml, /完整询价/);
+  assert.match(chineseHtml, /快速询价/);
 
   for (const path of ["/admin/inquiries", "/buyer-workspace", "/inquiry-status", "/request-quote"]) {
     const response = await render(path);
@@ -505,7 +507,7 @@ test("server-renders privacy and B2B terms with conservative transaction boundar
   const privacy = await render("/privacy");
   const privacyHtml = await privacy.text();
   assert.equal(privacy.status, 200);
-  assert.match(privacyHtml, /Optional first-party analytics/i);
+  assert.match(privacyHtml, /Optional website analytics/i);
   assert.match(privacyHtml, /unfinished, bounded draft/i);
   assert.match(privacyHtml, /not sent to Beiqiang until you submit/i);
   assert.match(privacyHtml, /Repeat-order and next-project records/i);
