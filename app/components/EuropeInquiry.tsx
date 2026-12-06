@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
+import { importTierQuote, orderTierLabel } from "../lib/product-order-tier";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { t, type EuropeLocale, type CopyKey } from "../data/europe-copy";
@@ -7,7 +8,7 @@ import { sourcingBrief } from "../data/europe-procurement";
 import { products, type Product } from "../data/products";
 import { productColours, galleryImage } from "../lib/product-colours";
 import { productTitle, productColour, productSizeNote } from "../data/europe-products";
-import { localizedPath } from "../lib/public-locales";
+import { isWholesaleSlug, localizedPath } from "../lib/public-locales";
 import {
   readQuoteList,
   saveQuoteList,
@@ -98,10 +99,16 @@ export default function EuropeInquiry({ locale, sourcing = false }: { locale: Eu
       const current = readQuoteList();
       const url = new URL(window.location.href);
       const program = url.searchParams.get("program");
-      setDraft(program === "wholesale-walking-shoes" || program === "private-label-walking-shoes"
-        ? { ...saved, sourcingProgram: program } : saved);
+      const wholesale = program !== null && isWholesaleSlug(program);
+      setDraft(wholesale || program === "wholesale-walking-shoes" || program === "private-label-walking-shoes"
+        ? { ...saved, sourcingProgram: program, ...(wholesale && url.searchParams.get("sample") === "2" && { sampleQuantity: "2" }) }
+        : saved);
       const shared = url.searchParams.get("shortlist");
-      if (shared !== null) {
+      const tierQuote = importTierQuote(url, current, products, locale);
+      if (tierQuote) {
+        setLines(tierQuote.lines);
+        setShareMessage(tierQuote.message);
+      } else if (shared !== null) {
         const codes = parseSharedQuoteCodes(shared, products.map(product => product.code));
         const selections = parseSharedQuoteSelection(url.hash, codes);
         const merged = mergeSharedQuoteList(current, codes, products, selections);
@@ -246,6 +253,7 @@ export default function EuropeInquiry({ locale, sourcing = false }: { locale: Eu
                   <h2>
                     {line.code} · {p ? productTitle(p, locale) : line.code}
                   </h2>
+                  {line.orderTier && <p>{orderTierLabel(line.orderTier, locale)}</p>}
                   {p && <a className="europe-quote-return" href={quoteProductHref(line, locale)}>
                     {t(locale, "view")} · {line.code} ↗
                   </a>}
@@ -407,7 +415,7 @@ export default function EuropeInquiry({ locale, sourcing = false }: { locale: Eu
             <p>{draft.requirements}</p>
             {lines.map((line) => (
               <p key={line.code}>
-                {line.code} · {line.quantity} ·{" "}
+                {line.code} · {line.orderTier && orderTierLabel(line.orderTier, locale) + " · "}{line.quantity} ·{" "}
                 {line.colors
                   .split(",")
                   .map((c) => productColour(c.trim(), locale))

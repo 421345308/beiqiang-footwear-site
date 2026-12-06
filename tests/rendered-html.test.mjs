@@ -102,7 +102,7 @@ test("product detail shows the verified ladder directly before the quote actions
     assert.ok(strip, path);
     for (const term of expected) assert.ok(strip.includes(term), term);
   }
-  const unpriced = await (await render("/products/bq1031")).text();
+  const unpriced = await (await render("/products/bq-w5998")).text();
   assert.doesNotMatch(unpriced, /class="fob-tier-strip"/);
 });
 

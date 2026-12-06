@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
+import ProductOrderEstimator from "./ProductOrderEstimator";
 import ProductSampleActions from "./ProductSampleActions";
 import ProductSizeChart from "./ProductSizeChart";
 import { CardFobReference, FobTierStrip } from "./ProductFobReference";
@@ -404,13 +405,8 @@ export default function EuropeProduct({
           </p>
           {availability && <div className="studio-supply" data-sample-review="true"><span className="supply-dot" /><p>{availability.title}<small>{availability.detail}</small></p></div>}
           <FobTierStrip code={product.code} locale={locale} />
+          <ProductOrderEstimator key={product.code} product={product} locale={locale} />
           <div className="studio-product-actions"><ProductSampleActions product={product} locale={locale}><EuropeAdd product={product} locale={locale} /></ProductSampleActions></div>
-          <a
-            className="button button-secondary"
-            href={localizedPath("/request-quote", locale)}
-          >
-            {t(locale, "quote")} ↗
-          </a>
           <PrintProductSheetButton styleCode={product.code} locale={locale} />
           <ProductShareActions product={product} code={product.code} name={name} url={`${siteOrigin}${localizedPath(`/products/${product.slug}`, locale)}`} locale={locale} />
           <p><ProductAlibabaLink className="studio-text-link" code={product.code} productId={product.alibabaProductId} locale={locale} /></p>

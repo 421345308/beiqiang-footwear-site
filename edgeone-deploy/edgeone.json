@@ -16,6 +16,26 @@
   ],
   "headers": [
     {
+      "source": "/downloads/beiqiang-footwear-line-sheet-2026.pdf",
+      "headers": [{ "key": "Link", "value": "<https://www.beiqiang.online/downloads/beiqiang-footwear-line-sheet-2026.pdf>; rel=\"canonical\"" }]
+    },
+    {
+      "source": "/downloads/beiqiang-footwear-line-sheet-de-2026.pdf",
+      "headers": [{ "key": "Link", "value": "<https://www.beiqiang.online/downloads/beiqiang-footwear-line-sheet-de-2026.pdf>; rel=\"canonical\"" }]
+    },
+    {
+      "source": "/downloads/beiqiang-footwear-line-sheet-es-2026.pdf",
+      "headers": [{ "key": "Link", "value": "<https://www.beiqiang.online/downloads/beiqiang-footwear-line-sheet-es-2026.pdf>; rel=\"canonical\"" }]
+    },
+    {
+      "source": "/downloads/beiqiang-footwear-line-sheet-fr-2026.pdf",
+      "headers": [{ "key": "Link", "value": "<https://www.beiqiang.online/downloads/beiqiang-footwear-line-sheet-fr-2026.pdf>; rel=\"canonical\"" }]
+    },
+    {
+      "source": "/downloads/beiqiang-selected-casual-footwear.pdf",
+      "headers": [{ "key": "Link", "value": "<https://www.beiqiang.online/downloads/beiqiang-selected-casual-footwear.pdf>; rel=\"canonical\"" }]
+    },
+    {
       "source": "/downloads/beiqiang-footwear-line-sheet-zh-2026.pdf",
       "headers": [
         {

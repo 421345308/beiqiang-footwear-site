@@ -3,7 +3,10 @@ import { products, type Product } from "../data/products.ts";
 import { selectedColourName, colourId, colourImage, galleryImage, productColours, withColour } from "./product-colours.ts";
 import { localizedPath, type PublicLocale } from "./public-locales.ts";
 
+import type { OrderTier } from "./product-order-tier";
+
 export type QuoteLine = {
+  orderTier?: OrderTier;
   code: string;
   slug: string;
   sourceModel: string;

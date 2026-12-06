@@ -19,8 +19,9 @@ export function localizedInquiryPayload(
       "General sourcing inquiry",
     context: "localized_quote",
     items: items.map(
-      ({ code, sourceModel, name, quantity, colors, sizes, notes }) => ({
+      ({ code, sourceModel, name, quantity, colors, sizes, notes, orderTier }) => ({
         code,
+        ...(orderTier && { orderTier }),
         sourceModel,
         name,
         quantity,

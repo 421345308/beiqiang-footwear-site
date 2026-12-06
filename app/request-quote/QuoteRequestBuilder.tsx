@@ -1,4 +1,6 @@
 "use client";
+import { importTierQuote, orderTierLabel } from "../lib/product-order-tier";
+import { isWholesaleSlug } from "../lib/public-locales";
 
 import { inquiryQuantity } from "../lib/quote-quantities";
 import { useEffect, useRef, useState } from "react";
@@ -101,7 +103,11 @@ export default function QuoteRequestBuilder() {
     const sharedShortlist = params.get("shortlist");
     const timer = window.setTimeout(() => {
       const currentLines = readQuoteList();
-      if (sharedShortlist !== null) {
+      const tierQuote = importTierQuote(new URL(window.location.href), currentLines, products, "en");
+      if (tierQuote) {
+        setLines(tierQuote.lines);
+        setShareImportMessage(tierQuote.message);
+      } else if (sharedShortlist !== null) {
         const codes = parseSharedQuoteCodes(sharedShortlist, products.map((product) => product.code));
         const selections = parseSharedQuoteSelection(window.location.hash, codes);
         const merged = mergeSharedQuoteList(currentLines, codes, products, selections);
@@ -143,9 +149,10 @@ export default function QuoteRequestBuilder() {
           setRequirements((current) => current || `Buyer prepared a private-label concept for ${concept.styleCode}. The visual is retained by the buyer and remains a target pending factory feasibility and sample review.${concept.notes ? ` Notes: ${concept.notes}` : ""}`.slice(0, 1000));
         }
       }
+      if (isWholesaleSlug(requestedProgram) && params.get("sample") === "2") setSampleQuantity("2");
       setGenericEntry(
         !savedDraft && savedFinderBrief?.mode !== "matched_shortlist" &&
-        !requestedProgram && !requestedResource && !requestedPath && !requestedConcept && !sharedShortlist,
+        !requestedProgram && !requestedResource && !requestedPath && !requestedConcept && !sharedShortlist && !tierQuote,
       );
       setDraftReady(true);
     }, 0);
@@ -266,6 +273,7 @@ export default function QuoteRequestBuilder() {
               code,
               sourceModel,
               name: productName,
+              orderTier,
               quantity,
               colors,
               sizes,
@@ -274,6 +282,7 @@ export default function QuoteRequestBuilder() {
               code,
               sourceModel,
               name: productName,
+              orderTier,
               quantity,
               colors,
               sizes,
@@ -369,6 +378,7 @@ export default function QuoteRequestBuilder() {
                       {line.code}
                     </small>
                     <h3>{line.name}</h3>
+                      {line.orderTier && <p>{orderTierLabel(line.orderTier, "en")}</p>}
                     {sizeNote && <p>{sizeNote}</p>}
                     <Link href={quoteProductHref(line, "en")}>
                       Review product evidence

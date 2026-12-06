@@ -9,6 +9,16 @@ export const publicLocales = [
 ] as const;
 export type PublicLocale = (typeof publicLocales)[number]["id"];
 export type LegacyLocale = "en" | "zh";
+export const wholesaleSlugs = [
+  "wide-toe-box-shoes-wholesale",
+  "big-size-eu-48-mens-shoes-factory",
+  "6e-wide-winter-boots-oem",
+] as const;
+export type WholesaleSlug = (typeof wholesaleSlugs)[number];
+export function isWholesaleSlug(slug: string): slug is WholesaleSlug {
+  return wholesaleSlugs.some(item => item === slug);
+}
+export const wholesalePaths = wholesaleSlugs.map(slug => `/solutions/${slug}/`);
 // Only collections with complete, reviewed local-language content are exposed.
 export const europeCollectionSlugs = ["knit-slip-on", "breathable-lace-up", "wide-toe-box", "clogs-and-vented-shoes", "mary-jane-shoes"] as const;
 export const europePages = [
@@ -35,6 +45,7 @@ export function supportsLocalePath(path: string, locale: PublicLocale) {
     locale === "en" ||
     locale === "zh" ||
     europePages.includes(base) ||
+    wholesalePaths.includes(base) ||
     europeCollectionSlugs.some(slug => base === `/collections/${slug}/`) ||
     /^\/products\/bq(?:\d{3,4}|-[a-z0-9-]+)\/$/.test(base)
   );

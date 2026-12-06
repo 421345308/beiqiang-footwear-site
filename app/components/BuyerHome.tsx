@@ -10,7 +10,8 @@ import FactoryEvidenceVideo from "./FactoryEvidenceVideo";
 import HeroProductPreview from "./HeroProductPreview";
 import HomeProductDiscovery from "./HomeProductDiscovery";
 import SelectedStyles from "./SelectedStyles";
-import { heroStyleCodes } from "../data/product-discovery";
+import { heroStyleCodes, isOwnFactoryCoreStyle } from "../data/product-discovery";
+import { fobReferencePrices, formatUsd } from "../data/fob-reference-prices";
 import { products } from "../data/products";
 import { localizedPath, type LegacyLocale } from "../lib/public-locales";
 import { factoryVideoSchema } from "../lib/factory-video-schema";
@@ -21,10 +22,21 @@ const heroStyles = heroStyleCodes.map(code => {
   return product;
 });
 
+function corePricesAt(pairs: number) {
+  return products.filter(product => isOwnFactoryCoreStyle(product.code)).flatMap(product => {
+    const tier = fobReferencePrices[product.code]?.tiers.filter(t => t.minQty <= pairs).at(-1);
+    return tier ? [tier.priceUsd] : [];
+  });
+}
+const trialPrices = corePricesAt(2);
+const wholesalePrices = corePricesAt(100);
+
 export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) {
   const zh=locale === "zh";
   const t=(en: string, cn: string) => zh ? cn : en;
   const order = factoryOrders[locale];
+  const trialBand = [Math.min(...trialPrices), Math.max(...trialPrices)].map(price => formatUsd(price, locale)).join("–");
+  const bulkFrom = formatUsd(Math.min(...wholesalePrices), locale);
   const href=(path: string) => localizedPath(path,locale);
 
   return <main lang={zh ? "zh-CN" : "en"} className="studio-page studio-home">
@@ -68,9 +80,9 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
             t("Start with a catalogue style and share your logo artwork.", "从现有款式开始，提供品牌 Logo 图稿。"),
             t("Send your colourways, label artwork and box design for a quotation.", "提交配色、织唛图稿和彩盒设计，获取定制报价。"),
           ][index]}</p>
-          {index === 0 && <p className="stock-trial-price">{t(
-            "Ready-stock FOB from $6.73/pair at 100+ pairs. Two-pair trials typically $9.90–$12.00/pair.",
-            "部分现货款订购 100 双起，FOB 参考价低至每双 $6.73。2 双试单典型参考价为每双 $9.90–$12.00。"
+          {index === 0 && trialPrices.length > 0 && wholesalePrices.length > 0 && <p className="stock-trial-price">{t(
+            `Ready-stock FOB reference from ${bulkFrom}/pair at 100 pairs. Two-pair trial references are ${trialBand}/pair.`,
+            `部分现货款订购 100 双，FOB 参考价低至每双 ${bulkFrom}。2 双试单参考价为每双 ${trialBand}。`
           )}</p>}
         </Link>)}
       </nav>

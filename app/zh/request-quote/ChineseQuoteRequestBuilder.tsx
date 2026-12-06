@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
+import { importTierQuote, orderTierLabel } from "../../lib/product-order-tier";
+import { isWholesaleSlug } from "../../lib/public-locales";
 
 import { inquiryQuantity } from "../../lib/quote-quantities";
 import { useEffect, useRef, useState } from "react";
@@ -103,7 +105,11 @@ export default function ChineseQuoteRequestBuilder() {
     const sharedShortlist = params.get("shortlist");
     const timer = window.setTimeout(() => {
       const currentLines = readQuoteList();
-      if (sharedShortlist !== null) {
+      const tierQuote = importTierQuote(new URL(window.location.href), currentLines, products, "zh");
+      if (tierQuote) {
+        setLines(tierQuote.lines);
+        setShareImportMessage(tierQuote.message);
+      } else if (sharedShortlist !== null) {
         const codes = parseSharedQuoteCodes(sharedShortlist, products.map((product) => product.code));
         const selections = parseSharedQuoteSelection(window.location.hash, codes);
         const merged = mergeSharedQuoteList(currentLines, codes, products, selections);
@@ -145,9 +151,10 @@ export default function ChineseQuoteRequestBuilder() {
           setRequirements((current) => current || `买家已为${concept.styleCode}制作品牌贴牌概念图；视觉文件由买家保留，所有内容仍是待工厂可行性与样品审核的目标。${concept.notes ? `说明：${concept.notes}` : ""}`.slice(0, 1000));
         }
       }
+      if (isWholesaleSlug(requestedProgram) && params.get("sample") === "2") setSampleQuantity("2");
       setGenericEntry(
         !savedDraft && savedFinderBrief?.mode !== "matched_shortlist" &&
-        !requestedProgram && !requestedResource && !requestedPath && !requestedConcept && !sharedShortlist,
+        !requestedProgram && !requestedResource && !requestedPath && !requestedConcept && !sharedShortlist && !tierQuote,
       );
       setDraftReady(true);
     }, 0);
@@ -258,6 +265,7 @@ export default function ChineseQuoteRequestBuilder() {
               code,
               sourceModel,
               name: productName,
+              orderTier,
               quantity,
               colors,
               sizes,
@@ -266,6 +274,7 @@ export default function ChineseQuoteRequestBuilder() {
               code,
               sourceModel,
               name: productName,
+              orderTier,
               quantity,
               colors,
               sizes,
@@ -360,6 +369,7 @@ export default function ChineseQuoteRequestBuilder() {
                       {line.code}
                     </small>
                     <h3>{product ? productNameZh(product) : line.name}</h3>
+                      {line.orderTier && <p>{orderTierLabel(line.orderTier, "zh")}</p>}
                     {sizeNote && <p>{factZh(sizeNote)}</p>}
                     <Link href={quoteProductHref(line, "zh")}>
                       查看产品详情

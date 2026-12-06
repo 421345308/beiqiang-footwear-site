@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import WholesaleSolution, { wholesaleMetadata } from "../../components/WholesaleSolution";
+import { isWholesaleSlug, wholesaleSlugs } from "../../lib/public-locales";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "../../components/ProductCard";
@@ -17,11 +19,13 @@ import {
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return sourcingPrograms.map(({ slug }) => ({ slug }));
+  return [...sourcingPrograms.map(({ slug }) => ({ slug })), ...wholesaleSlugs.map(slug => ({ slug }))];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const program = getSourcingProgram((await params).slug);
+  const { slug } = await params;
+  if (isWholesaleSlug(slug)) return wholesaleMetadata("en", slug);
+  const program = getSourcingProgram(slug);
   if (!program) return {};
   const canonical = `https://www.beiqiang.online/solutions/${program.slug}/`;
   return {
@@ -45,7 +49,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function SourcingProgramPage({ params }: Props) {
-  const program = getSourcingProgram((await params).slug);
+  const { slug } = await params;
+  if (isWholesaleSlug(slug)) return <main className="studio-page" lang="en">
+    <SiteHeader chineseHref={`/zh/solutions/${slug}/`} />
+    <WholesaleSolution locale="en" slug={slug} />
+    <SiteFooter />
+  </main>;
+  const program = getSourcingProgram(slug);
   if (!program) notFound();
   const selectedProducts = program.productCodes
     .map((code) => products.find((product) => product.code === code))

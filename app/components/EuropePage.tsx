@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import WholesaleSolution, { wholesaleMetadata } from "./WholesaleSolution";
+import WholesaleLinks from "./WholesaleLinks";
 import Link from "next/link";
 import FactoryOrderCard from "./FactoryOrderCard";
 import type { Metadata } from "next";
@@ -21,6 +23,7 @@ import {
   localizedPath,
   pageAlternates,
   europePages,
+  isWholesaleSlug,
   europeCollectionSlugs,
   siteOrigin,
 } from "../lib/public-locales";
@@ -62,11 +65,14 @@ function resolve(locale: string, path: string) {
   const product = products.find((p) => path === `/products/${p.slug}/`);
   const collectionSlug = path.match(/^\/collections\/([^/]+)\/$/)?.[1];
   const collection = collectionSlug && europeCollectionSlugs.some(slug => slug === collectionSlug) ? collectionSlug : undefined;
-  if (!product && !collection && !europePages.includes(path)) notFound();
-  return { locale: locale as EuropeLocale, product, collection };
+  const slug = path.match(/^\/solutions\/([^/]+)\/$/)?.[1];
+  const solution = slug && isWholesaleSlug(slug) ? slug : undefined;
+  if (!product && !collection && !solution && !europePages.includes(path)) notFound();
+  return { locale: locale as EuropeLocale, product, collection, solution };
 }
 export function europeMetadata(localeId: string, path: string): Metadata {
-  const { locale, product, collection } = resolve(localeId, path);
+  const { locale, product, collection, solution } = resolve(localeId, path);
+  if (solution) return wholesaleMetadata(locale, solution);
   const guidance = procurementGuides[locale][path];
   const brief = path === "/sourcing-review/" ? sourcingBrief[locale] : undefined;
   const title = product
@@ -118,7 +124,10 @@ export default function EuropePage({
   locale: string;
   path: string;
 }) {
-  const { locale, product, collection } = resolve(localeId, path);
+  const { locale, product, collection, solution } = resolve(localeId, path);
+  if (solution) return <EuropeShell locale={locale} path={path}>
+    <WholesaleSolution locale={locale} slug={solution} />
+  </EuropeShell>;
   const guidance = procurementGuides[locale][path];
   const href = (p: string) => localizedPath(p, locale);
   const steps = (
@@ -313,6 +322,7 @@ export default function EuropePage({
             </div>
             {path === "/buyer-guide/" && (
               <nav className="europe-actions">
+                <WholesaleLinks locale={locale} />
                 <a href={href("/sample-order-process")}>{procurementGuides[locale]["/sample-order-process/"]?.title} ↗</a>
                 <a href={href("/quality-packing")}>{procurementGuides[locale]["/quality-packing/"]?.title} ↗</a>
               </nav>

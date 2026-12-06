@@ -1,6 +1,7 @@
 import type { AdaptationBrief } from "../components/AdaptationBriefFields";
 import type { ContactPreferences } from "../components/ContactPreferenceFields";
 import type { QuoteLine } from "./quote-list";
+import { orderTierLabel } from "./product-order-tier.ts";
 
 export type QuoteBriefInput = {
   lines: QuoteLine[];
@@ -71,6 +72,7 @@ export function buildQuoteBriefText(input: QuoteBriefInput, locale: "en" | "zh")
   const lines = input.lines.length
     ? input.lines.map((line) => {
         const details = [
+          ...(line.orderTier ? [orderTierLabel(line.orderTier, locale)] : []),
           `${zh ? "数量" : "qty"}: ${clean(line.quantity, unset)}`,
           `${zh ? "颜色" : "colors"}: ${clean(line.colors, unset)}`,
           `${zh ? "尺码／配比" : "sizes / ratio"}: ${clean(line.sizes, unset)}`,

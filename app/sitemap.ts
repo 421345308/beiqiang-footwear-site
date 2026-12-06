@@ -3,6 +3,7 @@ import { europePages, productPageRoutes, pageAlternates, europeCollectionSlugs, 
 import { collections, products } from "./data/products";
 import { buyerResources } from "./data/resources";
 import { sourcingPrograms } from "./data/sourcing-programs";
+import { publicLocales, wholesalePaths } from "./lib/public-locales.ts";
 
 const origin = "https://www.beiqiang.online";
 const factoryVideo = {
@@ -60,6 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const routes = [
     ...staticRoutes,
+    ...publicLocales.flatMap(locale => wholesalePaths.map(path => localizedPath(path, locale.id).slice(0, -1))),
     ...europePages.flatMap(path => (["de", "fr", "es"] as const).map(locale => localizedPath(path, locale).replace(/\/$/, ""))),
     ...productPageRoutes(products.map(product => product.slug)).map(route => route.pathname),
     ...collections.flatMap((collection) => [

@@ -62,6 +62,7 @@ export function validateInquiry(payload, now = Date.now()) {
   if (!Number.isFinite(startedAt) || now - startedAt < 1800 || now - startedAt > 86_400_000) return { error: "Please review the form and submit again." };
 
   const items = Array.isArray(payload.items) ? payload.items.slice(0, 12).map((item) => ({
+    ...(["sample", "private-label", "oem"].includes(item?.orderTier) && { orderTier: item.orderTier }),
     code: clean(item?.code, 40), sourceModel: clean(item?.sourceModel, 80), name: clean(item?.name, 200),
     quantity: clean(item?.quantity, 80), colors: clean(item?.colors, 160), sizes: clean(item?.sizes, 160), notes: clean(item?.notes, 500),
   })).filter((item) => item.code) : [];
@@ -143,7 +144,7 @@ async function sendNotifications(inquiry, reference, accessCode, env, createTran
     `Sourcing program: ${inquiry.sourcingProgram || "Direct / catalogue"}`, `Trade-term preference: ${inquiry.preferredTradeTerm}`, `Delivery destination: ${inquiry.deliveryDestination || "-"}`, `Requested delivery timing: ${inquiry.deliveryTiming || "-"}`,
     ...(inquiry.finderBrief ? [`Product-finder review mode: ${inquiry.finderBrief.mode}`, `Product-finder buyer/channel target: ${inquiry.finderBrief.buyerChannel}`, `Product-finder direction target: ${inquiry.finderBrief.priority}`, `Product-finder closure preference: ${inquiry.finderBrief.closure}`, `Product-finder candidates: ${inquiry.finderBrief.styleCodes.join(", ") || "No forced candidates — human review requested"}`] : []),
     ...(inquiry.adaptationBrief ? [`Adaptation intent: ${inquiry.adaptationBrief.intent}`, `Artwork readiness: ${inquiry.adaptationBrief.artworkStatus}`, `Branding placement target: ${inquiry.adaptationBrief.brandingPlacement || "-"}`, `Color / material target: ${inquiry.adaptationBrief.colorDirection || "-"}`, `Packing / labeling target: ${inquiry.adaptationBrief.packingLabeling || "-"}`] : []),
-    `Quote lines: ${inquiry.items.length ? inquiry.items.map((item) => `${item.code}: ${item.quantity || "qty TBD"}; colors ${item.colors || "TBD"}; sizes ${item.sizes || "TBD"}; ${item.notes || ""}`).join(" | ") : "-"}`,
+    `Quote lines: ${inquiry.items.length ? inquiry.items.map((item) => `${item.code}${item.orderTier ? " (" + item.orderTier + ")" : ""}: ${item.quantity || "qty TBD"}; colors ${item.colors || "TBD"}; sizes ${item.sizes || "TBD"}; ${item.notes || ""}`).join(" | ") : "-"}`,
     `Existing sole: ${inquiry.existingSole || "-"}`, `Changes required: ${inquiry.changesRequired || "-"}`, `Buyer target / tests: ${inquiry.targetValues || "-"}`, `NDA / tech pack: ${inquiry.ndaRequired || "No"}`,
     `Requirements: ${inquiry.requirements || "-"}`, `Source: ${inquiry.attribution.utmSource || "direct"} / ${inquiry.attribution.utmMedium || "website"}`,
     `Campaign: ${inquiry.attribution.utmCampaign || "-"}`, `Landing page: ${inquiry.attribution.landingPage || inquiry.page}`,

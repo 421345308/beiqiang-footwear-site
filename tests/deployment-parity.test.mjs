@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import { SITE_RELEASE } from "../app/data/site-release.ts";
 import { GET } from "../app/release.json/route.ts";
@@ -68,12 +68,15 @@ test("EdgeOne deployment and exported site both redirect the root host to www", 
     const config = JSON.parse(await readFile(new URL(file, import.meta.url), "utf8"));
     assert.deepEqual(config.redirects[0], { source: "$host", destination: "$wwwhost", statusCode: 301 }, file);
     assert.ok(config.redirects.some(rule => rule.source === "/index.html" && rule.destination === "/"), file);
-    const pdfPath = "/downloads/beiqiang-footwear-line-sheet-zh-2026.pdf";
+    const files = await readdir(new URL("../public/downloads/", import.meta.url));
+    const pdfPaths = files.filter(name => name.endsWith(".pdf")).map(name => "/downloads/" + name).sort();
     const canonicalRules = config.headers.filter(rule => rule.headers.some(header => header.key.toLowerCase() === "link"));
-    assert.deepEqual(canonicalRules, [{
-      source: pdfPath,
-      headers: [{ key: "Link", value: `<https://www.beiqiang.online${pdfPath}>; rel="canonical"` }],
-    }], file);
-    assert.ok(!config.redirects.some(rule => rule.source === pdfPath), file);
+    assert.deepEqual(canonicalRules.map(rule => rule.source).sort(), pdfPaths, file);
+    for (const pdfPath of pdfPaths) {
+      const versioned = new URL(pdfPath + "?v=2026-11-03.8", "https://www.beiqiang.online");
+      const rule = canonicalRules.find(rule => rule.source === versioned.pathname);
+      assert.deepEqual(rule.headers, [{ key: "Link", value: `<${versioned.origin}${pdfPath}>; rel="canonical"` }], file);
+      assert.ok(!config.redirects.some(rule => rule.source === pdfPath), file);
+    }
   }
 });

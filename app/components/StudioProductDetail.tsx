@@ -1,3 +1,4 @@
+import ProductOrderEstimator from "./ProductOrderEstimator";
 import ProductSampleActions from "./ProductSampleActions";
 import ProductSizeChart from "./ProductSizeChart";
 import { productSchema } from "../lib/product-schema";
@@ -60,6 +61,7 @@ export default function StudioProductDetail({ product, locale = "en" }: { produc
         {availability ? <div className="studio-supply" data-sample-review="true"><span className="supply-dot" /><p>{availability.title}<small>{availability.detail}</small></p></div> :
         <p className="studio-factory-trust">{t("Quanzhou Direct Factory · Est. 2015 · 3–5 Day Sample Dispatch","泉州源头鞋厂直供 · 始于 2015 年 · 现货试单 3–5 个工作日发货")}</p>}
         <FobTierStrip code={product.code} locale={locale} />
+        <ProductOrderEstimator key={product.code} product={product} locale={locale} />
         <div className="studio-product-actions"><ProductSampleActions product={product} locale={locale}><AddToQuoteButton product={product} locale={locale} /></ProductSampleActions><a className="button button-secondary" href="#inquiry">{t("Enquire about this style","咨询此款产品")} ↗</a></div>
         <ProductColourOptions product={product} locale={locale} detail />
         <p className="studio-commercial-note">{productOrderCopy[locale].text}</p>
