@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 
 export const DATABASE_NAMESPACES = new Set(['beiqiang-owner-workbench-v1', 'beiqiang-operations-v1']);
 const CURRENT = Object.freeze({ controls: 'controls_current', documents: 'documents_current', tasks: 'tasks_current', runs: 'runs_current', status_snapshots: 'status_snapshots_current', object_locks: 'object_locks_current', handling: 'inquiry_handling_current' });
-const WORKBENCH_KINDS = new Set([...Object.keys(CURRENT).filter(kind => kind !== 'handling'), 'goals', 'active', 'claims', 'events', 'runner']);
+const WORKBENCH_KINDS = new Set([...Object.keys(CURRENT).filter(kind => kind !== 'handling'), 'cockpit', 'goals', 'active', 'claims', 'events', 'runner']);
 const OPS_KINDS = new Set(['handling', 'proposals', 'inquiry_runs']);
 export const canonicalDatabaseJSON = value => {
   function sorted(item) {

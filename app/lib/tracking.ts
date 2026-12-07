@@ -70,9 +70,33 @@ export function getAttribution(): Attribution {
   return current;
 }
 
+const LEAD_EVENTS = new Set(["form_submit", "quote_request_submit", "line_sheet_request"]);
+const FORWARD_GA_EVENTS = new Set(["whatsapp_click", "email_click", "alibaba_click", "quote_list_add", "form_start"]);
+
+type GtagWindow = Window & {
+  gtag?: (...args: unknown[]) => void;
+  __bqAdsSendTo?: string;
+};
+
 export function trackEvent(event: string, details: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
   if (analyticsConsent() !== true) return;
+  const w = window as GtagWindow;
+  if (typeof w.gtag === "function") {
+    const safeParams = {
+      page_path: window.location.pathname,
+      ...(typeof details.context === "string" ? { event_category: details.context.slice(0, 80) } : {}),
+      ...(typeof details.styleCode === "string" ? { item_id: details.styleCode.slice(0, 60) } : {}),
+    };
+    if (LEAD_EVENTS.has(event)) {
+      w.gtag("event", "generate_lead", { ...safeParams, lead_source_event: event });
+      if (w.__bqAdsSendTo) {
+        w.gtag("event", "conversion", { send_to: w.__bqAdsSendTo });
+      }
+    } else if (FORWARD_GA_EVENTS.has(event)) {
+      w.gtag("event", event, safeParams);
+    }
+  }
   const body = JSON.stringify({
     event,
     details,

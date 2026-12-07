@@ -59,8 +59,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID?.trim();
+  const rawAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim();
+  const rawAdsLead = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL?.trim();
   const ga = gaId && /^G-[A-Z0-9]+$/.test(gaId) ? gaId : undefined;
   const clarity = clarityId && /^[a-z0-9]+$/i.test(clarityId) ? clarityId : undefined;
+  const adsId = rawAdsId && /^AW-[0-9]+$/.test(rawAdsId) ? rawAdsId : undefined;
+  const adsLeadLabel = rawAdsLead && /^[A-Za-z0-9_-]+$/.test(rawAdsLead) ? rawAdsLead : undefined;
   return <html lang="en"><head>
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
@@ -69,9 +73,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     {children}
     <div className="contact-stack">
       <ContextContactDock />
-      <ConsentBanner providers={[ga && "Google Analytics 4", clarity && "Microsoft Clarity"].filter(Boolean).join(" · ")} />
+      <ConsentBanner providers={[ga && "Google Analytics 4", adsId && "Google Ads", clarity && "Microsoft Clarity"].filter(Boolean).join(" · ")} />
       <div id="mobile-product-actions" />
     </div>
-    {(ga || clarity) && <OptionalAnalytics ga={ga} clarity={clarity} />}
+    {(ga || clarity || adsId) && <OptionalAnalytics ga={ga} clarity={clarity} adsId={adsId} adsLeadLabel={adsLeadLabel} />}
   </body></html>;
 }

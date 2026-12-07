@@ -8,7 +8,7 @@ import { createInquiryHandler } from '../edgeone-deploy/cloud-functions/api/inqu
 function memoryStorage() {
   const values = new Map(); let closed = false, transactions = 0;
   return { values, get closed() { return closed; }, get transactions() { return transactions; },
-    getStore({ name }) { return { async get(key) { return values.get(`${name}/${key}`) ?? null; }, async setJSON(key, value) { values.set(`${name}/${key}`, value); }, async list() { return { blobs: [] }; } }; },
+    getStore({ name }) { return { async get(key) { return values.get(`${name}/${key}`) ?? null; }, async setJSON(key, value) { values.set(`${name}/${key}`, value); }, async delete(key) { values.delete(`${name}/${key}`); }, async list() { return { blobs: [] }; } }; },
     async withTransaction(fn) { transactions++; return fn(); }, async close() { closed = true; }, async query() { return { rows: [{ '?column?': 1 }] }; },
   };
 }
@@ -22,12 +22,29 @@ async function running(t, options = {}) {
 test('manifest includes every existing API handler and actual private auth rejects unauthenticated HTTP', async t => {
   const routes = await loadRoutes();
   assert.ok(routes.size >= 40); assert.ok(routes.get('/api/admin/inquiries').PATCH); assert.ok(routes.get('/api/workbench-auth').POST);
+  assert.deepEqual(Object.keys(routes.get('/api/workbench-cockpit')).sort(), ['GET', 'POST']);
   assert.equal(routes.has('/api/catalog-style-codes'), false);
   const { base } = await running(t, { routes });
   const health = await fetch(`${base}/healthz`); assert.equal(health.status, 200); assert.deepEqual(await health.json(), { ok: true });
   const missing = await fetch(`${base}/api/unknown`); assert.equal(missing.status, 404);
   const method = await fetch(`${base}/api/admin/inquiries`, { method: 'PUT' }); assert.equal(method.status, 405); assert.match(method.headers.get('allow'), /GET/);
   const auth = await fetch(`${base}/api/admin/inquiries`); assert.notEqual(auth.status, 200);
+});
+
+test('cockpit sync crosses the self-hosted HTTP adapter with runner auth and persistent state', async t => {
+  const secret = 'fixture-cockpit-runner-'.repeat(2);
+  const { base } = await running(t, { env: { WORKBENCH_OWNER_EMAIL: 'owner@example.test',
+    WORKBENCH_SESSION_SECRET: 'fixture-session-'.repeat(3), WORKBENCH_RUNNER_SECRET: secret } });
+  const url = base + '/api/workbench-cockpit';
+  assert.equal((await fetch(url)).status, 401);
+  const headers = { authorization: 'Bearer ' + secret, 'content-type': 'application/json' };
+  const synced = await fetch(url, { method: 'POST', headers, body: JSON.stringify({
+    action: 'sync_push', mergeMode: 'prefer_newer_decisions', board: { schemaVersion: 1, tasks: [] }, ledger: []
+  }) });
+  assert.equal(synced.status, 200);
+  const read = await fetch(url, { headers });
+  assert.match(read.headers.get('cache-control'), /no-store/);
+  assert.deepEqual((await read.json()).board, (await synced.json()).board);
 });
 
 test('HTTP binary/multipart bodies, cookies, origin pinning and request-local storage survive adapter', async t => {
@@ -40,7 +57,26 @@ test('HTTP binary/multipart bodies, cookies, origin pinning and request-local st
   } }]]);
   const { base, storage } = await running(t, { routes });
   const form = new FormData(); form.set('file', new Blob([new Uint8Array([0, 255, 13, 10])]), 'proof.bin');
-  const response = await fetch(`${base}/api/echo?q=1`, { method: 'POST', headers: { 'x-forwarded-host': 'evil.invalid', 'x-forwarded-proto': 'http', connection: 'x-remove', 'x-remove': 'must-strip' }, body: form });
+  // Node 24 fetch refuses custom Connection tokens. Exercise the actual HTTP wire.
+  const http = await import('node:http');
+  const multipart = new Response(form);
+  const bytes = Buffer.from(await multipart.arrayBuffer());
+  const response = await new Promise((resolve, reject) => {
+    const req = http.request(base + '/api/echo?q=1', { method: 'POST', headers: {
+      'content-type': multipart.headers.get('content-type'), 'x-forwarded-host': 'evil.invalid',
+      'x-forwarded-proto': 'http', connection: 'x-remove', 'x-remove': 'must-strip'
+    } }, async incoming => {
+      try {
+        const chunks = [];
+        for await (const chunk of incoming) chunks.push(chunk);
+        const headers = new Headers();
+        for (let i = 0; i < incoming.rawHeaders.length; i += 2) headers.append(incoming.rawHeaders[i], incoming.rawHeaders[i + 1]);
+        resolve(new Response(Buffer.concat(chunks), { status: incoming.statusCode, headers }));
+      } catch (error) { reject(error); }
+    });
+    req.on('error', reject); req.end(bytes);
+  });
+  assert.equal(response.headers.get('x-seen-hop'), 'absent');
   assert.equal(response.status, 200); assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], [0, 255, 13, 10]);
   assert.equal(response.headers.get('x-url'), 'https://www.beiqiang.com/api/echo?q=1');
   assert.equal(response.headers.has('x-response-hop'), false);
