@@ -109,7 +109,7 @@ def cover(c: canvas.Canvas, products: list[dict]) -> None:
 
     hero_y = 83 * mm
     card_w = 82 * mm
-    for index, product in enumerate((products[0], products[min(8, len(products) - 1)])):
+    for index, product in enumerate((products[0], products[min(15, len(products) - 1)])):
         x = 18 * mm + index * 88 * mm
         c.setFillColor(WHITE)
         c.roundRect(x, hero_y, card_w, 78 * mm, 3 * mm, fill=1, stroke=0)
@@ -122,8 +122,8 @@ def cover(c: canvas.Canvas, products: list[dict]) -> None:
 
     c.setFillColor(WHITE)
     c.setFont(CN_FONT, 10)
-    c.drawString(18 * mm, 62 * mm, "先看样品，再确认大货规格")
-    paragraph(c, "浏览贝强鞋款，OEM/ODM需求按款评估。最终价格取决于选定款式、数量、材料、尺码配比、包装和贸易要求。", 18 * mm, 55 * mm, 170 * mm, 22 * mm, 8.5, 12, colors.HexColor("#D9E3DE"))
+    c.drawString(18 * mm, 64 * mm, "2双起现货拿样  |  300双/款轻贴牌  |  500双/色深度OEM")
+    paragraph(c, "主力核心与热门宽楦鞋款优先排在前面。现货付费拿样3–5个工作日发出，最终报价按款式、数量、材质、尺码配比与包装书面确认。", 18 * mm, 57 * mm, 170 * mm, 22 * mm, 8.3, 12, colors.HexColor("#D9E3DE"))
     c.setFillColor(TERRACOTTA)
     c.roundRect(18 * mm, 24 * mm, 174 * mm, 16 * mm, 2 * mm, fill=1, stroke=0)
     c.setFillColor(WHITE)
@@ -157,8 +157,9 @@ def product_page(c: canvas.Canvas, products: list[dict], page_number: int, batch
         c.linkURL(product_url, (text_x, y + card_h - 10 * mm, text_x + 44 * mm, y + card_h - 4 * mm), relative=0)
         paragraph(c, product["nameZh"], text_x, y + card_h - 12 * mm, text_w, 12 * mm, 8.5, 10.5, INK)
         paragraph(c, f'<b>适合买家：</b>{product["buyerFitZh"]}', text_x, y + card_h - 24 * mm, text_w, 11 * mm, 7, 9, MUTED)
-        evidence = '贝强鞋款'
-        paragraph(c, evidence or product["summaryZh"], text_x, y + 12 * mm, text_w, 10 * mm, 6.8, 8.3, INK)
+        fob_zh = product.get("fobRangeZh") or "按数量与规格核价"
+        evidence = f'{fob_zh} · 2双起样 · 贝强鞋款'
+        paragraph(c, evidence, text_x, y + 12 * mm, text_w, 10 * mm, 6.7, 8.3, TERRACOTTA)
 
         facts_x = 145 * mm
         facts_w = 45 * mm

@@ -101,7 +101,7 @@ def cover(c: canvas.Canvas, products: list[dict]) -> None:
 
     hero_y = 83 * mm
     card_w = 82 * mm
-    for index, product in enumerate((products[0], products[min(8, len(products) - 1)])):
+    for index, product in enumerate((products[0], products[min(15, len(products) - 1)])):
         x = 18 * mm + index * 88 * mm
         c.setFillColor(WHITE)
         c.roundRect(x, hero_y, card_w, 78 * mm, 3 * mm, fill=1, stroke=0)
@@ -115,9 +115,9 @@ def cover(c: canvas.Canvas, products: list[dict]) -> None:
 
     c.setFillColor(WHITE)
     c.setFont("Helvetica-Bold", 10)
-    c.drawString(18 * mm, 62 * mm, "SAMPLE FIRST. SPECIFICATIONS CONFIRMED BEFORE BULK ORDER.")
+    c.drawString(18 * mm, 64 * mm, "2-PAIR SAMPLE  |  300 PRIVATE LABEL  |  500 CUSTOM OEM")
     c.setFont("Helvetica", 8.3)
-    paragraph(c, "Explore Beiqiang footwear. OEM/ODM requirements are reviewed individually. Final price depends on the style, quantity, materials, sizes, packing and trade requirements.", 18 * mm, 55 * mm, 170 * mm, 22 * mm, 8.3, 11, colors.HexColor("#D9E3DE"))
+    paragraph(c, "Core factory bestsellers & wide-fit highlights appear first. Paid ready-stock samples ship in 3-5 working days. Final FOB price confirmed by style, quantity, materials, packing and trade terms.", 18 * mm, 57 * mm, 170 * mm, 22 * mm, 8.2, 11, colors.HexColor("#D9E3DE"))
     c.setFillColor(TERRACOTTA)
     c.roundRect(18 * mm, 24 * mm, 174 * mm, 16 * mm, 2 * mm, fill=1, stroke=0)
     c.setFillColor(WHITE)
@@ -150,8 +150,8 @@ def product_page(c: canvas.Canvas, products: list[dict], page_number: int, batch
         c.linkURL(product_url, (text_x, y + card_h - 10 * mm, text_x + 44 * mm, y + card_h - 4 * mm), relative=0)
         paragraph(c, product["name"], text_x, y + card_h - 12 * mm, text_w, 15 * mm, 9, 11, INK, True)
         paragraph(c, f'<b>Buyer fit:</b> {product["buyerFit"]}', text_x, y + card_h - 26 * mm, text_w, 11 * mm, 7.3, 9, MUTED)
-        highlights = 'Beiqiang footwear'
-        paragraph(c, highlights, text_x, y + 12 * mm, text_w, 10 * mm, 7.1, 8.6, INK)
+        fob_line = product.get("fobRangeEn") or "Ref. FOB: Quoted by qty & spec"
+        paragraph(c, f'<b>{fob_line}</b> · 2-pair sample · 300 PL / 500 OEM', text_x, y + 12 * mm, text_w, 10 * mm, 6.8, 8.4, TERRACOTTA)
 
         facts_x = 145 * mm
         facts_w = 45 * mm

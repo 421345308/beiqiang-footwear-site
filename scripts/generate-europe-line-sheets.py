@@ -57,7 +57,9 @@ def generate(s):
                 y-=text(c,materials,x,y,width,8,max_height=25)+3
             y-=text(c,f"{s['labels']['colour']}: {', '.join(p['colours'])}",x,y,width,8,max_height=34)+4
             if p['sizeNote']:
-                y-=text(c,p['sizeNote'],x,y,width,7,max_height=30)+3
+                y-=text(c,p['sizeNote'],x,y,width,7,max_height=26)+2
+            if p.get('fob'):
+                y-=text(c,p['fob'],x,y,width,7.5,True,max_height=14)+2
             if y<top-145: raise ValueError(f"Card overflow: {s['locale']} {p['code']}")
             url=f"https://www.beiqiang.online/{s['locale']}/products/{p['slug']}/"
             text(c,s['labels']['view']+' >',x,top-144,width,8,True)

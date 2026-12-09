@@ -12,7 +12,10 @@ export const PRINT_PHOTO_CODES = new Set<string>(printPhotoCodes);
 if (PRINT_PHOTO_CODES.size !== printPhotoCodes.length) throw new Error("The print-photo selection contains duplicates.");
 
 export function selectLineSheetProducts<T extends { code: string }>(products: T[]): T[] {
-  const selected = products.filter((product) => LINE_SHEET_CODES.has(product.code));
+  const byCode = new Map(products.map((product) => [product.code, product]));
+  const selected = codes
+    .map((code) => byCode.get(code))
+    .filter((product): product is T => Boolean(product));
   if (selected.length !== LINE_SHEET_CODES.size || LINE_SHEET_CODES.size !== codes.length) {
     throw new Error("The line-sheet selection contains missing or duplicate products.");
   }
