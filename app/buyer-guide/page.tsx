@@ -25,7 +25,7 @@ const tradeTerms = [
   ["EXW", "Product is made available at the agreed pickup point. The buyer's appointed logistics party normally manages onward arrangements, subject to the written agreement."],
   ["FOB", "Used for sea or inland-waterway shipment to an agreed port of loading. Main freight, destination charges and import arrangements are not included unless written otherwise."],
   ["FCA", "Useful when delivery is handed to the buyer's nominated carrier at an agreed place, including many air or multimodal arrangements."],
-  ["DDP quote request", "Requires the exact destination, quantity, carton data, packing and timing. Duty, tax, clearance and local delivery are included only when a forwarder confirms the written quote."],
+  ["China forwarder / freight quote", "Delivery to your designated China forwarder warehouse, or international freight quoted after confirming exact destination, quantity, carton data, packing and timing. Duty, tax, clearance and local delivery are never promised in advance without written forwarder confirmation."],
 ] as const;
 
 const faqs = [

@@ -3,7 +3,10 @@
     "01_main",
     "02_dark",
     "03_light_outsole",
-    "04_dark_outsole"
+    "04_dark_outsole",
+    "91_callout",
+    "92_craft",
+    "93_lifestyle"
   ],
   "bq-c2627": [
     "01_main",
@@ -171,12 +174,6 @@
     "03_view",
     "04_view"
   ],
-  "bq-lq050": [
-    "01_main",
-    "02_view",
-    "03_view",
-    "04_view"
-  ],
   "bq-lq052": [
     "01_main",
     "02_black",
@@ -328,12 +325,6 @@
     "05_view",
     "06_view"
   ],
-  "bq-lq25012": [
-    "01_main",
-    "02_view",
-    "03_view",
-    "04_view"
-  ],
   "bq-lq25016": [
     "01_main",
     "02_view",
@@ -453,21 +444,12 @@
     "01_main",
     "02_black_white",
     "03_all_black",
-    "04_black_white_side"
-  ],
-  "bq-lq2590": [
-    "01_main",
-    "02_view",
-    "03_view",
-    "04_view"
+    "04_black_white_side",
+    "91_callout",
+    "92_craft",
+    "93_lifestyle"
   ],
   "bq-lq2596": [
-    "01_main",
-    "02_view",
-    "03_view",
-    "04_view"
-  ],
-  "bq-lq2597": [
     "01_main",
     "02_view",
     "03_view",
@@ -497,13 +479,6 @@
     "03_view",
     "04_view"
   ],
-  "bq-lq2623": [
-    "01_main",
-    "02_view",
-    "03_view",
-    "04_view",
-    "05_view"
-  ],
   "bq-lq2626": [
     "01_main",
     "02_view",
@@ -511,18 +486,6 @@
     "04_view"
   ],
   "bq-lq2627": [
-    "01_main",
-    "02_view",
-    "03_view",
-    "04_view"
-  ],
-  "bq-lq2628": [
-    "01_main",
-    "02_view",
-    "03_view",
-    "04_view"
-  ],
-  "bq-lq2629": [
     "01_main",
     "02_view",
     "03_view",
@@ -703,7 +666,10 @@
     "03_walk",
     "04_comfort",
     "05_light",
-    "06_pair"
+    "06_pair",
+    "91_callout",
+    "92_craft",
+    "93_lifestyle"
   ],
   "bq003": [
     "01_main",
@@ -765,7 +731,10 @@
     "07_black",
     "08_outsole",
     "09_upper",
-    "10_on-foot"
+    "10_on-foot",
+    "91_callout",
+    "92_craft",
+    "93_lifestyle"
   ],
   "bq007": [
     "01_main",
@@ -785,7 +754,10 @@
     "05_sole",
     "06_top",
     "07_heel",
-    "08_pair"
+    "08_pair",
+    "91_callout",
+    "92_craft",
+    "93_lifestyle"
   ],
   "bq009": [
     "01_main",
@@ -811,7 +783,9 @@
     "21_outsole",
     "22_heel",
     "23_top",
-    "24_pair"
+    "24_pair",
+    "91_callout",
+    "93_lifestyle"
   ],
   "bq010": [
     "01_main",
@@ -983,7 +957,9 @@
     "04_sole",
     "05_colors",
     "06_scene",
-    "07_on-foot"
+    "07_on-foot",
+    "91_callout",
+    "93_lifestyle"
   ],
   "bq028": [
     "01_main",
@@ -1082,7 +1058,9 @@
     "01_main",
     "02_white",
     "03_blue",
-    "04_grey_profile"
+    "04_grey_profile",
+    "91_callout",
+    "93_lifestyle"
   ],
   "bq038": [
     "01_main",
@@ -1148,11 +1126,11 @@
   ],
   "bq047": [
     "01_main",
-    "02_upper",
-    "03_structure",
-    "04_sole",
-    "05_colors",
-    "06_scene"
+    "02_callout",
+    "03_colors",
+    "04_craft",
+    "05_lifestyle",
+    "06_specs"
   ],
   "bq048": [
     "01_main",
@@ -1253,17 +1231,6 @@
     "03_beige_top",
     "04_black_onfoot"
   ],
-  "bq1024": [
-    "01_main",
-    "02_colour",
-    "03_on-foot",
-    "04_upper",
-    "05_pair",
-    "06_upper",
-    "07_pair",
-    "08_pair",
-    "09_pair"
-  ],
   "bq1029": [
     "01_main",
     "02_colour",
@@ -1313,16 +1280,6 @@
     "05_heel",
     "06_outsole",
     "07_collar"
-  ],
-  "bq1037": [
-    "01_main",
-    "02_colour",
-    "03_colour",
-    "04_upper",
-    "05_side",
-    "06_collar",
-    "07_pair",
-    "08_upper"
   ],
   "bq1038": [
     "01_main",

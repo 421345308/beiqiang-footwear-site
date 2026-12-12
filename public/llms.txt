@@ -39,7 +39,7 @@
 
 ## Important commercial boundaries
 
-- The website currently contains 190 organized product pages; this is not the factory's entire product range.
+- The website currently contains 183 organized product pages; this is not the factory's entire product range.
 - Product pages show reviewed product images and available product-package facts.
 - Wide-toe claims apply only to individually identified styles. The catalogue presents Beiqiang footwear for wholesale and OEM/ODM discussions.
 - Price, MOQ, materials, color and size availability, packing, samples, lead time, testing and trade terms require project-specific written confirmation.
@@ -84,7 +84,8 @@
 - BQ-M858: Buckle Mules with Suede-Effect Upper — https://www.beiqiang.online/products/bq-m858/
 - BQ-LQ059: Panelled Lace-Up Casual Shoes — https://www.beiqiang.online/products/bq-lq059/
 - BQ-LQ060: Mesh-Panel Lace-Up Casual Shoes — https://www.beiqiang.online/products/bq-lq060/
-- BQ-LQ2597: Wide Toe Box Mesh Lace-Up Casual Shoes — https://www.beiqiang.online/products/bq-lq2597/
+- BQ038: Chunky Knit Lace-Up Casual Shoes — https://www.beiqiang.online/products/bq038/
+- BQ047: Men's High-Top Knit Slip-On Casual Shoes — https://www.beiqiang.online/products/bq047/
 - BQ-LQ2676: Wide Toe Box Retro Trainers — https://www.beiqiang.online/products/bq-lq2676/
 - BQ-LQ069: 6E Extra Wide Plush-Lined Winter Boots — https://www.beiqiang.online/products/bq-lq069/
 - BQ-LQ2660: All-Black Wide Toe Box Walking Shoes — https://www.beiqiang.online/products/bq-lq2660/
@@ -95,13 +96,11 @@
 - BQ-LQ2677: Panelled Wide-Toe Retro Trainers with Toe Bumper — https://www.beiqiang.online/products/bq-lq2677/
 - BQ-LQ238: Unisex Microfiber Wide-Toe Retro Trainers — https://www.beiqiang.online/products/bq-lq238/
 - BQ-LQ2667-1: All-Black Chunky Wide-Toe Walking Shoes — https://www.beiqiang.online/products/bq-lq2667-1/
-- BQ1024: Mesh Panel Casual Sneakers — https://www.beiqiang.online/products/bq1024/
 - BQ1029: Layered Mesh Lace-Up Sneakers — https://www.beiqiang.online/products/bq1029/
 - BQ1031: Chunky Sole Derby Shoes — https://www.beiqiang.online/products/bq1031/
 - BQ1032: Panelled Lace-Up Casual Sneakers — https://www.beiqiang.online/products/bq1032/
 - BQ1035: Platform High-Top Lace-Up Shoes — https://www.beiqiang.online/products/bq1035/
 - BQ1036: Panelled Low-Top Casual Sneakers — https://www.beiqiang.online/products/bq1036/
-- BQ1037: Colour-Block Low-Top Sneakers — https://www.beiqiang.online/products/bq1037/
 - BQ1038: Layered Upper Casual Shoes — https://www.beiqiang.online/products/bq1038/
 - BQ1040: Low-Top Cupsole Casual Sneakers — https://www.beiqiang.online/products/bq1040/
 - BQ1041: Side-Zip Low-Top Casual Shoes — https://www.beiqiang.online/products/bq1041/
@@ -127,7 +126,6 @@
 - BQ1065: Colour-Block Mesh Lace-Up Shoes — https://www.beiqiang.online/products/bq1065/
 - BQ1066: High-Cuff Knit Sock Shoes — https://www.beiqiang.online/products/bq1066/
 - BQ1067: Camouflage-Panel Textile Casual Shoes — https://www.beiqiang.online/products/bq1067/
-- BQ-LQ2590: Panelled Low-Top Lace-Up Sneakers — https://www.beiqiang.online/products/bq-lq2590/
 - BQ-LQ2620: Textured Textile Lace-Up Sneakers — https://www.beiqiang.online/products/bq-lq2620/
 - BQ-LQ2639: Stitched Panel Lace-Up Sneakers — https://www.beiqiang.online/products/bq-lq2639/
 - BQ-LQ2651: Retro T-Toe Lace-Up Sneakers — https://www.beiqiang.online/products/bq-lq2651/
@@ -137,15 +135,12 @@
 - BQ-LQ02601: Ribbed-Collar Knit Slip-On Sneakers — https://www.beiqiang.online/products/bq-lq02601/
 - BQ-LQ032: Mesh Teardrop-Panel Sneakers — https://www.beiqiang.online/products/bq-lq032/
 - BQ-LQ033: Angular-Panel Mesh Sneakers — https://www.beiqiang.online/products/bq-lq033/
-- BQ-LQ050: Layered Angular-Panel Sneakers — https://www.beiqiang.online/products/bq-lq050/
 - BQ-LQ053: Slotted-Panel Mesh Sneakers — https://www.beiqiang.online/products/bq-lq053/
 - BQ-LQ055: Wave-Panel Mesh Sneakers — https://www.beiqiang.online/products/bq-lq055/
 - BQ-LQ056: Oxford Textile Lace-Up Sneakers — https://www.beiqiang.online/products/bq-lq056/
 - BQ-LQ1212: Honeycomb Knit Slip-On Sneakers — https://www.beiqiang.online/products/bq-lq1212/
 - BQ-LQ2599-1: Open-Mesh Contrast-Panel Sneakers — https://www.beiqiang.online/products/bq-lq2599-1/
 - BQ-LQ2626: Curved-Band Mesh Sneakers — https://www.beiqiang.online/products/bq-lq2626/
-- BQ-LQ2628: Curved-Panel Mesh Sneakers — https://www.beiqiang.online/products/bq-lq2628/
-- BQ-LQ2629: Diagonal-Panel Mesh Sneakers — https://www.beiqiang.online/products/bq-lq2629/
 - BQ-LQ25016: Lace-Up Ankle Boots with Strap — https://www.beiqiang.online/products/bq-lq25016/
 - BQ-LQ25017: Lace-Up Boots with Padded Collar — https://www.beiqiang.online/products/bq-lq25017/
 - BQ-LQ016: Padded-Collar Lace-Up Ankle Boots — https://www.beiqiang.online/products/bq-lq016/
@@ -154,11 +149,9 @@
 - BQ-LQ02603: Mesh-Panel Lace-Up Casual Sneakers — https://www.beiqiang.online/products/bq-lq02603/
 - BQ-LQ058: Mesh Lace-Up Sneakers with Contrast Sole — https://www.beiqiang.online/products/bq-lq058/
 - BQ-LQ213: Open-Mesh Toggle-Lace Sneakers — https://www.beiqiang.online/products/bq-lq213/
-- BQ-LQ25012: Elastic-Side Slip-On Casual Shoes — https://www.beiqiang.online/products/bq-lq25012/
 - BQ-LQ25021: Low-Top Lace-Up Shoes with Contrast Sole — https://www.beiqiang.online/products/bq-lq25021/
 - BQ-LQ2510: Mesh-Panel Lace-Up Shoes with Stitched Sole Rim — https://www.beiqiang.online/products/bq-lq2510/
 - BQ-LQ2596: Colour-Block Mesh Lace-Up Sneakers — https://www.beiqiang.online/products/bq-lq2596/
-- BQ-LQ2623: Wave-Panel Lace-Up Sneakers — https://www.beiqiang.online/products/bq-lq2623/
 - BQ-LQ011: Stitched-Panel Lace-Up Casual Shoes — https://www.beiqiang.online/products/bq-lq011/
 - BQ-LQ023: Curved-Panel Lace-Up Casual Sneakers — https://www.beiqiang.online/products/bq-lq023/
 - BQ-LQ2577: Knit Lace-Up Shoes with Arrow-Profile Sole — https://www.beiqiang.online/products/bq-lq2577/

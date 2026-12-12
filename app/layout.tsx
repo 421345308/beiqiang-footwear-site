@@ -54,7 +54,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: "sales@beiqiang.online", telephone: "+86 189 5980 5256", availableLanguage: ["en", "zh-CN"] }],
     // Layer-1 brand profiles. Append each URL here as the profile goes live so the
     // entity graph stays truthful - never list a profile that does not exist yet.
-    sameAs: ["https://cn1576227362luzl.m.en.alibaba.com/"],
+    sameAs: [
+      "https://cn1576227362luzl.m.en.alibaba.com/",
+      "https://www.youtube.com/@beiqiangfootwear",
+    ],
   };
 
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();

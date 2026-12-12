@@ -17,7 +17,7 @@ const chineseMissing: Record<string, string> = {
   "Add per-style quantity plus color or size requirements.": "至少为一款填写数量，并补充颜色或尺码要求。",
   "Confirm an estimated trial or bulk quantity.": "填写预计试单或大货数量。",
   "Confirm whether samples are needed, including pairs and sizes.": "说明是否需要样品；需要时填写双数和尺码。",
-  "Discuss the preferred quotation starting point: EXW, FOB, FCA or DDP review.": "选择报价起点：EXW、FOB、FCA或申请DDP审核。",
+  "Discuss the preferred quotation starting point: EXW, FOB, FCA or China forwarder / destination freight quote.": "选择报价起点：EXW、FOB、FCA 或送国内指定货代仓 / 按目的地核实货运。",
   "Confirm the delivery country, port, postcode or FBA destination.": "填写交付国家、港口、邮编或FBA目的地。",
   "Confirm the requested arrival window or project timing.": "填写期望到货窗口或项目时间。",
   "Record channel, packing, branding or other order requirements.": "补充销售渠道、包装、品牌或其他订单要求。",

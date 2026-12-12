@@ -93,7 +93,7 @@ export function assessInquiryReadiness(record: InquiryReadinessInput): InquiryRe
 
   const hasTradePreference = hasText(record.preferredTradeTerm) && record.preferredTradeTerm !== "not_sure";
   if (hasTradePreference) score += 5;
-  else missing.push("Discuss the preferred quotation starting point: EXW, FOB, FCA or DDP review.");
+  else missing.push("Discuss the preferred quotation starting point: EXW, FOB, FCA or China forwarder / destination freight quote.");
 
   if (hasText(record.deliveryDestination, 3)) score += 8;
   else missing.push("Confirm the delivery country, port, postcode or FBA destination.");

@@ -38,7 +38,7 @@ test('homepage categories use the same inventory as landing pages and representa
   const groups = discoveryGroups(products);
   const preview = diverseProductPreview(products);
   assert.equal(new Set(preview.map(p => p.code)).size, preview.length);
-  assert.deepEqual(preview.map(p => p.code), ["BQ008", "BQ009", "BQ006", "BQ002", "BQ031", "BQ037", "BQ001", "BQ004", "BQ005", "BQ007", "BQ011", "BQ018"]);
+  assert.deepEqual(preview.map(p => p.code), ["BQ008", "BQ009", "BQ006", "BQ002", "BQ031", "BQ-LQ2588-1", "BQ-9002", "BQ037", "BQ027", "BQ047", "BQ038", "BQ001"]);
   assert.equal(groups.length, 14);
   for (const group of groups) {
     assert.deepEqual(group.products.map(p => p.code), productsInCollection(group.slug).map(p => p.code));
@@ -59,7 +59,7 @@ test('published product identity survives quote sharing and inquiry validation',
     assert.equal(result.error,undefined,JSON.stringify(result));
     assert.equal(result.inquiry.styleCode,code);
   }
-  assert.deepEqual(parseSharedQuoteCodes('BQ-LQ999,BQ038,BQ061,BQ-LQ059',products.map(p=>p.code)),['BQ061','BQ-LQ059']);
+  assert.deepEqual(parseSharedQuoteCodes('BQ-LQ999,BQ040,BQ061,BQ-LQ059',products.map(p=>p.code)),['BQ061','BQ-LQ059']);
 });
 
 test('BQ001 and BQ002 sizes match current product data in every presentation', () => {

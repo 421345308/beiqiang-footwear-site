@@ -59,7 +59,7 @@ test('adding colours merges one style without overwriting quantity, sizes, notes
     assert.equal(readQuoteList().length,1);
     assert.equal(line.colors,'Pink, Grey');
     assert.equal(line.quantity,'300'); assert.equal(line.sizes,'38, 39'); assert.equal(line.notes,'Logo sample');
-    assert.equal(line.image,'/catalog-web/bq003/02_grey.webp?v=20261025-colour-galleries');
+    assert.equal(line.image,'/catalog-web/bq003/02_grey.webp?v=202612-2k-flagship');
     storage.setItem('bq-colour-BQ007','orange');
     addProductToQuote(products.find(p=>p.code==='BQ007'));
     assert.equal(readQuoteList()[1].colors,'Orange');

@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import OptionalInquiryDetails from "../components/OptionalInquiryDetails";
 import { products } from "../data/products";
-import { getAttribution, trackEvent } from "../lib/tracking";
+import { getInquiryAttribution, trackEvent } from "../lib/tracking";
 import {
   readQuoteList,
   saveQuoteList,
@@ -225,7 +225,7 @@ export default function QuoteRequestBuilder() {
       setStatus({
         kind: "error",
         message:
-          "Add the exact delivery destination before requesting a DDP review.",
+          "Add the exact delivery destination or China forwarder warehouse details before requesting a freight quote.",
       });
       return;
     }
@@ -255,7 +255,7 @@ export default function QuoteRequestBuilder() {
           finderBrief,
           page: `${window.location.pathname}${window.location.search}`,
           formStartedAt: startedAt.current,
-          attribution: getAttribution(),
+          attribution: getInquiryAttribution(),
           projectPath,
           sampleQuantity,
           bulkQuantity,
@@ -638,7 +638,7 @@ export default function QuoteRequestBuilder() {
                 <option value="EXW">EXW</option>
                 <option value="FOB">FOB — named loading port</option>
                 <option value="FCA">FCA — named carrier/place</option>
-                <option value="DDP_request">Request DDP review</option>
+                <option value="DDP_request">China forwarder warehouse / Freight quote by destination</option>
               </select>
             </label>
             <label>
@@ -662,9 +662,11 @@ export default function QuoteRequestBuilder() {
             </label>
             <p className="technical-gate-note form-full">
               Product price and freight remain separate unless the written
-              quotation states otherwise. A DDP request needs destination,
-              quantity and confirmed packing data; customs clearance, duty, tax
-              and local delivery are not promised before forwarder confirmation.
+              quotation states otherwise. We deliver to your designated China
+              forwarder warehouse or quote international freight once
+              destination, quantity and confirmed packing data are provided;
+              customs clearance, duty, tax and local delivery are not promised
+              before forwarder confirmation.
             </p>
             <Link className="text-link form-full" href="/buyer-guide/">
               Review trade-term and buying guide →

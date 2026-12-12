@@ -28,13 +28,13 @@ export function discoveryGroups(products: Product[]) {
 
 export const heroStyleCodes = ["BQ008", "BQ009", "BQ006", "BQ002", "BQ031"] as const;
 const priorityCodes = [
-  ...heroStyleCodes, "BQ037", "BQ001", "BQ004", "BQ005", "BQ007", "BQ011", "BQ018", "BQ023",
-  "BQ014", "BQ019", "BQ027", "BQ028",
+  ...heroStyleCodes, "BQ-LQ2588-1", "BQ-9002", "BQ037", "BQ027", "BQ047", "BQ038", "BQ001", "BQ004", "BQ005", "BQ007", "BQ011", "BQ018", "BQ023",
+  "BQ014", "BQ019", "BQ028",
 ];
 const priorities = new Map(priorityCodes.map((code, index) => [code, index]));
 
 export function isOwnFactoryCoreStyle(code: string) {
-  return /^BQ0(?:0[1-9]|[12][0-9]|3[0-9])$/.test(code);
+  return /^BQ0(?:0[1-9]|[12][0-9]|3[0-9]|47)$/.test(code) || code === "BQ-9002" || code === "BQ-LQ2588-1";
 }
 
 function priority(code: string) {

@@ -9,10 +9,10 @@ const content = {
     title: "Plan your sample and order.",
     intro: "Start with an existing style, or discuss changes to its branding and packaging. The references below help frame your enquiry.",
     items: [
-      ["Existing styles", "Small mixed orders", "Existing styles can be discussed in smaller quantities with mixed colours and sizes. Our online store has a 2-pair starting point; availability depends on the selected styles."],
+      ["Ready-stock trial", "2-pair starting point", "Paid ready-stock samples dispatched in 3–5 working days to check fit, materials and workmanship; availability depends on the selected styles."],
       ["Typical wholesale range", "USD 8–15 / pair", "Most wholesale styles fall in this reference range. The quotation depends on the style, quantity, changes and agreed trade terms."],
-      ["Custom branding", "Built around your brief", "Discuss logos, insoles, labels, upper colours and boxes for your selected style. Minimums, sample costs and timing depend on the changes."],
-      ["Sample and delivery", "Agreed for your order", "Confirm the sample version and its cost first; production timing, packing and shipping are agreed for the selected product and quantity."],
+      ["Private label & full OEM", "300 / 500 pairs MOQ", "Light private label from 300 pairs/style (insole logo, hangtags, carton labels; mixed sizes welcome). Deep OEM from 500 pairs/colour (printed boxes, woven labels, custom colourways)."],
+      ["Samples & delivery", "China forwarder / freight quote", "We deliver to your designated China forwarder warehouse, or quote international freight once destination and volume are confirmed."],
     ],
     boundary: "Share the styles, colour and size mix, expected quantity and destination for a written quotation. Price, availability, packaging, timing and trade terms are confirmed for each order.",
     cta: "Build a project-specific quote brief →",

@@ -2,10 +2,10 @@ import type { PublicLocale } from "../lib/public-locales";
 
 // Reviewed against individual supplier offers. Remove a style when its supply is reconfirmed.
 const reconfirmSamples = new Set([
-  "BQ-LQ02503", "BQ-LQ050", "BQ-LQ052", "BQ-LQ25012", "BQ-LQ2505", "BQ-LQ2539",
-  "BQ-LQ2558", "BQ-LQ2577", "BQ-LQ2578", "BQ-LQ2590", "BQ-LQ2597", "BQ-LQ2619",
-  "BQ-LQ2623", "BQ-LQ2627", "BQ-LQ2628", "BQ-LQ2629", "BQ-LQ868", "BQ1024",
-  "BQ1037", "BQ1061", "BQ1062", "BQ1067",
+  "BQ-LQ02503", "BQ-LQ052", "BQ-LQ2505", "BQ-LQ2539",
+  "BQ-LQ2558", "BQ-LQ2577", "BQ-LQ2578", "BQ-LQ2619",
+  "BQ-LQ2627", "BQ-LQ868",
+  "BQ1061", "BQ1062", "BQ1067",
 ]);
 
 const copy = {

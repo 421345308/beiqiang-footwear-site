@@ -11,6 +11,7 @@ export type Attribution = {
 };
 
 const STORAGE_KEY = "beiqiang_first_touch";
+const INQUIRY_UTM_KEY = "beiqiang_inquiry_utm";
 const CONSENT_KEY = "beiqiang_analytics_consent";
 const emptyAttribution: Attribution = { utmSource: "", utmMedium: "", utmCampaign: "", utmContent: "", utmTerm: "", landingPage: "", referrer: "" };
 
@@ -30,6 +31,47 @@ export function setAnalyticsConsent(value: boolean) {
 
 function clean(value: string | null, max = 300) {
   return (value ?? "").trim().slice(0, max);
+}
+
+export function captureSessionUtm(): Attribution {
+  if (typeof window === "undefined") return { ...emptyAttribution };
+  try {
+    const saved = sessionStorage.getItem(INQUIRY_UTM_KEY);
+    if (saved) {
+      const previous: Attribution = JSON.parse(saved);
+      if (typeof previous?.landingPage === "string" && previous.landingPage.startsWith("/")) {
+        return previous;
+      }
+    }
+  } catch { /* Replace unreadable session attribution. */ }
+  const path = window.location.pathname;
+  if (/^\/(?:[a-z]{2}\/)?(?:admin|buyer-workspace|inquiry-status)(?:\/|$)/.test(path)) return { ...emptyAttribution };
+  let referrer = "";
+  try {
+    const referringPage = new URL(document.referrer);
+    if (referringPage.origin !== window.location.origin && ["http:", "https:"].includes(referringPage.protocol)) {
+      referrer = clean(referringPage.origin);
+    }
+  } catch { /* Direct visits have no external referrer. */ }
+  const params = new URLSearchParams(window.location.search);
+  const current: Attribution = {
+    utmSource: clean(params.get("utm_source"), 100),
+    utmMedium: clean(params.get("utm_medium"), 100),
+    utmCampaign: clean(params.get("utm_campaign"), 150),
+    utmContent: clean(params.get("utm_content"), 150),
+    utmTerm: clean(params.get("utm_term"), 150),
+    landingPage: clean(path),
+    referrer,
+  };
+  try { sessionStorage.setItem(INQUIRY_UTM_KEY, JSON.stringify(current)); } catch { /* Storage unavailable. */ }
+  return current;
+}
+
+// Used exclusively when a buyer actively consents and submits an inquiry form.
+export function getInquiryAttribution(): Attribution {
+  const consented = getAttribution();
+  if (consented.landingPage) return consented;
+  return captureSessionUtm();
 }
 
 export function getAttribution(): Attribution {

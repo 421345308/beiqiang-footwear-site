@@ -147,12 +147,15 @@ test("server-renders the complete searchable product catalogue", async () => {
   assert.match(html, /Browse all product codes/i);
   assert.match(html, /studio-card/);
   assert.match(html, /EU 36-45/);
-  assert.match(html, /BQ-LQ2597/);
+  assert.match(html, /BQ-LQ2588-1/);
   assert.match(html, /BQ001/);
   assert.match(html, /BQ030/);
   assert.match(html, /BQ031/);
+  assert.match(html, /BQ038/);
+  assert.match(html, /BQ047/);
   assert.match(html, /BQ061/);
-  assert.doesNotMatch(html, /BQ038/);
+  assert.doesNotMatch(html, /BQ040/);
+  assert.doesNotMatch(html, /BQ-LQ2597/);
   assert.doesNotMatch(html, /Tier [A-E]/i);
   assert.doesNotMatch(html, /orthopedic|medical|podiatrist|bunion friendly/i);
   assert.doesNotMatch(html, /INTERNAL SOURCING REVIEW|Evidence-led highlights/i);
@@ -207,7 +210,7 @@ test("server-renders the multi-style quote and technical development path", asyn
     /Buyer target values are reviewed as development requirements/i,
   );
   assert.match(html, /Delivery and trade-term preference/i);
-  assert.match(html, /Request DDP review/i);
+  assert.match(html, /China forwarder warehouse \/ Freight quote by destination/i);
   assert.match(html, /Buyer target cost \/ price direction \(optional\)/i);
   assert.match(html, /not a Beiqiang quotation or acceptance/i);
   assert.match(html, /Response preferences \(optional\)/i);
@@ -247,7 +250,7 @@ test("server-renders the B2B buyer and trade-term guide", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /Know every decision before a bulk order starts/i);
-  assert.match(html, /EXW[\s\S]*FOB[\s\S]*FCA[\s\S]*DDP quote request/i);
+  assert.match(html, /EXW[\s\S]*FOB[\s\S]*FCA[\s\S]*China forwarder \/ freight quote/i);
   assert.match(html, /accepting a quotation create an order/i);
   assert.match(
     html,

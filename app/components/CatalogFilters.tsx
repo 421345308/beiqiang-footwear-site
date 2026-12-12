@@ -25,6 +25,29 @@ export default function CatalogFilters({ products, selection, update, reset, cou
       <button className="catalog-filter-toggle" type="button" disabled={!ready} aria-expanded={open} aria-controls="catalog-filter-panel" onClick={()=>setOpen(!open)}>{t("Filters","筛选条件")}{selected.length ? ` · ${selected.length}` : ""} {open ? "−" : "+"}</button>
       <label className="catalog-sort"><span>{t("Sort by","排序")}</span><select value={selection.sort} disabled={!ready} onChange={e=>update({sort:e.target.value})}><option value="featured">{t("Featured styles","主推款优先")}</option><option value="code_asc">{t("Style code: ascending","款号升序")}</option><option value="code_desc">{t("Style code: descending","款号降序")}</option><option value="slip_on">{t("Slip-ons first","套穿款优先")}</option><option value="lace_up">{t("Lace-ups first","系带款优先")}</option></select></label>
     </div>
+    <div className="catalog-quick-pills" role="group" aria-label={t("Quick sourcing filters", "热门快捷筛选")}>
+      {[
+        ["wide-toe-box", "Wide toe box", "宽鞋头"],
+        ["large_size", "Big sizes EU 46–48", "大码 EU 46–48"],
+        ["fleece", "Fleece-lined winter", "冬季加绒"],
+        ["knit-slip-on", "Knit slip-ons", "针织套穿"],
+        ["breathable-lace-up", "Lace-up casuals", "系带休闲"],
+      ].map(([dir, en, cn]) => {
+        const active = selection.direction === dir;
+        return (
+          <button
+            key={dir}
+            type="button"
+            disabled={!ready}
+            className={active ? "is-active" : ""}
+            aria-pressed={active}
+            onClick={() => update({ direction: active ? "" : dir })}
+          >
+            {t(en, cn)} · {available({ direction: dir })}
+          </button>
+        );
+      })}
+    </div>
     <div id="catalog-filter-panel" className={`catalog-filter-panel${open ? " is-open" : ""}`}>
       <label><span>{t("Product category","产品类别")}</span><select value={selection.direction} disabled={!ready} onChange={e=>update({direction:e.target.value})}><option value="">{t("All categories","全部类别")}</option>{discoveryCategories.map(c=><option key={c.direction} value={c.direction}>{c[zh?"zh":"en"]} · {available({direction:c.direction})}</option>)}</select></label>
       <label><span>{t("Closure","穿脱方式")}</span><select value={selection.closure} disabled={!ready} onChange={e=>update({closure:e.target.value})}><option value="">{t("All closures","全部方式")}</option>{closures.map(c=><option key={c} value={c}>{zh?closureZh(c):c}</option>)}</select></label>

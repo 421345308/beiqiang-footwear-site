@@ -118,8 +118,8 @@ test('Chinese buyer labels distinguish women’s and men’s styles',()=>{
 
 
 test('BQ1013 and BQ-LQ2588-1 retain source identities, colour images and size-label boundaries',()=>{
- for(const [code,id,closure,colors,size] of [['BQ1013','1601943542214','Slip-On',['Sand','Wine Red','Black'],'36–48'],['BQ-LQ2588-1','1601973772709','Lace-Up',['White','Black/White','All Black'],'EU 39–47']]) {
-  const p=products.find(x=>x.code===code);assert.ok(p);assert.equal(p.alibabaProductId,id);assert.equal(p.closure,closure);assert.deepEqual(p.colors,colors);assert.equal(p.size,size);assert.equal(p.upper,'');assert.equal(p.sole,'');assert.equal(p.images.length,4);assert.ok(LINE_SHEET_CODES.has(code));
+ for(const [code,id,closure,colors,size,imgCount] of [['BQ1013','1601943542214','Slip-On',['Sand','Wine Red','Black'],'36–48',4],['BQ-LQ2588-1','1601973772709','Lace-Up',['White','Black/White','All Black'],'EU 39–47',7]]) {
+  const p=products.find(x=>x.code===code);assert.ok(p);assert.equal(p.alibabaProductId,id);assert.equal(p.closure,closure);assert.deepEqual(p.colors,colors);assert.equal(p.size,size);assert.equal(p.upper,'');assert.equal(p.sole,'');assert.equal(p.images.length,imgCount);assert.ok(LINE_SHEET_CODES.has(code));
   for(const c of productColours(p)) assert.notEqual(c.imageIndex,null);
   for(const l of ['en','zh','de','fr','es']) assert.ok(productPresentation(p,l)?.summary);
  }

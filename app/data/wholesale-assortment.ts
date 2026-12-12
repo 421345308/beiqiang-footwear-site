@@ -2,7 +2,7 @@ import { products } from "./products.ts";
 import { documentedSizes } from "../lib/documented-sizes.ts";
 import type { WholesaleSlug } from "../lib/public-locales.ts";
 
-const wideStyles = ["BQ001", "BQ002", "BQ031", "BQ-LQ068", "BQ-LQ071", "BQ-LQ2597"];
+const wideStyles = ["BQ001", "BQ002", "BQ031", "BQ-LQ2588-1", "BQ-LQ068", "BQ-LQ071"];
 // The latter two are construction references. Only BQ-LQ069 specifies a 6E forefoot.
 const winterStyles = ["BQ-LQ069", "BQ-LQ062-1", "BQ-LQ016"];
 

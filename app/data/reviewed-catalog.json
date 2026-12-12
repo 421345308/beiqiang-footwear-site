@@ -1,40 +1,5 @@
 [
   {
-    "code": "BQ1024",
-    "slug": "bq1024",
-    "sourceModel": "BQ1024",
-    "name": "Mesh Panel Casual Sneakers",
-    "nameZh": "拼接网面缝线底休闲鞋",
-    "shortDescription": "Mesh panels with stitched overlays. Lace-up low-top construction. Visible stitched sole edge.",
-    "group": "Mesh Panel Casual Sneakers",
-    "closure": "Lace-Up",
-    "upper": "Leather and Mesh",
-    "sole": "PVC",
-    "size": "EU 39–45",
-    "colors": [
-      "Sand",
-      "Khaki"
-    ],
-    "collections": [
-      "casual-sneakers"
-    ],
-    "fitEvidence": "unconfirmed",
-    "tier": "New",
-    "buyerFit": "Footwear retailers, importers and assortment buyers",
-    "highlights": [
-      "Mesh panels with stitched overlays",
-      "Lace-up low-top construction",
-      "Visible stitched sole edge"
-    ],
-    "confirmBeforeQuote": [
-      "Current colour-size availability",
-      "Sample fit and material specifications",
-      "Order quantity, packing and delivery requirements"
-    ],
-    "alibabaProductId": "1601943527861",
-    "summaryZh": "网面拼接缝线覆片，低帮系带结构，可见缝线包边鞋底。"
-  },
-  {
     "code": "BQ1029",
     "slug": "bq1029",
     "sourceModel": "BQ1029",
@@ -208,42 +173,6 @@
     ],
     "alibabaProductId": "1601943627431",
     "summaryZh": "撞色鞋面拼片，低帮系带结构，纹路外底。"
-  },
-  {
-    "code": "BQ1037",
-    "slug": "bq1037",
-    "sourceModel": "BQ1037",
-    "name": "Colour-Block Low-Top Sneakers",
-    "nameZh": "拼色低帮系带板鞋",
-    "shortDescription": "Colour-block upper and sole edge. Lace-up low-top construction. Stitched toe overlay.",
-    "group": "Colour-Block Low-Top Sneakers",
-    "closure": "Lace-Up",
-    "upper": "",
-    "sole": "",
-    "size": "EU 39–48",
-    "colors": [
-      "White/Grey",
-      "Beige/Navy",
-      "Black/Orange"
-    ],
-    "collections": [
-      "casual-sneakers"
-    ],
-    "fitEvidence": "unconfirmed",
-    "tier": "New",
-    "buyerFit": "Footwear retailers, importers and assortment buyers",
-    "highlights": [
-      "Colour-block upper and sole edge",
-      "Lace-up low-top construction",
-      "Stitched toe overlay"
-    ],
-    "confirmBeforeQuote": [
-      "Current colour-size availability",
-      "Sample fit and material specifications",
-      "Order quantity, packing and delivery requirements"
-    ],
-    "alibabaProductId": "1601943654301",
-    "summaryZh": "拼色鞋面与底边，低帮系带结构，鞋头缝线覆片。"
   },
   {
     "code": "BQ1038",
@@ -1139,47 +1068,6 @@
     "summaryZh": "织物与迷彩拼片，短系带结构，围盖缝线鞋头。"
   },
   {
-    "code": "BQ-LQ2590",
-    "slug": "bq-lq2590",
-    "sourceModel": "BQ-LQ2590",
-    "name": "Panelled Low-Top Lace-Up Sneakers",
-    "nameZh": "拼接低帮系带运动鞋",
-    "shortDescription": "Low-top lace-up profile with layered upper panels and a sculpted sole.",
-    "summaryZh": "低帮系带鞋型，鞋面层次拼接，搭配立体鞋底轮廓。",
-    "group": "Panelled Low-Top Lace-Up Sneakers",
-    "closure": "Lace-Up",
-    "upper": "",
-    "sole": "",
-    "size": "39–48",
-    "colors": [
-      "Black",
-      "Khaki",
-      "White"
-    ],
-    "collections": [
-      "casual-sneakers"
-    ],
-    "fitEvidence": "unconfirmed",
-    "tier": "New",
-    "buyerFit": "Footwear retailers, importers and assortment buyers",
-    "highlights": [
-      "Lace-up fastening",
-      "Low-top profile"
-    ],
-    "confirmBeforeQuote": [
-      "Current colour-size availability",
-      "Sample fit and material specifications",
-      "Order quantity, packing and delivery requirements"
-    ],
-    "alibabaProductId": "1601973702206",
-    "localizedNames": {
-      "de": "Flache Schnürsneaker mit Einsätzen",
-      "fr": "Baskets basses à lacets et empiècements",
-      "es": "Zapatillas bajas con cordones y paneles"
-    },
-    "sizeNote": "Size labels; confirm the size system and sample measurements before ordering."
-  },
-  {
     "code": "BQ-LQ2620",
     "slug": "bq-lq2620",
     "sourceModel": "BQ-LQ2620",
@@ -1544,46 +1432,6 @@
     }
   },
   {
-    "code": "BQ-LQ050",
-    "slug": "bq-lq050",
-    "sourceModel": "BQ-LQ050",
-    "name": "Layered Angular-Panel Sneakers",
-    "nameZh": "层次几何拼片系带运动鞋",
-    "shortDescription": "Lace-up mesh sneakers with layered angular side panels.",
-    "summaryZh": "网面系带运动鞋，侧面采用多层几何拼片。",
-    "group": "Layered Angular-Panel Sneakers",
-    "closure": "Lace-Up",
-    "upper": "Mesh",
-    "sole": "",
-    "size": "EU 36–48",
-    "colors": [
-      "Black/Silver",
-      "White/Black",
-      "White/Silver"
-    ],
-    "collections": [
-      "breathable-lace-up"
-    ],
-    "fitEvidence": "unconfirmed",
-    "tier": "New",
-    "buyerFit": "Footwear retailers, importers and assortment buyers",
-    "highlights": [
-      "Lace-up fastening",
-      "Low-top profile"
-    ],
-    "confirmBeforeQuote": [
-      "Current colour-size availability",
-      "Sample fit and material specifications",
-      "Order quantity, packing and delivery requirements"
-    ],
-    "alibabaProductId": "1601973794508",
-    "localizedNames": {
-      "de": "Schnürsneaker mit mehrlagigen Seiteneinsätzen",
-      "fr": "Baskets à lacets et empiècements superposés",
-      "es": "Zapatillas con cordones y paneles geométricos superpuestos"
-    }
-  },
-  {
     "code": "BQ-LQ053",
     "slug": "bq-lq053",
     "sourceModel": "BQ-LQ053",
@@ -1823,86 +1671,6 @@
       "de": "Mesh-Sneaker mit geschwungenen Seitenstreifen",
       "fr": "Baskets en mesh à bandes latérales courbes",
       "es": "Zapatillas de malla con bandas laterales curvas"
-    }
-  },
-  {
-    "code": "BQ-LQ2628",
-    "slug": "bq-lq2628",
-    "sourceModel": "BQ-LQ2628",
-    "name": "Curved-Panel Mesh Sneakers",
-    "nameZh": "网面弧形拼片系带运动鞋",
-    "shortDescription": "Mesh lace-up sneakers with curved side panels.",
-    "summaryZh": "网面系带运动鞋，采用弧形侧面拼片。",
-    "group": "Curved-Panel Mesh Sneakers",
-    "closure": "Lace-Up",
-    "upper": "Mesh",
-    "sole": "",
-    "size": "EU 36–48",
-    "colors": [
-      "White",
-      "Beige",
-      "Black"
-    ],
-    "collections": [
-      "breathable-lace-up"
-    ],
-    "fitEvidence": "unconfirmed",
-    "tier": "New",
-    "buyerFit": "Footwear retailers, importers and assortment buyers",
-    "highlights": [
-      "Lace-up fastening",
-      "Low-top profile"
-    ],
-    "confirmBeforeQuote": [
-      "Current colour-size availability",
-      "Sample fit and material specifications",
-      "Order quantity, packing and delivery requirements"
-    ],
-    "alibabaProductId": "1601973823209",
-    "localizedNames": {
-      "de": "Mesh-Sneaker mit geschwungenen Einsätzen",
-      "fr": "Baskets en mesh à empiècements courbes",
-      "es": "Zapatillas de malla con paneles curvos"
-    }
-  },
-  {
-    "code": "BQ-LQ2629",
-    "slug": "bq-lq2629",
-    "sourceModel": "BQ-LQ2629",
-    "name": "Diagonal-Panel Mesh Sneakers",
-    "nameZh": "网面斜向拼片系带运动鞋",
-    "shortDescription": "Mesh lace-up sneakers with diagonal side panels.",
-    "summaryZh": "网面系带运动鞋，侧面采用斜向拼片设计。",
-    "group": "Diagonal-Panel Mesh Sneakers",
-    "closure": "Lace-Up",
-    "upper": "Mesh",
-    "sole": "",
-    "size": "EU 36–48",
-    "colors": [
-      "White",
-      "Beige",
-      "Black"
-    ],
-    "collections": [
-      "breathable-lace-up"
-    ],
-    "fitEvidence": "unconfirmed",
-    "tier": "New",
-    "buyerFit": "Footwear retailers, importers and assortment buyers",
-    "highlights": [
-      "Lace-up fastening",
-      "Low-top profile"
-    ],
-    "confirmBeforeQuote": [
-      "Current colour-size availability",
-      "Sample fit and material specifications",
-      "Order quantity, packing and delivery requirements"
-    ],
-    "alibabaProductId": "1601973749610",
-    "localizedNames": {
-      "de": "Mesh-Sneaker mit diagonalen Einsätzen",
-      "fr": "Baskets en mesh à empiècements diagonaux",
-      "es": "Zapatillas de malla con paneles diagonales"
     }
   },
   {
@@ -2228,46 +1996,6 @@
     "sizeNote": "Size labels; confirm the size system and sample measurements before ordering."
   },
   {
-    "code": "BQ-LQ25012",
-    "slug": "bq-lq25012",
-    "sourceModel": "BQ-LQ25012",
-    "name": "Elastic-Side Slip-On Casual Shoes",
-    "nameZh": "弹力侧片套穿休闲鞋",
-    "shortDescription": "Slip-on casual shoes with elastic side panels and pull tabs.",
-    "summaryZh": "套穿休闲鞋型，搭配弹力侧片和提拉带。",
-    "group": "Elastic-Side Slip-On Casual Shoes",
-    "closure": "Slip-On",
-    "upper": "",
-    "sole": "",
-    "size": "39–48",
-    "colors": [
-      "Black",
-      "Grey"
-    ],
-    "collections": [
-      "casual-sneakers"
-    ],
-    "fitEvidence": "unconfirmed",
-    "tier": "New",
-    "buyerFit": "Footwear retailers, importers and assortment buyers",
-    "highlights": [
-      "Slip-on construction",
-      "Casual silhouette"
-    ],
-    "confirmBeforeQuote": [
-      "Current colour-size availability",
-      "Sample fit and material specifications",
-      "Order quantity, packing and delivery requirements"
-    ],
-    "alibabaProductId": "1601973838360",
-    "localizedNames": {
-      "de": "Freizeit-Slipper mit elastischen Seiteneinsätzen",
-      "fr": "Chaussures décontractées à enfiler avec côtés élastiques",
-      "es": "Calzado casual sin cordones con laterales elásticos"
-    },
-    "sizeNote": "Size labels; confirm the size system and sample measurements before ordering."
-  },
-  {
     "code": "BQ-LQ25021",
     "slug": "bq-lq25021",
     "sourceModel": "BQ-LQ25021",
@@ -2384,47 +2112,6 @@
       "de": "Mesh-Schnürsneaker im Colourblock-Design",
       "fr": "Baskets en mesh à lacets et empiècements colorés",
       "es": "Zapatillas de malla con cordones y paneles de color"
-    },
-    "sizeNote": "Size labels; confirm the size system and sample measurements before ordering."
-  },
-  {
-    "code": "BQ-LQ2623",
-    "slug": "bq-lq2623",
-    "sourceModel": "BQ-LQ2623",
-    "name": "Wave-Panel Lace-Up Sneakers",
-    "nameZh": "波纹鞋面系带运动鞋",
-    "shortDescription": "Lace-up sneakers with a wave-pattern upper and sculpted sole.",
-    "summaryZh": "系带运动鞋，搭配波纹鞋面与立体鞋底。",
-    "group": "Wave-Panel Lace-Up Sneakers",
-    "closure": "Lace-Up",
-    "upper": "",
-    "sole": "",
-    "size": "39–46",
-    "colors": [
-      "Red",
-      "Green",
-      "Yellow"
-    ],
-    "collections": [
-      "casual-sneakers"
-    ],
-    "fitEvidence": "unconfirmed",
-    "tier": "New",
-    "buyerFit": "Footwear retailers, importers and assortment buyers",
-    "highlights": [
-      "Lace-up fastening",
-      "Low-top profile"
-    ],
-    "confirmBeforeQuote": [
-      "Current colour-size availability",
-      "Sample fit and material specifications",
-      "Order quantity, packing and delivery requirements"
-    ],
-    "alibabaProductId": "1601973806430",
-    "localizedNames": {
-      "de": "Schnürsneaker mit wellenförmigen Einsätzen",
-      "fr": "Baskets à lacets et empiècements ondulés",
-      "es": "Zapatillas con cordones y paneles ondulados"
     },
     "sizeNote": "Size labels; confirm the size system and sample measurements before ordering."
   },

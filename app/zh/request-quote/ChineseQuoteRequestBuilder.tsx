@@ -18,7 +18,7 @@ import CommercialStartingPoints from "../../components/CommercialStartingPoints"
 import QuoteListShare from "../../components/QuoteListShare";
 import { factZh, productNameZh } from "../../data/products-zh";
 import { products } from "../../data/products";
-import { getAttribution, trackEvent } from "../../lib/tracking";
+import { getInquiryAttribution, trackEvent } from "../../lib/tracking";
 import {
   readQuoteList,
   saveQuoteList,
@@ -218,7 +218,7 @@ export default function ChineseQuoteRequestBuilder() {
       return;
     }
     if (preferredTradeTerm === "DDP_request" && !deliveryDestination.trim()) {
-      setStatus({ kind: "error", message: "申请DDP审核前请提供准确目的地。" });
+      setStatus({ kind: "error", message: "核实国际货运方案前请提供准确目的地或指定国内货代仓信息。" });
       return;
     }
     setStatus({ kind: "sending", message: "正在保存询价单……" });
@@ -247,7 +247,7 @@ export default function ChineseQuoteRequestBuilder() {
           finderBrief,
           page: `${window.location.pathname}${window.location.search}`,
           formStartedAt: startedAt.current,
-          attribution: getAttribution(),
+          attribution: getInquiryAttribution(),
           projectPath,
           sampleQuantity,
           bulkQuantity,
@@ -622,7 +622,7 @@ export default function ChineseQuoteRequestBuilder() {
                 <option value="EXW">EXW 工厂交货</option>
                 <option value="FOB">FOB 指定装运港</option>
                 <option value="FCA">FCA 指定承运人 / 地点</option>
-                <option value="DDP_request">申请DDP评估</option>
+                <option value="DDP_request">国内指定货代仓 / 按目的地核实国际货运</option>
               </select>
             </label>
             <label>
@@ -645,7 +645,7 @@ export default function ChineseQuoteRequestBuilder() {
               />
             </label>
             <p className="technical-gate-note form-full">
-              除非书面报价另有说明，产品价格与运费分开。DDP评估需要目的地、数量和确认后的包装资料；报关、关税、税费和当地派送在货代确认前不作承诺。
+              除非书面报价另有说明，产品价格与运费分开。支持送您指定的中国境内货代仓，或在明确目的地、数量和确认后的包装资料后协助核实国际货运方案；报关、关税、税费和当地派送在货代确认前不作承诺。
             </p>
           </fieldset>
           {technical && (

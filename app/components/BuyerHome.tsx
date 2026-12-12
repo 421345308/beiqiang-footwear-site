@@ -60,10 +60,11 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
     </section>
     <nav className="home-category-shortcuts" aria-label={t("Footwear collections", "鞋款系列")}>
       {[
+        ["wide-toe-box", "Wide toe box", "宽鞋头"],
+        ["extended-size-shoes", "Big sizes EU 46–48", "大码鞋 EU 46–48"],
+        ["fleece-lined-shoes", "Fleece-lined winter", "冬季加绒款"],
         ["knit-slip-on", "Knit slip-ons", "针织套穿"],
         ["breathable-lace-up", "Lace-up casuals", "系带休闲"],
-        ["wide-toe-box", "Wide toe box", "宽鞋头"],
-        ["clogs-and-vented-shoes", "Clogs & vented shoes", "洞洞鞋与镂空鞋"],
       ].map(([slug, en, cn]) => <Link key={slug} href={href(`/collections/${slug}`)}>{t(en, cn)}</Link>)}
       <a href="#collections">{t("All shoe types", "全部鞋型")} ↓</a>
       <Link href={href("/oem-odm")}>{t("Private label", "品牌定制")} ↗</Link>

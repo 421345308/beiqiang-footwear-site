@@ -16,20 +16,22 @@ test('public products match the publication registry without exposing internal s
   assert.ok(products.some(p => p.code === 'BQ-LQ032'));
   assert.equal(ADDITIONAL_PRODUCT_CODES.size, products.length - 31);
   assert.ok(products.some(p => p.code === 'BQ032'));
-  assert.ok(heldSourceProducts.some(p => p.code === 'BQ038'));
+  assert.ok(products.some(p => p.code === 'BQ038'));
+  assert.ok(products.some(p => p.code === 'BQ047'));
+  assert.ok(heldSourceProducts.some(p => p.code === 'BQ040'));
   assert.equal(new Set(heldSourceProducts.map(p => p.code)).size, heldSourceProducts.length);
   assert.deepEqual(new Set(products.map(p => p.code)), PUBLISHED_PRODUCT_CODES);
   assert.deepEqual(FINDER_STYLE_CODES, PUBLISHED_PRODUCT_CODES);
   for (const held of heldSourceProducts) assert.ok(!PUBLISHED_PRODUCT_CODES.has(held.code));
   const extended = productsInCollection('extended-size-shoes').map(p=>p.code);
-  for (const code of ['BQ031','BQ-LQ059','BQ-LQ060','BQ-LQ2597','BQ1031','BQ1067','BQ-LQ032']) assert.ok(extended.includes(code), code);
+  for (const code of ['BQ031','BQ-LQ059','BQ-LQ060','BQ-LQ2588-1','BQ1031','BQ1067','BQ-LQ032']) assert.ok(extended.includes(code), code);
   assert.ok(!extended.includes('BQ-LQ2651'), 'unconfirmed size systems must not enter EU-size filtering');
   const fleece = productsInCollection('fleece-lined-shoes').map(p=>p.code);
   for (const code of ['BQ006','BQ015','BQ-LQ0323F','BQ-LQ2132','BQ-LQ2505','BQ-LQ2772']) assert.ok(fleece.includes(code), code);
 });
 
 test('held source pages return 404 and are absent from sitemap, catalogue and machine summary', async () => {
-  for (const path of ['/products/bq038','/zh/products/bq038']) assert.equal((await render(path)).status,404,path);
+  for (const path of ['/products/bq040','/zh/products/bq040']) assert.equal((await render(path)).status,404,path);
   const text = (await readFile(new URL('../edgeone-export-v1/sitemap.xml',import.meta.url),'utf8')) + (await (await render('/products')).text()) + await readFile(new URL('../public/llms.txt',import.meta.url),'utf8');
   for (const held of heldSourceProducts) assert.ok(!text.includes(`/products/${held.slug}/`),held.code);
 });

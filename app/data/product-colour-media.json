@@ -832,44 +832,6 @@
       ]
     }
   },
-  "BQ-LQ2597": {
-    "images": {
-      "White Red": 0,
-      "Grey": 1,
-      "Black": 2
-    },
-    "views": {
-      "White Red": [
-        0
-      ],
-      "Grey": [
-        1
-      ],
-      "Black": [
-        2
-      ]
-    }
-  },
-  "BQ1024": {
-    "images": {
-      "Sand": 0,
-      "Khaki": 1
-    },
-    "views": {
-      "Sand": [
-        0,
-        4,
-        5,
-        8
-      ],
-      "Khaki": [
-        1,
-        2,
-        3,
-        7
-      ]
-    }
-  },
   "BQ1029": {
     "images": {
       "Military Green": 0,
@@ -965,29 +927,6 @@
         4,
         5,
         6
-      ]
-    }
-  },
-  "BQ1037": {
-    "images": {
-      "White/Grey": 0,
-      "Beige/Navy": 1,
-      "Black/Orange": 2
-    },
-    "views": {
-      "White/Grey": [
-        0,
-        3,
-        4,
-        5,
-        7
-      ],
-      "Beige/Navy": [
-        1,
-        6
-      ],
-      "Black/Orange": [
-        2
       ]
     }
   },
@@ -1544,25 +1483,6 @@
       ]
     }
   },
-  "BQ-LQ2590": {
-    "images": {
-      "Black": 0,
-      "Khaki": 1,
-      "White": 2
-    },
-    "views": {
-      "Black": [
-        0
-      ],
-      "Khaki": [
-        1,
-        3
-      ],
-      "White": [
-        2
-      ]
-    }
-  },
   "BQ-LQ2620": {
     "images": {
       "Beige": 0,
@@ -1730,24 +1650,6 @@
       ]
     }
   },
-  "BQ-LQ050": {
-    "images": {
-      "Black/Silver": 0,
-      "White/Black": 1,
-      "White/Silver": 2
-    },
-    "views": {
-      "Black/Silver": [
-        0
-      ],
-      "White/Black": [
-        1
-      ],
-      "White/Silver": [
-        2
-      ]
-    }
-  },
   "BQ-LQ053": {
     "images": {
       "Black": 0,
@@ -1862,44 +1764,6 @@
         1
       ],
       "White": [
-        2
-      ]
-    }
-  },
-  "BQ-LQ2628": {
-    "images": {
-      "White": 0,
-      "Beige": 1,
-      "Black": 2
-    },
-    "views": {
-      "White": [
-        0
-      ],
-      "Beige": [
-        1,
-        3
-      ],
-      "Black": [
-        2
-      ]
-    }
-  },
-  "BQ-LQ2629": {
-    "images": {
-      "White": 0,
-      "Beige": 1,
-      "Black": 2
-    },
-    "views": {
-      "White": [
-        0,
-        3
-      ],
-      "Beige": [
-        1
-      ],
-      "Black": [
         2
       ]
     }
@@ -2053,22 +1917,6 @@
       ]
     }
   },
-  "BQ-LQ25012": {
-    "images": {
-      "Black": 0,
-      "Grey": 1
-    },
-    "views": {
-      "Black": [
-        0,
-        2
-      ],
-      "Grey": [
-        1,
-        3
-      ]
-    }
-  },
   "BQ-LQ25021": {
     "images": {
       "Blue": 0,
@@ -2113,26 +1961,6 @@
       ],
       "White/Navy/Orange": [
         1,
-        2
-      ]
-    }
-  },
-  "BQ-LQ2623": {
-    "images": {
-      "Red": 0,
-      "Green": 1,
-      "Yellow": 2
-    },
-    "views": {
-      "Red": [
-        0,
-        3
-      ],
-      "Green": [
-        1,
-        4
-      ],
-      "Yellow": [
         2
       ]
     }
@@ -3783,5 +3611,47 @@
       ]
     },
     "overview": 2
+  },
+  "BQ038": {
+    "images": {
+      "Black White": 0,
+      "White": 4,
+      "All Black": 4,
+      "Black White Fleece": 4,
+      "All Black Fleece": 4
+    },
+    "views": {
+      "Black White": [
+        0,
+        4
+      ],
+      "White": [
+        4
+      ],
+      "All Black": [
+        4
+      ],
+      "Black White Fleece": [
+        4
+      ],
+      "All Black Fleece": [
+        4
+      ]
+    }
+  },
+  "BQ047": {
+    "images": {
+      "Black White": 0,
+      "Black Black": 2
+    },
+    "views": {
+      "Black White": [
+        0,
+        2
+      ],
+      "Black Black": [
+        2
+      ]
+    }
   }
 }

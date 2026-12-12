@@ -20,7 +20,6 @@ const names: Record<string, string> = {
 
   "BQ-LQ059": "拼接鞋面系带休闲鞋",
   "BQ-LQ060": "网面拼接系带休闲鞋",
-  "BQ-LQ2597": "宽鞋头网面系带休闲鞋",
   BQ001: "宽鞋头针织套穿步行鞋",
   BQ002: "加宽鞋头针织套穿步行鞋",
   BQ003: "夏季弹力织物系带休闲鞋",
@@ -323,7 +322,8 @@ export function productSummaryZh(product: Product) {
 
     "BQ-LQ059": "低帮系带结构，环形鞋带孔搭配大块拼接鞋面及撞色后跟。",
     "BQ-LQ060": "网面侧片与鞋头覆片拼接，织带鞋带孔搭配低帮休闲轮廓。",
-    "BQ-LQ2597": "宽鞋头设计，罗纹网面搭配双侧饰条与棕色低底。",
+    BQ038: "厚底针织系带步行鞋，提供常规及秋冬加绒多色可选，覆盖 EU 35–45。",
+    BQ047: "男士高帮袜套式针织套穿鞋，弹力罗纹鞋口配轻量缓震底，覆盖 EU 39–45。",
   };
   return descriptions[product.code] || `${productNameZh(product)}${product.size ? `，${product.size}` : ""}，提供${product.colors.length}种配色。`;
 }

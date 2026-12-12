@@ -42,7 +42,7 @@ test("BQ-9002 publishes its own two source colours and five-language product cop
   assert.deepEqual(product.colors, ["Light Grey", "Dark Grey"]);
   assert.equal(product.fitEvidence, "unconfirmed");
   const hashes = [
-    "a165bc6ff73baddcc326b77faa4ce5c47d93baf4a7eab46da6c6cbd5b38540a0",
+    "57f8f0fd4078c0a4225df80eb07e2f72a4a9d49659ae1c157d76bdbfe8b64dea",
     "d0d7c41c195d1a00a85d0b3dddf9a6600a0e6431dc4cc8a7772218fc49a6b112",
     "02425749baf62012dac6672c080994bd68fb78af956e26c93e552551337134ab",
     "cf0c12ac14b9920aad2659d4a6090b6aa0d0e82bd8b34b9ffd9c55e44bd51a43",

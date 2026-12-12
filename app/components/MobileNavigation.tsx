@@ -19,6 +19,9 @@ const groups = [
   {
     label: "Sourcing paths",
     links: [
+      ["Wide toe box wholesale", "/solutions/wide-toe-box-shoes-wholesale/"],
+      ["Big sizes EU 46–48 factory", "/solutions/big-size-eu-48-mens-shoes-factory/"],
+      ["6E wide winter boots OEM", "/solutions/6e-wide-winter-boots-oem/"],
       ["Wholesale walking shoes", "/solutions/wholesale-walking-shoes/"],
       ["Private-label walking shoes", "/solutions/private-label-walking-shoes/"],
       ["Logo concept studio", "/private-label-concept/"],

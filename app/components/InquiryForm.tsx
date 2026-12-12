@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import OptionalInquiryDetails from "./OptionalInquiryDetails";
-import { getAttribution, trackEvent } from "../lib/tracking";
+import { getInquiryAttribution, trackEvent } from "../lib/tracking";
 import InquiryAttachmentUploader from "./InquiryAttachmentUploader";
 import ContactPreferenceFields, { EMPTY_CONTACT_PREFERENCES, type ContactPreferences } from "./ContactPreferenceFields";
 import type { ProductFinderBrief } from "../lib/product-finder-brief";
@@ -100,7 +100,7 @@ export default function InquiryForm({ styleCode, styleLabel, context, locale = "
           name, company, buyerType, market, quantity, email, whatsapp, requirements: submittedRequirements, ...contactPreferences,
           website, consent, styleCode, styleLabel, context, finderBrief, sourcingProgram,
           formStartedAt: startedAt.current,
-          attribution: getAttribution(),
+          attribution: getInquiryAttribution(),
           page: window.location.pathname,
         }),
       });

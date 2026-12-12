@@ -23,7 +23,7 @@ test('three comparison styles have distinct, complete five-language buying summa
     assert.match(entries[2].summary,/38–47/);
     assert.ok(productOrderCopy[id].text.length>50);
   }
-  for (const code of ['BQ001','BQ003','BQ-LQ2597','BQ-C2627']) {
+  for (const code of ['BQ001','BQ003','BQ038','BQ047','BQ-C2627']) {
     for (const {id} of publicLocales) {
       const presentation = productPresentation(products.find(p=>p.code===code),id);
       assert.ok(presentation?.summary && presentation.highlights.length >= 2, `${code} ${id}`);

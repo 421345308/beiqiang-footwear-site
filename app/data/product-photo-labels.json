@@ -43,6 +43,15 @@
     },
     {
       "role": "pair"
+    },
+    {
+      "role": "top"
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "on-foot"
     }
   ],
   "BQ003": [
@@ -234,6 +243,15 @@
     },
     {
       "role": "on-foot"
+    },
+    {
+      "role": "side"
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "on-foot"
     }
   ],
   "BQ007": [
@@ -295,6 +313,15 @@
     },
     {
       "role": "pair"
+    },
+    {
+      "role": "side"
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "on-foot"
     }
   ],
   "BQ009": [
@@ -393,6 +420,12 @@
     {
       "role": "pair",
       "colour": "All Black"
+    },
+    {
+      "role": "side"
+    },
+    {
+      "role": "on-foot"
     }
   ],
   "BQ010": [
@@ -913,6 +946,12 @@
     },
     {
       "role": "on-foot"
+    },
+    {
+      "role": "side"
+    },
+    {
+      "role": "on-foot"
     }
   ],
   "BQ028": [
@@ -1224,23 +1263,6 @@
       "role": "on-foot"
     }
   ],
-  "BQ-LQ2597": [
-    {
-      "role": "colour",
-      "colour": "White Red"
-    },
-    {
-      "role": "colour",
-      "colour": "Grey"
-    },
-    {
-      "role": "colour",
-      "colour": "Black"
-    },
-    {
-      "role": "on-foot"
-    }
-  ],
   "BQ-C2627": [
     {
       "role": "colour",
@@ -1269,43 +1291,6 @@
     },
     {
       "role": "on-foot"
-    }
-  ],
-  "BQ1024": [
-    {
-      "role": "colour",
-      "colour": "Sand"
-    },
-    {
-      "role": "colour",
-      "colour": "Khaki"
-    },
-    {
-      "role": "on-foot",
-      "colour": "Khaki"
-    },
-    {
-      "role": "upper",
-      "colour": "Khaki"
-    },
-    {
-      "role": "pair",
-      "colour": "Sand"
-    },
-    {
-      "role": "upper",
-      "colour": "Sand"
-    },
-    {
-      "role": "pair"
-    },
-    {
-      "role": "pair",
-      "colour": "Khaki"
-    },
-    {
-      "role": "pair",
-      "colour": "Sand"
     }
   ],
   "BQ1029": [
@@ -1474,40 +1459,6 @@
     {
       "role": "collar",
       "colour": "Black"
-    }
-  ],
-  "BQ1037": [
-    {
-      "role": "colour",
-      "colour": "White/Grey"
-    },
-    {
-      "role": "colour",
-      "colour": "Beige/Navy"
-    },
-    {
-      "role": "colour",
-      "colour": "Black/Orange"
-    },
-    {
-      "role": "upper",
-      "colour": "White/Grey"
-    },
-    {
-      "role": "side",
-      "colour": "White/Grey"
-    },
-    {
-      "role": "collar",
-      "colour": "White/Grey"
-    },
-    {
-      "role": "pair",
-      "colour": "Beige/Navy"
-    },
-    {
-      "role": "upper",
-      "colour": "White/Grey"
     }
   ],
   "BQ1038": [
@@ -2371,24 +2322,6 @@
       "colour": "Beige"
     }
   ],
-  "BQ-LQ2590": [
-    {
-      "role": "colour",
-      "colour": "Black"
-    },
-    {
-      "role": "colour",
-      "colour": "Khaki"
-    },
-    {
-      "role": "colour",
-      "colour": "White"
-    },
-    {
-      "role": "pair",
-      "colour": "Khaki"
-    }
-  ],
   "BQ-LQ2620": [
     {
       "role": "colour",
@@ -2562,23 +2495,6 @@
       "colour": "White/Green"
     }
   ],
-  "BQ-LQ050": [
-    {
-      "role": "colour",
-      "colour": "Black/Silver"
-    },
-    {
-      "role": "colour",
-      "colour": "White/Black"
-    },
-    {
-      "role": "colour",
-      "colour": "White/Silver"
-    },
-    {
-      "role": "pair"
-    }
-  ],
   "BQ-LQ053": [
     {
       "role": "colour",
@@ -2695,42 +2611,6 @@
     },
     {
       "role": "pair"
-    }
-  ],
-  "BQ-LQ2628": [
-    {
-      "role": "colour",
-      "colour": "White"
-    },
-    {
-      "role": "colour",
-      "colour": "Beige"
-    },
-    {
-      "role": "colour",
-      "colour": "Black"
-    },
-    {
-      "role": "pair",
-      "colour": "Beige"
-    }
-  ],
-  "BQ-LQ2629": [
-    {
-      "role": "colour",
-      "colour": "White"
-    },
-    {
-      "role": "colour",
-      "colour": "Beige"
-    },
-    {
-      "role": "colour",
-      "colour": "Black"
-    },
-    {
-      "role": "pair",
-      "colour": "White"
     }
   ],
   "BQ-LQ25016": [
@@ -2892,24 +2772,6 @@
       "colour": "Dark Grey"
     }
   ],
-  "BQ-LQ25012": [
-    {
-      "role": "colour",
-      "colour": "Black"
-    },
-    {
-      "role": "colour",
-      "colour": "Grey"
-    },
-    {
-      "role": "pair",
-      "colour": "Black"
-    },
-    {
-      "role": "pair",
-      "colour": "Grey"
-    }
-  ],
   "BQ-LQ25021": [
     {
       "role": "colour",
@@ -2962,28 +2824,6 @@
     {
       "role": "pair",
       "colour": "Black"
-    }
-  ],
-  "BQ-LQ2623": [
-    {
-      "role": "colour",
-      "colour": "Red"
-    },
-    {
-      "role": "colour",
-      "colour": "Green"
-    },
-    {
-      "role": "colour",
-      "colour": "Yellow"
-    },
-    {
-      "role": "pair",
-      "colour": "Red"
-    },
-    {
-      "role": "pair",
-      "colour": "Green"
     }
   ],
   "BQ-LQ011": [
@@ -3688,6 +3528,15 @@
     {
       "role": "outsole",
       "colour": "Dark Grey"
+    },
+    {
+      "role": "side"
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "on-foot"
     }
   ],
   "BQ-LQ02505": [
@@ -4231,6 +4080,15 @@
     {
       "role": "on-foot",
       "colour": "Black/White"
+    },
+    {
+      "role": "top"
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "on-foot"
     }
   ],
   "BQ1005": [
@@ -4346,6 +4204,12 @@
     {
       "role": "colour",
       "colour": "Grey"
+    },
+    {
+      "role": "side"
+    },
+    {
+      "role": "on-foot"
     }
   ],
   "BQ039": [
@@ -4843,6 +4707,59 @@
     {
       "role": "overview",
       "colour": "Black"
+    }
+  ],
+  "BQ038": [
+    {
+      "role": "colour",
+      "colour": "Black White"
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "side"
+    },
+    {
+      "role": "outsole"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black White",
+        "White",
+        "All Black",
+        "Black White Fleece",
+        "All Black Fleece"
+      ]
+    },
+    {
+      "role": "on-foot"
+    }
+  ],
+  "BQ047": [
+    {
+      "role": "colour",
+      "colour": "Black White"
+    },
+    {
+      "role": "side"
+    },
+    {
+      "role": "overview",
+      "colours": [
+        "Black White",
+        "Black Black"
+      ]
+    },
+    {
+      "role": "upper"
+    },
+    {
+      "role": "on-foot"
+    },
+    {
+      "role": "pair"
     }
   ]
 }

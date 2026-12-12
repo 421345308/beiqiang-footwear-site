@@ -722,7 +722,7 @@ const copy: Record<string, Record<PublicLocale, Presentation>> = {
   },
   "BQ1013": {
     "en": {
-      "summary": "Slip-on loafers with a side buckle detail and visible stitching around the sole. Sand, wine red or black; supplier size labels 36–48.",
+      "summary": "Slip-on loafers with a side buckle detail and visible stitching around the sole. Sand, wine red or black; size labels 36–48.",
       "highlights": [
         "Buckle detail",
         "Slip-on construction",
@@ -730,7 +730,7 @@ const copy: Record<string, Record<PublicLocale, Presentation>> = {
       ]
     },
     "zh": {
-      "summary": "侧面单扣套穿乐福鞋，鞋底边缘有缝线细节；沙色、酒红或黑色，供方尺码标签 36–48。",
+      "summary": "侧面单扣套穿乐福鞋，鞋底边缘有缝线细节；沙色、酒红或黑色，尺码标签 36–48。",
       "highlights": [
         "单扣细节",
         "套穿结构",
@@ -738,7 +738,7 @@ const copy: Record<string, Record<PublicLocale, Presentation>> = {
       ]
     },
     "de": {
-      "summary": "Slipper mit seitlichem Schnallendetail und sichtbarer Sohlennaht. Sand, Weinrot oder Schwarz; Lieferantengrößen 36–48.",
+      "summary": "Slipper mit seitlichem Schnallendetail und sichtbarer Sohlennaht. Sand, Weinrot oder Schwarz; Größenetiketten 36–48.",
       "highlights": [
         "Schnallendetail",
         "Slip-on-Form",
@@ -746,7 +746,7 @@ const copy: Record<string, Record<PublicLocale, Presentation>> = {
       ]
     },
     "fr": {
-      "summary": "Mocassins à enfiler avec détail de boucle latérale et couture visible autour de la semelle. Sable, bordeaux ou noir ; étiquettes fournisseur 36–48.",
+      "summary": "Mocassins à enfiler avec détail de boucle latérale et couture visible autour de la semelle. Sable, bordeaux ou noir ; étiquettes de taille 36–48.",
       "highlights": [
         "Détail de boucle",
         "Forme à enfiler",
@@ -754,7 +754,7 @@ const copy: Record<string, Record<PublicLocale, Presentation>> = {
       ]
     },
     "es": {
-      "summary": "Mocasines sin cordones con detalle de hebilla lateral y costura visible alrededor de la suela. Arena, burdeos o negro; etiquetas del proveedor 36–48.",
+      "summary": "Mocasines sin cordones con detalle de hebilla lateral y costura visible alrededor de la suela. Arena, burdeos o negro; etiquetas de talla 36–48.",
       "highlights": [
         "Detalle de hebilla",
         "Diseño sin cordones",
@@ -1494,12 +1494,19 @@ const copy: Record<string, Record<PublicLocale, Presentation>> = {
     fr: { summary: "Modèle à lacets en textile extensible, avec semelle EVA et doublure mesh dans la configuration documentée. Cinq coloris en EU 35–45.", highlights: ["Tige en textile extensible", "Semelle EVA et doublure mesh dans la configuration documentée", "Cinq coloris · EU 35–45"] },
     es: { summary: "Modelo de cordones en tejido elástico con suela EVA y forro de malla en la configuración documentada. Cinco colores en EU 35–45.", highlights: ["Empeine de tejido elástico", "Suela EVA y forro de malla en la configuración documentada", "Cinco colores · EU 35–45"] },
   },
-  "BQ-LQ2597": {
-    en: { summary: "Mesh-panel lace-up with a wide toe box, photographed in three colours. EU 39–48.", highlights: ["Mesh panels and lace-up construction", "Wide toe box; confirm overall fit on a sample", "Three colours · EU 39–48"] },
-    zh: { summary: "网面拼接系带款，宽鞋头设计，提供三种实拍配色，尺码 EU 39–48。", highlights: ["网面拼接与系带结构", "宽鞋头；整鞋合脚程度以样品确认", "三种配色 · EU 39–48"] },
-    de: { summary: "Mesh-Schnürschuh mit breitem Zehenbereich in drei fotografierten Farben. EU 39–48.", highlights: ["Mesh-Einsätze und Schnürung", "Breiter Zehenbereich; Passform am Muster prüfen", "Drei Farben · EU 39–48"] },
-    fr: { summary: "Modèle à lacets avec panneaux en mesh et avant-pied large, photographié en trois coloris. EU 39–48.", highlights: ["Panneaux en mesh et lacets", "Avant-pied large ; chaussant à vérifier sur échantillon", "Trois coloris · EU 39–48"] },
-    es: { summary: "Modelo de cordones con paneles de malla y puntera amplia, fotografiado en tres colores. EU 39–48.", highlights: ["Paneles de malla y cordones", "Puntera amplia; comprobar el ajuste con una muestra", "Tres colores · EU 39–48"] },
+  BQ038: {
+    en: { summary: "Chunky-sole knit lace-up walking shoes with standard and fleece-lined colour options across EU 35–45.", highlights: ["Breathable knit lace-up upper", "Chunky cushioned EVA sole", "Regular and fleece-lined options · EU 35–45"] },
+    zh: { summary: "厚底针织系带步行鞋，提供常规及秋冬加绒多色可选，覆盖 EU 35–45。", highlights: ["透气针织系带鞋面", "厚底缓震 EVA 鞋底", "常规与加绒配色可选 · EU 35–45"] },
+    de: { summary: "Strickschnürschuhe mit markanter Sohle in Standard- und gefütterten Farbvarianten für EU 35–45.", highlights: ["Atmungsaktiver Strickschaft mit Schnürung", "Markante EVA-Sohle", "Standard- und gefütterte Varianten · EU 35–45"] },
+    fr: { summary: "Baskets en maille à lacets et semelle épaisse, proposées en versions standard et doublées polaire en EU 35–45.", highlights: ["Tige respirante en maille à lacets", "Semelle épaisse en EVA", "Versions standard et doublées · EU 35–45"] },
+    es: { summary: "Zapatillas de punto con cordones y suela gruesa en opciones estándar y con forro polar, tallas EU 35–45.", highlights: ["Empeine de punto transpirable con cordones", "Suela gruesa de EVA", "Versiones estándar y con forro · EU 35–45"] },
+  },
+  BQ047: {
+    en: { summary: "Men's high-top knit sock slip-on sneakers with an elastic ribbed cuff and cushioned sole in two black-led options across EU 39–45.", highlights: ["Elastic ribbed high-top knit collar", "Easy slip-on sock profile", "Two black-led sole options · EU 39–45"] },
+    zh: { summary: "男士高帮袜套式针织套穿鞋，弹力罗纹鞋口配缓震轻底，黑面白底与全黑双色，覆盖 EU 39–45。", highlights: ["弹力罗纹高帮针织鞋口", "一脚蹬袜套式结构", "黑面白底与全黑双色 · EU 39–45"] },
+    de: { summary: "Hohe Herren-Strick-Slipper im Socken-Stil mit elastischem Rippbund und gedämpfter Sohle in zwei schwarzen Varianten für EU 39–45.", highlights: ["Elastischer hoher Rippbund", "Bequemer Schlupf-Socken-Schaft", "Zwei schwarze Sohlenvarianten · EU 39–45"] },
+    fr: { summary: "Baskets montantes en maille à enfiler pour homme avec col côtelé élastique et semelle amortissante en deux versions noires, EU 39–45.", highlights: ["Col montant côtelé élastique", "Enfilage facile façon chaussette", "Deux versions à tige noire · EU 39–45"] },
+    es: { summary: "Zapatillas altas de punto tipo calcetín para hombre con cuello acanalado elástico y suela amortiguada en dos versiones negras, EU 39–45.", highlights: ["Cuello alto acanalado elástico", "Calce fácil sin cordones", "Dos versiones en negro · EU 39–45"] },
   },
   "BQ-C2627": {
     en: { summary: "Vented clog with an EVA upper and pivoting heel strap. Five colours and paired size labels 35–36, 37–38 and 39–40.", highlights: ["EVA upper with ventilation openings", "Pivoting heel strap", "Five colours · three paired size labels"] },
