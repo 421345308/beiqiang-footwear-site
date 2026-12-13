@@ -28,8 +28,14 @@
 .wholesale-intro > p:not(.eyebrow) { max-width: 66ch; margin: 22px 0; line-height: 1.65; }
 .wholesale-solution .studio-hero-actions { flex-wrap: wrap; }
 .wholesale-solution .button { border-radius: 0; color: #fff; }
-.wholesale-styles, .wholesale-details { border-top: 1px solid var(--bq-line); margin-top: clamp(40px, 6vw, 80px); padding-top: 28px; }
-.wholesale-styles h2, .wholesale-details h2 { margin: 0 0 22px; font-size: clamp(22px, 2vw, 32px); }
+.wholesale-styles, .wholesale-factory-proof, .wholesale-details { border-top: 1px solid var(--bq-line); margin-top: clamp(40px, 6vw, 80px); padding-top: 28px; }
+.wholesale-styles h2, .wholesale-factory-proof h2, .wholesale-details h2 { margin: 0 0 22px; font-size: clamp(22px, 2vw, 32px); }
+.wholesale-factory-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px; margin-bottom: 24px; }
+.wholesale-factory-head p:not(.eyebrow) { max-width: 66ch; margin: 0; line-height: 1.65; }
+.wholesale-factory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.wholesale-factory-grid figure { margin: 0; }
+.wholesale-factory-grid img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--bq-surface); }
+.wholesale-factory-grid figcaption { margin-top: 8px; font-size: 13px; color: var(--bq-muted); }
 .wholesale-styles .studio-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
 .wholesale-details { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 90px); }
 .wholesale-details .factory-order-card { background: transparent; border: 0; border-radius: 0; padding: 0; }
@@ -38,6 +44,7 @@
 .wholesale-details details p { margin: 12px 0 0; line-height: 1.6; }
 @media (max-width: 700px) {
   .wholesale-styles .studio-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .wholesale-factory-grid { grid-template-columns: 1fr; gap: 16px; }
   .wholesale-details { grid-template-columns: 1fr; }
   .wholesale-solution .product-meta { flex-wrap: wrap; }
 }

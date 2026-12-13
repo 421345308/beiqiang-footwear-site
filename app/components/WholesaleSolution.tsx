@@ -23,6 +23,12 @@ export default function WholesaleSolution({ locale, slug }: { locale: PublicLoca
   const page = copy.pages[slug];
   const path = localizedPath(`/solutions/${slug}`, locale);
   const quoteHref = localizedPath("/request-quote", locale) + "?program=" + slug;
+  const factoryHref = localizedPath("/factory", locale);
+  const proofPhotos = [
+    "/factory-video-stills/factory-exterior.webp",
+    "/factory-video-stills/stitching-line.webp",
+    "/factory-video-stills/materials-storage.webp",
+  ] as const;
   const items = wholesaleAssortment(slug).map(product => ({
     product, href: localizedPath(`/products/${product.slug}`, locale),
     name: locale === "en" ? product.name : locale === "zh" ? productNameZh(product) : productTitle(product, locale),
@@ -64,6 +70,26 @@ export default function WholesaleSolution({ locale, slug }: { locale: PublicLoca
           <h3>{name}</h3>
           {sizeNote && <p className="card-size">{sizeNote}</p>}
         </a>)}
+      </div>
+    </section>
+    <section className="wholesale-factory-proof">
+      <div className="wholesale-factory-head">
+        <div>
+          <p className="eyebrow">{copy.factoryProof.eyebrow}</p>
+          <h2>{copy.factoryProof.heading}</h2>
+          <p>{copy.factoryProof.body}</p>
+        </div>
+        <a className="studio-text-link" href={factoryHref}>
+          {copy.factoryProof.cta} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div className="wholesale-factory-grid">
+        {proofPhotos.map((src, idx) => (
+          <figure key={src}>
+            <img src={src} alt={copy.factoryProof.captions[idx]} loading="lazy" width={640} height={420} />
+            <figcaption>{copy.factoryProof.captions[idx]}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
     <div className="wholesale-details">
