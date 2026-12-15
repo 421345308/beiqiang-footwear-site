@@ -46,7 +46,7 @@ export default function FactoryReviewPack({ productCount, locale = "en" }: { pro
         <p>{zh ? "把工厂概况、常备鞋款和起订条件一起带回采购会议。选定款式后，我们再逐项核对材料、色码、报价和交期。" : "Review what is visible now, then list what your specific project still needs confirmed. Your team should not have to infer factory capability from a product wall or scattered messages."}</p>
       </div>
       <div className="factory-review-pack-actions">
-        <a className="button" href="/catalog/beiqiang-own-factory-knit-widetoe-catalog-2026.pdf" target="_blank" rel="noreferrer">{zh ? "下载 4 页实拍画册 PDF" : "Download 4-page PDF catalog"}</a>
+        <a className="button" href="/downloads/beiqiang-own-factory-knit-widetoe-catalog-2026.pdf" target="_blank" rel="noreferrer">{zh ? "下载 4 页实拍画册 PDF" : "Download 4-page PDF catalog"}</a>
         <button type="button" onClick={() => void copy()}>{zh ? "复制评审简报" : "Copy review brief"}</button>
         <button type="button" onClick={print}>{zh ? "打印 / 保存PDF" : "Print / save PDF"}</button>
       </div>
