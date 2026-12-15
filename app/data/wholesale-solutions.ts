@@ -9,7 +9,7 @@ type FactoryProof = {
   captions: [string, string, string];
 };
 type Copy = {
-  sample: string; quote: string; styles: string; questions: string;
+  sample: string; quote: string; catalogPdf: string; styles: string; questions: string;
   factory: string; sampleQuestion: string; sampleAnswer: string;
   factoryProof: FactoryProof;
   pages: Record<WholesaleSlug, Programme>;
@@ -17,7 +17,7 @@ type Copy = {
 
 export const wholesaleCopy: Record<PublicLocale, Copy> = {
   en: {
-    sample: "Order 2-Pair Sample", quote: "Request Wholesale Quote", styles: "Compare the styles", questions: "Buyer questions",
+    sample: "Order 2-Pair Sample", quote: "Request Wholesale Quote", catalogPdf: "Download 4-Page Factory Lookbook (PDF)", styles: "Compare the styles", questions: "Buyer questions",
     factory: "Quanzhou Direct Factory · Est. 2015 · 3,000+ sqm · 200,000 pairs/year",
     sampleQuestion: "What should I specify for a paid sample?",
     sampleAnswer: "Choose a style code, colour and size for each of the two pairs. We confirm availability and sample cost. Ready-stock pairs dispatch in 3–5 business days.",
@@ -47,10 +47,16 @@ export const wholesaleCopy: Record<PublicLocale, Copy> = {
         question: "Which model should I sample for a 6E winter boot?",
         answer: "Specify BQ-LQ069 and your target forefoot measurements. Check the fit with the socks your customers wear. BQ-LQ062-1 has a wide toe box. For BQ-LQ016, confirm width and lining separately.",
       },
+      "breathable-knit-walking-shoes-oem": {
+        title: "Breathable knit walking shoes OEM factory",
+        intro: "Source our core Quanzhou own-factory flyknit and sock-knit walking shoes across EU 35–47. Compare stretch slip-ons (BQ001, BQ053, BQ037), wide-toe knit lace-ups (BQ-9002, BQ002), and everyday comfort walkers (BQ031).",
+        question: "How do existing-sole orders differ from custom-sole OEM development?",
+        answer: "Ordering on our existing open soles starts at 300 pairs per style for insole logo and packaging branding (mixed sizes supported), or 500 pairs per colour for full custom colourways and woven labels. Custom outsole moulds are quoted separately by project.",
+      },
     },
   },
   de: {
-    sample: "2 Musterpaare bestellen", quote: "Großhandelsangebot anfordern", styles: "Modelle im Vergleich", questions: "Fragen zum Einkauf",
+    sample: "2 Musterpaare bestellen", quote: "Großhandelsangebot anfordern", catalogPdf: "4-Seiten-Werkskatalog (PDF)", styles: "Modelle im Vergleich", questions: "Fragen zum Einkauf",
     factory: "Direkt ab Werk in Quanzhou · Seit 2015 · Über 3.000 m² · 200.000 Paar pro Jahr",
     sampleQuestion: "Welche Angaben braucht das Werk für kostenpflichtige Muster?",
     sampleAnswer: "Nennen Sie für jedes der beiden Paare Modellnummer, Farbe und Größe. Wir bestätigen Verfügbarkeit und Musterpreis. Lagerware wird in 3–5 Werktagen versandt.",
@@ -80,10 +86,16 @@ export const wholesaleCopy: Record<PublicLocale, Copy> = {
         question: "Welches Modell eignet sich als 6E-Muster?",
         answer: "Wählen Sie BQ-LQ069 und nennen Sie Ihre Sollmaße am Vorfuß. Prüfen Sie die Passform mit Wintersocken. BQ-LQ062-1 hat eine breite Zehenbox. Bei BQ-LQ016 klären wir Weite und Futter separat.",
       },
+      "breathable-knit-walking-shoes-oem": {
+        title: "Atmungsaktive Strick-Walkingschuhe direkt vom OEM-Werk",
+        intro: "Unsere hauseigene Stricklinie aus Quanzhou deckt EU 35–47 ab: elastische Slip-on-Modelle (BQ001, BQ053, BQ037), Strick-Schnürschuhe mit breiter Zehenbox (BQ-9002, BQ002) und Alltagskomfort-Modelle (BQ031).",
+        question: "Wie unterscheiden sich vorhandene Sohlenformen von neuen OEM-Werkzeugen?",
+        answer: "Auf unseren vorhandenen offenen Sohlen beginnen Private-Label-Aufträge ab 300 Paar je Modell (Einlegesohlen-Logo und Verpackung, gemischte Größen) und 500 Paar je Farbe für eigene Farbstellungen. Neue Sohlenformen werden projektbezogen kalkuliert.",
+      },
     },
   },
   es: {
-    sample: "Pedir 2 pares de muestra", quote: "Solicitar presupuesto mayorista", styles: "Comparar modelos", questions: "Preguntas de compra",
+    sample: "Pedir 2 pares de muestra", quote: "Solicitar presupuesto mayorista", catalogPdf: "Descargar catálogo de fábrica (PDF)", styles: "Comparar modelos", questions: "Preguntas de compra",
     factory: "Directo de fábrica en Quanzhou · Desde 2015 · Más de 3.000 m² · 200.000 pares al año",
     sampleQuestion: "¿Qué datos hacen falta para pedir muestras de pago?",
     sampleAnswer: "Indique la referencia, el color y la talla de cada uno de los dos pares. Confirmamos disponibilidad y precio. Los pares en stock se expiden en 3–5 días laborables.",
@@ -113,10 +125,16 @@ export const wholesaleCopy: Record<PublicLocale, Copy> = {
         question: "¿Qué modelo debo probar para una bota de ancho 6E?",
         answer: "Pida la BQ-LQ069 e indique las medidas de antepié que necesita. Compruebe el ajuste con calcetines de invierno. La BQ-LQ062-1 tiene puntera amplia. En la BQ-LQ016 verificamos por separado el ancho y el forro.",
       },
+      "breathable-knit-walking-shoes-oem": {
+        title: "Fábrica OEM de zapatillas de punto transpirables",
+        intro: "Producción directa en nuestra planta de Quanzhou de modelos de punto en EU 35–47: diseños elásticos sin cordones (BQ001, BQ053, BQ037), cordones con puntera amplia (BQ-9002, BQ002) y confort diario (BQ031).",
+        question: "¿Qué diferencia hay entre suelas abiertas existentes y moldes OEM propios?",
+        answer: "Sobre nuestras suelas existentes, la marca blanca parte de 300 pares por modelo (logo en plantilla y embalaje, tallas combinadas) y 500 pares por color para colores y etiquetas a medida. Los moldes exclusivos de suela se presupuestan aparte.",
+      },
     },
   },
   fr: {
-    sample: "Commander 2 paires d’échantillons", quote: "Demander un devis de gros", styles: "Comparer les modèles", questions: "Questions des acheteurs",
+    sample: "Commander 2 paires d’échantillons", quote: "Demander un devis de gros", catalogPdf: "Télécharger le catalogue d’usine (PDF)", styles: "Comparer les modèles", questions: "Questions des acheteurs",
     factory: "En direct de notre usine de Quanzhou · Depuis 2015 · Plus de 3 000 m² · 200 000 paires par an",
     sampleQuestion: "Que préciser pour commander des échantillons payants ?",
     sampleAnswer: "Indiquez la référence, le coloris et la pointure de chacune des deux paires. Nous confirmons la disponibilité et le prix. Les paires en stock sont expédiées sous 3 à 5 jours ouvrés.",
@@ -146,10 +164,16 @@ export const wholesaleCopy: Record<PublicLocale, Copy> = {
         question: "Quelle référence choisir pour essayer une largeur 6E ?",
         answer: "Demandez la BQ-LQ069 en précisant vos mesures cibles à l’avant-pied. Essayez-la avec des chaussettes d’hiver. La BQ-LQ062-1 offre un bout large. Pour la BQ-LQ016, la largeur et la doublure sont à confirmer séparément.",
       },
+      "breathable-knit-walking-shoes-oem": {
+        title: "Usine OEM de chaussures de marche en maille respirante",
+        intro: "Gamme principale en maille fabriquée dans notre usine de Quanzhou du 35 au 47 EU : modèles souples à enfiler (BQ001, BQ053, BQ037), lacets à bout large (BQ-9002, BQ002) et marche quotidienne (BQ031).",
+        question: "Quelle différence entre nos semelles existantes et un moule OEM sur mesure ?",
+        answer: "Sur nos semelles ouvertes existantes, la marque distributeur démarre à 300 paires par modèle (logo semelle intérieure et emballage, pointures assorties) et 500 paires par coloris pour coloris et étiquettes sur mesure. Un nouveau moule de semelle fait l’objet d’un devis séparé.",
+      },
     },
   },
   zh: {
-    sample: "订购 2 双付费样品", quote: "索取批发报价", styles: "对比鞋款与尺码", questions: "采购常见问题",
+    sample: "订购 2 双付费样品", quote: "索取批发报价", catalogPdf: "下载 4 页工厂实拍画册 (PDF)", styles: "对比鞋款与尺码", questions: "采购常见问题",
     factory: "泉州源头鞋厂直供 · 2015 年成立 · 3,000 多平方米厂房 · 年产 20 万双",
     sampleQuestion: "订购两双付费样品，需要提供哪些信息？",
     sampleAnswer: "请分别注明两双鞋的款号、颜色和尺码。我们按款确认库存与样品费用，现货样品在 3–5 个工作日内发出。",
@@ -178,6 +202,12 @@ export const wholesaleCopy: Record<PublicLocale, Copy> = {
         intro: "BQ-LQ069 是前掌 6E 加宽、配厚绒内里的系带短靴。选款时可对比低帮加绒的 BQ-LQ062-1，以及采用填充鞋领的 BQ-LQ016 系带短靴。",
         question: "哪款适合用来确认 6E 冬靴的脚感？",
         answer: "请选 BQ-LQ069，附上目标前掌尺寸，并搭配买家实际穿着的冬袜试样。BQ-LQ062-1 为宽鞋头款。BQ-LQ016 的楦宽与内里需另外确认。",
+      },
+      "breathable-knit-walking-shoes-oem": {
+        title: "透气针织步行鞋源头 OEM 工厂",
+        intro: "泉州自有工厂主力飞织与袜口针织步行鞋系列，尺码覆盖 EU 35–47。可直接对比弹力套脚款（BQ001、BQ053、BQ037）、宽鞋头系带款（BQ-9002、BQ002）与日常舒适健步款（BQ031）。",
+        question: "用工厂现有大底模具和定制新大底模具，起订量有什么区别？",
+        answer: "基于工厂现有公模大底，300 双/款可做鞋垫 Logo 与吊牌/箱标轻贴牌（支持混码），500 双/色可做彩盒、织唛 Logo 与定制配色；如需独立开模定制新大底，则按具体鞋型单独核价排期。",
       },
     },
   },

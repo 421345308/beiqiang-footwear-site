@@ -3,6 +3,7 @@ import "./globals.css";
 import "./studio.css";
 import "./europe.css";
 import OptionalAnalytics from "./components/OptionalAnalytics";
+import FirstPartyVisitBeacon from "./components/FirstPartyVisitBeacon";
 import ConsentBanner from "./components/ConsentBanner";
 import ContextContactDock from "./components/ContextContactDock";
 
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <ConsentBanner providers={[ga && "Google Analytics 4", adsId && "Google Ads", clarity && "Microsoft Clarity"].filter(Boolean).join(" · ")} />
       <div id="mobile-product-actions" />
     </div>
+    <FirstPartyVisitBeacon />
     {(ga || clarity || adsId) && <OptionalAnalytics ga={ga} clarity={clarity} adsId={adsId} adsLeadLabel={adsLeadLabel} />}
   </body></html>;
 }

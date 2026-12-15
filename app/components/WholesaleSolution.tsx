@@ -59,6 +59,7 @@ export default function WholesaleSolution({ locale, slug }: { locale: PublicLoca
       <div className="studio-hero-actions">
         <a className="button" href={quoteHref + "&sample=2"}>{copy.sample}</a>
         <a className="studio-text-link" href={quoteHref}>{copy.quote} <span aria-hidden="true">→</span></a>
+        <a className="studio-text-link" href="/downloads/beiqiang-own-factory-knit-widetoe-catalog-2026.pdf" target="_blank" rel="noreferrer">{copy.catalogPdf} <span aria-hidden="true">↓</span></a>
       </div>
     </header>
     <section className="wholesale-styles">

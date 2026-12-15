@@ -85,6 +85,7 @@ test("each localised solution exports accurate products, FAQs, inquiry links and
       const expected = [
         ["BQ001", "BQ002", "BQ031"], ["BQ1003", "BQ-LQ2678", "BQ-LQ238"],
         ["BQ-LQ069", "BQ-LQ062-1", "BQ-LQ016"],
+        ["BQ-9002", "BQ001", "BQ031", "BQ053", "BQ037"],
       ][wholesaleSlugs.indexOf(slug)];
       expected.forEach(code => assert.ok(codes.includes(code), code));
       const faq = graphs.find(node => node["@type"] === "FAQPage");

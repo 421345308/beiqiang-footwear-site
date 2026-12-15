@@ -20,6 +20,7 @@ const groups = [
     label: "Sourcing paths",
     links: [
       ["Wide toe box wholesale", "/solutions/wide-toe-box-shoes-wholesale/"],
+      ["Breathable knit walking OEM", "/solutions/breathable-knit-walking-shoes-oem/"],
       ["Big sizes EU 46–48 factory", "/solutions/big-size-eu-48-mens-shoes-factory/"],
       ["6E wide winter boots OEM", "/solutions/6e-wide-winter-boots-oem/"],
       ["Wholesale walking shoes", "/solutions/wholesale-walking-shoes/"],

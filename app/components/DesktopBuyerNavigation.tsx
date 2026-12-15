@@ -21,6 +21,7 @@ const englishGroups = [
     label: "Programs",
     links: [
       ["Wide toe box wholesale", "/solutions/wide-toe-box-shoes-wholesale/", "Roomy forefoot walking shoes with 2-pair samples and private label."],
+      ["Breathable knit walking OEM", "/solutions/breathable-knit-walking-shoes-oem/", "Own-factory flyknit & sock-knit walking shoes across EU 35–47."],
       ["Big sizes EU 46–48 factory", "/solutions/big-size-eu-48-mens-shoes-factory/", "Extended men's footwear runs up to EU 48 direct from Quanzhou."],
       ["6E wide winter boots OEM", "/solutions/6e-wide-winter-boots-oem/", "Plush-lined extra-wide winter comfort boots up to EU 48."],
       ["Wholesale walking shoes", "/solutions/wholesale-walking-shoes/", "Build a multi-style wholesale brief."],
@@ -62,6 +63,7 @@ const chineseGroups = [
     label: "采购方案",
     links: [
       ["宽鞋头批发专页", "/zh/solutions/wide-toe-box-shoes-wholesale/", "宽前掌步行鞋现货拿样与混码贴牌方案。"],
+      ["透气针织步行鞋 OEM", "/zh/solutions/breathable-knit-walking-shoes-oem/", "本厂主力飞织与袜口步行鞋系列，覆盖 EU 35–47。"],
       ["EU 46–48 大码男鞋工厂", "/zh/solutions/big-size-eu-48-mens-shoes-factory/", "泉州直供覆盖至 EU 48 的大码男鞋系列。"],
       ["6E 加宽冬季加绒靴 OEM", "/zh/solutions/6e-wide-winter-boots-oem/", "厚绒保暖宽楦冬靴批发与定制。"],
       ["步行鞋批发", "/zh/solutions/wholesale-walking-shoes/", "整理多款批发采购需求。"],
