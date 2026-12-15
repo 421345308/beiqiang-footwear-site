@@ -41,6 +41,9 @@ export default function CapabilityPage({ data, heroAside }: { data: CapabilityPa
           <p className="hero-lead">{data.introduction}</p>
           <div className="hero-actions">
             <Link className="button" href={data.primaryHref || "/request-quote/"}>{data.primaryCta}</Link>
+            {data.evidenceVideo && (
+              <a className="button button-secondary" href="/catalog/beiqiang-own-factory-knit-widetoe-catalog-2026.pdf" target="_blank" rel="noreferrer">Download 4-page catalog (PDF)</a>
+            )}
             <Link className="text-link" href="/products/">Shortlist products <span aria-hidden="true">→</span></Link>
           </div>
         </div>
