@@ -16,7 +16,7 @@ function externalReferrerOrigin(): string {
   return "";
 }
 
-function sendAnonymousBeacon(event: "page_view" | "catalog_pdf_download", page: string, context: string) {
+function sendAnonymousBeacon(event: "page_view" | "catalog_pdf_download" | "whatsapp_click", page: string, context: string) {
   const params = new URLSearchParams(window.location.search);
   const body = JSON.stringify({
     event,
@@ -73,6 +73,8 @@ export default function FirstPartyVisitBeacon() {
       if (href.startsWith("/downloads/") && href.toLowerCase().endsWith(".pdf")) {
         const filename = href.split("/").pop() || "catalog.pdf";
         sendAnonymousBeacon("catalog_pdf_download", window.location.pathname || path, filename);
+      } else if (href.startsWith("https://wa.me/")) {
+        sendAnonymousBeacon("whatsapp_click", window.location.pathname || path, "whatsapp_link");
       }
     }
 

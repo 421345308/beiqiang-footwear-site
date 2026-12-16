@@ -8,6 +8,7 @@ import { colorZh } from "../data/products-zh";
 import { productColour } from "../data/europe-products";
 import { localizedPath, type PublicLocale } from "../lib/public-locales";
 import { getInquiryAttribution, trackEvent } from "../lib/tracking";
+import { parseQuickContact } from "../lib/quick-contact";
 import { useProductColour } from "./ProductColourOptions";
 
 const copy = {
@@ -163,9 +164,11 @@ export default function ProductSampleActions({ product, locale, children }: {
       setStatus({ kind: "error", message: c.errorContact });
       return;
     }
-    const isEmail = rawContact.includes("@");
-    const email = isEmail ? rawContact : "";
-    const whatsappVal = isEmail ? "" : rawContact;
+    const { email, whatsapp: whatsappVal } = parseQuickContact(rawContact);
+    if (!email && !whatsappVal) {
+      setStatus({ kind: "error", message: c.errorContact });
+      return;
+    }
     const marketClean = market.trim() || "To confirm";
     setStatus({ kind: "sending", message: c.sending });
     try {
@@ -173,7 +176,7 @@ export default function ProductSampleActions({ product, locale, children }: {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: isEmail ? rawContact.split("@")[0].slice(0, 80) || "Sample Buyer" : "Sample Buyer",
+          name: email ? email.split("@")[0].slice(0, 80) || "Sample Buyer" : "Sample Buyer",
           company: marketClean,
           buyerType: "Importer / wholesaler",
           market: marketClean,
