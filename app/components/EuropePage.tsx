@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import WholesaleSolution, { wholesaleMetadata } from "./WholesaleSolution";
+import { wholesaleCopy } from "../data/wholesale-solutions";
 import WholesaleLinks from "./WholesaleLinks";
 import Link from "next/link";
 import FactoryOrderCard from "./FactoryOrderCard";
@@ -182,6 +183,9 @@ export default function EuropePage({
             <div className="europe-actions">
               <a className="button" href="#selected-styles">
                 {t(locale, "selectedBrowse")} ↗
+              </a>
+              <a className="button button-secondary" href="/downloads/beiqiang-own-factory-knit-widetoe-catalog-2026.pdf" target="_blank" rel="noreferrer">
+                {wholesaleCopy[locale].catalogPdf} ↓
               </a>
               <a className="studio-text-link" href={`${href("/request-quote")}?program=private-label-walking-shoes`}>
                 {t(locale, "custom")} →

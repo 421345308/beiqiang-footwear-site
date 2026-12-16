@@ -47,7 +47,7 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
         <p className="studio-factory-tag"><span className="studio-rule" /> {order.factory}</p>
         <h1>{t("Wide-toe comfort & knit walking shoes, direct from our Quanzhou factory.","泉州源头鞋厂直供，专注宽鞋头与透气针织步行鞋。")}</h1>
         <p className="studio-hero-lead">{t("Roomy forefoot fits, breathable knit and mesh uppers, cushioned EVA and rubber soles in EU 35–48. Paid 2-pair samples and 300-pair private label.","宽敞前掌版型、轻质透气针织网面与缓震防滑鞋底，覆盖 EU 35–48。支持现货 2 双拿样与 300 双混码贴牌。")}</p>
-        <div className="studio-hero-actions"><Link className="button btn-primary" href={href("/products")}>{t("Browse wholesale styles","浏览批发鞋款")} ↗</Link><Link className="studio-text-link" href={href("/sample-order-process")}>{t("Sample & order process","查看拿样与流程")} →</Link></div>
+        <div className="studio-hero-actions"><Link className="button btn-primary" href={href("/products")}>{t("Browse wholesale styles","浏览批发鞋款")} ↗</Link><a className="button button-secondary" href="/downloads/beiqiang-own-factory-knit-widetoe-catalog-2026.pdf" target="_blank" rel="noreferrer">{t("4-Page Factory Lookbook (PDF)", "下载 4 页工厂画册 (PDF)")} ↓</a><Link className="studio-text-link" href={href("/sample-order-process")}>{t("Sample & order process","查看拿样与流程")} →</Link></div>
       </div>
       <HeroProductPreview styles={heroStyles} locale={locale} />
       <div className="studio-hero-details">
@@ -67,6 +67,7 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
         ["breathable-lace-up", "Lace-up casuals", "系带休闲"],
       ].map(([slug, en, cn]) => <Link key={slug} href={href(`/collections/${slug}`)}>{t(en, cn)}</Link>)}
       <a href="#collections">{t("All shoe types", "全部鞋型")} ↓</a>
+      <Link href={href("/solutions/breathable-knit-walking-shoes-oem")}>{t("Own-factory knit OEM", "本厂主力针织 OEM")} ↗</Link>
       <Link href={href("/oem-odm")}>{t("Private label", "品牌定制")} ↗</Link>
     </nav>
 
