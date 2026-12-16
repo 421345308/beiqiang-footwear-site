@@ -39,7 +39,7 @@
 
 ## Important commercial boundaries
 
-- The website currently contains 183 organized product pages; this is not the factory's entire product range.
+- The website currently contains 182 organized product pages; this is not the factory's entire product range.
 - Product pages show reviewed product images and available product-package facts.
 - Wide-toe claims apply only to individually identified styles. The catalogue presents Beiqiang footwear for wholesale and OEM/ODM discussions.
 - Price, MOQ, materials, color and size availability, packing, samples, lead time, testing and trade terms require project-specific written confirmation.
@@ -137,7 +137,6 @@
 - BQ-LQ033: Angular-Panel Mesh Sneakers — https://www.beiqiang.online/products/bq-lq033/
 - BQ-LQ053: Slotted-Panel Mesh Sneakers — https://www.beiqiang.online/products/bq-lq053/
 - BQ-LQ055: Wave-Panel Mesh Sneakers — https://www.beiqiang.online/products/bq-lq055/
-- BQ-LQ056: Oxford Textile Lace-Up Sneakers — https://www.beiqiang.online/products/bq-lq056/
 - BQ-LQ1212: Honeycomb Knit Slip-On Sneakers — https://www.beiqiang.online/products/bq-lq1212/
 - BQ-LQ2599-1: Open-Mesh Contrast-Panel Sneakers — https://www.beiqiang.online/products/bq-lq2599-1/
 - BQ-LQ2626: Curved-Band Mesh Sneakers — https://www.beiqiang.online/products/bq-lq2626/

@@ -29,7 +29,6 @@ export const FINDER_STYLE_CODES = new Set([
   "BQ-LQ052",
   "BQ-LQ053",
   "BQ-LQ055",
-  "BQ-LQ056",
   "BQ-LQ058",
   "BQ-LQ059",
   "BQ-LQ060",

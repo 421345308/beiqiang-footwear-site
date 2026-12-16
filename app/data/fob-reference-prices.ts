@@ -245,9 +245,6 @@ export const fobReferencePrices: Readonly<Partial<Record<string, FobReference>>>
   "BQ-LQ055": { receiptSku: "BQ-LQ055", listingId: "1601973841032", tiers: [
     { minQty: 2, priceUsd: 15.12 }, { minQty: 50, priceUsd: 14.11 }, { minQty: 100, priceUsd: 13.10 },
   ] },
-  "BQ-LQ056": { receiptSku: "BQ-LQ056", listingId: "1601973675393", tiers: [
-    { minQty: 2, priceUsd: 15.12 }, { minQty: 50, priceUsd: 14.11 }, { minQty: 100, priceUsd: 13.10 },
-  ] },
   "BQ-LQ058": { receiptSku: "BQ-LQ058", listingId: "1601973821133", tiers: [
     { minQty: 2, priceUsd: 15.12 }, { minQty: 50, priceUsd: 14.11 }, { minQty: 100, priceUsd: 13.10 },
   ] },

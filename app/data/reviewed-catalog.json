@@ -1512,47 +1512,6 @@
     }
   },
   {
-    "code": "BQ-LQ056",
-    "slug": "bq-lq056",
-    "sourceModel": "BQ-LQ056",
-    "name": "Oxford Textile Lace-Up Sneakers",
-    "nameZh": "牛津布系带休闲鞋",
-    "shortDescription": "Low-top lace-up casual sneakers with an Oxford textile upper.",
-    "summaryZh": "低帮系带休闲鞋，采用牛津布鞋面。",
-    "group": "Oxford Textile Lace-Up Sneakers",
-    "closure": "Lace-Up",
-    "upper": "Oxford Fabric",
-    "sole": "",
-    "size": "36–48",
-    "colors": [
-      "Black",
-      "Dark Brown",
-      "Tan"
-    ],
-    "collections": [
-      "casual-sneakers"
-    ],
-    "fitEvidence": "unconfirmed",
-    "tier": "New",
-    "buyerFit": "Footwear retailers, importers and assortment buyers",
-    "highlights": [
-      "Lace-up fastening",
-      "Low-top profile"
-    ],
-    "confirmBeforeQuote": [
-      "Current colour-size availability",
-      "Sample fit and material specifications",
-      "Order quantity, packing and delivery requirements"
-    ],
-    "alibabaProductId": "1601973675393",
-    "localizedNames": {
-      "de": "Schnürschuhe aus Oxford-Textil",
-      "fr": "Chaussures à lacets en textile Oxford",
-      "es": "Zapatillas con cordones de tejido Oxford"
-    },
-    "sizeNote": "Size labels; confirm the size system and sample measurements before ordering."
-  },
-  {
     "code": "BQ-LQ1212",
     "slug": "bq-lq1212",
     "sourceModel": "BQ-LQ1212",
