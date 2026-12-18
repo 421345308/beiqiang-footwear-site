@@ -3,6 +3,11 @@ import reviewedCatalog from "./reviewed-catalog.json" with { type: "json" };
 import type { Product } from "./products";
 
 const names: Record<string, string> = {
+    "BQ-S0921": "极简平底大码飞织一脚蹬休闲鞋",
+    "BQ-S2663": "超大码 EU 36–49 弹力飞织袜套步行鞋",
+    "BQ-S2672": "镂空缓震免系带飞织闪穿步行鞋",
+    "BQ-S2576": "45° 立体后跟免弯腰飞织闪穿步行鞋",
+    "BQ-SJ52": "男士大码 EU 40–47 绒面感一脚蹬乐福鞋",
     "BQ-LQ2667-1": "全黑厚底宽鞋头步行鞋",
     "BQ-LQ238": "男女同款超纤宽鞋头复古运动鞋",
     "BQ-LQ2677": "宽鞋头拼接防撞包头复古运动鞋",

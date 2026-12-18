@@ -52,6 +52,9 @@
     },
     {
       "role": "on-foot"
+    },
+    {
+      "role": "pair"
     }
   ],
   "BQ003": [
@@ -1145,6 +1148,9 @@
     {
       "role": "pair",
       "colour": "Green White"
+    },
+    {
+      "role": "pair"
     }
   ],
   "BQ004": [
@@ -3537,6 +3543,9 @@
     },
     {
       "role": "on-foot"
+    },
+    {
+      "role": "pair"
     }
   ],
   "BQ-LQ02505": [
@@ -4760,6 +4769,128 @@
     },
     {
       "role": "pair"
+    }
+  ],
+  "BQ-S0921": [
+    {
+      "role": "colour",
+      "colour": "All Black"
+    },
+    {
+      "role": "colour",
+      "colour": "Grey"
+    },
+    {
+      "role": "colour",
+      "colour": "Red"
+    },
+    {
+      "role": "pair",
+      "colour": "All Black"
+    },
+    {
+      "role": "pair",
+      "colour": "Grey"
+    }
+  ],
+  "BQ-S2663": [
+    {
+      "role": "colour",
+      "colour": "All Black"
+    },
+    {
+      "role": "colour",
+      "colour": "Black White"
+    },
+    {
+      "role": "side",
+      "colour": "All Black"
+    },
+    {
+      "role": "on-foot",
+      "colour": "All Black"
+    },
+    {
+      "role": "on-foot",
+      "colour": "All Black"
+    },
+    {
+      "role": "on-foot",
+      "colour": "All Black"
+    }
+  ],
+  "BQ-S2672": [
+    {
+      "role": "colour",
+      "colour": "Grey"
+    },
+    {
+      "role": "on-foot",
+      "colour": "Grey"
+    },
+    {
+      "role": "pair",
+      "colour": "Grey"
+    },
+    {
+      "role": "side",
+      "colour": "Grey"
+    },
+    {
+      "role": "colour",
+      "colour": "Black"
+    },
+    {
+      "role": "pair",
+      "colour": "Black"
+    }
+  ],
+  "BQ-S2576": [
+    {
+      "role": "colour",
+      "colour": "Beige"
+    },
+    {
+      "role": "colour",
+      "colour": "Black"
+    },
+    {
+      "role": "on-foot",
+      "colour": "Beige"
+    },
+    {
+      "role": "on-foot",
+      "colour": "Black"
+    },
+    {
+      "role": "on-foot",
+      "colour": "Black"
+    }
+  ],
+  "BQ-SJ52": [
+    {
+      "role": "colour",
+      "colour": "Khaki"
+    },
+    {
+      "role": "pair",
+      "colour": "Khaki"
+    },
+    {
+      "role": "colour",
+      "colour": "Black"
+    },
+    {
+      "role": "on-foot",
+      "colour": "Khaki"
+    },
+    {
+      "role": "on-foot",
+      "colour": "Khaki"
+    },
+    {
+      "role": "on-foot",
+      "colour": "Black"
     }
   ]
 }

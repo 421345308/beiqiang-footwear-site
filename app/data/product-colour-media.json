@@ -3653,5 +3653,96 @@
         2
       ]
     }
+  },
+  "BQ-S0921": {
+    "images": {
+      "All Black": 0,
+      "Grey": 1,
+      "Red": 2
+    },
+    "views": {
+      "All Black": [
+        0,
+        3
+      ],
+      "Grey": [
+        1,
+        4
+      ],
+      "Red": [
+        2
+      ]
+    }
+  },
+  "BQ-S2663": {
+    "images": {
+      "All Black": 0,
+      "Black White": 1
+    },
+    "views": {
+      "All Black": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "Black White": [
+        1
+      ]
+    }
+  },
+  "BQ-S2672": {
+    "images": {
+      "Grey": 0,
+      "Black": 4
+    },
+    "views": {
+      "Grey": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "Black": [
+        4,
+        5
+      ]
+    }
+  },
+  "BQ-S2576": {
+    "images": {
+      "Beige": 0,
+      "Black": 1
+    },
+    "views": {
+      "Beige": [
+        0,
+        2
+      ],
+      "Black": [
+        1,
+        3,
+        4
+      ]
+    }
+  },
+  "BQ-SJ52": {
+    "images": {
+      "Khaki": 0,
+      "Black": 2
+    },
+    "views": {
+      "Khaki": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "Black": [
+        2,
+        5
+      ]
+    }
   }
 }

@@ -5,6 +5,31 @@ type FobReference = { receiptSku: string; listingId?: string; tiers: readonly Fo
 
 // Alibaba listing receipts. Preserve the last recorded quantity break for each SKU.
 export const fobReferencePrices: Readonly<Partial<Record<string, FobReference>>> = {
+  "BQ-S0921": { receiptSku: "BQ-S0921", tiers: [
+    { minQty: 2, priceUsd: 10.50 },
+    { minQty: 100, priceUsd: 9.50 },
+    { minQty: 300, priceUsd: 8.90 },
+  ] },
+  "BQ-S2663": { receiptSku: "BQ-S2663", tiers: [
+    { minQty: 2, priceUsd: 11.50 },
+    { minQty: 100, priceUsd: 10.20 },
+    { minQty: 300, priceUsd: 9.50 },
+  ] },
+  "BQ-S2672": { receiptSku: "BQ-S2672", tiers: [
+    { minQty: 2, priceUsd: 11.50 },
+    { minQty: 100, priceUsd: 10.20 },
+    { minQty: 300, priceUsd: 9.50 },
+  ] },
+  "BQ-S2576": { receiptSku: "BQ-S2576", tiers: [
+    { minQty: 2, priceUsd: 13.80 },
+    { minQty: 100, priceUsd: 12.40 },
+    { minQty: 300, priceUsd: 11.50 },
+  ] },
+  "BQ-SJ52": { receiptSku: "BQ-SJ52", tiers: [
+    { minQty: 2, priceUsd: 11.80 },
+    { minQty: 100, priceUsd: 10.60 },
+    { minQty: 300, priceUsd: 9.80 },
+  ] },
   "BQ-LQ2676": { receiptSku: "BQ-LQ2676", tiers: [
     { minQty: 2, priceUsd: 14.90 },
     { minQty: 100, priceUsd: 12.90 },

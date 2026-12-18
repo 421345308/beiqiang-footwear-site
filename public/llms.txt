@@ -39,7 +39,7 @@
 
 ## Important commercial boundaries
 
-- The website currently contains 182 organized product pages; this is not the factory's entire product range.
+- The website currently contains 187 organized product pages; this is not the factory's entire product range.
 - Product pages show reviewed product images and available product-package facts.
 - Wide-toe claims apply only to individually identified styles. The catalogue presents Beiqiang footwear for wholesale and OEM/ODM discussions.
 - Price, MOQ, materials, color and size availability, packing, samples, lead time, testing and trade terms require project-specific written confirmation.
@@ -96,6 +96,11 @@
 - BQ-LQ2677: Panelled Wide-Toe Retro Trainers with Toe Bumper — https://www.beiqiang.online/products/bq-lq2677/
 - BQ-LQ238: Unisex Microfiber Wide-Toe Retro Trainers — https://www.beiqiang.online/products/bq-lq238/
 - BQ-LQ2667-1: All-Black Chunky Wide-Toe Walking Shoes — https://www.beiqiang.online/products/bq-lq2667-1/
+- BQ-S0921: Minimalist Flat-Sole Knit Casual Walking Sneakers — https://www.beiqiang.online/products/bq-s0921/
+- BQ-S2663: Extended Big-Size Stretch-Knit Sock Slip-On Walking Shoes — https://www.beiqiang.online/products/bq-s2663/
+- BQ-S2672: Hollow-Cushion Easy-Entry Knit Slip-On Walking Shoes — https://www.beiqiang.online/products/bq-s2672/
+- BQ-S2576: Hands-Free Step-In Fly-Knit Walking Shoes — https://www.beiqiang.online/products/bq-s2576/
+- BQ-SJ52: Men's Big-Size Moc-Toe Suede-Finish Slip-On Loafers — https://www.beiqiang.online/products/bq-sj52/
 - BQ1029: Layered Mesh Lace-Up Sneakers — https://www.beiqiang.online/products/bq1029/
 - BQ1031: Chunky Sole Derby Shoes — https://www.beiqiang.online/products/bq1031/
 - BQ1032: Panelled Lace-Up Casual Sneakers — https://www.beiqiang.online/products/bq1032/
