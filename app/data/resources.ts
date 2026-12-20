@@ -513,6 +513,64 @@ export const buyerResources: BuyerResource[] = [
     ],
     "relatedCollection": "wide-toe-box",
     "nextStep": "Send the width problem and a reference shoe, and we can review which documented styles are worth sampling."
+  },
+  {
+    "slug": "300-pair-flyknit-private-label-shoe-manufacturing-quanzhou",
+    "title": "How 300-Pair Low-MOQ Private Label Flyknit Shoe Manufacturing Works in Quanzhou",
+    "description": "A practical factory guide for DTC brands, Amazon/Shopify sellers, and uniform buyers sourcing 300–500 pair private-label flyknit and EVA shoes in Quanzhou, China without paying new outsole mold fees.",
+    "eyebrow": "PRIVATE LABEL & LOW-MOQ GUIDE",
+    "audience": "Emerging DTC footwear brands, e-commerce sellers, and uniform distributors",
+    "readingTime": "4 min read",
+    "updated": "2026-12-21",
+    "introduction": "Most export shoe factories in Fujian require 1,000 to 3,000 pairs per colorway because opening a brand-new outsole mold costs thousands of dollars and slows down small production lines. For growing footwear brands and uniform buyers, the fastest way to launch private-label flyknit sneakers at 300–500 pairs is pairing a proven open-mold EVA outsole with custom flyknit uppers and clean brand placement.",
+    "outcome": "Understand exact MOQ boundaries, what changes are possible at 300 vs. 500 pairs, realistic sampling and bulk timelines, and how to prepare a quote-ready brief for Quanzhou factories.",
+    "sections": [
+      {
+        "heading": "Why open-mold EVA outsoles unlock 300-pair private label",
+        "copy": [
+          "The biggest fixed cost in footwear manufacturing is outsole tooling across a full size run (typically 8 to 10 individual metal molds covering EU 36–45 or Men's EU 38–47). By building on verified open-mold EVA outsoles already running in our Quanzhou factory (established in 2015 with over a decade of footwear manufacturing experience), buyers eliminate outsole mold fees completely.",
+          "Instead of locking capital into sole tooling, your budget goes directly into what customers actually notice first: custom flyknit upper weave patterns (such as wingtip brogue dress knits or dense water-repellent work knits), clean brand patches, and retail presentation."
+        ],
+        "bullets": [
+          "Men's flat lightweight EVA outsole molds covering extended sizes EU 38–47 (e.g., Model BQ-OX01 knit dress oxford and BQ031 wide-toe lace-up)",
+          "Unisex thick cushioned sculpted EVA outsole molds covering EU 36–45 (e.g., Model BQ-WK01 water-repellent work slip-on and BQ008 cushioned sneaker)",
+          "Zero new outsole tooling fee when using verified existing sole molds"
+        ]
+      },
+      {
+        "heading": "Clear MOQ tiers: 50 pairs vs. 300 pairs vs. 500 pairs",
+        "copy": [
+          "Separating wholesale testing, light private label, and custom colorway development keeps first-order risk low while protecting unit cost."
+        ],
+        "bullets": [
+          "50 Pairs / Style (Wholesale Trial): Mixed EU sizes across core colorways; paid pre-production samples ship in 7–10 working days (3–5 working days for ready-stock styles).",
+          "300 Pairs / Style (Light Private Label): Custom insole logo printing, custom hangtags, and outer carton marks with mixed EU sizes supported.",
+          "500 Pairs / Color (Full OEM / ODM): Custom Pantone flyknit yarn colorway or pattern adjustments, embossed or woven tongue/heel logo patches, and custom printed retail color boxes."
+        ]
+      },
+      {
+        "heading": "Sampling timeline, bulk lead time, and shipping",
+        "copy": [
+          "After confirming base sole, upper knit colorway, logo vector file (AI/PDF), and size grading, paid custom-upper samples normally ship within 7–10 working days. Bulk production runs 15–30 days from sample approval and deposit depending on packaging complexity and total quantity.",
+          "For shipping, we deliver directly to any designated freight forwarder warehouse in China, or quote international air express and sea freight once destination and carton volume are confirmed. Formal orders proceed via Alibaba Trade Assurance or a signed bilateral contract."
+        ]
+      }
+    ],
+    "checklist": [
+      "Target base outsole & category (dress knit oxford, work slip-on, or walking sneaker)",
+      "Target order tier (50 wholesale, 300 light private label, or 500 custom colorway)",
+      "Preferred size run (Men's EU 38–47 or Unisex EU 36–45) and color split",
+      "Vector brand logo file (AI or PDF) and desired placement (insole, tongue patch, heel, box)",
+      "China forwarder warehouse details or destination port for freight estimation"
+    ],
+    "relatedProductCodes": [
+      "BQ-OX01",
+      "BQ-WK01",
+      "BQ031",
+      "BQ008"
+    ],
+    "relatedCollection": "breathable-lace-up",
+    "nextStep": "Share your target style direction, estimated volume, and packaging plan—we will confirm exact sampling steps and total batch costing before any production commitment."
   }
 ];
 export function getBuyerResource(slug: string) { return buyerResources.find(r => r.slug === slug); }

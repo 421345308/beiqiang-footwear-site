@@ -470,7 +470,7 @@ for (const [pathname, expected] of [
   ["/factory", /Bring a checkable factory brief into your sourcing meeting/i],
   ["/zh/factory", /给采购团队的工厂简报/],
   ["/quality-packing", /Agree the checks before your shoes are packed/i],
-  ["/oem-odm", /Build your footwear range from a suitable starting style/i],
+  ["/oem-odm", /Launch Private-Label Flyknit Shoes From 300 Pairs/i],
   ["/sample-order-process", /Try the sample before you commit to a bulk order/i],
 ]) {
   test(`server-renders the ${pathname} trust page`, async () => {

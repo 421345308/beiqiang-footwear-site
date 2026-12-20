@@ -4892,5 +4892,41 @@
       "role": "on-foot",
       "colour": "Black"
     }
+  ],
+  "BQ-OX01": [
+    {
+      "role": "colour",
+      "colour": "Navy / Tan"
+    },
+    {
+      "role": "colour",
+      "colour": "Heather Grey / Tan"
+    },
+    {
+      "role": "colour",
+      "colour": "Black / White Sole"
+    },
+    {
+      "role": "on-foot",
+      "colour": "Navy / Tan"
+    }
+  ],
+  "BQ-WK01": [
+    {
+      "role": "colour",
+      "colour": "All Black"
+    },
+    {
+      "role": "colour",
+      "colour": "Dark Charcoal"
+    },
+    {
+      "role": "colour",
+      "colour": "Deep Navy"
+    },
+    {
+      "role": "on-foot",
+      "colour": "All Black"
+    }
   ]
 }

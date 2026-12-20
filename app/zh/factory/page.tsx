@@ -6,7 +6,7 @@ import { pageAlternates } from "../../lib/public-locales";
 
 export const metadata: Metadata = { title: "泉州鞋类工厂｜贝强鞋业", description: "走进贝强在泉州的自有厂房与车间，看鞋面车缝、成品质检与装箱实景，了解休闲鞋批发、寄样与品牌定制。", alternates: pageAlternates("/factory/", "zh") };
 const data: ChineseCapabilityPageData = {
-  englishHref: "/factory/", factoryReviewPackProductCount: productCount, eyebrow: "泉州源头鞋厂直供", title: "泉州贝强休闲鞋工厂", introduction: "贝强鞋业 2015 年成立于泉州，自有厂房超过 3,000 ㎡，年产 20 万双。我们为批发商、进口商和品牌客户生产休闲鞋与纺织面料鞋，也承接国内鞋类品牌的生产订单。", primaryCta: "提交采购需求", primaryHref: "/zh/sourcing-review/",
+  englishHref: "/factory/", factoryReviewPackProductCount: productCount, eyebrow: "泉州源头鞋厂直供", title: "泉州贝强休闲鞋工厂", introduction: "贝强鞋业 2015 年成立于福建泉州，深耕飞织与休闲步行鞋制造十余年，经验丰富。我们为海外批发商、进口商和品牌客户生产休闲鞋与纺织面料鞋，也长期承接国内鞋类品牌的生产订单。", primaryCta: "提交采购需求", primaryHref: "/zh/sourcing-review/",
   proofLabel: "工厂与生产", proofTitle: "从鞋面车缝到成品装箱", proofCopy: "跟着镜头看车间里怎样备料、车缝鞋面、整理成品和装箱。看中哪款鞋，可以直接找我们核对用料、做法和寄样时间。", evidenceVideo: true,
   images: [{ src: "/factory-video-stills/factory-exterior.webp", alt: "贝强鞋业泉州厂区外景", caption: "泉州自有厂房" }, { src: "/factory-video-stills/stitching-line.webp", alt: "贝强车间内的制鞋产线", caption: "制鞋车间" }, { src: "/factory-video-stills/materials-storage.webp", alt: "按订单整理鞋盒的成品备货区", caption: "打包发货区" }],
   stepsTitle: "从选款到看样，先把关键问题聊清楚。", steps: [

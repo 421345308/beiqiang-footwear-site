@@ -504,6 +504,9 @@ export const facts: Record<string, readonly [string, string, string]> = {
 };
 const colourWords: Record<string, readonly [string, string, string]> = {
   "light caramel brown": ["helles Karamellbraun", "brun caramel clair", "marrón caramelo claro"],
+  "heather grey": ["meliertes Grau", "gris chiné", "gris jaspeado"],
+  "dark charcoal": ["dunkles Anthrazit", "gris anthracite foncé", "gris carbón oscuro"],
+  "deep navy": ["tiefes Marineblau", "bleu marine profond", "azul marino oscuro"],
   "stone grey/olive": ["steingrau/oliv", "gris pierre/olive", "gris piedra/oliva"],
   "caramel gold/blue": ["karamellgold/blau", "or caramel/bleu", "dorado caramelo/azul"],
   "yellow/camel": ["kamelgelb", "jaune camel", "amarillo camello"],

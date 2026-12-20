@@ -3744,5 +3744,43 @@
         5
       ]
     }
+  },
+  "BQ-OX01": {
+    "images": {
+      "Navy / Tan": 0,
+      "Heather Grey / Tan": 1,
+      "Black / White Sole": 2
+    },
+    "views": {
+      "Navy / Tan": [
+        0,
+        3
+      ],
+      "Heather Grey / Tan": [
+        1
+      ],
+      "Black / White Sole": [
+        2
+      ]
+    }
+  },
+  "BQ-WK01": {
+    "images": {
+      "All Black": 0,
+      "Dark Charcoal": 1,
+      "Deep Navy": 2
+    },
+    "views": {
+      "All Black": [
+        0,
+        3
+      ],
+      "Dark Charcoal": [
+        1
+      ],
+      "Deep Navy": [
+        2
+      ]
+    }
   }
 }

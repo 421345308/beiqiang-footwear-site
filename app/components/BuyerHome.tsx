@@ -91,7 +91,7 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
     </section>
     <SelectedStyles locale={locale} />
     <HomeProductDiscovery products={products} locale={locale} />
-    <section className="studio-factory" id="factory"><div className="studio-factory-video"><FactoryEvidenceVideo locale={locale} lazy /></div><div className="studio-factory-copy"><h2>{t("Inside our Quanzhou factory.","走进泉州制鞋车间")}</h2><p>{t("Established in Quanzhou in 2015, Beiqiang has a manufacturing base of over 3,000 square metres and an annual output of 200,000 pairs. See material preparation, upper stitching, shoe finishing and packing in our factory footage.","贝强鞋业 2015 年成立，自有厂房超过 3,000 ㎡，年产 20 万双。跟着镜头看看我们如何备料、车缝鞋面、检查成品和装箱。")}</p><dl><div><dt>{t("Location","生产所在地")}</dt><dd>{t("Quanzhou, Fujian, China","中国 · 福建 · 泉州")}</dd></div><div><dt>{t("Business","合作业务")}</dt><dd>OEM / ODM · {t("Private label · Wholesale","品牌贴牌 · 批发")}</dd></div></dl><Link className="studio-text-link" href={href("/factory")}>{t("Factory & company profile","工厂与公司介绍")} ↗</Link></div>
+    <section className="studio-factory" id="factory"><div className="studio-factory-video"><FactoryEvidenceVideo locale={locale} lazy /></div><div className="studio-factory-copy"><h2>{t("Inside our Quanzhou factory.","走进泉州制鞋车间")}</h2><p>{t("Established in Quanzhou in 2015 with over a decade of footwear manufacturing experience, Beiqiang handles material preparation, upper stitching, lasting, final inspection and export packing in-house.","贝强鞋业 2015 年成立于泉州，深耕鞋履制造十余年。跟着镜头看看我们在自有车间如何备料、车缝鞋面、检查成品和装箱。")}</p><dl><div><dt>{t("Location","生产所在地")}</dt><dd>{t("Quanzhou, Fujian, China","中国 · 福建 · 泉州")}</dd></div><div><dt>{t("Business","合作业务")}</dt><dd>OEM / ODM · {t("Private label · Wholesale","品牌贴牌 · 批发")}</dd></div></dl><Link className="studio-text-link" href={href("/factory")}>{t("Factory & company profile","工厂与公司介绍")} ↗</Link></div>
       <div className="factory-gallery">
         {[
           ["factory-exterior", "Quanzhou Direct Factory", "泉州自有厂房"],
@@ -105,7 +105,7 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
       </div>
       <div className="factory-capabilities">
         {[
-          [t("Est. 2015 · 3,000+ m²", "2015 年建厂 · 3,000+ ㎡"), t("200,000 pairs annual production capacity in Quanzhou, Fujian.", "福建泉州自有制造基地，年产 20 万双。")],
+          [t("Est. 2015 · 10+ Years Experience", "2015 年建厂 · 十余年制鞋经验"), t("Direct flyknit & EVA footwear manufacturing in Quanzhou, Fujian.", "福建泉州自有鞋履制造基地，深耕飞织与 EVA 休闲步行鞋十余年。")],
           [t("Brand OEM Experience", "成熟品牌代工经验"), t("Proven production track record supporting established domestic footwear brands.", "长期为国内成熟鞋类品牌提供稳定生产支持。")],
           [t("2 / 300 / 500 Flexible MOQ", "2 / 300 / 500 灵活起订"), t("Ready-stock 2-pair trials, 300-pair private label, 500-pair deep OEM.", "2 双现货试单、300 双轻度贴牌、500 双深度定制。")],
           [t("Trade Assurance & Logistics", "信保交易与灵活发运"), t("We support Alibaba Trade Assurance and third-party QC.", "支持阿里信保和第三方验货。") + " " + order.delivery],

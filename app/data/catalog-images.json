@@ -641,6 +641,12 @@
     "06_on-foot",
     "07_pair"
   ],
+  "bq-ox01": [
+    "01_main",
+    "02_heather_grey",
+    "03_black_white",
+    "04_lifestyle"
+  ],
   "bq-s0921": [
     "01_main",
     "02_grey",
@@ -684,6 +690,12 @@
     "02_camel",
     "03_beige",
     "04_camel"
+  ],
+  "bq-wk01": [
+    "01_main",
+    "02_dark_charcoal",
+    "03_deep_navy",
+    "04_lifestyle"
   ],
   "bq001": [
     "01_main",

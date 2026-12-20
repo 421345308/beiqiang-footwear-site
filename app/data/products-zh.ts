@@ -3,6 +3,8 @@ import reviewedCatalog from "./reviewed-catalog.json" with { type: "json" };
 import type { Product } from "./products";
 
 const names: Record<string, string> = {
+    "BQ-OX01": "男士商务飞织布洛克牛津休闲鞋（轻量 EVA 底 EU 38–47）",
+    "BQ-WK01": "男女同款防泼水久站工作飞织一脚蹬（厚底全黑 EVA EU 36–45）",
     "BQ-S0921": "极简平底大码飞织一脚蹬休闲鞋",
     "BQ-S2663": "超大码 EU 36–49 弹力飞织袜套步行鞋",
     "BQ-S2672": "镂空缓震免系带飞织闪穿步行鞋",
@@ -84,6 +86,11 @@ const names: Record<string, string> = {
 };
 
 const colors: Record<string, string> = {
+  "Navy / Tan": "深海蓝 / 焦糖棕标",
+  "Heather Grey / Tan": "浅麻灰 / 焦糖棕标",
+  "Black / White Sole": "哑光纯黑 / 纯白底",
+  "Dark Charcoal": "深炭灰",
+  "Deep Navy": "医护藏青",
   "Light Caramel Brown": "浅焦糖棕",
   "Stone Grey/Olive": "石灰拼橄榄绿",
   "Caramel Gold/Blue": "焦糖金拼蓝",
@@ -329,6 +336,8 @@ export function productSummaryZh(product: Product) {
     "BQ-LQ060": "网面侧片与鞋头覆片拼接，织带鞋带孔搭配低帮休闲轮廓。",
     BQ038: "厚底针织系带步行鞋，提供常规及秋冬加绒多色可选，覆盖 EU 35–45。",
     BQ047: "男士高帮袜套式针织套穿鞋，弹力罗纹鞋口配轻量缓震底，覆盖 EU 39–45。",
+    "BQ-OX01": "透气布洛克翼尖飞织鞋面，预留空白超纤后跟与鞋舌 Logo 压印位，搭配轻量纯白平底 EVA 鞋底，覆盖男码 EU 38–47。",
+    "BQ-WK01": "高密度防泼水弹力飞织鞋面配哑光黑热熔鞋头/后跟护片，无系带袜套一脚蹬搭配厚底缓震全黑 EVA 鞋底，覆盖男女同款 EU 36–45。",
   };
   return descriptions[product.code] || `${productNameZh(product)}${product.size ? `，${product.size}` : ""}，提供${product.colors.length}种配色。`;
 }

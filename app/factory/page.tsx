@@ -25,7 +25,7 @@ const data: CapabilityPageData = {
   proofLabel: "INSIDE BEIQIANG",
   proofTitle: "Take a look around our workshop.",
   proofCopy:
-    "See upper stitching at 0:40, shoes on the last at 1:25 and box packing at 2:05. Our production site covers over 3,000 square metres, with an annual output of 200,000 pairs. We have also produced footwear for brands in China.",
+    "See upper stitching at 0:40, shoes on the last at 1:25 and box packing at 2:05. Established in Quanzhou in 2015 with over a decade of hands-on footwear manufacturing experience, we handle upper stitching, lasting, inspection and export packing in-house, and have also produced footwear for domestic brands in China.",
   images: [
     {
       src: "/factory-video-stills/factory-exterior.webp",

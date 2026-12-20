@@ -18,13 +18,13 @@ type Copy = {
 export const wholesaleCopy: Record<PublicLocale, Copy> = {
   en: {
     sample: "Order 2-Pair Sample", quote: "Request Wholesale Quote", catalogPdf: "Download 4-Page Factory Lookbook (PDF)", styles: "Compare the styles", questions: "Buyer questions",
-    factory: "Quanzhou Direct Factory · Est. 2015 · 3,000+ sqm · 200,000 pairs/year",
+    factory: "Quanzhou Direct Factory · Est. 2015 · 10+ Years Experience",
     sampleQuestion: "What should I specify for a paid sample?",
     sampleAnswer: "Choose a style code, colour and size for each of the two pairs. We confirm availability and sample cost. Ready-stock pairs dispatch in 3–5 business days.",
     factoryProof: {
       eyebrow: "INSIDE OUR QUANZHOU WORKSHOP",
       heading: "Built on dedicated wide-toe and extended-size lasts.",
-      body: "Since 2015, our 3,000+ sqm Quanzhou production floor (200,000 pairs/year) has handled in-house upper stitching, lasting, final inspection and export staging—giving wholesalers and footwear brands consistent fit across every size run.",
+      body: "Since 2015, our Quanzhou factory has over a decade of hands-on experience in in-house upper stitching, lasting, final inspection and export staging—giving wholesalers and footwear brands consistent fit across every size run.",
       cta: "Watch our Quanzhou factory tour",
       captions: ["Quanzhou factory entrance", "In-house stitching & lasting floor", "Finished orders staged for dispatch"],
     },
@@ -57,13 +57,13 @@ export const wholesaleCopy: Record<PublicLocale, Copy> = {
   },
   de: {
     sample: "2 Musterpaare bestellen", quote: "Großhandelsangebot anfordern", catalogPdf: "4-Seiten-Werkskatalog (PDF)", styles: "Modelle im Vergleich", questions: "Fragen zum Einkauf",
-    factory: "Direkt ab Werk in Quanzhou · Seit 2015 · Über 3.000 m² · 200.000 Paar pro Jahr",
+    factory: "Direkt ab Werk in Quanzhou · Seit 2015 · Über 10 Jahre Erfahrung",
     sampleQuestion: "Welche Angaben braucht das Werk für kostenpflichtige Muster?",
     sampleAnswer: "Nennen Sie für jedes der beiden Paare Modellnummer, Farbe und Größe. Wir bestätigen Verfügbarkeit und Musterpreis. Lagerware wird in 3–5 Werktagen versandt.",
     factoryProof: {
       eyebrow: "EINBLICK IN UNSER WERK IN QUANZHOU",
       heading: "Gefertigt auf Leisten für breiten Vorfuß und große Größen.",
-      body: "Seit 2015 fertigen wir auf über 3.000 m² in Quanzhou (200.000 Paar/Jahr) mit eigener Schaftnäherei, Zwickerei, Endkontrolle und Exportverpackung – für verlässliche Passform über alle Größen.",
+      body: "Seit 2015 fertigen wir in Quanzhou mit über zehn Jahren Erfahrung in eigener Schaftnäherei, Zwickerei, Endkontrolle und Exportverpackung – für verlässliche Passform über alle Größen.",
       cta: "Werksrundgang in Quanzhou ansehen",
       captions: ["Werkseingang in Quanzhou", "Eigene Näh- und Fertigungslinie", "Versandfertige Aufträge im Lager"],
     },
@@ -96,13 +96,13 @@ export const wholesaleCopy: Record<PublicLocale, Copy> = {
   },
   es: {
     sample: "Pedir 2 pares de muestra", quote: "Solicitar presupuesto mayorista", catalogPdf: "Descargar catálogo de fábrica (PDF)", styles: "Comparar modelos", questions: "Preguntas de compra",
-    factory: "Directo de fábrica en Quanzhou · Desde 2015 · Más de 3.000 m² · 200.000 pares al año",
+    factory: "Directo de fábrica en Quanzhou · Desde 2015 · Más de 10 años de experiencia",
     sampleQuestion: "¿Qué datos hacen falta para pedir muestras de pago?",
     sampleAnswer: "Indique la referencia, el color y la talla de cada uno de los dos pares. Confirmamos disponibilidad y precio. Los pares en stock se expiden en 3–5 días laborables.",
     factoryProof: {
       eyebrow: "DENTRO DE NUESTRA FÁBRICA EN QUANZHOU",
       heading: "Fabricación con hormas dedicadas para puntera amplia y tallas grandes.",
-      body: "Desde 2015, nuestra planta de más de 3.000 m² en Quanzhou (200.000 pares/año) realiza aparado, montado, control final y preparación de exportación para mantener un ajuste uniforme en toda la curva de tallas.",
+      body: "Desde 2015, nuestra fábrica en Quanzhou suma más de diez años de experiencia en aparado, montado, control final y preparación de exportación para mantener un ajuste uniforme en toda la curva de tallas.",
       cta: "Ver el recorrido por la fábrica",
       captions: ["Entrada de la fábrica en Quanzhou", "Línea de aparado y montaje", "Pedidos listos para expedición"],
     },
@@ -135,13 +135,13 @@ export const wholesaleCopy: Record<PublicLocale, Copy> = {
   },
   fr: {
     sample: "Commander 2 paires d’échantillons", quote: "Demander un devis de gros", catalogPdf: "Télécharger le catalogue d’usine (PDF)", styles: "Comparer les modèles", questions: "Questions des acheteurs",
-    factory: "En direct de notre usine de Quanzhou · Depuis 2015 · Plus de 3 000 m² · 200 000 paires par an",
+    factory: "En direct de notre usine de Quanzhou · Depuis 2015 · Plus de 10 ans d'expérience",
     sampleQuestion: "Que préciser pour commander des échantillons payants ?",
     sampleAnswer: "Indiquez la référence, le coloris et la pointure de chacune des deux paires. Nous confirmons la disponibilité et le prix. Les paires en stock sont expédiées sous 3 à 5 jours ouvrés.",
     factoryProof: {
       eyebrow: "AU CŒUR DE NOTRE USINE DE QUANZHOU",
       heading: "Monté sur des formes dédiées à l’avant-pied large et aux grandes pointures.",
-      body: "Depuis 2015, notre atelier de plus de 3 000 m² à Quanzhou (200 000 paires/an) assure piqûre, montage, contrôle qualité et préparation export pour garantir un chaussant régulier sur chaque série.",
+      body: "Depuis 2015, notre usine de Quanzhou réunit plus de dix ans d'expérience en piqûre, montage, contrôle qualité et préparation export pour garantir un chaussant régulier sur chaque série.",
       cta: "Voir la visite de notre usine",
       captions: ["Entrée de l’usine à Quanzhou", "Atelier de piqûre et montage", "Commandes prêtes pour expédition"],
     },
@@ -174,13 +174,13 @@ export const wholesaleCopy: Record<PublicLocale, Copy> = {
   },
   zh: {
     sample: "订购 2 双付费样品", quote: "索取批发报价", catalogPdf: "下载 4 页工厂实拍画册 (PDF)", styles: "对比鞋款与尺码", questions: "采购常见问题",
-    factory: "泉州源头鞋厂直供 · 2015 年成立 · 3,000 多平方米厂房 · 年产 20 万双",
+    factory: "泉州源头鞋厂直供 · 2015 年成立 · 十余年制鞋经验",
     sampleQuestion: "订购两双付费样品，需要提供哪些信息？",
     sampleAnswer: "请分别注明两双鞋的款号、颜色和尺码。我们按款确认库存与样品费用，现货样品在 3–5 个工作日内发出。",
     factoryProof: {
       eyebrow: "泉州实景生产车间",
       heading: "自有宽楦与大码产线，确保整单脚感与品控一致。",
-      body: "自 2015 年起，我们立足泉州 3,000+㎡ 自有厂房（年产 20 万双），覆盖针车、成型、检验与外贸装箱全流程，为海外批发商与品牌方提供稳定的大货交付能力。",
+      body: "自 2015 年起，我们立足福建泉州自有鞋厂，深耕制鞋行业十余年，覆盖针车、成型、检验与外贸装箱全流程，为海外批发商与品牌方提供稳定的大货交付能力。",
       cta: "查看泉州工厂实拍视频",
       captions: ["泉州工厂外景", "车间针车与成型工序", "成品检验与出货备货区"],
     },

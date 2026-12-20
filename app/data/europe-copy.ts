@@ -350,9 +350,9 @@ export const copy = {
     "Beiqiang · Fabricación de calzado en Quanzhou",
   ],
   factoryText: [
-    "Quanzhou Beiqiang Footwear & Apparel Co., Ltd. arbeitet mit Marken und professionellen Einkäufern an bestehenden Modellen und OEM/ODM-Projekten. Unsere 2015 gegründete Fabrik in Quanzhou liefert direkt. Auf über 3.000 m² fertigen wir jährlich 200.000 Paar Schuhe.",
-    "Quanzhou Beiqiang Footwear & Apparel Co., Ltd. travaille avec les marques et acheteurs professionnels sur des modèles existants et des projets OEM/ODM. Fondée en 2015 à Quanzhou, notre usine vous fournit en direct. Nos ateliers couvrent plus de 3 000 m² et produisent 200 000 paires par an.",
-    "Quanzhou Beiqiang Footwear & Apparel Co., Ltd. trabaja con marcas y compradores profesionales en modelos existentes y proyectos OEM/ODM. Nuestra fábrica de Quanzhou, fundada en 2015, suministra directamente al comprador. Producimos 200.000 pares al año en más de 3.000 m².",
+    "Quanzhou Beiqiang Footwear & Apparel Co., Ltd. arbeitet mit Marken und professionellen Einkäufern an bestehenden Modellen und OEM/ODM-Projekten. Unsere 2015 gegründete Fabrik in Quanzhou verfügt über mehr als zehn Jahre Erfahrung in der Schuhfertigung.",
+    "Quanzhou Beiqiang Footwear & Apparel Co., Ltd. travaille avec les marques et acheteurs professionnels sur des modèles existants et des projets OEM/ODM. Fondée en 2015 à Quanzhou, notre usine met plus de dix ans d'expérience dans la fabrication de chaussures au service de vos commandes.",
+    "Quanzhou Beiqiang Footwear & Apparel Co., Ltd. trabaja con marcas y compradores profesionales en modelos existentes y proyectos OEM/ODM. Nuestra fábrica de Quanzhou, fundada en 2015, cuenta con más de diez años de experiencia en la fabricación de calzado.",
   ],
   videoNote: [
     "Originalaufnahmen · englischer Kommentar, englische und chinesische Untertitel",

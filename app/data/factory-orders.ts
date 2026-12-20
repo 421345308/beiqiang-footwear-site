@@ -2,7 +2,7 @@
 export const factoryOrders = {
   en: {
     factory: "Quanzhou Direct Factory",
-    facts: "Est. 2015 · 3,000+ sqm · 200,000 pairs/year",
+    facts: "Est. 2015 · 10+ years footwear manufacturing experience",
     heading: "Factory Order Quick-Spec",
     tiers: [
       { title: "Stock trial", minimum: "2 pairs", detail: "Paid ready-stock samples dispatched in 3–5 working days to verify fit, materials, and workmanship before bulk orders." },
@@ -14,7 +14,7 @@ export const factoryOrders = {
   },
   zh: {
     factory: "泉州源头鞋厂直供",
-    facts: "2015 年成立 · 3,000+ ㎡厂房 · 年产 20 万双",
+    facts: "2015 年成立 · 十余年泉州源头鞋履制造经验",
     heading: "工厂起订速览",
     tiers: [
       { title: "现货试单", minimum: "2 双起", detail: "现货付费拿样，3–5 个工作日发出，先核验版型、用料与做工再谈大货。" },
