@@ -5,9 +5,9 @@ import ChineseSiteFooter from "../../components/ChineseSiteFooter";
 import { chineseBuyerResources } from "../../data/resources-zh";
 
 export const metadata: Metadata = {
-  title: "鞋类B2B采购知识与清单 | 贝强鞋业",
+  title: "鞋厂代工成本、宽头内长与50双贴牌指南｜贝强鞋业",
   description:
-    "面向进口商、批发商、线上卖家和品牌买家的鞋类询价、样品审核与品牌贴牌采购指南。",
+    "面向跨境鞋牌与亚马逊FBA卖家的泉州鞋厂实操指南：不到$1,000启动50双贴牌、EU 36–48宽鞋头实测内长降退货、公模50双 vs 3,000双开模工厂对比与25双17kg箱规。",
   alternates: {
     canonical: "https://www.beiqiang.online/zh/resources/",
     languages: {
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "鞋类B2B采购知识与清单",
+    title: "鞋厂代工成本、宽头内长与50双贴牌指南｜贝强鞋业",
     description:
-      "准备更清晰的询价、控制样品审核，并把品牌贴牌鞋类项目推进到正式订单。",
+      "不到$1,000启动50双贴牌蓝图、EU 36–48实测内长表与公模 vs 开模鞋厂透明对比。",
     url: "https://www.beiqiang.online/zh/resources/",
     type: "website",
     locale: "zh_CN",

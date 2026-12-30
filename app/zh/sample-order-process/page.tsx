@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ChineseCapabilityPage, { type ChineseCapabilityPageData } from "../../components/ChineseCapabilityPage";
 
 export const metadata: Metadata = {
-  title: "鞋类样品与大货订单流程（2 双起 1–5 天发样）｜贝强鞋业",
-  description: "现货 2 双试样 1–5 天发出（$10.5–$15/双参考 + 运费），轻定制加 Logo 5–7 天打样、12–18 天交大货，300 双换色 20–30 天交付，全流程透明核验。",
+  title: "2双鞋样1–5天发货｜5–7天Logo打样·12–18天大货｜贝强鞋厂",
+  description: "现货2双试样1–5天发出（$10.5–$15/双参考+运费），轻定制加Logo 5–7天打样、12–18天交大货，300双换色20–30天交付，全流程透明核验。",
   alternates: {
     canonical: "https://www.beiqiang.online/zh/sample-order-process/",
     languages: {

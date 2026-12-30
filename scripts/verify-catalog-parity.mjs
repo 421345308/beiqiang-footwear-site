@@ -1,5 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { PUBLISHED_PRODUCT_CODES } from "../app/data/published-product-codes.ts";
+import { isEnglishSitemapProductSlug } from "../app/lib/public-locales.ts";
+
+export const EXPECTED_SITEMAP_PRODUCT_CODES = new Set(
+  [...PUBLISHED_PRODUCT_CODES].filter((code) => isEnglishSitemapProductSlug(code.toLowerCase())),
+);
 
 // Read public catalogue metadata over the existing SSH channel. No API/DB secrets,
 // writes, service changes, or public diagnostic endpoint are needed.
@@ -38,11 +43,12 @@ export function readVpsCatalogue(execImpl = execFileSync) {
 }
 
 export async function verifyCatalogParity(origins, options = {}) {
-  const expected = options.expected || PUBLISHED_PRODUCT_CODES;
+  const expectedVps = options.expected || PUBLISHED_PRODUCT_CODES;
+  const expectedSitemap = options.expectedSitemap || options.expected || EXPECTED_SITEMAP_PRODUCT_CODES;
   const results = [];
   try {
     const vps = await (options.readVps || readVpsCatalogue)();
-    results.push({ target: "VPS inquiry whitelist", release: vps.release, ...compareCodes(expected, vps.codes) });
+    results.push({ target: "VPS inquiry whitelist", release: vps.release, ...compareCodes(expectedVps, vps.codes) });
   } catch (error) { results.push({ target: "VPS inquiry whitelist", ok: false, error: error.message }); }
   for (const origin of origins) {
     try {
@@ -50,7 +56,7 @@ export async function verifyCatalogParity(origins, options = {}) {
       if (!/^https?:$/.test(base.protocol)) throw new Error("Invalid origin");
       const response = await (options.fetchImpl || fetch)(`${base.origin}/sitemap.xml?catalog-check=${Date.now()}`, { headers: { "cache-control": "no-cache" }, signal: AbortSignal.timeout(20000) });
       if (!response.ok) throw new Error(`Sitemap HTTP ${response.status}`);
-      results.push({ target: base.origin, ...compareCodes(expected, sitemapCodes(await response.text())) });
+      results.push({ target: base.origin, ...compareCodes(expectedSitemap, sitemapCodes(await response.text())) });
     } catch (error) { results.push({ target: origin, ok: false, error: error.message }); }
   }
   return results;

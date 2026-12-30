@@ -3,6 +3,7 @@ import Link from "next/link";
 import CollectionNavigation from "../../components/CollectionNavigation";
 import { collectionIntro } from "../../data/collection-intros";
 import { pageAlternates } from "../../lib/public-locales";
+import { collectionSeoMetadata } from "../../lib/seo-metadata";
 import { notFound } from "next/navigation";
 import ProductCard from "../../components/ProductCard";
 import SiteFooter from "../../components/SiteFooter";
@@ -26,23 +27,24 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const collection = getCollection((await params).slug);
   if (!collection) return {};
-  const description = collectionIntro(collection.slug, "en", collection.description);
+  const fallbackDescription = collectionIntro(collection.slug, "en", collection.description);
+  const seo = collectionSeoMetadata(collection.slug, "en", collection.title, fallbackDescription);
   const canonical = `https://www.beiqiang.online/collections/${collection.slug}/`;
   return {
-    title: `${collection.title} | Beiqiang Footwear`,
-    description,
+    title: seo.title,
+    description: seo.description,
     alternates: pageAlternates(`/collections/${collection.slug}`),
     openGraph: {
-      title: `${collection.title} | Beiqiang Footwear`,
-      description,
+      title: seo.title,
+      description: seo.description,
       url: canonical,
       locale: "en_US",
       images: ["https://www.beiqiang.online/og.jpg"],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${collection.title} | Beiqiang Footwear`,
-      description,
+      title: seo.title,
+      description: seo.description,
       images: ["https://www.beiqiang.online/og.jpg"],
     },
   };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import WholesaleSolution, { wholesaleMetadata } from "../../../components/WholesaleSolution";
 import { isWholesaleSlug, wholesaleSlugs } from "../../../lib/public-locales";
+import { solutionSeoMetadata } from "../../../lib/seo-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ChineseProductCard from "../../../components/ChineseProductCard";
@@ -24,18 +25,29 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (isWholesaleSlug(slug)) return wholesaleMetadata("zh", slug);
+  if (isWholesaleSlug(slug)) {
+    const base = wholesaleMetadata("zh", slug);
+    const seo = solutionSeoMetadata(slug, "zh", String(base.title || slug), String(base.description || ""));
+    return {
+      ...base,
+      title: seo.title,
+      description: seo.description,
+      openGraph: { ...base.openGraph, title: seo.title, description: seo.description },
+      twitter: { ...base.twitter, title: seo.title, description: seo.description },
+    };
+  }
   const program = getChineseSourcingProgram(slug);
   if (!program) return {};
+  const seo = solutionSeoMetadata(program.slug, "zh", program.title, program.description);
   const canonical = `https://www.beiqiang.online/zh/solutions/${program.slug}/`;
   const english = `https://www.beiqiang.online/solutions/${program.slug}/`;
   return {
-    title: `${program.title} | 贝强鞋业`,
-    description: program.description,
+    title: seo.title,
+    description: seo.description,
     alternates: { canonical, languages: { "zh-CN": canonical, en: english, "x-default": english } },
     openGraph: {
-      title: program.title,
-      description: program.description,
+      title: seo.title,
+      description: seo.description,
       url: canonical,
       type: "website",
       locale: "zh_CN",

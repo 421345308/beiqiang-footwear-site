@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ChineseCapabilityPage, { type ChineseCapabilityPageData } from "../../components/ChineseCapabilityPage";
 
 export const metadata: Metadata = {
-  title: "鞋类质检与实测外箱装箱规范（25 双胶袋 17 kg / 12 双盒装）｜贝强鞋业",
-  description: "查看泉州鞋厂人工质检与实测外箱数据：OPP 胶袋装 25 双/箱（69×59×33.5 cm，约 17 kg，0.1364 CBM，低于亚马逊 50 lb 限重省近半运费）或 12 双盒装，支持 FNSKU 贴标与直发国内货代仓。",
+  title: "25双17kg FBA鞋类箱规与工厂质检｜省半泡重｜贝强鞋业",
+  description: "泉州鞋厂人工质检与实测外箱数据：OPP胶袋装25双/箱（69×59×33.5 cm，约17 kg，0.1364 CBM，低于亚马逊50 lb限重省近半运费）或12双盒装，支持FNSKU贴标。",
   alternates: {
     canonical: "https://www.beiqiang.online/zh/quality-packing/",
     languages: {

@@ -5,9 +5,9 @@ import SiteFooter from "../components/SiteFooter";
 import { buyerResources } from "../data/resources";
 
 export const metadata: Metadata = {
-  title: "Footwear Sourcing Resources for B2B Buyers | Beiqiang",
+  title: "Shoe Manufacturing & Private-Label Guides (50-Pr) | Beiqiang",
   description:
-    "Practical footwear RFQ, sample approval and private-label sourcing guides for importers, wholesalers, online sellers and brand buyers.",
+    "Data-backed China shoe sourcing guides: 50-pair private-label launch under $1,000, wide-toe EU 36–48 insole cm sizing, open-mold vs custom-mold factory math & FBA cartons.",
   alternates: {
     canonical: "https://www.beiqiang.online/resources/",
     languages: {
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Footwear Sourcing Resources for B2B Buyers",
+    title: "Shoe Manufacturing & Private-Label Guides (50-Pr) | Beiqiang",
     description:
-      "Build clearer RFQs, control sample approval and move private-label footwear projects toward a formal order.",
+      "50-pair private-label launch blueprint, EU 36–48 wide-toe insole cm sizing, open-mold vs custom-mold comparison & FBA carton math.",
     url: "https://www.beiqiang.online/resources/",
     type: "website",
   },

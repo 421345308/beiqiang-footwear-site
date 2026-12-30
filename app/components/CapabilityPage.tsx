@@ -4,6 +4,7 @@ import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import FactoryEvidenceVideo from "./FactoryEvidenceVideo";
 import FactoryReviewPack from "./FactoryReviewPack";
+import FactoryComparisonTable from "./FactoryComparisonTable";
 import { factoryVideoSchema } from "../lib/factory-video-schema";
 import type { ReactNode } from "react";
 
@@ -82,6 +83,8 @@ export default function CapabilityPage({ data, heroAside }: { data: CapabilityPa
           {data.steps.map((step, index) => <article key={step.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{step.title}</h3><p>{step.copy}</p></article>)}
         </div>
       </section>
+
+      {data.chineseHref === "/zh/oem-odm/" && <FactoryComparisonTable locale="en" />}
 
       <section className="capability-checks">
         <article><p className="eyebrow eyebrow-light">START HERE</p><h2>{data.confirmedTitle}</h2><ul>{data.confirmed.map((item) => <li key={item}>{item}</li>)}</ul></article>

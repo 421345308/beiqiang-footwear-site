@@ -3,9 +3,9 @@ import CapabilityPage, {
   type CapabilityPageData,
 } from "../components/CapabilityPage";
 export const metadata: Metadata = {
-  title: "Low-MOQ Private Label & Flyknit Shoe OEM Factory (50–300 Pairs) | Beiqiang Footwear",
+  title: "Private Label Shoe OEM · 50-Pair Logo · $0 Mold | Beiqiang",
   description:
-    "Quanzhou direct flyknit & EVA footwear factory (est. 2015). 50–100 pair custom logo OEM (12–18d bulk), 50-pair neutral box labeling, 300–500 printed boxes, and 300-pair custom colorways on open-mold EVA outsoles with zero sole tooling fees.",
+    "Quanzhou direct flyknit & EVA shoe factory (est. 2015): 50-pair logo OEM ($30–$50 setup, 12–18d bulk), 300-pair custom colors, $0 sole mold fee, 25-pair 17kg FBA carton.",
   alternates: {
     canonical: "https://www.beiqiang.online/oem-odm/",
     languages: {

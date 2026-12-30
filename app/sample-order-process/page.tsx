@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import CapabilityPage, { type CapabilityPageData } from "../components/CapabilityPage";
 export const metadata: Metadata = {
-  title: "Footwear Sample & Order Process (2-Pair Trial in 1–5 Days) | Beiqiang Footwear",
-  description: "Order 2-pair ready-stock shoe samples ($10.5–$15/pair ref. + freight, 1–5d dispatch) or 5–7d custom logo pre-production samples directly from our Quanzhou factory, then scale smoothly into 50–300 pair bulk orders.",
+  title: "2-Pair Shoe Samples in 1–5 Days · 50-Pair Bulk | Beiqiang",
+  description: "Order 2 ready-stock shoe samples ($10.5–$15/pr ref. + freight, 1–5d dispatch) or 5–7d logo pre-production samples direct from Quanzhou, then scale to 50–300+ pairs.",
   alternates: {
     canonical: "https://www.beiqiang.online/sample-order-process/",
     languages: {

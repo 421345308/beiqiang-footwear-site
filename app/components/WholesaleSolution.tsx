@@ -7,6 +7,7 @@ import { productTitle, productSizeNote } from "../data/europe-products";
 import { localizedPath, pageAlternates, siteOrigin, type PublicLocale, type WholesaleSlug } from "../lib/public-locales";
 import { productMediaUrl } from "../lib/product-media-url";
 import FactoryOrderCard from "./FactoryOrderCard";
+import LandedCostCalculator from "./LandedCostCalculator";
 
 export function wholesaleMetadata(locale: PublicLocale, slug: WholesaleSlug): Metadata {
   const { title, intro } = wholesaleCopy[locale].pages[slug];
@@ -73,6 +74,16 @@ export default function WholesaleSolution({ locale, slug }: { locale: PublicLoca
         </a>)}
       </div>
     </section>
+    {slug === "amazon-fba-shopify-shoe-supplier" && (
+      <LandedCostCalculator
+        locale={locale}
+        defaultStyle="widetoe"
+        defaultQty={100}
+        defaultBranding="logo"
+        defaultPacking="opp"
+        sourceContext={`solution_${slug}`}
+      />
+    )}
     <section className="wholesale-factory-proof">
       <div className="wholesale-factory-head">
         <div>

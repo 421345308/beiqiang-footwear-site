@@ -3,6 +3,7 @@ import Link from "next/link";
 import CollectionNavigation from "../../../components/CollectionNavigation";
 import { collectionIntro } from "../../../data/collection-intros";
 import { pageAlternates } from "../../../lib/public-locales";
+import { collectionSeoMetadata } from "../../../lib/seo-metadata";
 import { notFound } from "next/navigation";
 import ChineseProductCard from "../../../components/ChineseProductCard";
 import ChineseSiteFooter from "../../../components/ChineseSiteFooter";
@@ -27,23 +28,24 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const collection = getChineseCollection((await params).slug);
   if (!collection) return {};
-  const description = collectionIntro(collection.slug, "zh", collection.description);
+  const fallbackDescription = collectionIntro(collection.slug, "zh", collection.description);
+  const seo = collectionSeoMetadata(collection.slug, "zh", collection.title, fallbackDescription);
   const canonical = `https://www.beiqiang.online/zh/collections/${collection.slug}/`;
   return {
-    title: `${collection.title}｜贝强鞋业`,
-    description,
+    title: seo.title,
+    description: seo.description,
     alternates: pageAlternates(`/collections/${collection.slug}`, "zh"),
     openGraph: {
-      title: `${collection.title}｜贝强鞋业`,
-      description,
+      title: seo.title,
+      description: seo.description,
       url: canonical,
       locale: "zh_CN",
       images: ["https://www.beiqiang.online/og.jpg"],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${collection.title}｜贝强鞋业`,
-      description,
+      title: seo.title,
+      description: seo.description,
       images: ["https://www.beiqiang.online/og.jpg"],
     },
   };

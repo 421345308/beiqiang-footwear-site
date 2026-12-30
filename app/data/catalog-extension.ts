@@ -367,7 +367,7 @@ export const supplementaryProducts: Product[] = [
     highlights: [
       "Wingtip brogue breathable flyknit upper built on verified open-mold flat EVA outsole (EU 38–47)",
       "Blank microfiber heel counter, tongue patch, and removable insole ready for embossed or printed private-label logos",
-      "50-pair wholesale MOQ (mixed EU sizes), 300-pair light private label, and 500-pair custom flyknit yarn Pantone colorways",
+      "50–100 pair custom logo OEM (existing styles from 50 pairs, 12–18d bulk) and 300-pair custom flyknit yarn Pantone colorways with zero sole tooling fee",
     ],
     confirmBeforeQuote: confirmations, images: gallery("bq-ox01"), alibabaProductId: "1602061089080",
   },
@@ -383,7 +383,7 @@ export const supplementaryProducts: Product[] = [
     highlights: [
       "Surface-treated water-repellent tight-knit upper beads everyday water and beverage splashes while staying breathable",
       "Matte-black hot-melt toe and heel scuff guards paired with a thick cushioned sculpted all-black EVA sole (unisex EU 36–45)",
-      "50-pair wholesale MOQ, 300-pair private label (insole logo, hangtags, carton marks), and 500-pair custom uniform yarn colors",
+      "50–100 pair custom logo OEM (insole logo, hangtags, carton marks; 12–18d bulk) and 300-pair custom uniform yarn colorways with zero sole tooling fee",
     ],
     confirmBeforeQuote: confirmations, images: gallery("bq-wk01"), alibabaProductId: "1602061092072",
   },

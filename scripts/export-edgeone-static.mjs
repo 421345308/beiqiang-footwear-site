@@ -81,6 +81,9 @@ const resourceSlugs = [
   "wide-fit-shoes-sourcing-guide",
   "300-pair-flyknit-private-label-shoe-manufacturing-quanzhou",
   "china-flyknit-shoe-manufacturing-cost-moq-guide",
+  "wide-toe-box-shoe-fit-insole-return-rate-guide",
+  "launch-private-label-shoe-brand-50-pairs-guide",
+  "open-mold-vs-custom-mold-shoe-factory-comparison",
 ];
 const resourceRoutes = resourceSlugs.map((slug) => ({ pathname: `/resources/${slug}`, output: `resources/${slug}/index.html` }));
 const chineseResourceRoutes = resourceSlugs.map((slug) => ({ pathname: `/zh/resources/${slug}`, output: `zh/resources/${slug}/index.html` }));
@@ -292,7 +295,12 @@ const rawSitemapUrls = [
   ...resourceSlugs.map((slug) => ({
     path: `/resources/${slug}/`,
     frequency: "monthly",
-    priority: slug === "china-flyknit-shoe-manufacturing-cost-moq-guide" ? "0.9" : "0.8",
+    priority: [
+      "china-flyknit-shoe-manufacturing-cost-moq-guide",
+      "wide-toe-box-shoe-fit-insole-return-rate-guide",
+      "launch-private-label-shoe-brand-50-pairs-guide",
+      "open-mold-vs-custom-mold-shoe-factory-comparison",
+    ].includes(slug) ? "0.9" : "0.8",
   })),
   ...coreCollectionSlugs.map((slug) => ({ path: `/collections/${slug}/`, frequency: "weekly", priority: "0.9" })),
   ...englishSitemapProductSlugs.map((slug) => ({

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import BuyerHome from "./components/BuyerHome";
 import { pageAlternates } from "./lib/public-locales";
 export const metadata: Metadata = {
-  title: "Wide Toe Box & Flyknit Shoe Factory | 50–100 Pair Logo OEM | Beiqiang",
-  description: "Quanzhou direct shoe factory since 2015. Wide-toe & flyknit walking shoes with 2-pair ready-stock trials (1–5d dispatch), 50–100 pair custom logo OEM (12–18d bulk), and 300-pair custom colorways with zero sole tooling fee. Replies within 24h.",
+  title: "Wide-Toe Flyknit Shoe Factory | 50-Pair Logo MOQ, $8–$15 FOB",
+  description: "Quanzhou direct factory (2015): wide-toe flyknit shoes $8–$15 FOB, 2-pair sample (1–5d), 50-pair logo MOQ (12–18d), $0 sole mold, 25-pair 17kg FBA carton.",
   alternates: pageAlternates("/"),
 };
 export default function Home() { return <BuyerHome />; }

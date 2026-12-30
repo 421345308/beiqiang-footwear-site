@@ -12,8 +12,8 @@ export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(`${origin}/`),
     verification: { google: "XgyFSK5TBQEyEvk9oQYhXO35Wl_W7hznbBXK9J6g_GM" },
-    title: "Walking Shoes Manufacturer & Wholesale Supplier | Beiqiang Footwear",
-    description: "Wholesale walking shoes, knit slip-ons and private-label footwear from Beiqiang, a footwear factory in Quanzhou, China. Explore styles, discuss custom requirements and request a sample quotation.",
+    title: "Wide-Toe Flyknit Shoe Factory | 50-Pair Logo MOQ, $8–$15 FOB",
+    description: "Quanzhou direct shoe factory (est. 2015): wide-toe & flyknit shoes ($8–$15 FOB), 2-pair sample (1–5d), 50-pair logo MOQ (12–18d), $0 sole mold, 25-pair 17kg FBA carton.",
     alternates: { canonical: "https://www.beiqiang.online/", languages: { en: "https://www.beiqiang.online/", "zh-CN": "https://www.beiqiang.online/zh/", "x-default": "https://www.beiqiang.online/" } },
     icons: {
       icon: [
@@ -25,15 +25,15 @@ export function generateMetadata(): Metadata {
       apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     },
     openGraph: {
-      title: "Walking Shoes Manufacturer & Wholesale Supplier | Beiqiang Footwear",
-      description: "Walking and casual shoes for wholesalers and brands. Explore existing styles, private-label options and the sample-to-order process.",
+      title: "Wide-Toe Flyknit Shoe Factory | 50-Pair Logo MOQ, $8–$15 FOB",
+      description: "Quanzhou direct factory (est. 2015): 2-pair sample (1–5d), 50-pair logo OEM (12–18d), $0 sole mold, 25-pair 17kg (<50 lb) OPP FBA cartons.",
       type: "website",
       images: [{ url: new URL("/og.jpg", origin).toString(), width: 1536, height: 1024, alt: "Beiqiang Footwear factory supply" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Beiqiang Footwear | B2B Walking Shoe Supply",
-      description: "Request a sample and discuss specifications before bulk orders.",
+      title: "Wide-Toe Flyknit Shoe Factory · 50-Pair Logo MOQ | Beiqiang",
+      description: "2-pair sample in 1–5d, 50-pair logo OEM in 12–18d, $0 sole mold, 25-pair 17kg FBA carton.",
       images: [new URL("/og.jpg", origin).toString()],
     },
   };

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import BuyerHome from "../components/BuyerHome";
 import { pageAlternates } from "../lib/public-locales";
 export const metadata: Metadata = {
-  title: "泉州宽鞋头与飞织鞋源头工厂｜50–100双贴牌快反 · 贝强鞋业",
-  description: "泉州贝强鞋业（2015年建厂），面向国内跨境鞋类卖家（欧美宽脚舒适鞋 Shopify / Amazon $35+ 卖家）与海外品牌源头直供：2双现款试单（1–5天发货）、50–100双加Logo贴牌（12–18天大货）、300双免底模换色，24小时内厂方直复。",
+  title: "泉州宽鞋头飞织鞋源头厂｜50双加Logo·2双试样·$8-$15 FOB｜贝强",
+  description: "2015年泉州源头鞋厂直供欧美宽脚舒适鞋（Shopify/Amazon FBA $35+精品）：2双试样1–5天发、50双加Logo贴牌（12–18天、$0底模费）、25双17kg省泡胶袋箱规，24小时内直复。",
   alternates: pageAlternates("/", "zh"),
   openGraph: {
-    title: "泉州贝强鞋业｜欧美宽鞋头与飞织鞋源头快反工厂",
-    description: "2双试单快测、50–100双Logo贴牌、300双免底模换色，25双胶袋装（17kg）适配亚马逊FBA与跨境独立站直发。",
+    title: "泉州宽鞋头飞织鞋源头厂｜50双加Logo·2双试样·$8-$15 FOB",
+    description: "2双试样1–5天发、50双加Logo贴牌（12–18天、$0底模费）、300双换色，25双17kg胶袋装适配亚马逊FBA与独立站。",
     url: "https://www.beiqiang.online/zh/",
     locale: "zh_CN",
   },

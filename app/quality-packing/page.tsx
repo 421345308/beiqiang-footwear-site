@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import CapabilityPage, { type CapabilityPageData } from "../components/CapabilityPage";
 export const metadata: Metadata = {
-  title: "Footwear QC & Export Carton Packing (25-Pair Polybag 17 kg / 12-Pair Boxed) | Beiqiang Footwear",
-  description: "Real Quanzhou footwear QC stations and measured export carton specs: 25 pairs/ctn OPP polybag (69 × 59 × 33.5 cm, ~17 kg, 0.1364 CBM — Amazon <50 lb friendly) or 12 pairs/ctn retail boxed, with FNSKU/UPC labeling and China forwarder delivery.",
+  title: "25-Pair 17kg FBA Shoe Carton & Factory QC Specs | Beiqiang",
+  description: "Measured OPP polybag shoe carton: 25 pairs, 69×59×33.5 cm, ~17 kg, 0.1364 CBM (<50 lb FBA cap, ~50% less CBM vs 12-pair box). Pair-by-pair Quanzhou QC & FNSKU prep.",
   alternates: {
     canonical: "https://www.beiqiang.online/quality-packing/",
     languages: {

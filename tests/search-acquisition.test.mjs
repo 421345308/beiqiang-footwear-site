@@ -87,6 +87,12 @@ test("exposes a canonical sitemap and robots policy without private buyer routes
     "/es/solutions/amazon-fba-shopify-shoe-supplier/",
     "/resources/china-flyknit-shoe-manufacturing-cost-moq-guide/",
     "/zh/resources/china-flyknit-shoe-manufacturing-cost-moq-guide/",
+    "/resources/wide-toe-box-shoe-fit-insole-return-rate-guide/",
+    "/zh/resources/wide-toe-box-shoe-fit-insole-return-rate-guide/",
+    "/resources/launch-private-label-shoe-brand-50-pairs-guide/",
+    "/zh/resources/launch-private-label-shoe-brand-50-pairs-guide/",
+    "/resources/open-mold-vs-custom-mold-shoe-factory-comparison/",
+    "/zh/resources/open-mold-vs-custom-mold-shoe-factory-comparison/",
   ]) {
     assert.ok(xml.includes(`<loc>https://www.beiqiang.online${flagship}</loc>`), `missing ${flagship} in sitemap`);
     await access(new URL(`../edgeone-export-v1${flagship}index.html`, import.meta.url));

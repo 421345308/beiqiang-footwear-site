@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ChineseCapabilityPage, { type ChineseCapabilityPageData } from "../../components/ChineseCapabilityPage";
 
 export const metadata: Metadata = {
-  title: "休闲鞋低起订量 OEM / ODM 贴牌定制（50–300 双）｜贝强鞋业",
-  description: "泉州源头鞋厂（2015 年成立）：现款 2 双试样、50–100 双/款轻定制加 Logo（12–18 天出货）、50 双中性盒贴标、300–500 专版彩盒、300 双/色公模免开底模换色。",
+  title: "低起订鞋类OEM贴牌工厂｜50双加Logo·300双换色·$0底模｜贝强",
+  description: "泉州源头鞋厂（2015年建厂）：2双现货试样（1–5天发）、50双轻定制加Logo（12–18天、$0底模费）、300双免底模换色，25双17kg FBA省泡胶袋箱规。",
   alternates: {
     canonical: "https://www.beiqiang.online/zh/oem-odm/",
     languages: {

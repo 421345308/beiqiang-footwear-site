@@ -170,6 +170,39 @@ export default function StudioProductDetail({ product, locale = "en" }: { produc
         </div>
       </section>
 
+      <section className="studio-moat-card" aria-labelledby="why-source-style-title">
+        <div className="studio-moat-head">
+          <div>
+            <p className="eyebrow">{t("DIRECT FACTORY ADVANTAGE", "源头工厂直供优势")}</p>
+            <h2 id="why-source-style-title">{t("Why Brands Source This Style", "为什么海外品牌与跨境卖家选这款")}</h2>
+          </div>
+          <Link
+            className="studio-moat-calc-link"
+            href={`${href("/solutions/amazon-fba-shopify-shoe-supplier")}#landed-cost-calculator`}
+          >
+            {t("Open Landed Cost & FBA Carton Calculator →", "打开到岸成本与 FBA 装箱计算器 →")}
+          </Link>
+        </div>
+        <div className="studio-moat-grid">
+          <article>
+            <strong>{t("$0 Outsole Tooling (Open-Mold)", "$0 鞋底开模费（成熟公模）")}</strong>
+            <p>{t("Build directly on verified EVA soles and skip $3,000+ custom mold fees.", "沿用本厂成熟公模 EVA 鞋底，直接省去数千美元开底模投入。")}</p>
+          </article>
+          <article>
+            <strong>{t("50–100 Pair Logo OEM (12–18d)", "50–100 双起 Logo 贴牌（12–18 天）")}</strong>
+            <p>{t("Insole print, heat transfer or woven label; 2-pair stock trial ships in 1–5d.", "支持鞋垫印字、热转印或织唛加标；现款 2 双试样 1–5 天发出。")}</p>
+          </article>
+          <article>
+            <strong>{t("25-Pair 17kg OPP Carton (FBA <50 lb)", "25 双 17kg 胶袋箱（FBA <50 lb）")}</strong>
+            <p>{t("69×59×33.5 cm (0.1364 CBM) stays under Amazon's 50 lb cap & cuts CBM ~50%.", "69×59×33.5 cm（0.1364 CBM）低于亚马逊 50 lb 限重，头程泡重省近一半。")}</p>
+          </article>
+          <article>
+            <strong>{t("Direct Quanzhou QC & Measured CM Insole Fit", "泉州产线直检 · 实测 CM 内长")}</strong>
+            <p>{t("Pair-by-pair workshop check and measured cm insole chart to lower fit returns.", "泉州自有车间逐双把关，配合实测 cm 鞋垫内长表压低尺码退货。")}</p>
+          </article>
+        </div>
+      </section>
+
       <section className="studio-b2b-specs-section" aria-labelledby="b2b-specs-title">
         <div className="studio-b2b-specs-head">
           <div>

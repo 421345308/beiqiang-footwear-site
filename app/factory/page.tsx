@@ -7,9 +7,9 @@ import WorkshopStyles from "../components/WorkshopStyles";
 import { pageAlternates } from "../lib/public-locales";
 
 export const metadata: Metadata = {
-  title: "Footwear Factory in Quanzhou | Beiqiang Footwear",
+  title: "Quanzhou Direct Shoe Factory (Est. 2015) · 50-Pr | Beiqiang",
   description:
-    "See how Beiqiang makes casual shoes in Quanzhou. Explore two workshop styles, watch uppers being stitched and discuss mixed sizes or a private-label sample.",
+    "Tour our 3,000+ m² Quanzhou flyknit & wide-toe shoe factory (est. 2015): 3-min workshop video, 2-pair sample (1–5d), 50-pair logo MOQ (12–18d) & pair-by-pair QC.",
   alternates: pageAlternates("/factory/", "en"),
 };
 

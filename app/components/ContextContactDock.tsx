@@ -198,6 +198,7 @@ function detectSourcingProgram(pathname: string): string {
 
 function PageContactDock({ pathname }: { pathname: string }) {
   const [contentInView, setContentInView] = useState(false);
+  const [mobileRevealed, setMobileRevealed] = useState(false);
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"quote" | "whatsapp">("quote");
   const startedAt = useRef(0);
@@ -214,22 +215,43 @@ function PageContactDock({ pathname }: { pathname: string }) {
 
   useEffect(() => {
     startedAt.current = Date.now() - 2500;
-    const protectedContent = document.querySelectorAll(".factory-evidence-video video");
-    if (!protectedContent.length || typeof IntersectionObserver === "undefined") return;
 
-    const visible = new Set<Element>();
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) visible.add(entry.target);
-          else visible.delete(entry.target);
-        });
-        setContentInView(visible.size > 0);
-      },
-      { threshold: 0.4 },
-    );
-    protectedContent.forEach(element => observer.observe(element));
-    return () => observer.disconnect();
+    const updateMobileVisibility = () => {
+      const heroCover = document.querySelector(".studio-product-cover");
+      if (heroCover) {
+        const rect = heroCover.getBoundingClientRect();
+        const clearedHero = window.scrollY > 360 && rect.bottom <= window.innerHeight - 84;
+        setMobileRevealed(clearedHero || window.scrollY > 640);
+      } else {
+        setMobileRevealed(window.scrollY > 240);
+      }
+    };
+    updateMobileVisibility();
+    window.addEventListener("scroll", updateMobileVisibility, { passive: true });
+    window.addEventListener("resize", updateMobileVisibility, { passive: true });
+
+    const protectedContent = document.querySelectorAll(".factory-evidence-video video");
+    let observer: IntersectionObserver | null = null;
+    if (protectedContent.length && typeof IntersectionObserver !== "undefined") {
+      const visible = new Set<Element>();
+      observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) visible.add(entry.target);
+            else visible.delete(entry.target);
+          });
+          setContentInView(visible.size > 0);
+        },
+        { threshold: 0.4 },
+      );
+      protectedContent.forEach(element => observer!.observe(element));
+    }
+
+    return () => {
+      window.removeEventListener("scroll", updateMobileVisibility);
+      window.removeEventListener("resize", updateMobileVisibility);
+      observer?.disconnect();
+    };
   }, [pathname]);
 
   function togglePanel(nextOpen?: boolean) {
@@ -301,6 +323,7 @@ function PageContactDock({ pathname }: { pathname: string }) {
   return (
     <aside
       className={`context-contact-dock${contentInView && !open ? " context-contact-dock-media-hidden" : ""}${open ? " is-open" : ""}`}
+      data-mobile-await={!mobileRevealed && !open ? "true" : "false"}
       aria-label={c.ariaLabel}
     >
       <div className="dock-popover" data-open={open ? "true" : "false"} hidden={!open}>

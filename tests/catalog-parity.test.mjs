@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFile } from "node:fs/promises";
-import { compareCodes, sitemapCodes, readVpsCatalogue, verifyCatalogParity, formatCatalogReport } from "../scripts/verify-catalog-parity.mjs";
+import { PUBLISHED_PRODUCT_CODES } from "../app/data/published-product-codes.ts";
+import { EXPECTED_SITEMAP_PRODUCT_CODES, compareCodes, sitemapCodes, readVpsCatalogue, verifyCatalogParity, formatCatalogReport } from "../scripts/verify-catalog-parity.mjs";
 const expected = ["BQ001", "BQ-LQ021"];
 const xml = codes => `<urlset>${codes.map(code => `<url><loc>https://example.com/products/${code.toLowerCase()}/</loc></url>`).join("")}</urlset>`;
 test("exact sets detect same-count substitutions and duplicates", () => {
@@ -47,6 +48,29 @@ test("frontend drift and HTTP failure fail closed; aligned sources pass", async 
   assert.equal(failed[1].ok, false);
   const good = await verifyCatalogParity(["https://example.com"], {...options, fetchImpl: async () => new Response(xml(expected))});
   assert.ok(good.every(item => item.ok));
+});
+test("default split parity checks 189 VPS codes and exact 63 English sitemap codes", async () => {
+  assert.equal(PUBLISHED_PRODUCT_CODES.size, 189);
+  assert.equal(EXPECTED_SITEMAP_PRODUCT_CODES.size, 63);
+  assert.ok(EXPECTED_SITEMAP_PRODUCT_CODES.has("BQ002"));
+  assert.ok(EXPECTED_SITEMAP_PRODUCT_CODES.has("BQ-OX01"));
+  assert.ok(!EXPECTED_SITEMAP_PRODUCT_CODES.has("BQ1045"));
+  assert.ok(!EXPECTED_SITEMAP_PRODUCT_CODES.has("BQ030"));
+  const readVps = () => ({ release: "20261230T014517Z", codes: [...PUBLISHED_PRODUCT_CODES] });
+  const aligned = await verifyCatalogParity(["https://example.com"], {
+    readVps,
+    fetchImpl: async () => new Response(xml([...EXPECTED_SITEMAP_PRODUCT_CODES])),
+  });
+  assert.equal(aligned[0].ok, true);
+  assert.equal(aligned[0].count, 189);
+  assert.equal(aligned[1].ok, true);
+  assert.equal(aligned[1].count, 63);
+  const leaked = await verifyCatalogParity(["https://example.com"], {
+    readVps,
+    fetchImpl: async () => new Response(xml([...EXPECTED_SITEMAP_PRODUCT_CODES, "BQ1045"])),
+  });
+  assert.equal(leaked[1].ok, false);
+  assert.deepEqual(leaked[1].unexpected, ["BQ1045"]);
 });
 test("existing deployment command includes fail-closed catalogue gate", async () => {
   const script = await readFile(new URL("../scripts/verify-deployment-parity.mjs", import.meta.url), "utf8");

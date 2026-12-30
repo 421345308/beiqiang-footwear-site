@@ -8,6 +8,7 @@ import FactoryEvidenceVideo from "./FactoryEvidenceVideo";
 import HeroProductPreview from "./HeroProductPreview";
 import HomeProductDiscovery from "./HomeProductDiscovery";
 import SelectedStyles from "./SelectedStyles";
+import FactoryComparisonTable from "./FactoryComparisonTable";
 import InquiryForm from "./InquiryForm";
 import { heroStyleCodes, isOwnFactoryCoreStyle } from "../data/product-discovery";
 import { fobReferencePrices, formatUsd } from "../data/fob-reference-prices";
@@ -220,6 +221,7 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
 
       <SelectedStyles locale={locale} />
       <HomeProductDiscovery products={products} locale={locale} />
+      <FactoryComparisonTable locale={locale} />
 
       <section className="studio-section home-fast-quote" id="quick-quote" aria-labelledby="fast-quote-title">
         <div className="home-fast-quote-grid">
