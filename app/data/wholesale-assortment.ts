@@ -19,6 +19,21 @@ const winterStyles = ["BQ-LQ069", "BQ-LQ062-1", "BQ-LQ2660", "BQ-LQ016"];
 const knitOwnFactoryStyles = ["BQ-9002", "BQ001", "BQ002", "BQ031", "BQ053", "BQ037"];
 // Flagship low-MOQ private-label & 25-pair polybag lineup for Amazon FBA, Shopify DTC & TikTok Shop sellers.
 const fbaShopifyStyles = ["BQ002", "BQ001", "BQ-OX01", "BQ-WK01", "BQ-9002", "BQ031", "BQ037", "BQ-LQ068"];
+// Men's breathable knit dress oxford hero (BQ-OX01) + complementary own-factory smart-casual & minimalist knit styles.
+// Note: BQ031 (EU 38–47 lace-up) pairs with BQ-OX01/BQ-9002/BQ047 alongside BQ002/BQ001.
+const knitDressOxfordStyles = ["BQ-OX01", "BQ002", "BQ001", "BQ-9002", "BQ031", "BQ047"];
+// Water-repellent standing work knit slip-on hero (BQ-WK01) + complementary daily standing & walking styles.
+const standingWorkStyles = ["BQ-WK01", "BQ037", "BQ008", "BQ009", "BQ053", "BQ006"];
+
+function resolveCodes(codes: readonly string[], slug: WholesaleSlug) {
+  return codes.map(code => {
+    const product = products.find(item => item.code === code);
+    if (!product) {
+      throw new Error(`Check ${code} before publishing ${slug}`);
+    }
+    return product;
+  });
+}
 
 export function wholesaleAssortment(slug: WholesaleSlug) {
   if (slug === "big-size-eu-48-mens-shoes-factory") {
@@ -27,22 +42,16 @@ export function wholesaleAssortment(slug: WholesaleSlug) {
     );
   }
   if (slug === "breathable-knit-walking-shoes-oem") {
-    return knitOwnFactoryStyles.map(code => {
-      const product = products.find(item => item.code === code);
-      if (!product) {
-        throw new Error(`Check ${code} before publishing ${slug}`);
-      }
-      return product;
-    });
+    return resolveCodes(knitOwnFactoryStyles, slug);
   }
   if (slug === "amazon-fba-shopify-shoe-supplier") {
-    return fbaShopifyStyles.map(code => {
-      const product = products.find(item => item.code === code);
-      if (!product) {
-        throw new Error(`Check ${code} before publishing ${slug}`);
-      }
-      return product;
-    });
+    return resolveCodes(fbaShopifyStyles, slug);
+  }
+  if (slug === "mens-knit-dress-oxford-shoes-wholesale") {
+    return resolveCodes(knitDressOxfordStyles, slug);
+  }
+  if (slug === "water-repellent-standing-work-shoes-oem") {
+    return resolveCodes(standingWorkStyles, slug);
   }
   const winter = slug === "6e-wide-winter-boots-oem";
   return (winter ? winterStyles : wideStyles).map(code => {

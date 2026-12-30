@@ -20,6 +20,8 @@ const groups = [
     label: "Sourcing paths",
     links: [
       ["Amazon FBA & Shopify DTC Prep", "/solutions/amazon-fba-shopify-shoe-supplier/"],
+      ["Men's Knit Dress Oxford Wholesale", "/solutions/mens-knit-dress-oxford-shoes-wholesale/"],
+      ["Water-Repellent Standing Work OEM", "/solutions/water-repellent-standing-work-shoes-oem/"],
       ["Wide toe box wholesale", "/solutions/wide-toe-box-shoes-wholesale/"],
       ["Breathable knit walking OEM", "/solutions/breathable-knit-walking-shoes-oem/"],
       ["Big sizes EU 46–48 factory", "/solutions/big-size-eu-48-mens-shoes-factory/"],

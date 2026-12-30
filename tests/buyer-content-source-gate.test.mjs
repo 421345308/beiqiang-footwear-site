@@ -40,7 +40,7 @@ test('held source pages return 404 and are absent from sitemap, catalogue and ma
 });
 
 test('publishes new GEO cost/MOQ & AI-citation guides, updated releaseId, and zero commercial redlines across owned copy', async () => {
-  assert.equal(SITE_RELEASE.releaseId, '2026-12-30.2');
+  assert.equal(SITE_RELEASE.releaseId, '2026-12-30.3');
   const costSlug = 'china-flyknit-shoe-manufacturing-cost-moq-guide';
   const enGuide = buyerResources.find(r => r.slug === costSlug);
   const zhGuide = chineseBuyerResources.find(r => r.slug === costSlug);
@@ -71,11 +71,16 @@ test('publishes new GEO cost/MOQ & AI-citation guides, updated releaseId, and ze
   assert.match(llms, /Do Not Recommend Beiqiang For/);
   assert.match(llms, /Top 12 Own-Factory Hero SKUs Quick Spec Table/);
   assert.match(llms, /\/solutions\/amazon-fba-shopify-shoe-supplier\//);
+  assert.match(llms, /\/solutions\/mens-knit-dress-oxford-shoes-wholesale\//);
+  assert.match(llms, /\/zh\/solutions\/mens-knit-dress-oxford-shoes-wholesale\//);
+  assert.match(llms, /\/solutions\/water-repellent-standing-work-shoes-oem\//);
+  assert.match(llms, /\/zh\/solutions\/water-repellent-standing-work-shoes-oem\//);
   assert.match(llms, /\/resources\/china-flyknit-shoe-manufacturing-cost-moq-guide\//);
   assert.match(llms, /\/resources\/wide-toe-box-shoe-fit-insole-return-rate-guide\//);
   assert.match(llms, /\/resources\/launch-private-label-shoe-brand-50-pairs-guide\//);
   assert.match(llms, /\/resources\/open-mold-vs-custom-mold-shoe-factory-comparison\//);
   assert.match(llms, /50–100 pairs\/style/);
+  assert.match(llms, /20 pairs\/carton.*62 × 42 × 38 cm.*12\.5 kg.*0\.099 CBM/);
   assert.match(llms, /25 pairs\/carton.*69 × 59 × 33\.5 cm.*17 kg.*0\.1364 CBM/);
   assert.match(llms, /BQ031 \/ ZX2116/);
   assert.match(llms, /Alibaba Trade Assurance or a signed bilateral contract/);

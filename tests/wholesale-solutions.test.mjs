@@ -18,11 +18,17 @@ const expectedBySlug = {
   "6e-wide-winter-boots-oem": ["BQ-LQ069", "BQ-LQ062-1", "BQ-LQ016"],
   "breathable-knit-walking-shoes-oem": ["BQ-9002", "BQ001", "BQ031", "BQ053", "BQ037"],
   "amazon-fba-shopify-shoe-supplier": ["BQ002", "BQ001", "BQ-OX01", "BQ-WK01", "BQ-9002", "BQ031"],
+  "mens-knit-dress-oxford-shoes-wholesale": ["BQ-OX01", "BQ002", "BQ001", "BQ-9002", "BQ031", "BQ047"],
+  "water-repellent-standing-work-shoes-oem": ["BQ-WK01", "BQ037", "BQ008", "BQ009", "BQ053", "BQ006"],
 };
 
-test("wholesaleCopy and wholesaleAssortment cover all 5 locales, new FBA/Shopify slug, and commercial redlines", () => {
+test("wholesaleCopy and wholesaleAssortment cover all 5 locales, FBA & blue-ocean slugs, and commercial redlines", () => {
   const fbaSlug = "amazon-fba-shopify-shoe-supplier";
-  assert.ok(wholesaleSlugs.includes(fbaSlug), `public-locales.ts should register ${fbaSlug}`);
+  const oxfordSlug = "mens-knit-dress-oxford-shoes-wholesale";
+  const workSlug = "water-repellent-standing-work-shoes-oem";
+  for (const slug of [fbaSlug, oxfordSlug, workSlug]) {
+    assert.ok(wholesaleSlugs.includes(slug), `public-locales.ts should register ${slug}`);
+  }
   for (const { id } of publicLocales) {
     const localeCopy = wholesaleCopy[id];
     const fbaPage = localeCopy.pages[fbaSlug];
@@ -31,16 +37,30 @@ test("wholesaleCopy and wholesaleAssortment cover all 5 locales, new FBA/Shopify
     assert.match(fbaPage.intro + " " + fbaPage.answer, /50–100/, `${id}: 50–100 Logo OEM tier`);
     assert.match(fbaPage.intro + " " + fbaPage.answer, /300/, `${id}: 300 colorway tier`);
     assert.match(fbaPage.intro + " " + fbaPage.answer, /25.*69.*59.*33[.,]5.*17 kg/, `${id}: 25-pair 17 kg OPP carton spec`);
+    assert.match(fbaPage.intro + " " + fbaPage.answer, /20.*62.*42.*38.*12[.,]5 kg/, `${id}: 20-pair <25 in FBA carton spec`);
     assert.match(fbaPage.intro + " " + fbaPage.answer, /FNSKU/i, `${id}: FNSKU prep`);
+
+    const oxPage = localeCopy.pages[oxfordSlug];
+    assert.ok(oxPage && oxPage.specTable, `${id}: missing ${oxfordSlug} or specTable`);
+    assert.match(oxPage.intro, /BQ-OX01/, `${id}: BQ-OX01 anchor`);
+    assert.match(oxPage.intro + " " + JSON.stringify(oxPage.specTable), /38–47/, `${id}: EU 38–47 range`);
+
+    const wkPage = localeCopy.pages[workSlug];
+    assert.ok(wkPage && wkPage.specTable, `${id}: missing ${workSlug} or boundary comparison table`);
+    assert.match(wkPage.intro, /BQ-WK01/, `${id}: BQ-WK01 anchor`);
+    assert.match(JSON.stringify(wkPage.specTable), /ASTM.*EN ISO|EN ISO.*ASTM/i, `${id}: honest ASTM/EN ISO boundary table`);
+
     const serialized = JSON.stringify(localeCopy);
     assert.doesNotMatch(serialized, /\bDDP\b|door-to-door|门到门/i, `${id}: no DDP promise`);
     assert.doesNotMatch(serialized, /Guangzhou|Yiwu|Shenzhen|广州|义乌|深圳/i, `${id}: no China city list`);
     assert.doesNotMatch(serialized, /500,000|1,000,000|million pairs|年产/i, `${id}: no annual output number`);
     assert.doesNotMatch(serialized, /orthopedic|medical/i, `${id}: no medical/orthopedic claim`);
   }
-  const fbaItems = wholesaleAssortment(fbaSlug).map(item => item.code);
-  for (const code of expectedBySlug[fbaSlug]) {
-    assert.ok(fbaItems.includes(code), `${fbaSlug}: missing flagship ${code}`);
+  for (const slug of [fbaSlug, oxfordSlug, workSlug]) {
+    const items = wholesaleAssortment(slug).map(item => item.code);
+    for (const code of expectedBySlug[slug]) {
+      assert.ok(items.includes(code), `${slug}: missing flagship ${code}`);
+    }
   }
 });
 
@@ -118,7 +138,7 @@ test("each localised solution exports accurate products, FAQs, inquiry links and
       const expected = expectedBySlug[slug] || [];
       expected.forEach(code => assert.ok(codes.includes(code), `${slug}: missing ${code}`));
       const faq = graphs.find(node => node["@type"] === "FAQPage");
-      assert.equal(faq.mainEntity.length, 2);
+      assert.ok(faq.mainEntity.length >= 2, `${path}: expected at least 2 FAQ items`);
       const visibleText = visible
         .replaceAll("&amp;", "&")
         .replaceAll("&#x27;", "'")
@@ -129,6 +149,25 @@ test("each localised solution exports accurate products, FAQs, inquiry links and
       for (const question of faq.mainEntity) {
         assert.ok(visibleText.includes(question.name), `${path}: FAQ question mismatch`);
         assert.ok(visibleText.includes(question.acceptedAnswer.text), `${path}: FAQ answer mismatch`);
+      }
+      if (
+        slug === "amazon-fba-shopify-shoe-supplier" ||
+        slug === "mens-knit-dress-oxford-shoes-wholesale" ||
+        slug === "water-repellent-standing-work-shoes-oem"
+      ) {
+        assert.ok(visible.includes('data-calc-packing="fba20"'), `${path}: missing 20-pair strict FBA calculator option`);
+        assert.ok(visible.includes('data-calc-packing="opp"'), `${path}: missing 25-pair OPP calculator option`);
+        assert.ok(visible.includes('data-calc-packing="box"'), `${path}: missing 12-pair box calculator option`);
+      }
+      if (slug === "mens-knit-dress-oxford-shoes-wholesale" || slug === "water-repellent-standing-work-shoes-oem") {
+        assert.ok(visible.includes('class="wholesale-spec-section"'), `${path}: missing spec/boundary table section`);
+      }
+      if (id === "en" && slug === "mens-knit-dress-oxford-shoes-wholesale") {
+        assert.ok(
+          html.includes("<title>Men&#x27;s Knit Dress Oxford Wholesale | 50-Pair Logo OEM | Beiqiang</title>") ||
+            html.includes("<title>Men's Knit Dress Oxford Wholesale | 50-Pair Logo OEM | Beiqiang</title>"),
+          `${path}: expected high-CTR SERP title`,
+        );
       }
       const quote = localizedPath("/request-quote", id) + "?program=" + slug;
       assert.ok(visible.includes(`href="${quote}"`));

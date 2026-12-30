@@ -16,6 +16,8 @@ const shopping = [
 
 const links = [
   ["亚马逊 FBA 与独立站快反供货", "/zh/solutions/amazon-fba-shopify-shoe-supplier/"],
+  ["男士商务飞织牛津鞋批发 OEM", "/zh/solutions/mens-knit-dress-oxford-shoes-wholesale/"],
+  ["防泼水久站工作鞋一脚蹬 OEM", "/zh/solutions/water-repellent-standing-work-shoes-oem/"],
   ["成本与起订量指南（50–300 双）", "/zh/resources/china-flyknit-shoe-manufacturing-cost-moq-guide/"],
   ["采购知识与清单", "/zh/resources/"],
   ["步行鞋批发方案", "/zh/solutions/wholesale-walking-shoes/"],

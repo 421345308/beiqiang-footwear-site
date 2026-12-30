@@ -20,7 +20,9 @@ const englishGroups = [
   {
     label: "Programs",
     links: [
-      ["Amazon FBA & Shopify DTC Prep", "/solutions/amazon-fba-shopify-shoe-supplier/", "50–100 pair logo OEM, FNSKU labels & 25-pair (17kg) FBA-friendly polybag cartons."],
+      ["Amazon FBA & Shopify DTC Prep", "/solutions/amazon-fba-shopify-shoe-supplier/", "50–100 pair logo OEM, FNSKU labels, 20-pair <25 in FBA & 25-pair 17kg polybag cartons."],
+      ["Men's Knit Dress Oxford Wholesale", "/solutions/mens-knit-dress-oxford-shoes-wholesale/", "BQ-OX01 EU 38–47 knit dress oxfords with blank logo zones ($8.60–$9.90 FOB ref., 50-pair OEM)."],
+      ["Water-Repellent Standing Work OEM", "/solutions/water-repellent-standing-work-shoes-oem/", "BQ-WK01 splash-resistant standing knit slip-ons for clinics, hospitality & retail (50-pair OEM)."],
       ["Wide toe box wholesale", "/solutions/wide-toe-box-shoes-wholesale/", "Roomy forefoot walking shoes with 2-pair samples and 50–100 pair private label."],
       ["Breathable knit walking OEM", "/solutions/breathable-knit-walking-shoes-oem/", "Own-factory flyknit & sock-knit walking shoes across EU 35–47."],
       ["Big sizes EU 46–48 factory", "/solutions/big-size-eu-48-mens-shoes-factory/", "Extended men's footwear runs up to EU 48 direct from Quanzhou."],
@@ -64,7 +66,9 @@ const chineseGroups = [
   {
     label: "采购方案",
     links: [
-      ["亚马逊 FBA 与独立站快反供货", "/zh/solutions/amazon-fba-shopify-shoe-supplier/", "50–100 双起加标贴牌、FNSKU 贴码与 25 双 17kg 省泡重外箱方案。"],
+      ["亚马逊 FBA 与独立站快反供货", "/zh/solutions/amazon-fba-shopify-shoe-supplier/", "50–100 双起加标贴牌、FNSKU 贴码、20 双 <25 英寸 FBA 箱与 25 双 17kg 省泡重外箱。"],
+      ["男士商务飞织牛津鞋批发 OEM", "/zh/solutions/mens-knit-dress-oxford-shoes-wholesale/", "BQ-OX01（EU 38–47，空白超纤标位，$8.60–$9.90 FOB 参考，50 双贴牌）。"],
+      ["防泼水久站工作鞋一脚蹬 OEM", "/zh/solutions/water-repellent-standing-work-shoes-oem/", "BQ-WK01（EU 36–45，诊所/餐饮/零售久站防泼水密织，透明非劳保边界，50 双贴牌）。"],
       ["宽鞋头批发专页", "/zh/solutions/wide-toe-box-shoes-wholesale/", "宽前掌步行鞋 2 双试单与 50–100 双轻定制贴牌方案。"],
       ["透气针织步行鞋 OEM", "/zh/solutions/breathable-knit-walking-shoes-oem/", "本厂主力飞织与袜口步行鞋系列，覆盖 EU 35–47。"],
       ["EU 46–48 大码男鞋工厂", "/zh/solutions/big-size-eu-48-mens-shoes-factory/", "泉州直供覆盖至 EU 48 的大码男鞋系列。"],

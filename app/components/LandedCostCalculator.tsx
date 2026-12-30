@@ -12,7 +12,7 @@ import { trackEvent } from "../lib/tracking";
 export type CalcStyleId = "flyknit" | "widetoe" | "work";
 export type CalcQty = 50 | 100 | 250 | 500 | 1000;
 export type CalcBrandingId = "blank" | "logo" | "color";
-export type CalcPackingId = "opp" | "box";
+export type CalcPackingId = "fba20" | "opp" | "box";
 
 type StyleOption = {
   id: CalcStyleId;
@@ -50,6 +50,12 @@ const PACKING_CONFIG: Record<
   CalcPackingId,
   { pairsPerCarton: number; kgPerCarton: number; cbmPerCarton: number; dims: string }
 > = {
+  fba20: {
+    pairsPerCarton: 20,
+    kgPerCarton: 12.5,
+    cbmPerCarton: 0.099,
+    dims: "62×42×38 cm",
+  },
   opp: {
     pairsPerCarton: 25,
     kgPerCarton: 17,
@@ -88,11 +94,10 @@ type CalcCopy = {
   cartonsLabel: string;
   cbmLabel: string;
   weightLabel: string;
-  fbaPassOpp: string;
-  fbaPassBox: string;
+  fbaBadge: Record<CalcPackingId, string>;
   volSavingsActive: (pct: number, savedCbm: string, boxCtns: number) => string;
   volSavingsNudge: (pct: number, savedCbm: string) => string;
-  switchOppBtn: string;
+  switchFba20Btn: string;
   marginHeading: string;
   marginPerPairLabel: string;
   marginOrderLabel: string;
@@ -106,7 +111,7 @@ const COPY: Record<PublicLocale, CalcCopy> = {
   en: {
     eyebrow: "INTERACTIVE B2B COST & FBA CARTON CALCULATOR",
     heading: "Estimate Ex-Factory Cost, FBA Cartons & Margin Headroom in 10 Seconds.",
-    lead: "Run real Quanzhou factory numbers before emailing — compare 25-pair OPP polybag vs. 12-pair boxed cartons, open-mold logo setup, and unit economics at your target retail price.",
+    lead: "Run real Quanzhou factory numbers before emailing — compare strict 20-pair <25 in Amazon FBA OPP cartons, 25-pair ocean/3PL OPP cartons, and 12-pair boxed cartons alongside open-mold logo setup and unit economics.",
     stepStyle: "1. Base Open-Mold Style Tier ($0 Sole Tooling)",
     stepQty: "2. Order Quantity",
     stepBranding: "3. Private-Label Branding",
@@ -126,14 +131,19 @@ const COPY: Record<PublicLocale, CalcCopy> = {
     colorMoqNote: "Custom upper colorways start at 300 pairs/colour ($0 sole tooling). Select 500+ pairs below or note 300 pairs in your quote brief.",
     colorMoqJump: "Set 500 pairs",
     packings: {
+      fba20: {
+        title: "20-Pair Strict FBA OPP Carton",
+        detail: "62×42×38 cm (24.4\") · ~12.5 kg / 27.6 lb · 0.099 CBM",
+        tag: "FBA Standard (<50 lb & <25 in)",
+      },
       opp: {
         title: "25-Pair OPP Polybag Carton",
-        detail: "69×59×33.5 cm · ~17 kg · 0.1364 CBM",
-        tag: "Amazon FBA <50 lb Friendly",
+        detail: "69×59×33.5 cm (27.2\") · ~17 kg · 0.1364 CBM",
+        tag: "3PL / Sea · <50 lb Cap",
       },
       box: {
         title: "12-Pair Neutral Box Carton",
-        detail: "64×44×36 cm · ~11 kg · 0.1014 CBM",
+        detail: "64×44×36 cm (25.2\") · ~11 kg · 0.1014 CBM",
         tag: "Retail Shoe Box",
       },
     },
@@ -146,13 +156,16 @@ const COPY: Record<PublicLocale, CalcCopy> = {
     cartonsLabel: "Master Cartons",
     cbmLabel: "Total Volume",
     weightLabel: "Est. Gross Weight",
-    fbaPassOpp: "FBA <50 lb Weight Cap: PASS (~17 kg / 37.5 lb per ctn)",
-    fbaPassBox: "FBA <50 lb Weight Cap: PASS (~11 kg / 24.3 lb per ctn)",
+    fbaBadge: {
+      fba20: "FBA Standard Box PASS (<50 lb & <25 in!)",
+      opp: "Weight <50 lb PASS (3PL / Sea / Oversize-check 27.2\")",
+      box: "Weight <50 lb PASS (Retail Box · 25.2\" side)",
+    },
     volSavingsActive: (pct, savedCbm, boxCtns) =>
       `Saves ${pct}% carton CBM vs. 12-pair boxed (${savedCbm} CBM & ${boxCtns} boxed cartons avoided)`,
     volSavingsNudge: (pct, savedCbm) =>
-      `25-pair OPP polybag cuts carton volume by ${pct}% (saves ${savedCbm} CBM on this order).`,
-    switchOppBtn: "Switch to 25-Pair OPP",
+      `20-pair strict FBA OPP cuts carton volume by ${pct}% (${savedCbm} CBM saved) and passes <25 in box limits.`,
+    switchFba20Btn: "Switch to 20-Pair Strict FBA",
     marginHeading: "Ex-Factory Product Margin Headroom",
     marginPerPairLabel: "Per-Pair Headroom",
     marginOrderLabel: "Order Margin Headroom",
@@ -163,8 +176,8 @@ const COPY: Record<PublicLocale, CalcCopy> = {
   },
   zh: {
     eyebrow: "B2B 到岸成本与 FBA 装箱互动计算器",
-    heading: "10 秒透明核算：出厂 FOB、FBA 省泡箱规与毛利空间",
-    lead: "发询盘前自己先把账算清——一键对比 25 双胶袋装与 12 双盒装的箱数、CBM 体积与毛重，实时测算轻定制贴牌出厂总价与出厂毛利空间。",
+    heading: "10 秒透明核算：出厂 FOB、FBA 严苛箱规与毛利空间",
+    lead: "发询盘前自己先把账算清——一键对比 20 双严卡 <25 英寸 FBA 标准箱、25 双海运/3PL 省泡胶袋箱与 12 双盒装的箱数、CBM 体积与毛重，实时测算轻定制贴牌出厂总价与毛利空间。",
     stepStyle: "1. 选择本厂公模鞋型档位（$0 底模费）",
     stepQty: "2. 采购数量",
     stepBranding: "3. 贴牌与定制方式",
@@ -184,14 +197,19 @@ const COPY: Record<PublicLocale, CalcCopy> = {
     colorMoqNote: "现款换色起订量为 300 双/色（免底模费）。建议切换至 500+ 双测算，或在询价备注中写明 300 双需求。",
     colorMoqJump: "切换为 500 双",
     packings: {
+      fba20: {
+        title: "20 双/箱 严卡 FBA 胶袋箱",
+        detail: "62×42×38 cm（24.4 寸）· 约 12.5 kg / 27.6 lb · 0.099 CBM",
+        tag: "FBA 标准箱（<50 lb 且 <25 英寸）",
+      },
       opp: {
         title: "25 双/箱 OPP 胶袋装",
-        detail: "69×59×33.5 cm · 约 17 kg · 0.1364 CBM",
-        tag: "低于亚马逊 50 lb 限重",
+        detail: "69×59×33.5 cm（27.2 寸）· 约 17 kg · 0.1364 CBM",
+        tag: "海运 / 3PL · 限重 <50 lb",
       },
       box: {
         title: "12 双/箱 中性鞋盒装",
-        detail: "64×44×36 cm · 约 11 kg · 0.1014 CBM",
+        detail: "64×44×36 cm（25.2 寸）· 约 11 kg · 0.1014 CBM",
         tag: "独立零售盒",
       },
     },
@@ -204,13 +222,16 @@ const COPY: Record<PublicLocale, CalcCopy> = {
     cartonsLabel: "外箱数量",
     cbmLabel: "总体积",
     weightLabel: "预估总毛重",
-    fbaPassOpp: "亚马逊 <50 lb 单箱限重：合规通过（约 17 kg / 37.5 lb）",
-    fbaPassBox: "亚马逊 <50 lb 单箱限重：合规通过（约 11 kg / 24.3 lb）",
+    fbaBadge: {
+      fba20: "FBA 标准箱双项通过（<50 lb 且单边 <25 英寸！）",
+      opp: "重量 <50 lb 通过（适合 3PL/海运 · 最长边 27.2\" 需核超长）",
+      box: "重量 <50 lb 通过（零售盒 · 最长边 25.2\"）",
+    },
     volSavingsActive: (pct, savedCbm, boxCtns) =>
       `相比 12 双盒装节省 ${pct}% 外箱体积（少占 ${savedCbm} CBM，省去 ${boxCtns} 个盒装外箱）`,
     volSavingsNudge: (pct, savedCbm) =>
-      `改用 25 双 OPP 胶袋装可省 ${pct}% 外箱体积（本单少占 ${savedCbm} CBM）。`,
-    switchOppBtn: "一键改用 25 双胶袋装",
+      `改用 20 双严卡 FBA 胶袋箱可省 ${pct}% 体积（少占 ${savedCbm} CBM）且同时满足 <25 英寸红线。`,
+    switchFba20Btn: "一键切换 20 双 FBA 标准箱",
     marginHeading: "出厂产品毛利空间参考",
     marginPerPairLabel: "单双出厂毛利空间",
     marginOrderLabel: "整单出厂毛利空间",
@@ -222,7 +243,7 @@ const COPY: Record<PublicLocale, CalcCopy> = {
   de: {
     eyebrow: "INTERAKTIVER FOB- & FBA-KARTONRECHNER",
     heading: "FOB-Budget, FBA-Kartons & Produktmarge in 10 Sekunden berechnen.",
-    lead: "Kalkulieren Sie ab Werk Quanzhou: vergleichen Sie 25-Paar-OPP-Kartons mit 12-Paar-Schuhkartons, Logo-Setup und Stückkosten bei Ihrem Ziel-VK.",
+    lead: "Kalkulieren Sie ab Werk Quanzhou: vergleichen Sie den strengen 20-Paar-FBA-Karton (<25 in), den 25-Paar-OPP-Karton und 12-Paar-Schuhkartons inkl. Logo-Setup und Ziel-VK.",
     stepStyle: "1. Offene EVA-Sohlenklasse ($0 Sohlenwerkzeug)",
     stepQty: "2. Bestellmenge",
     stepBranding: "3. Eigenmarken-Branding",
@@ -242,8 +263,21 @@ const COPY: Record<PublicLocale, CalcCopy> = {
     colorMoqNote: "Eigene Farbstellungen starten ab 300 Paar/Farbe ($0 Sohlenform). Wählen Sie 500+ Paar oder vermerken Sie 300 Paar in der Anfrage.",
     colorMoqJump: "Auf 500 Paar",
     packings: {
-      opp: { title: "25-Paar-OPP-Polybeutel-Karton", detail: "69×59×33,5 cm · ~17 kg · 0,1364 CBM", tag: "Amazon FBA <50 lb geeignet" },
-      box: { title: "12-Paar-Schuhkarton-Umkarton", detail: "64×44×36 cm · ~11 kg · 0,1014 CBM", tag: "Einzelkarton" },
+      fba20: {
+        title: "20-Paar-FBA-Standard-OPP-Karton",
+        detail: "62×42×38 cm (24,4\") · ~12,5 kg / 27,6 lb · 0,099 CBM",
+        tag: "FBA Standard (<50 lb & <25 in)",
+      },
+      opp: {
+        title: "25-Paar-OPP-Polybeutel-Karton",
+        detail: "69×59×33,5 cm (27,2\") · ~17 kg · 0,1364 CBM",
+        tag: "3PL / See · <50 lb Limit",
+      },
+      box: {
+        title: "12-Paar-Schuhkarton-Umkarton",
+        detail: "64×44×36 cm (25,2\") · ~11 kg · 0,1014 CBM",
+        tag: "Einzelkarton",
+      },
     },
     retailHint: "Ziel-VK im DTC-Shop oder bei Amazon ($45–$99)",
     resultHeading: "Ab-Werk-Budget & Kartonübersicht",
@@ -254,12 +288,16 @@ const COPY: Record<PublicLocale, CalcCopy> = {
     cartonsLabel: "Umkartons",
     cbmLabel: "Gesamtvolumen",
     weightLabel: "Gesch. Bruttogewicht",
-    fbaPassOpp: "FBA <50 lb Gewichtsgrenze: OK (~17 kg / 37,5 lb)",
-    fbaPassBox: "FBA <50 lb Gewichtsgrenze: OK (~11 kg / 24,3 lb)",
+    fbaBadge: {
+      fba20: "FBA Standard Box PASS (<50 lb & <25 in!)",
+      opp: "Gewicht <50 lb OK (3PL / See · 27,2\" Seite prüfen)",
+      box: "Gewicht <50 lb OK (Schuhkarton · 25,2\" Seite)",
+    },
     volSavingsActive: (pct, savedCbm, boxCtns) =>
       `Spart ${pct}% Kartonvolumen ggü. 12-Paar-Box (${savedCbm} CBM & ${boxCtns} Box-Kartons vermieden)`,
-    volSavingsNudge: (pct, savedCbm) => `25-Paar-OPP spart ${pct}% Volumen (${savedCbm} CBM weniger).`,
-    switchOppBtn: "Zu 25-Paar-OPP wechseln",
+    volSavingsNudge: (pct, savedCbm) =>
+      `20-Paar-FBA-OPP spart ${pct}% Volumen (${savedCbm} CBM weniger) und bleibt unter <25 in.`,
+    switchFba20Btn: "Zu 20-Paar-FBA-OPP wechseln",
     marginHeading: "Ab-Werk-Produktmarge (Richtwert)",
     marginPerPairLabel: "Spielraum pro Paar",
     marginOrderLabel: "Spielraum gesamt",
@@ -271,7 +309,7 @@ const COPY: Record<PublicLocale, CalcCopy> = {
   fr: {
     eyebrow: "CALCULATEUR FOB & COLISAGE FBA",
     heading: "Estimez votre budget sortie usine, vos cartons FBA et votre marge en 10 s.",
-    lead: "Comparez directement le colisage 25 paires en sachet OPP face aux cartons de 12 boîtes, les frais logo et la marge produit à votre prix public.",
+    lead: "Comparez le carton strict FBA 20 paires (<25 in), le carton 25 paires en sachet OPP et le carton de 12 boîtes avec vos frais logo et votre marge produit.",
     stepStyle: "1. Gamme sur semelle EVA ouverte ($0 moule)",
     stepQty: "2. Quantité",
     stepBranding: "3. Personnalisation",
@@ -291,8 +329,21 @@ const COPY: Record<PublicLocale, CalcCopy> = {
     colorMoqNote: "Les coloris sur mesure démarrent à 300 paires/coloris ($0 moule semelle). Passez à 500+ paires ou indiquez 300 paires dans votre demande.",
     colorMoqJump: "Passer à 500 paires",
     packings: {
-      opp: { title: "Carton 25 paires sachet OPP", detail: "69×59×33,5 cm · ~17 kg · 0,1364 CBM", tag: "Amazon FBA <50 lb" },
-      box: { title: "Carton 12 paires en boîte", detail: "64×44×36 cm · ~11 kg · 0,1014 CBM", tag: "Boîte neutre" },
+      fba20: {
+        title: "Carton FBA strict 20 paires OPP",
+        detail: "62×42×38 cm (24,4\") · ~12,5 kg / 27,6 lb · 0,099 CBM",
+        tag: "FBA Standard (<50 lb & <25 in)",
+      },
+      opp: {
+        title: "Carton 25 paires sachet OPP",
+        detail: "69×59×33,5 cm (27,2\") · ~17 kg · 0,1364 CBM",
+        tag: "3PL / Mer · <50 lb",
+      },
+      box: {
+        title: "Carton 12 paires en boîte",
+        detail: "64×44×36 cm (25,2\") · ~11 kg · 0,1014 CBM",
+        tag: "Boîte neutre",
+      },
     },
     retailHint: "Prix public cible DTC / Amazon ($45–$99)",
     resultHeading: "Détail sortie usine & colisage export",
@@ -303,12 +354,16 @@ const COPY: Record<PublicLocale, CalcCopy> = {
     cartonsLabel: "Cartons máster",
     cbmLabel: "Volume total",
     weightLabel: "Poids brut est.",
-    fbaPassOpp: "Plafond FBA <50 lb : CONFORME (~17 kg / 37,5 lb)",
-    fbaPassBox: "Plafond FBA <50 lb : CONFORME (~11 kg / 24,3 lb)",
+    fbaBadge: {
+      fba20: "FBA Standard Box PASS (<50 lb & <25 in!)",
+      opp: "Poids <50 lb OK (3PL / Mer · côté 27,2\" à vérifier)",
+      box: "Poids <50 lb OK (Boîte détail · côté 25,2\")",
+    },
     volSavingsActive: (pct, savedCbm, boxCtns) =>
       `Économise ${pct}% de volume face aux boîtes (${savedCbm} CBM & ${boxCtns} cartons boîte évités)`,
-    volSavingsNudge: (pct, savedCbm) => `Le sachet OPP 25 paires réduit le volume de ${pct}% (${savedCbm} CBM gagnés).`,
-    switchOppBtn: "Passer en OPP 25 paires",
+    volSavingsNudge: (pct, savedCbm) =>
+      `Le carton FBA 20 paires OPP réduit le volume de ${pct}% (${savedCbm} CBM gagnés) sous <25 in.`,
+    switchFba20Btn: "Passer en FBA 20 paires",
     marginHeading: "Marge produit sortie usine",
     marginPerPairLabel: "Marge / paire",
     marginOrderLabel: "Marge sur la commande",
@@ -320,7 +375,7 @@ const COPY: Record<PublicLocale, CalcCopy> = {
   es: {
     eyebrow: "CALCULADORA INTERACTIVA FOB Y CAJAS FBA",
     heading: "Calcule coste de fábrica, cajas FBA y margen en 10 segundos.",
-    lead: "Compare el embalaje de 25 pares en bolsa OPP frente a 12 pares en caja, costes de logotipo y margen bruto objetivo antes de solicitar cotización.",
+    lead: "Compare la caja estricta FBA de 20 pares (<25 in), la caja de 25 pares en bolsa OPP y 12 pares en caja individual con costes de logotipo y margen objetivo.",
     stepStyle: "1. Gama sobre suela EVA abierta ($0 molde)",
     stepQty: "2. Cantidad del pedido",
     stepBranding: "3. Personalización de marca",
@@ -340,8 +395,21 @@ const COPY: Record<PublicLocale, CalcCopy> = {
     colorMoqNote: "Los colores personalizados empiezan en 300 pares/color ($0 molde de suela). Elija 500+ pares o indique 300 pares en su solicitud.",
     colorMoqJump: "Cambiar a 500 pares",
     packings: {
-      opp: { title: "Caja 25 pares en bolsa OPP", detail: "69×59×33,5 cm · ~17 kg · 0,1364 CBM", tag: "Amazon FBA <50 lb" },
-      box: { title: "Caja 12 pares con caja neutra", detail: "64×44×36 cm · ~11 kg · 0,1014 CBM", tag: "Caja individual" },
+      fba20: {
+        title: "Caja FBA estricta 20 pares OPP",
+        detail: "62×42×38 cm (24,4\") · ~12,5 kg / 27,6 lb · 0,099 CBM",
+        tag: "FBA Estándar (<50 lb y <25 in)",
+      },
+      opp: {
+        title: "Caja 25 pares en bolsa OPP",
+        detail: "69×59×33,5 cm (27,2\") · ~17 kg · 0,1364 CBM",
+        tag: "3PL / Mar · <50 lb",
+      },
+      box: {
+        title: "Caja 12 pares con caja neutra",
+        detail: "64×44×36 cm (25,2\") · ~11 kg · 0,1014 CBM",
+        tag: "Caja individual",
+      },
     },
     retailHint: "Precio objetivo en DTC / Amazon ($45–$99)",
     resultHeading: "Desglose transparente de fábrica y cajas",
@@ -352,12 +420,16 @@ const COPY: Record<PublicLocale, CalcCopy> = {
     cartonsLabel: "Cajas máster",
     cbmLabel: "Volumen total",
     weightLabel: "Peso bruto est.",
-    fbaPassOpp: "Límite FBA <50 lb: CUMPLE (~17 kg / 37,5 lb)",
-    fbaPassBox: "Límite FBA <50 lb: CUMPLE (~11 kg / 24,3 lb)",
+    fbaBadge: {
+      fba20: "FBA Standard Box PASS (<50 lb & <25 in!)",
+      opp: "Peso <50 lb OK (3PL / Mar · revisar lado 27,2\")",
+      box: "Peso <50 lb OK (Caja individual · lado 25,2\")",
+    },
     volSavingsActive: (pct, savedCbm, boxCtns) =>
       `Ahorra ${pct}% de CBM frente a 12 pares en caja (${savedCbm} CBM y ${boxCtns} cajas evitadas)`,
-    volSavingsNudge: (pct, savedCbm) => `25 pares en OPP reduce el volumen un ${pct}% (${savedCbm} CBM menos).`,
-    switchOppBtn: "Cambiar a 25 pares OPP",
+    volSavingsNudge: (pct, savedCbm) =>
+      `20 pares FBA OPP reduce el volumen un ${pct}% (${savedCbm} CBM menos) y cumple <25 in.`,
+    switchFba20Btn: "Cambiar a 20 pares FBA",
     marginHeading: "Margen bruto de producto en fábrica",
     marginPerPairLabel: "Margen por par",
     marginOrderLabel: "Margen total del pedido",
@@ -380,7 +452,8 @@ export default function LandedCostCalculator({
   defaultStyle = "widetoe",
   defaultQty = 100,
   defaultBranding = "logo",
-  defaultPacking = "opp",
+  defaultPacking = "fba20",
+  defaultProgram,
   sourceContext = "calculator",
   id = "landed-cost-calculator",
 }: {
@@ -389,6 +462,7 @@ export default function LandedCostCalculator({
   defaultQty?: CalcQty;
   defaultBranding?: CalcBrandingId;
   defaultPacking?: CalcPackingId;
+  defaultProgram?: string;
   sourceContext?: string;
   id?: string;
 }) {
@@ -412,11 +486,12 @@ export default function LandedCostCalculator({
   const totalCbm = cartons * activePack.cbmPerCarton;
   const totalKg = Math.round((qty / activePack.pairsPerCarton) * activePack.kgPerCarton);
 
-  const oppCartons = Math.ceil(qty / PACKING_CONFIG.opp.pairsPerCarton);
+  const isPolybag = packing === "fba20" || packing === "opp";
   const boxCartons = Math.ceil(qty / PACKING_CONFIG.box.pairsPerCarton);
-  const oppCbm = oppCartons * PACKING_CONFIG.opp.cbmPerCarton;
   const boxCbm = boxCartons * PACKING_CONFIG.box.cbmPerCarton;
-  const cbmSaved = Math.max(0, boxCbm - oppCbm);
+  const fba20Cbm = Math.ceil(qty / PACKING_CONFIG.fba20.pairsPerCarton) * PACKING_CONFIG.fba20.cbmPerCarton;
+  const referenceOppCbm = isPolybag ? totalCbm : fba20Cbm;
+  const cbmSaved = Math.max(0, boxCbm - referenceOppCbm);
   const volSavingsPct = boxCbm > 0 ? Math.round((cbmSaved / boxCbm) * 100) : 0;
 
   const clampedRetail = Math.min(99, Math.max(45, Number.isFinite(retailPrice) ? retailPrice : 65));
@@ -424,13 +499,15 @@ export default function LandedCostCalculator({
   const marginPct = clampedRetail > 0 ? (marginPerPair / clampedRetail) * 100 : 0;
   const totalHeadroom = marginPerPair * qty;
 
-  const programSlug = packing === "opp" ? "amazon-fba-shopify-shoe-supplier" : "private-label-walking-shoes";
+  const programSlug =
+    defaultProgram || (isPolybag ? "amazon-fba-shopify-shoe-supplier" : "private-label-walking-shoes");
   const quoteHref = `${localizedPath("/request-quote", locale)}?program=${programSlug}&calc_style=${styleId}&calc_qty=${qty}&calc_brand=${branding}&calc_pack=${packing}&calc_retail=${clampedRetail}`;
 
   function buildExactSpecBrief(): string {
     const styleCopy = c.styles[styleId];
     const brandCopy = c.brandings[branding];
     const packCopy = c.packings[packing];
+    const badgeCopy = c.fbaBadge[packing];
     if (locale === "zh") {
       return [
         "【到岸成本与装箱计算器配置】",
@@ -438,10 +515,10 @@ export default function LandedCostCalculator({
         `采购数量：${qty} 双`,
         `贴牌方式：${brandCopy.title}（${brandCopy.sub}，${brandCopy.leadTime}）`,
         `外箱装箱：${packCopy.title}（${packCopy.detail}）`,
-        `装箱测算：${cartons} 箱 · 约 ${totalKg} kg · ${totalCbm.toFixed(3)} CBM（单箱低于亚马逊 50 lb 限重）`,
+        `装箱测算：${cartons} 箱 · 约 ${totalKg} kg · ${totalCbm.toFixed(3)} CBM（${badgeCopy}）`,
         `预估出厂合计：${fmtUsd(totalExFactory, 0)}（约 ${fmtUsd(unitFob)}/双 FOB + ${fmtUsd(setupUsd, 0)} 版费；不含国际运费与税费）`,
         `目标零售价：${fmtUsd(clampedRetail, 0)}/双`,
-        "交货方式：请核定送中国境内指定货代仓，或按目的国家与箱数核实国际空海运方案。",
+        "交货方式：请核定送中国境内任意指定货代仓，或按目的国家与箱数核实国际空海运方案。",
       ].join("\n");
     }
     return [
@@ -450,7 +527,7 @@ export default function LandedCostCalculator({
       `Order Quantity: ${qty} pairs`,
       `Branding: ${brandCopy.title} (${brandCopy.sub}; ${brandCopy.leadTime})`,
       `Packing: ${packCopy.title} (${packCopy.detail})`,
-      `Carton Math: ${cartons} cartons · ~${totalKg} kg gross · ${totalCbm.toFixed(3)} CBM (FBA <50 lb weight cap PASS)`,
+      `Carton Math: ${cartons} cartons · ~${totalKg} kg gross · ${totalCbm.toFixed(3)} CBM (${badgeCopy})`,
       `Est. Ex-Factory Total: ${fmtUsd(totalExFactory, 0)} (${fmtUsd(unitFob)}/pr FOB + ${fmtUsd(setupUsd, 0)} setup; excl. intl freight & duties)`,
       `Target Retail Price: ${fmtUsd(clampedRetail, 0)}/pair`,
       "Logistics: Direct to designated China forwarder warehouse or quote international air/sea freight by destination.",
@@ -468,7 +545,7 @@ export default function LandedCostCalculator({
           : "existing_style_wholesale";
     saveQuoteRequestDraft({
       ...existing,
-      buyerType: packing === "opp" ? "Amazon / TikTok seller" : "Brand / private label",
+      buyerType: isPolybag ? "Amazon / TikTok seller" : "Brand / private label",
       projectPath: "base_style_adaptation",
       bulkQuantity: `${qty} ${c.pairsUnit}`,
       buyerTargetCost: `${fmtUsd(unitFob)}/pair FOB`,
@@ -580,7 +657,7 @@ export default function LandedCostCalculator({
           <div className="calc-group" role="group" aria-label={c.stepPacking}>
             <span className="calc-label">{c.stepPacking}</span>
             <div className="calc-pack-grid">
-              {(["opp", "box"] as const).map(optId => {
+              {(["fba20", "opp", "box"] as const).map(optId => {
                 const active = packing === optId;
                 return (
                   <button
@@ -591,7 +668,7 @@ export default function LandedCostCalculator({
                     data-calc-packing={optId}
                     onClick={() => setPacking(optId)}
                   >
-                    <em className={`calc-pack-tag${optId === "opp" ? " is-fba" : ""}`}>
+                    <em className={`calc-pack-tag${optId === "fba20" ? " is-fba" : optId === "opp" ? " is-sea" : ""}`}>
                       {c.packings[optId].tag}
                     </em>
                     <strong>{c.packings[optId].title}</strong>
@@ -661,8 +738,11 @@ export default function LandedCostCalculator({
           <div className="calc-card-block">
             <div className="calc-card-title-row">
               <h3>{c.cartonHeading}</h3>
-              <span className="calc-fba-badge" data-calc-output="fba-badge">
-                {packing === "opp" ? c.fbaPassOpp : c.fbaPassBox}
+              <span
+                className={`calc-fba-badge${packing === "fba20" ? " is-strict-pass" : packing === "opp" ? " is-weight-only" : " is-retail-box"}`}
+                data-calc-output="fba-badge"
+              >
+                {c.fbaBadge[packing]}
               </span>
             </div>
             <dl className="calc-stat-trio">
@@ -681,15 +761,15 @@ export default function LandedCostCalculator({
                 <dd data-calc-output="weight">~{totalKg} kg</dd>
               </div>
             </dl>
-            {packing === "opp" ? (
+            {isPolybag ? (
               <p className="calc-savings-banner" data-calc-output="vol-savings">
                 {c.volSavingsActive(volSavingsPct, cbmSaved.toFixed(3), boxCartons)}
               </p>
             ) : (
               <div className="calc-savings-nudge" data-calc-output="vol-savings">
                 <span>{c.volSavingsNudge(volSavingsPct, cbmSaved.toFixed(3))}</span>
-                <button type="button" onClick={() => setPacking("opp")}>
-                  {c.switchOppBtn}
+                <button type="button" onClick={() => setPacking("fba20")}>
+                  {c.switchFba20Btn}
                 </button>
               </div>
             )}

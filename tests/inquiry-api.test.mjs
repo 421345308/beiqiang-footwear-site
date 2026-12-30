@@ -109,6 +109,8 @@ test("preserves an approved sourcing-resource origin in the commercial record", 
   assert.equal(result.error, undefined); assert.equal(result.inquiry.sourcingProgram, "resource-footwear-rfq-checklist");
   for (const program of [
     "amazon-fba-shopify-shoe-supplier",
+    "mens-knit-dress-oxford-shoes-wholesale",
+    "water-repellent-standing-work-shoes-oem",
     "resource-china-flyknit-shoe-manufacturing-cost-moq-guide",
     "quick-inquiry",
     "wide-toe-hero",

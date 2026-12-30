@@ -15,6 +15,8 @@ export const wholesaleSlugs = [
   "6e-wide-winter-boots-oem",
   "breathable-knit-walking-shoes-oem",
   "amazon-fba-shopify-shoe-supplier",
+  "mens-knit-dress-oxford-shoes-wholesale",
+  "water-repellent-standing-work-shoes-oem",
 ] as const;
 export type WholesaleSlug = (typeof wholesaleSlugs)[number];
 export function isWholesaleSlug(slug: string): slug is WholesaleSlug {

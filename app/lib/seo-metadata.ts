@@ -291,6 +291,30 @@ const solutionOverrides: Record<string, Record<LegacyLocale, { title: string; de
         "泉州自有产线（EU 35–47）：宽头飞织（BQ002）、商务飞织牛津（BQ-OX01）、防泼水工作鞋（BQ-WK01），50双加Logo、300双公模免底模换色。",
     },
   },
+  "mens-knit-dress-oxford-shoes-wholesale": {
+    en: {
+      title: "Men's Knit Dress Oxford Wholesale | 50-Pair Logo OEM | Beiqiang",
+      description:
+        "Men's knit dress oxford wholesale (BQ-OX01, EU 38–47, $8.60–$9.90 FOB ref.). Blank logo patches, 50-pair OEM (12–18d), $0 sole mold, 20-pair <25 in FBA & 25-pair 17kg cartons.",
+    },
+    zh: {
+      title: "男士商务飞织牛津鞋源头批发｜50双加Logo·EU 38–47｜贝强",
+      description:
+        "泉州本厂男士透气商务飞织牛津鞋批发与OEM（BQ-OX01，EU 38–47，FOB参考$8.60–$9.90）：空白超纤标位，50双贴牌（12–18天）、$0底模费，支持20双严卡25寸FBA箱。",
+    },
+  },
+  "water-repellent-standing-work-shoes-oem": {
+    en: {
+      title: "Water-Repellent Standing Work Shoes OEM | 50-Pair MOQ | Beiqiang",
+      description:
+        "Splash-resistant knit work slip-ons (BQ-WK01, EU 36–45, $9.20–$10.50 FOB) for clinics & hospitality. 50-pair logo OEM, honest non-PPE scope & 20-pair <25 in FBA box.",
+    },
+    zh: {
+      title: "防泼水久站工作飞织一脚蹬OEM｜50双贴牌·诊所餐饮｜贝强",
+      description:
+        "泉州源头防泼水密织久站工作一脚蹬OEM（BQ-WK01，EU 36–45，FOB参考$9.20–$10.50）：适配诊所、酒店餐饮与零售久站，透明区分日常防泼水与浸水/钢头劳保边界。",
+    },
+  },
   "wholesale-walking-shoes": {
     en: {
       title: "Wholesale Walking Shoes Direct · 2-Pair Trial | Beiqiang",

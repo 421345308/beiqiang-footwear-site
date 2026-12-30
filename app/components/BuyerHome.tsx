@@ -178,7 +178,8 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
         {[
           ["/collections/wide-toe-box", "Wide Toe Box Walking", "宽鞋头舒适步行"],
           ["/collections/knit-slip-on", "Flyknit Slip-On", "飞织一脚蹬"],
-          ["/solutions/breathable-knit-walking-shoes-oem", "Standing Work & Dress Knit", "商务飞织与久站工作"],
+          ["/solutions/mens-knit-dress-oxford-shoes-wholesale", "Men's Knit Dress Oxford", "商务飞织牛津 BQ-OX01"],
+          ["/solutions/water-repellent-standing-work-shoes-oem", "Water-Repellent Work Slip-On", "防泼水久站工作 BQ-WK01"],
           ["/collections/extended-size-shoes", "Extended Big Sizes EU 46–48", "欧美大码 EU 46–48"],
           ["/collections/fleece-lined-shoes", "Fleece-Lined 6E Winter", "冬季加绒 6E 宽楦"],
         ].map(([path, en, cn]) => (
@@ -213,8 +214,8 @@ export default function BuyerHome({ locale = "en" }: { locale?: LegacyLocale }) 
         <p className="home-packing-bar">
           <strong>{t("Export Packing & Freight:", "外贸装箱与交货：")}</strong>{" "}
           {t(
-            "25 pairs/ctn OPP polybag (69×59×33.5 cm, ~17 kg, 0.1364 CBM — Amazon <50 lb friendly, ~50% lower volumetric freight) | 12 pairs/ctn boxed. Direct delivery to your designated China forwarder warehouse or freight quoted by destination.",
-            "25 双/箱胶袋装（69×59×33.5 cm，约 17 kg，0.1364 CBM — 低于亚马逊 50 lb 限重，泡重较盒装减半）｜12 双/箱盒装。支持送中国境内任意指定货代仓，或按目的地与数量核实国际货运方案。",
+            "20 pairs/ctn strict FBA OPP (62×42×38 cm, ~12.5 kg — passes <50 lb & <25 in) | 25 pairs/ctn OPP polybag (69×59×33.5 cm, ~17 kg, 0.1364 CBM — 3PL/sea <50 lb friendly, ~50% lower volumetric freight) | 12 pairs/ctn boxed. Direct delivery to your designated China forwarder warehouse or freight quoted by destination.",
+            "20 双/箱严卡 FBA 胶袋箱（62×42×38 cm，约 12.5 kg — 同时满足 <50 lb 与 <25 英寸）｜25 双/箱胶袋装（69×59×33.5 cm，约 17 kg，0.1364 CBM — 低于亚马逊 50 lb 限重，泡重较盒装减半）｜12 双/箱盒装。支持送中国境内任意指定货代仓，或按目的地与数量核实国际货运方案。",
           )}
         </p>
       </section>
