@@ -8,121 +8,176 @@ import { parseQuickContact } from "../lib/quick-contact";
 import { getInquiryAttribution, trackEvent } from "../lib/tracking";
 import { isWholesaleSlug, type PublicLocale } from "../lib/public-locales";
 
-const labels = {
-  en: ["Contact Beiqiang", "Need sourcing help?", "Email", "Quick inquiry"],
-  zh: ["联系贝强", "需要采购协助？", "邮件", "快速询价"],
-  de: ["Kontakt zu Beiqiang", "Fragen zum Einkauf?", "E-Mail", "Schnellanfrage"],
-  fr: ["Contacter Beiqiang", "Besoin d’un devis ?", "E-mail", "Devis rapide"],
-  es: ["Contactar con Beiqiang", "¿Necesita ayuda?", "Correo", "Consulta rápida"],
-} as const;
-
-const modalCopy: Record<PublicLocale, {
-  title: string;
-  contact: string;
+type DockLocaleCopy = {
+  ariaLabel: string;
+  trigger: string;
+  triggerSub: string;
+  close: string;
+  tabQuote: string;
+  tabWhatsapp: string;
+  contactLabel: string;
   contactPlaceholder: string;
-  brief: string;
-  briefDefault: string;
-  market: string;
-  marketPlaceholder: string;
-  consent: string;
+  routeLabel: string;
+  routes: readonly { id: string; label: string; qty: string }[];
+  noteLabel: string;
+  notePlaceholder: string;
   submit: string;
   sending: string;
   saved: string;
-  close: string;
-  fullQuote: string;
-  statusLink: string;
+  consent: string;
   errorContact: string;
+  whatsappIntro: string;
+  emailLabel: string;
+  fullInquiry: string;
+  statusLink: string;
   successNote: (ref: string) => string;
-}> = {
+};
+
+const dockCopy: Record<PublicLocale, DockLocaleCopy> = {
   en: {
-    title: "Quick factory inquiry",
-    contact: "Email or WhatsApp",
+    ariaLabel: "Contact Beiqiang Factory",
+    trigger: "Quick Quote · WhatsApp",
+    triggerSub: "≤24h Reply",
+    close: "Close contact panel",
+    tabQuote: "10s Quick Quote",
+    tabWhatsapp: "1-Tap WhatsApp",
+    contactLabel: "Email or WhatsApp *",
     contactPlaceholder: "name@company.com or +1 ...",
-    brief: "Styles / quantity (2-pair sample or wholesale)",
-    briefDefault: "2-pair sample / FOB price sheet",
-    market: "Destination country / company (optional)",
-    marketPlaceholder: "e.g. USA · ABC Footwear",
-    consent: "I agree that Beiqiang may contact me to confirm pricing and sample availability.",
-    submit: "Send quick inquiry",
-    sending: "Sending inquiry…",
-    saved: "Inquiry saved",
-    close: "Close",
-    fullQuote: "Full multi-style quote form",
+    routeLabel: "Order route",
+    routes: [
+      { id: "sample", label: "2-Pair Sample", qty: "2-pair ready-stock sample" },
+      { id: "logo", label: "50–100 Logo OEM", qty: "50–100 pairs custom logo OEM" },
+      { id: "color", label: "300+ Custom Color", qty: "300+ pairs custom colorway" },
+      { id: "fba", label: "FBA & Shopify", qty: "Amazon FBA / Shopify prep" },
+    ],
+    noteLabel: "Styles / qty / country",
+    notePlaceholder: "e.g. BQ002, 100 pairs logo OEM, USA",
+    submit: "Send 10s Quote Request",
+    sending: "Sending…",
+    saved: "Saved",
+    consent: "Beiqiang may reply with sample & FOB pricing.",
+    errorContact: "Enter an email address or WhatsApp number.",
+    whatsappIntro: "Tap your volume to message our Quanzhou factory directly with this page attached:",
+    emailLabel: "Email",
+    fullInquiry: "Full inquiry",
     statusLink: "Check request status →",
-    errorContact: "Please enter an email address or WhatsApp number.",
-    successNote: (ref) => `Inquiry saved (Ref: ${ref}). Continue on WhatsApp below for a faster reply.`,
+    successNote: ref => `Saved (Ref: ${ref}). We reply within 24h — or tap WhatsApp tab for instant chat.`,
   },
   zh: {
-    title: "快速工厂询价 / 拿样",
-    contact: "邮箱或 WhatsApp",
-    contactPlaceholder: "邮箱或带区号的 WhatsApp 号码",
-    brief: "意向款式 / 数量（2 双拿样或大货报价）",
-    briefDefault: "2 双现货拿样 / 索取 FOB 报价表",
-    market: "目标国家 / 公司名（选填）",
-    marketPlaceholder: "例如：美国 · 公司名",
-    consent: "我同意贝强使用以上联系方式回复报价与样品安排。",
-    submit: "立即提交需求",
+    ariaLabel: "联系贝强鞋厂",
+    trigger: "快速询价 · WhatsApp",
+    triggerSub: "24h 直复",
+    close: "关闭联系面板",
+    tabQuote: "10 秒快速询价",
+    tabWhatsapp: "按规模一键 WhatsApp",
+    contactLabel: "邮箱或 WhatsApp *",
+    contactPlaceholder: "邮箱或带区号 WhatsApp 号码",
+    routeLabel: "合作阶梯",
+    routes: [
+      { id: "sample", label: "2 双试单", qty: "2 双现货试单" },
+      { id: "logo", label: "50–100 贴牌", qty: "50–100 双/款 Logo 贴牌" },
+      { id: "color", label: "300+ 换色", qty: "300+ 双现款换色" },
+      { id: "fba", label: "跨境 FBA", qty: "Amazon FBA / Shopify 备货" },
+    ],
+    noteLabel: "款号 / 数量 / 目的地",
+    notePlaceholder: "例如：BQ002，100 双加 Logo，送国内货代仓",
+    submit: "提交快速询价",
     sending: "正在提交……",
-    saved: "需求已保存",
-    close: "关闭",
-    fullQuote: "进入完整多款询价单",
-    statusLink: "查询进度 →",
+    saved: "已保存",
+    consent: "同意贝强联系我回复拿样与 FOB 报价。",
     errorContact: "请填写邮箱或 WhatsApp 号码。",
-    successNote: (ref) => `需求已保存（编号：${ref}）。您可直接点击下方 WhatsApp 加快确认。`,
+    whatsappIntro: "选择预计采购规模，一键带当前页链接直连泉州厂方 WhatsApp：",
+    emailLabel: "邮件",
+    fullInquiry: "完整询价",
+    statusLink: "查询进度 →",
+    successNote: ref => `已保存（编号：${ref}），24 小时内直复。也可切换 WhatsApp 直接沟通。`,
   },
   de: {
-    title: "Schnellanfrage ans Werk",
-    contact: "E-Mail oder WhatsApp",
+    ariaLabel: "Kontakt zu Beiqiang",
+    trigger: "Schnellanfrage · WhatsApp",
+    triggerSub: "≤24h",
+    close: "Schließen",
+    tabQuote: "Schnellanfrage",
+    tabWhatsapp: "WhatsApp",
+    contactLabel: "E-Mail oder WhatsApp *",
     contactPlaceholder: "name@firma.de oder +49 ...",
-    brief: "Modelle / Paarzahl (2 Musterpaare oder Großhandel)",
-    briefDefault: "2 Musterpaare / FOB-Preisliste",
-    market: "Zielland / Firma (optional)",
-    marketPlaceholder: "z. B. Deutschland · Firma",
-    consent: "Ich stimme zu, dass Beiqiang mich zur Angebotsbestätigung kontaktiert.",
+    routeLabel: "Bestellstufe",
+    routes: [
+      { id: "sample", label: "2 Muster", qty: "2 Musterpaare" },
+      { id: "logo", label: "50–100 Logo", qty: "50–100 Paar Logo-OEM" },
+      { id: "color", label: "300+ Farbe", qty: "300+ Paar Wunschfarbe" },
+      { id: "fba", label: "FBA / Shop", qty: "Amazon FBA / Shopify" },
+    ],
+    noteLabel: "Modelle / Paarzahl / Land",
+    notePlaceholder: "z. B. BQ002, 100 Paar, Deutschland",
     submit: "Schnellanfrage senden",
     sending: "Wird gesendet…",
-    saved: "Anfrage gespeichert",
-    close: "Schließen",
-    fullQuote: "Vollständiges Anfrageformular",
-    statusLink: "Anfragestatus prüfen →",
-    errorContact: "Bitte geben Sie eine E-Mail-Adresse oder WhatsApp-Nummer an.",
-    successNote: (ref) => `Anfrage gespeichert (Ref.: ${ref}). Für schnellere Rückmeldung direkt per WhatsApp melden.`,
+    saved: "Gespeichert",
+    consent: "Beiqiang darf mich zum Angebot kontaktieren.",
+    errorContact: "Bitte E-Mail oder WhatsApp angeben.",
+    whatsappIntro: "Menge wählen für direkten WhatsApp-Kontakt ab Werk:",
+    emailLabel: "E-Mail",
+    fullInquiry: "Full inquiry",
+    statusLink: "Status prüfen →",
+    successNote: ref => `Gespeichert (Ref.: ${ref}). Antwort innerhalb von 24h.`,
   },
   fr: {
-    title: "Demande rapide à l’usine",
-    contact: "E-mail ou WhatsApp",
-    contactPlaceholder: "nom@societe.fr ou +33 ...",
-    brief: "Modèles / quantité (2 paires d’essai ou gros)",
-    briefDefault: "2 paires d’essai / tarif FOB",
-    market: "Pays de destination / société (facultatif)",
-    marketPlaceholder: "ex. Belgique · Société",
-    consent: "J’accepte que Beiqiang me contacte pour confirmer le devis et les échantillons.",
-    submit: "Envoyer la demande",
-    sending: "Envoi en cours…",
-    saved: "Demande enregistrée",
+    ariaLabel: "Contacter Beiqiang",
+    trigger: "Devis rapide · WhatsApp",
+    triggerSub: "≤24h",
     close: "Fermer",
-    fullQuote: "Formulaire complet",
+    tabQuote: "Devis rapide",
+    tabWhatsapp: "WhatsApp",
+    contactLabel: "E-mail ou WhatsApp *",
+    contactPlaceholder: "nom@societe.fr ou +33 ...",
+    routeLabel: "Volume",
+    routes: [
+      { id: "sample", label: "2 paires", qty: "2 paires d’essai" },
+      { id: "logo", label: "50–100 Logo", qty: "50–100 paires logo OEM" },
+      { id: "color", label: "300+ Coloris", qty: "300+ paires coloris OEM" },
+      { id: "fba", label: "FBA / DTC", qty: "Amazon FBA / Shopify" },
+    ],
+    noteLabel: "Modèles / quantité / pays",
+    notePlaceholder: "ex. BQ002, 100 paires, France",
+    submit: "Envoyer le devis rapide",
+    sending: "Envoi…",
+    saved: "Enregistré",
+    consent: "Beiqiang peut me répondre pour ce devis.",
+    errorContact: "Indiquez un e-mail ou WhatsApp.",
+    whatsappIntro: "Choisissez votre volume pour contacter l’usine sur WhatsApp :",
+    emailLabel: "E-mail",
+    fullInquiry: "Full inquiry",
     statusLink: "Suivre ma demande →",
-    errorContact: "Veuillez indiquer un e-mail ou un numéro WhatsApp.",
-    successNote: (ref) => `Demande enregistrée (Réf. : ${ref}). Poursuivez sur WhatsApp ci-dessous pour une réponse rapide.`,
+    successNote: ref => `Enregistré (Réf. : ${ref}). Réponse sous 24h.`,
   },
   es: {
-    title: "Consulta rápida a fábrica",
-    contact: "Correo o WhatsApp",
+    ariaLabel: "Contactar con Beiqiang",
+    trigger: "Consulta rápida · WhatsApp",
+    triggerSub: "≤24h",
+    close: "Cerrar",
+    tabQuote: "Consulta rápida",
+    tabWhatsapp: "WhatsApp",
+    contactLabel: "Correo o WhatsApp *",
     contactPlaceholder: "nombre@empresa.es o +34 ...",
-    brief: "Modelos / cantidad (2 pares de muestra o mayorista)",
-    briefDefault: "2 pares de muestra / lista FOB",
-    market: "País de destino / empresa (opcional)",
-    marketPlaceholder: "p. ej. España · Empresa",
-    consent: "Acepto que Beiqiang me contacte para confirmar precios y muestras.",
+    routeLabel: "Volumen",
+    routes: [
+      { id: "sample", label: "2 muestras", qty: "2 pares de muestra" },
+      { id: "logo", label: "50–100 Logo", qty: "50–100 pares logo OEM" },
+      { id: "color", label: "300+ Color", qty: "300+ pares color OEM" },
+      { id: "fba", label: "FBA / DTC", qty: "Amazon FBA / Shopify" },
+    ],
+    noteLabel: "Modelos / cantidad / país",
+    notePlaceholder: "p. ej. BQ002, 100 pares, España",
     submit: "Enviar consulta rápida",
     sending: "Enviando…",
-    saved: "Consulta guardada",
-    close: "Cerrar",
-    fullQuote: "Formulario completo",
+    saved: "Guardado",
+    consent: "Beiqiang puede responder con precios FOB.",
+    errorContact: "Indique correo o WhatsApp.",
+    whatsappIntro: "Elija su volumen para chatear directo con fábrica por WhatsApp:",
+    emailLabel: "Correo",
+    fullInquiry: "Full inquiry",
     statusLink: "Consultar estado →",
-    errorContact: "Indique un correo electrónico o número de WhatsApp.",
-    successNote: (ref) => `Consulta guardada (Ref.: ${ref}). Continúe por WhatsApp abajo para respuesta rápida.`,
+    successNote: ref => `Guardado (Ref.: ${ref}). Respuesta en 24h.`,
   },
 };
 
@@ -133,24 +188,25 @@ export default function ContextContactDock() {
 
 function detectSourcingProgram(pathname: string): string {
   const match = pathname.match(/\/solutions\/([^/]+)\/?$/);
-  if (!match) return "";
+  if (!match) return "quick-inquiry";
   const slug = match[1];
-  if (isWholesaleSlug(slug) || ["wholesale-walking-shoes", "private-label-walking-shoes", "oem-knit-shoes"].includes(slug)) {
+  if (isWholesaleSlug(slug) || ["wholesale-walking-shoes", "private-label-walking-shoes", "oem-knit-shoes", "amazon-fba-shopify-shoe-supplier"].includes(slug)) {
     return slug;
   }
-  return "";
+  return "quick-inquiry";
 }
 
 function PageContactDock({ pathname }: { pathname: string }) {
   const [contentInView, setContentInView] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState<"quote" | "whatsapp">("quote");
   const startedAt = useRef(0);
 
   const links = buildContextContactLinks(pathname);
-  const c = modalCopy[links.locale];
+  const c = dockCopy[links.locale];
   const [contact, setContact] = useState("");
-  const [brief, setBrief] = useState(c.briefDefault);
-  const [market, setMarket] = useState("");
+  const [routeId, setRouteId] = useState(c.routes[1].id);
+  const [note, setNote] = useState(links.styleCode ? `${links.styleCode} · ` : "");
   const [website, setWebsite] = useState("");
   const [consent, setConsent] = useState(true);
   const [status, setStatus] = useState<{ kind: "idle" | "sending" | "success" | "error"; message: string }>({ kind: "idle", message: "" });
@@ -158,26 +214,32 @@ function PageContactDock({ pathname }: { pathname: string }) {
 
   useEffect(() => {
     startedAt.current = Date.now() - 2500;
-    const protectedContent = document.querySelectorAll(".factory-evidence-video video, .capability-hero .factory-order-card");
+    const protectedContent = document.querySelectorAll(".factory-evidence-video video");
     if (!protectedContent.length || typeof IntersectionObserver === "undefined") return;
 
     const visible = new Set<Element>();
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) visible.add(entry.target);
           else visible.delete(entry.target);
         });
         setContentInView(visible.size > 0);
       },
-      { threshold: 0 },
+      { threshold: 0.4 },
     );
-    protectedContent.forEach((element) => observer.observe(element));
+    protectedContent.forEach(element => observer.observe(element));
     return () => observer.disconnect();
   }, [pathname]);
 
-  const [label, prompt, emailLabel, inquiry] = labels[links.locale];
-  const context = pathname.slice(0, 80);
+  function togglePanel(nextOpen?: boolean) {
+    const target = nextOpen ?? !open;
+    setOpen(target);
+    if (target) {
+      if (!startedAt.current) startedAt.current = Date.now() - 2500;
+      trackEvent("quick_quote_open", { context: "floating_dock", styleCode: links.styleCode || undefined });
+    }
+  }
 
   async function submitQuickInquiry(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -186,34 +248,33 @@ function PageContactDock({ pathname }: { pathname: string }) {
       setStatus({ kind: "error", message: c.errorContact });
       return;
     }
-    const marketClean = market.trim() || "To confirm";
-    const briefClean = brief.trim() || c.briefDefault;
+    const chosenRoute = c.routes.find(item => item.id === routeId) ?? c.routes[0];
+    const cleanNote = note.trim() || chosenRoute.qty;
     setStatus({ kind: "sending", message: c.sending });
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: email ? email.split("@")[0].slice(0, 80) || "Website Buyer" : "Website Buyer",
-          company: marketClean,
-          buyerType: "Importer / wholesaler",
-          market: marketClean,
-          quantity: briefClean.slice(0, 80),
+          name: email ? email.split("@")[0].slice(0, 80) || "B2B Buyer" : "B2B Buyer",
+          company: "To confirm",
+          buyerType: routeId === "fba" ? "Amazon / TikTok seller" : "Importer / wholesaler",
+          market: "To confirm",
+          quantity: chosenRoute.qty,
           email,
           whatsapp,
           website,
           consent,
           preferredResponseLanguage: links.locale,
-          styleCode: "CATALOG-2026",
-          styleLabel: `Quick inquiry from ${links.context}`,
-          context: "quick_dock",
+          styleCode: links.styleCode || "CATALOG-2026",
+          styleLabel: links.styleCode ? `${links.styleCode} Quick Dock Inquiry` : `Quick inquiry from ${links.context}`,
+          context: "quick_inquiry",
           sourcingProgram: detectSourcingProgram(pathname),
           projectPath: "base_style_adaptation",
           requirements: [
-            `Quick dock inquiry from page: ${pathname}`,
-            `Styles / quantity: ${briefClean}`,
-            market.trim() ? `Destination / company: ${market.trim()}` : "",
-          ].filter(Boolean).join("\n"),
+            `Floating quick-quote (${chosenRoute.label}) from: ${pathname}`,
+            `Styles / qty / country: ${cleanNote}`,
+          ].join("\n"),
           formStartedAt: startedAt.current || Date.now() - 3000,
           attribution: getInquiryAttribution(),
           page: pathname,
@@ -227,66 +288,144 @@ function PageContactDock({ pathname }: { pathname: string }) {
         try { localStorage.setItem("beiqiang_last_inquiry_access", JSON.stringify(details)); } catch { /* ignore */ }
       }
       setStatus({ kind: "success", message: c.successNote(details.reference) });
-      trackEvent("form_submit", { context: "quick_dock", reference: details.reference });
+      trackEvent("quick_quote_submit", { context: "floating_dock", styleCode: links.styleCode || undefined, reference: details.reference });
+      trackEvent("form_submit", { context: "quick_inquiry", reference: details.reference });
     } catch (error) {
       setStatus({
         kind: "error",
-        message: error instanceof Error ? error.message : "Could not save inquiry. Please use WhatsApp or email below.",
+        message: error instanceof Error ? error.message : "Could not save inquiry. Please use WhatsApp tab.",
       });
     }
   }
 
   return (
-    <>
-      <aside
-        className={`context-contact-dock${contentInView ? " context-contact-dock-media-hidden" : ""}`}
-        aria-hidden={contentInView || undefined}
-        aria-label={label}
-      >
-        <span>{prompt}</span>
-        <a href={links.whatsappHref} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_click", { context, linkType: "context_dock" })}>WhatsApp</a>
-        <a href={links.emailHref} onClick={() => trackEvent("email_click", { context, linkType: "context_dock" })}>{emailLabel}</a>
-        <Link href={links.quoteHref} onClick={event => {
-          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          const productDialog = document.getElementById("quick-sample");
-          if (productDialog instanceof HTMLDialogElement) {
-            event.preventDefault();
-            productDialog.showModal();
-            return;
-          }
-          if (dialog.current) {
-            event.preventDefault();
-            if (!startedAt.current) startedAt.current = Date.now() - 2500;
-            dialog.current.showModal();
-            trackEvent("form_start", { context: "quick_dock" });
-          }
-        }}>{inquiry}</Link>
-      </aside>
-      <dialog id="quick-site-inquiry" className="sample-dialog" ref={dialog} aria-labelledby="quick-site-inquiry-title" data-clarity-mask="true">
-        <header>
-          <h2 id="quick-site-inquiry-title">{c.title}</h2>
-          <button type="button" onClick={() => dialog.current?.close()} aria-label={c.close}>×</button>
-        </header>
-        <form onSubmit={submitQuickInquiry}>
-          <label>{c.contact}<input type="text" autoComplete="email" required maxLength={160} placeholder={c.contactPlaceholder} value={contact} onChange={e => setContact(e.target.value)} /></label>
-          <label>{c.brief}<input required maxLength={160} value={brief} onChange={e => setBrief(e.target.value)} /></label>
-          <label>{c.market}<input type="text" maxLength={160} placeholder={c.marketPlaceholder} value={market} onChange={e => setMarket(e.target.value)} /></label>
-          <label className="form-honeypot" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} /></label>
-          <label className="form-consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} required /><span>{c.consent}</span></label>
-          <button type="submit" className="button btn-primary" disabled={status.kind === "sending" || status.kind === "success"}>
-            {status.kind === "sending" ? c.sending : status.kind === "success" ? c.saved : c.submit}
-          </button>
-          {status.message && <p className={`form-note form-note-${status.kind}`} aria-live="polite">{status.message}</p>}
-          {status.kind === "success" && access && (
-            <Link className="studio-text-link" href={links.zh ? "/zh/inquiry-status/" : "/inquiry-status/"}>{c.statusLink}</Link>
-          )}
-          <a className="button button-secondary" href={links.whatsappHref} target="_blank" rel="noreferrer">WhatsApp ↗</a>
-          <div className="sample-dialog-links">
-            <a href={links.emailHref}>{emailLabel}</a>
-            <Link href={links.quoteHref} onClick={() => dialog.current?.close()}>{c.fullQuote}</Link>
+    <aside
+      className={`context-contact-dock${contentInView && !open ? " context-contact-dock-media-hidden" : ""}${open ? " is-open" : ""}`}
+      aria-label={c.ariaLabel}
+    >
+      <div className="dock-popover" data-open={open ? "true" : "false"} hidden={!open}>
+        <div className="dock-popover-header">
+          <div className="dock-tabs" role="tablist" aria-label={c.ariaLabel}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "quote"}
+              className={tab === "quote" ? "is-active" : ""}
+              onClick={() => setTab("quote")}
+            >
+              {c.tabQuote}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "whatsapp"}
+              className={tab === "whatsapp" ? "is-active" : ""}
+              onClick={() => setTab("whatsapp")}
+            >
+              {c.tabWhatsapp}
+            </button>
           </div>
-        </form>
-      </dialog>
-    </>
+          <button type="button" className="dock-close-btn" onClick={() => togglePanel(false)} aria-label={c.close}>×</button>
+        </div>
+
+        {tab === "quote" ? (
+          <form className="dock-quick-form" onSubmit={submitQuickInquiry} data-clarity-mask="true">
+            <label>
+              {c.contactLabel}
+              <input
+                type="text"
+                autoComplete="email"
+                required
+                maxLength={160}
+                placeholder={c.contactPlaceholder}
+                value={contact}
+                onChange={e => setContact(e.target.value)}
+              />
+            </label>
+            <div className="dock-route-group" role="group" aria-label={c.routeLabel}>
+              {c.routes.map(route => (
+                <button
+                  key={route.id}
+                  type="button"
+                  className={routeId === route.id ? "is-active" : ""}
+                  aria-pressed={routeId === route.id}
+                  onClick={() => setRouteId(route.id)}
+                >
+                  {route.label}
+                </button>
+              ))}
+            </div>
+            <label>
+              {c.noteLabel}
+              <input
+                type="text"
+                maxLength={200}
+                placeholder={c.notePlaceholder}
+                value={note}
+                onChange={e => setNote(e.target.value)}
+              />
+            </label>
+            <label className="form-honeypot" aria-hidden="true">
+              Website
+              <input tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} />
+            </label>
+            <label className="dock-consent">
+              <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} required />
+              <span>{c.consent}</span>
+            </label>
+            <button type="submit" className="button btn-primary dock-submit-btn" disabled={status.kind === "sending" || status.kind === "success"}>
+              {status.kind === "sending" ? c.sending : status.kind === "success" ? c.saved : c.submit}
+            </button>
+            {status.message && <p className={`dock-status dock-status-${status.kind}`} aria-live="polite">{status.message}</p>}
+            {status.kind === "success" && access && (
+              <Link className="dock-status-link" href={links.zh ? "/zh/inquiry-status/" : "/inquiry-status/"} onClick={() => togglePanel(false)}>
+                {c.statusLink}
+              </Link>
+            )}
+          </form>
+        ) : (
+          <div className="dock-whatsapp-panel">
+            <p className="dock-whatsapp-intro">{c.whatsappIntro}</p>
+            <div className="dock-whatsapp-routes">
+              {links.volumeLinks.map(option => (
+                <a
+                  key={option.id}
+                  href={option.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => {
+                    trackEvent("whatsapp_route_click", { context: `dock_${option.id}`, styleCode: links.styleCode || undefined });
+                    trackEvent("whatsapp_click", { context: `dock_${option.id}`, linkType: "volume_route" });
+                  }}
+                >
+                  <strong>{option.title}</strong>
+                  <span>{option.subtitle}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="dock-popover-footer">
+          <a href={links.emailHref} onClick={() => trackEvent("email_click", { context: pathname.slice(0, 80), linkType: "context_dock" })}>
+            {c.emailLabel} · sales@beiqiang.online
+          </a>
+          <Link href={links.quoteHref} onClick={() => togglePanel(false)}>
+            {c.fullInquiry} ↗
+          </Link>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        className="dock-floating-trigger"
+        aria-expanded={open}
+        onClick={() => togglePanel()}
+      >
+        <span className="dock-trigger-dot" aria-hidden="true" />
+        <strong>{c.trigger}</strong>
+        <small>{c.triggerSub}</small>
+      </button>
+    </aside>
   );
 }

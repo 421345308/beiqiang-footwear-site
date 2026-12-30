@@ -21,8 +21,8 @@ async function render(path) {
 test("a buyer without a selected SKU can find the direct inquiry route in either language", async () => {
   for (const prefix of ["", "/zh"]) {
     const quote = await render(`${prefix}/request-quote/`);
-    assert.ok(quote.includes(`href="${prefix}/sourcing-review/"`), "quote empty state links to sourcing help");
-    assert.ok(quote.includes(prefix ? "不需要款号" : "without a product code"));
+    assert.ok(quote.includes(`href="${prefix}/sourcing-review/"`), "quote page links to sourcing help");
+    assert.ok(quote.includes(prefix ? "不用选款也可以直接发需求" : "without adding product codes"));
     const direct = await render(`${prefix}/sourcing-review/`);
     assert.ok(direct.includes('class="inquiry-form"'), "form renders on the server without requiring finder storage");
     assert.ok(direct.includes('CATALOG-2026'), "generic inquiry uses the existing server-validated context");
@@ -52,12 +52,12 @@ test("optional inquiry groups use native disclosure and preserve fields and form
   for (const prefix of ["", "/zh"]) {
     const quote = await render(`${prefix}/request-quote/`);
     const groups = [...quote.matchAll(/<details class="optional-inquiry-details"[^>]*>([\s\S]*?)<\/details>/g)];
-    assert.equal(groups.length, 3, "readiness, contact preference and adaptation groups start collapsed");
+    assert.equal(groups.length, 1, "detailed optional fields start collapsed inside one native disclosure");
     assert.ok(groups.some(([, inner]) => inner.includes("contact-preference-fields")));
     assert.ok(groups.some(([, inner]) => inner.includes("adaptation-brief-fields")));
     assert.ok(quote.includes('type="checkbox"') && quote.includes('required=""'), "consent and required fields retained");
-    assert.ok(quote.includes('class="quote-brief-review"'), "printable quote review remains outside disclosure");
-    assert.ok(quote.includes(prefix ? "邮箱与WhatsApp至少填一项" : "either email or WhatsApp"));
+    assert.ok(!quote.includes('class="quote-brief-review"'), "legacy pre-submission raw-text wall removed");
+    assert.ok(quote.includes(prefix ? "邮箱或 WhatsApp" : "Email or WhatsApp"));
   }
   const source = await readFile(new URL("../app/components/OptionalInquiryDetails.tsx", import.meta.url), "utf8");
   assert.match(source, /onInvalidCapture/);

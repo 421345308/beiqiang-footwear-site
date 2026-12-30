@@ -13,6 +13,9 @@ import {
 import {
   pageAlternates,
   europePages,
+  coreEuropeCollectionSlugs,
+  localizedSitemapProductSlugs,
+  wholesalePaths,
   localizedPath,
   supportsLocalePath,
 } from "../app/lib/public-locales.ts";
@@ -270,18 +273,29 @@ test("actual inquiry handler saves localized payload and reports persistence fai
     503,
   );
 });
-test("sitemap contains every new page with reciprocal alternates", async () => {
+test("sitemap focuses localized URLs on high-authority pages with reciprocal alternates", async () => {
   const xml = await readFile(new URL("sitemap.xml", root), "utf8");
-  for (const l of europeLocales)
+  for (const l of europeLocales) {
     for (const path of [
       ...europePages,
-      ...products.map((p) => `/products/${p.slug}/`),
-    ])
+      ...wholesalePaths,
+      ...coreEuropeCollectionSlugs.map((slug) => `/collections/${slug}/`),
+      ...localizedSitemapProductSlugs.map((slug) => `/products/${slug}/`),
+    ]) {
       assert.ok(
         xml.includes(
           `<loc>https://www.beiqiang.online${localizedPath(path, l)}</loc>`,
         ),
+        `missing ${l} ${path}`,
       );
+    }
+    assert.ok(
+      !xml.includes(
+        `<loc>https://www.beiqiang.online${localizedPath("/products/bq1045/", l)}</loc>`,
+      ),
+      `thin external product should be excluded from ${l} sitemap`,
+    );
+  }
   assert.ok(xml.includes('hreflang="fr"'));
   assert.ok(xml.includes('hreflang="de"'));
   assert.ok(xml.includes('hreflang="es"'));

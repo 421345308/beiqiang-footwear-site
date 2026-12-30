@@ -1,41 +1,27 @@
 "use client";
 
-import publicPaths from "../data/alibaba-product-paths.json" with { type: "json" };
 import type { PublicLocale } from "../lib/public-locales";
-import { trackEvent } from "../lib/tracking";
-import { sampleAvailabilityNotice } from "../data/sample-availability";
 
-const labels = {
-  en: { product: "Check minimum order and quantity pricing for {code} on Alibaba.com", store: "Visit Beiqiang’s Alibaba.com store" },
-  zh: { product: "查看 {code} 在阿里国际站的起订量和阶梯价", store: "查看贝强国际站店铺" },
-  de: { product: "Mindestbestellmenge und Staffelpreise für {code} auf Alibaba.com ansehen", store: "Beiqiangs Shop auf Alibaba.com besuchen" },
-  fr: { product: "Voir le minimum de commande et les tarifs dégressifs de {code} sur Alibaba.com", store: "Visiter la boutique Beiqiang sur Alibaba.com" },
-  es: { product: "Consultar el pedido mínimo y los precios por volumen de {code} en Alibaba.com", store: "Visitar la tienda Beiqiang en Alibaba.com" },
+const trustCopy: Record<PublicLocale, string> = {
+  en: "Trade Assurance & bilateral contract supported for formal orders",
+  zh: "正式大货订单支持阿里国际站信保交易或双边正式购销合同",
+  de: "Trade Assurance und bilateraler Kaufvertrag für formelle Bestellungen unterstützt",
+  fr: "Trade Assurance et contrat bilatéral pris en charge pour les commandes formelles",
+  es: "Trade Assurance y contrato bilateral disponibles para pedidos formales",
 };
 
-const storeHref = "https://cn1576227362luzl.en.alibaba.com/productlist.html";
-
-export default function ProductAlibabaLink({ code, productId, locale, className }: {
+export default function ProductAlibabaLink({
+  locale,
+  className,
+}: {
   code: string;
   productId?: string;
   locale: PublicLocale;
   className: string;
 }) {
-  const productPath = productId && (publicPaths as Record<string, string>)[productId];
-  const linkType = productPath ? "product" : "store";
-  const label = productPath ? (sampleAvailabilityNotice(code, locale)?.reference ?? labels[locale].product) : labels[locale].store;
-  const productHost = locale === "de" ? "germany.alibaba.com" : "www.alibaba.com";
-  const href = productPath ? `https://${productHost}${productPath}` : storeHref;
   return (
-    <a
-      className={className}
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      data-alibaba-link={linkType}
-      onClick={() => trackEvent("alibaba_click", { context: `${code.toLowerCase()}_inquiry`, styleCode: code, linkType })}
-    >
-      {label.replace("{code}", code)}
-    </a>
+    <span className={`${className} trade-assurance-badge`} data-trade-assurance="true">
+      <span aria-hidden="true">✓</span> {trustCopy[locale]}
+    </span>
   );
 }

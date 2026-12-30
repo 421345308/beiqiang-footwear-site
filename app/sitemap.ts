@@ -1,9 +1,19 @@
 import type { MetadataRoute } from "next";
-import { europePages, productPageRoutes, pageAlternates, europeCollectionSlugs, basePublicPath, localizedPath } from "./lib/public-locales.ts";
-import { collections, products } from "./data/products";
+import {
+  europePages,
+  pageAlternates,
+  basePublicPath,
+  localizedPath,
+  publicLocales,
+  wholesalePaths,
+  coreCollectionSlugs,
+  coreEuropeCollectionSlugs,
+  isEnglishSitemapProductSlug,
+  isLocalizedSitemapProductSlug,
+} from "./lib/public-locales.ts";
+import { products } from "./data/products";
 import { buyerResources } from "./data/resources";
 import { sourcingPrograms } from "./data/sourcing-programs";
-import { publicLocales, wholesalePaths } from "./lib/public-locales.ts";
 
 const origin = "https://www.beiqiang.online";
 const factoryVideo = {
@@ -20,10 +30,6 @@ function absolute(route: string) {
 function englishRoute(route: string) {
   const base = basePublicPath(route);
   return base === "/" ? "" : base;
-}
-
-function chineseRoute(route: string) {
-  return route ? `/zh${route}` : "/zh";
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -59,16 +65,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/zh/privacy",
     "/zh/terms",
   ];
+  const englishProductRoutes = products
+    .filter((product) => isEnglishSitemapProductSlug(product.slug))
+    .map((product) => `/products/${product.slug}`);
+  const localizedProductRoutes = products
+    .filter((product) => isLocalizedSitemapProductSlug(product.slug))
+    .flatMap((product) =>
+      (["zh", "de", "fr", "es"] as const).map((locale) => `/${locale}/products/${product.slug}`),
+    );
   const routes = [
     ...staticRoutes,
-    ...publicLocales.flatMap(locale => wholesalePaths.map(path => localizedPath(path, locale.id).slice(0, -1))),
-    ...europePages.flatMap(path => (["de", "fr", "es"] as const).map(locale => localizedPath(path, locale).replace(/\/$/, ""))),
-    ...productPageRoutes(products.map(product => product.slug)).map(route => route.pathname),
-    ...collections.flatMap((collection) => [
-      `/collections/${collection.slug}`,
-      `/zh/collections/${collection.slug}`,
+    ...publicLocales.flatMap((locale) =>
+      wholesalePaths.map((path) => localizedPath(path, locale.id).slice(0, -1)),
+    ),
+    ...europePages.flatMap((path) =>
+      (["de", "fr", "es"] as const).map((locale) =>
+        localizedPath(path, locale).replace(/\/$/, ""),
+      ),
+    ),
+    ...englishProductRoutes,
+    ...localizedProductRoutes,
+    ...coreCollectionSlugs.flatMap((slug) => [
+      `/collections/${slug}`,
+      `/zh/collections/${slug}`,
     ]),
-    ...europeCollectionSlugs.flatMap(slug => (["de", "fr", "es"] as const).map(locale => localizedPath(`/collections/${slug}`, locale).replace(/\/$/, ""))),
+    ...coreEuropeCollectionSlugs.flatMap((slug) =>
+      (["de", "fr", "es"] as const).map((locale) =>
+        localizedPath(`/collections/${slug}`, locale).replace(/\/$/, ""),
+      ),
+    ),
     ...sourcingPrograms.flatMap((program) => [
       `/solutions/${program.slug}`,
       `/zh/solutions/${program.slug}`,
@@ -82,21 +107,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...routeSet].map((route) => {
     const enRoute = englishRoute(route);
-    const zhRoute = chineseRoute(enRoute);
     const product = products.find(
       (item) =>
         route === `/products/${item.slug}` ||
-        route === `/zh/products/${item.slug}`,
+        route === `/zh/products/${item.slug}` ||
+        route === `/de/products/${item.slug}` ||
+        route === `/fr/products/${item.slug}` ||
+        route === `/es/products/${item.slug}`,
     );
     const isChinese = route === "/zh" || route.startsWith("/zh/");
     const isFactoryPage = route === "/factory" || route === "/zh/factory";
+    const availableLanguages = Object.fromEntries(
+      publicLocales
+        .filter((item) => {
+          const localized = localizedPath(enRoute || "/", item.id).replace(/\/$/, "");
+          return routeSet.has(localized);
+        })
+        .map((item) => [item.hreflang, `${origin}${localizedPath(enRoute || "/", item.id)}`]),
+    );
+    const hasAlternates = Object.keys(availableLanguages).length > 1;
 
     return {
       url: absolute(route),
-      ...(routeSet.has(enRoute) && routeSet.has(zhRoute)
+      ...(hasAlternates
         ? {
             alternates: {
-              languages: pageAlternates(enRoute || "/").languages,
+              languages: {
+                ...availableLanguages,
+                ...(routeSet.has(enRoute)
+                  ? { "x-default": pageAlternates(enRoute || "/").languages["x-default"] }
+                  : {}),
+              },
             },
           }
         : {}),
@@ -108,12 +149,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             videos: [
               {
                 title: isChinese
-                  ? "贝强鞋业工作区域与鞋品处理实拍"
-                  : "Beiqiang footwear working-area and product-handling footage",
+                  ? "贝强鞋业泉州工厂与制鞋生产流程实拍"
+                  : "Beiqiang Footwear Quanzhou Factory & Production Workflow Tour",
                 thumbnail_loc: factoryVideo.thumbnail,
                 description: isChinese
                   ? "展示贝强鞋业场地外景、材料准备、鞋面车缝、生产线处理、鞋品检查与包装准备的3分钟实拍视频，配有英文旁白、原创背景音乐及中英文同步字幕。"
-                  : "A three-minute tour of Beiqiang Footwear showing material preparation, upper stitching, line handling, shoe checking and packing preparation in Quanzhou, China, with English narration, original background music and synchronized captions.",
+                  : "A three-minute tour of Beiqiang Footwear showing the working-site exterior, material preparation, upper stitching, line handling, shoe checking and packing preparation in Quanzhou, China, with English narration, original background music and synchronized captions.",
                 content_loc: factoryVideo.content,
                 duration: factoryVideo.duration,
                 publication_date: factoryVideo.publicationDate,

@@ -115,9 +115,9 @@ def cover(c: canvas.Canvas, products: list[dict]) -> None:
 
     c.setFillColor(WHITE)
     c.setFont("Helvetica-Bold", 10)
-    c.drawString(18 * mm, 64 * mm, "2-PAIR SAMPLE  |  300 PRIVATE LABEL  |  500 CUSTOM OEM")
+    c.drawString(18 * mm, 64 * mm, "2-PAIR SAMPLE  |  50–100 LOGO OEM  |  300 CUSTOM COLORWAY")
     c.setFont("Helvetica", 8.3)
-    paragraph(c, "Core factory bestsellers & wide-fit highlights appear first. Paid ready-stock samples ship in 3-5 working days. Final FOB price confirmed by style, quantity, materials, packing and trade terms.", 18 * mm, 57 * mm, 170 * mm, 22 * mm, 8.2, 11, colors.HexColor("#D9E3DE"))
+    paragraph(c, "Core factory bestsellers & wide-fit highlights appear first. Paid ready-stock samples ship in 1–5 days (typically 1–2 days in-stock). Export packing: 25 pairs/ctn OPP polybag (~17 kg) or 12 pairs/ctn boxed.", 18 * mm, 57 * mm, 170 * mm, 22 * mm, 8.2, 11, colors.HexColor("#D9E3DE"))
     c.setFillColor(TERRACOTTA)
     c.roundRect(18 * mm, 24 * mm, 174 * mm, 16 * mm, 2 * mm, fill=1, stroke=0)
     c.setFillColor(WHITE)
@@ -151,7 +151,7 @@ def product_page(c: canvas.Canvas, products: list[dict], page_number: int, batch
         paragraph(c, product["name"], text_x, y + card_h - 12 * mm, text_w, 15 * mm, 9, 11, INK, True)
         paragraph(c, f'<b>Buyer fit:</b> {product["buyerFit"]}', text_x, y + card_h - 26 * mm, text_w, 11 * mm, 7.3, 9, MUTED)
         fob_line = product.get("fobRangeEn") or "Ref. FOB: Quoted by qty & spec"
-        paragraph(c, f'<b>{fob_line}</b> · 2-pair sample · 300 PL / 500 OEM', text_x, y + 12 * mm, text_w, 10 * mm, 6.8, 8.4, TERRACOTTA)
+        paragraph(c, f'<b>{fob_line}</b> · 2-pair sample · 50–100 Logo / 300 Color', text_x, y + 12 * mm, text_w, 10 * mm, 6.8, 8.4, TERRACOTTA)
 
         facts_x = 145 * mm
         facts_w = 45 * mm

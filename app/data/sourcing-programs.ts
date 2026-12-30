@@ -19,222 +19,222 @@ export type SourcingProgram = {
 
 export const sourcingPrograms: SourcingProgram[] = [
   {
-    "slug": "wholesale-walking-shoes",
-    "eyebrow": "WHOLESALE SHOES",
-    "title": "Wholesale walking shoes for your next collection",
-    "description": "Buy casual and walking shoes for your store, distribution business or online range. Compare styles, request samples and get a quotation for your color and size mix.",
-    "buyerIntent": "For wholesalers, importers and online sellers buying existing shoe styles.",
-    "pathLabel": "Wholesale order",
-    "projectPath": "base_style_adaptation",
-    "productCodes": [
-      "BQ009",
-      "BQ001",
+    slug: "wholesale-walking-shoes",
+    eyebrow: "WHOLESALE SHOES · 2-PAIR TRIAL TO BULK",
+    title: "Wholesale walking shoes for your next collection",
+    description: "Source direct from our Quanzhou flyknit & EVA shoe factory (est. 2015). Start with 2 ready-stock pairs in 1–5 days, scale with mixed-size wholesale batches, and cut freight almost in half with 25-pair OPP polybag cartons.",
+    buyerIntent: "For wholesalers, importers, Amazon FBA & Shopify sellers sourcing ready-to-brand comfort footwear.",
+    pathLabel: "Wholesale & stock trial",
+    projectPath: "base_style_adaptation",
+    productCodes: [
       "BQ002",
-      "BQ004",
-      "BQ012",
-      "BQ024"
+      "BQ001",
+      "BQ-9002",
+      "BQ031",
+      "BQ009",
+      "BQ037",
     ],
-    "benefits": [
+    benefits: [
       {
-        "title": "Choose a practical assortment",
-        "copy": "Compare slip-ons, lace-ups and selected wide-toe styles. Use the product code to keep different shoes and colors clear."
+        title: "Test real pairs in 1–5 days",
+        copy: "Order 2 ready-stock pairs (mixed colors & sizes, $10.5–$15/pair ref. + freight) to verify forefoot room, insole cm length, knit stretch and sole flex before placing bulk.",
       },
       {
-        "title": "Ask about a trial order",
-        "copy": "Tell us the quantity you want per style and color. We check the minimum and available size mix instead of assuming every combination can be supplied."
+        title: "Practical mixed-size wholesale",
+        copy: "Most wholesale styles sit in the $8–$15/pair FOB China range. Share your size mix and color split—we support flexible mixed-size cartons across EU 35–47 (and up to EU 48 on select models).",
       },
       {
-        "title": "Check a sample before committing",
-        "copy": "Ask which sample is available, what it costs and whether it matches the version you would order in bulk."
-      }
+        title: "Freight-smart export packing",
+        copy: "Choose 25 pairs/carton OPP polybag packing (69 × 59 × 33.5 cm, ~17 kg, 0.1364 CBM—under Amazon's 50 lb / 22 kg guideline and ~50% less volumetric weight) or 12 pairs/carton boxed.",
+      },
     ],
-    "briefItems": [
-      "Target market and sales channel",
+    briefItems: [
       "Style codes or product links",
-      "Estimated pairs per style",
-      "Required colors and size ratio",
-      "Packing or labeling request",
-      "Destination and required timing"
+      "Target market and sales channel",
+      "Estimated pairs per style (trial vs. bulk)",
+      "Preferred colors and EU size ratio",
+      "Packing format (25-pair OPP polybag vs. 12-pair boxed)",
+      "China forwarder warehouse or destination for freight quote",
     ],
-    "workflow": [
+    workflow: [
       {
-        "title": "Select styles",
-        "copy": "Add up to 12 styles to your quote list, or send a reference and describe the customers you sell to."
+        title: "Shortlist & sample in 1–5 days",
+        copy: "Pick 2+ styles from our catalogue or send a reference. Ready-stock pairs normally dispatch in 1–2 days (5 days max).",
       },
       {
-        "title": "Compare a written quotation",
-        "copy": "We confirm the style, quantity, specifications, packing and delivery arrangements. Ask us to separate product and shipping charges so you know what is included."
+        title: "Receive a written FOB quote within 24 hours",
+        copy: "We break out shoe price, packing/labeling options, and freight to your China forwarder warehouse or international destination cleanly so landed math is crystal clear.",
       },
       {
-        "title": "Confirm the sample and order",
-        "copy": "Record any sample changes, agree the final details, then place the order through the agreed Trade Assurance or contract process."
-      }
+        title: "Confirm & ship smoothly",
+        copy: "Lock size ratios, approve QC photos and shipping marks, and place your order via Alibaba Trade Assurance or a signed bilateral contract.",
+      },
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Can I mix styles, colors and sizes?",
-        "answer": "You can request a mixed order. List pairs per style and color, plus your size ratio. We check each line before confirming the order; availability is not the same for every combination."
+        question: "Can I mix styles, colors and sizes?",
+        answer: "Yes. Ready-stock trials start from 2 pairs with mixed colors and sizes, and wholesale orders support mixed EU sizes per style. Share your planned split and we confirm exact availability and lead time within 24 hours.",
       },
       {
-        "question": "What is the MOQ for wholesale shoes?",
-        "answer": "Send the specific style and the number of pairs you want. We confirm the minimum and available colors and sizes in the quotation. Branding or custom packing can have additional minimums."
+        question: "What is the MOQ and typical FOB wholesale price?",
+        answer: "Stock trials start at 2 pairs ($10.5–$15/pair ref. + freight; stock sample fees are non-refundable). Most wholesale styles range from USD 8–15/pair FOB depending on style and volume. Adding your own logo starts from 50–100 pairs/style.",
       },
       {
-        "question": "What if I do not know my size ratio yet?",
-        "answer": "Tell us your intended market and size range, and mark the ratio as undecided. Confirm the final pairs per size before placing the order; size labels alone do not establish fit."
+        question: "How are wholesale shoes packed and shipped?",
+        answer: "We pack either 25 pairs/carton in OPP polybags (69 × 59 × 33.5 cm, ~17 kg, 0.1364 CBM) or 12 pairs/carton in individual boxes (approx. 64 × 44 × 36 cm, 9–12 kg). We deliver directly to your designated China freight forwarder warehouse, or quote air/sea freight once destination and quantity are confirmed.",
       },
       {
-        "question": "Are these shoes in stock?",
-        "answer": "A catalogue entry is not a stock reservation. We check current availability and dispatch or production timing for your selected styles before you order."
-      }
+        question: "What if I do not know my exact EU size ratio yet?",
+        answer: "Tell us your target country and gender focus—we can share typical EU/US size curves and measured cm insole lengths for each style so you lock your ratio with confidence.",
+      },
     ],
-    "evidenceBoundary": "Start with existing styles below. Current colors, sizes, quantities and delivery timing are checked when we prepare your quotation."
+    evidenceBoundary: "Start with our core factory styles below. Current colors, sizes, quantities and delivery timing are confirmed in your 24-hour written quotation.",
   },
   {
-    "slug": "private-label-walking-shoes",
-    "eyebrow": "PRIVATE-LABEL SHOES",
-    "title": "Private-label walking shoes for your brand",
-    "description": "Start your private-label shoe range with an existing Beiqiang style. Discuss your logo, colors, labels and packaging, then confirm samples and order details.",
-    "buyerIntent": "For brands and retailers adding their identity to an existing casual or walking shoe.",
-    "pathLabel": "Brand an existing style",
-    "projectPath": "base_style_adaptation",
-    "productCodes": [
-      "BQ001",
+    slug: "private-label-walking-shoes",
+    eyebrow: "PRIVATE-LABEL SHOES · 50–100 PAIRS LOGO OEM",
+    title: "Private-label walking shoes for your brand",
+    description: "Launch your footwear brand from 50–100 pairs/style on verified open-mold EVA outsoles—zero new sole tooling fees, 5–7 day logo samples, and 12–18 day bulk turnaround direct from Quanzhou.",
+    buyerIntent: "For DTC brands, Amazon FBA / Shopify sellers and retailers launching branded comfort footwear at low MOQ.",
+    pathLabel: "Brand an existing style (50–100 pairs)",
+    projectPath: "base_style_adaptation",
+    productCodes: [
       "BQ002",
-      "BQ009",
-      "BQ004",
-      "BQ012",
-      "BQ024"
+      "BQ-OX01",
+      "BQ-WK01",
+      "BQ001",
+      "BQ-9002",
+      "BQ031",
     ],
-    "benefits": [
+    benefits: [
       {
-        "title": "Keep the shoe, change the branding",
-        "copy": "Choose a base style first. Tell us which parts should stay the same and where you want your logo."
+        title: "50–100 pair custom logo OEM",
+        copy: "Add insole printing, heat-transfer logos or woven labels to existing styles from 50–100 pairs/style (existing styles from 50 pairs). Logo sampling takes 5–7 days and bulk finishes in 12–18 days.",
       },
       {
-        "title": "Quote the changes separately",
-        "copy": "Logo method, color, insole, labels and shoe boxes can affect cost and minimum quantities. We discuss the options before you commit."
+        title: "Flexible box & FBA prep options",
+        copy: "Start with neutral boxes + custom labels from 50 pairs (no plate fee) or 25-pair FNSKU OPP polybag cartons (69 × 59 × 33.5 cm, ~17 kg). Upgrade to custom printed retail color boxes from 300–500 pcs (15–20d bulk).",
       },
       {
-        "title": "Approve the version you will sell",
-        "copy": "Check the agreed branding and packaging along with the shoe. Keep the approved sample and artwork as the reference for your order."
-      }
+        title: "Zero sole tooling fee on custom colorways",
+        copy: "Ready for signature brand colors? Run custom upper colorways on our open-mold EVA outsoles from 300 pairs/color (7–12d sample, 20–30d bulk)—saving $1,500–$3,000+ in outsole molds.",
+      },
     ],
-    "briefItems": [
-      "Base style code or reference",
-      "Target market and retail channel",
-      "Expected quantity and color count",
-      "Logo files and intended positions",
-      "Label and packaging requirements",
-      "Required launch or arrival window"
+    briefItems: [
+      "Base style code (e.g. BQ002, BQ-OX01, BQ-WK01, BQ031)",
+      "Target market and retail channel (Amazon, Shopify, wholesale)",
+      "Expected quantity (50–100 Logo OEM vs. 300 Custom Color)",
+      "Vector logo file (AI/PDF) and placement (insole, tongue, heel, box)",
+      "Packing format (25-pair OPP polybag + FNSKU vs. neutral/printed box)",
+      "China forwarder warehouse or destination for freight quote",
     ],
-    "workflow": [
+    workflow: [
       {
-        "title": "Choose a base shoe",
-        "copy": "Send the product code and intended market. If you have not chosen a style, share a few references and explain what matters most."
+        title: "Pick your base style & confirm fit",
+        copy: "Select from our blank open-mold comfort silhouettes and optionally test 2 stock pairs (dispatches in 1–5 days) first.",
       },
       {
-        "title": "Agree the branding details",
-        "copy": "Send your logo artwork, size and placement, preferred colors and packing requirements. We confirm feasibility, minimums and sample costs."
+        title: "Approve 5–7 day custom logo sample",
+        copy: "Share your vector artwork and placement. We produce your branded pre-production sample in 5–7 days (7–12 days for custom colorways) so you verify logo sharpness, fit and finish firsthand.",
       },
       {
-        "title": "Check samples, then place the order",
-        "copy": "Review fit, appearance, logo and packing. Confirm revisions and the production version in writing before approving bulk production."
-      }
+        title: "12–18 day bulk production & dispatch",
+        copy: "Approve the golden sample, finalize size mix and packing, and confirm via Alibaba Trade Assurance or bilateral contract. We inspect every pair before shipping to your China forwarder warehouse or quoting international freight.",
+      },
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Can you put my logo on the shoes?",
-        "answer": "We can review your logo request for the selected style. Send the artwork, intended location, size and colors. The suitable method, cost and minimum quantity are confirmed before sampling."
+        question: "What is the MOQ and setup cost for adding my logo?",
+        answer: "Custom insole printing, heat transfer, or woven labels start from 50–100 pairs/style (existing styles from 50 pairs), with 5–7 days sampling and 12–18 days bulk. Custom logo plate/setup fees run $30–$50/style and may be credited on subsequent 300+ pair bulk orders (stock 2-pair sample fees are non-refundable).",
       },
       {
-        "question": "Do I need a new mold for private label?",
-        "answer": "Not necessarily. A project using an existing construction may need branding changes only. A new sole shape or last can require separate development. We identify that before quoting the work."
+        question: "Do I need to pay for a new outsole mold?",
+        answer: "No. Building on our proven open-mold EVA outsoles (Unisex EU 35–45 and Men's EU 38–47) eliminates $1,500–$3,000+ in sole tooling. Custom upper colorways on those soles start from 300 pairs/color.",
       },
       {
-        "question": "Can I start with a small batch?",
-        "answer": "Tell us your planned quantity per style and color. We check what is feasible; custom materials, colors and packaging may have their own minimums. No universal small-batch minimum applies to every design."
+        question: "What are the packaging minimums for boxes vs. OPP polybags?",
+        answer: "Neutral boxes with your custom sticker start from 50 pairs with no plate fee, and OPP polybags (with optional FNSKU/UPC barcodes & suffocation warnings, 25 pairs/ctn, ~17 kg) work from 50 pairs. Custom printed retail color boxes start from 300–500 pcs ($50–$80 sampling, 15–20d bulk).",
       },
       {
-        "question": "What should I send first?",
-        "answer": "A base style or reference image, expected quantity, sales market and a short list of changes. You can send detailed logo artwork after the direction is agreed."
-      }
+        question: "What should I send first to get a quote?",
+        answer: "Just share your base style code (or reference photo), estimated pairs, logo placement idea and destination—we will reply within 24 hours with exact FOB unit cost, setup fees and timelines.",
+      },
     ],
-    "evidenceBoundary": "Logo, color and packaging options depend on the shoe and order quantity. We confirm the exact changes, sample costs and schedule before work begins."
+    evidenceBoundary: "Logo, colorway and packaging options depend on the shoe and order quantity—we confirm exact FOB cost, setup fees and schedule in writing within 24 hours.",
   },
   {
-    "slug": "oem-knit-shoes",
-    "eyebrow": "CUSTOM FOOTWEAR DEVELOPMENT",
-    "title": "Custom knit shoes: discuss your design with our factory",
-    "description": "Have a shoe design or sample you want to develop? Share your construction, fit and material requirements with Beiqiang before agreeing development and sampling.",
-    "buyerIntent": "For footwear brands with a design, technical brief or physical reference sample.",
-    "pathLabel": "Custom shoe development",
-    "projectPath": "technical_development",
-    "productCodes": [
-      "BQ001",
+    slug: "oem-knit-shoes",
+    eyebrow: "CUSTOM FOOTWEAR DEVELOPMENT · OPEN-MOLD & FULL OEM",
+    title: "Custom knit shoes: discuss your design with our factory",
+    description: "Develop custom flyknit patterns, Pantone colorways (from 300 pairs/color on open-mold EVA), or bespoke lasts and outsoles directly with our Quanzhou production floor (est. 2015).",
+    buyerIntent: "For footwear brands with a custom colorway, knit pattern, tech pack or physical reference sample.",
+    pathLabel: "Custom shoe development",
+    projectPath: "technical_development",
+    productCodes: [
+      "BQ-OX01",
+      "BQ-WK01",
       "BQ002",
+      "BQ001",
+      "BQ031",
+      "BQ008",
       "BQ003",
-      "BQ004",
-      "BQ009",
-      "BQ012",
-      "BQ019"
     ],
-    "benefits": [
+    benefits: [
       {
-        "title": "Find out what can be reused",
-        "copy": "We first compare your requirements with existing constructions. Changing a logo is different from changing a last, sole or material formulation. For a summer casual lace-up, use BQ003’s stretch-fabric upper and EVA sole as a starting point. Check the fit and lacing adjustment on a sample before choosing what to reuse."
+        title: "Save $1,500–$3,000+ by pairing custom knits with open-mold soles",
+        copy: "Before paying for new metal outsole molds, we compare your brief against our verified flat and cushioned EVA outsoles (e.g., BQ-OX01 Men's EU 38–47, BQ-WK01 Unisex EU 36–45, BQ003 stretch casual). Custom upper colorways start at 300 pairs/color (7–12d sample, 20–30d bulk).",
       },
       {
-        "title": "Understand the work before paying",
-        "copy": "Agree what needs development, any tooling, the sample deliverables and exclusions. Do not assume a reference image describes a production-ready shoe."
+        title: "Line-item development clarity before spending",
+        copy: "We separate yarn/knit development, custom tooling (if a new last or sole is genuinely required), sample costs ($50–$80/style on existing molds), and bulk FOB pricing upfront.",
       },
       {
-        "title": "Test the requirement that matters",
-        "copy": "If you need a specific hardness, rebound or fit, define the measurement and test method. Results are confirmed from the relevant sample or test, not promised from a drawing."
-      }
+        title: "Engineering checks that prevent ocean-freight & fit returns",
+        copy: "We verify true forefoot width against your reference last, Strobel board flexibility, measured cm insole grading across sizes, and heat/hydrolysis-resistant bonding for container transit.",
+      },
     ],
-    "briefItems": [
-      "Tech pack, sketch or physical-sample context",
-      "Target market and intended use",
-      "Last, fit and size requirements",
-      "Upper, lining and outsole direction",
-      "Target values and requested test method",
-      "Quantity, timing, NDA and destination"
+    briefItems: [
+      "Tech pack, sketch, Pantone codes or physical reference shoe",
+      "Target market, channel and target retail price",
+      "Last shape, forefoot width and EU/US size grading",
+      "Upper knit density, lining and outsole preference (open-mold vs. custom)",
+      "Target physical checks or third-party lab testing requirements",
+      "Estimated volume, target launch window, NDA needs and destination",
     ],
-    "workflow": [
+    workflow: [
       {
-        "title": "Share a non-confidential outline",
-        "copy": "Describe the shoe, intended use, quantities and essential requirements. If you need an NDA, agree confidentiality terms before sharing sensitive designs."
+        title: "Share a brief outline (NDA available first)",
+        copy: "Send your silhouette direction, target volume and must-have specs. Need confidentiality first? We sign a mutual NDA before reviewing proprietary tech packs.",
       },
       {
-        "title": "Review construction and costs",
-        "copy": "Discuss which parts can use existing components and which need new development. Confirm sample scope, any tooling charges and what cannot be changed."
+        title: "Review open-mold vs. new-tooling feasibility",
+        copy: "Within 24–48 hours we map which components can reuse proven molds (300 pairs/color MOQ) vs. which require dedicated tooling, with transparent sample and bulk pricing.",
       },
       {
-        "title": "Review the sample against your brief",
-        "copy": "Record actual fit, construction and any test results. Agree revisions and outstanding questions before treating the sample as approved for bulk production."
-      }
+        title: "Approve the physical pre-production sample",
+        copy: "Review fit, knit texture, sole flex, adhesive finish and any requested third-party test results on real pairs before locking bulk production.",
+      },
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Can you manufacture any design I send?",
-        "answer": "Not every design will fit our available processes or components. We review your brief and explain what can be adapted, what needs further development and what we cannot confirm."
+        question: "What is the fastest way to launch a custom flyknit colorway?",
+        answer: "Pair your custom flyknit yarn color or weave pattern with one of our existing open-mold EVA soles—MOQ is 300 pairs/color, sampling takes 7–12 days ($50–$80/style), and bulk runs 20–30 days with zero sole tooling fee.",
       },
       {
-        "question": "Can you guarantee a target test result?",
-        "answer": "No result is guaranteed from a brief alone. Agree the test method and acceptance criteria, then evaluate the relevant component or finished sample. A component result is not automatically a finished-shoe result."
+        question: "Can you develop a brand-new outsole mold or custom wide last?",
+        answer: "Yes—when a project genuinely needs bespoke outsole geometry or a custom last, we quote tooling, multi-size mold fees, and production MOQs transparently after reviewing your tech pack or physical reference.",
       },
       {
-        "question": "Can I send a confidential tech pack?",
-        "answer": "Contact us with a general outline and your confidentiality requirements first. Agree the NDA and who may review the files before sending sensitive material."
+        question: "How are technical tests (slip resistance, bond strength, compliance) handled?",
+        answer: "Tell us which lab standard or market compliance test you need before sampling. We align materials accordingly and arrange third-party lab testing on finished pre-production samples when required.",
       },
       {
-        "question": "When will I receive a development quotation?",
-        "answer": "Once the design, materials, components, quantity and sample requirements are clear enough to price. Missing technical details or supplier checks may need to be resolved first."
-      }
+        question: "Can I sign an NDA before sharing our tech pack?",
+        answer: "Yes. Start with a high-level summary of your category and volume, request our NDA or send yours, and share detailed CAD/tech pack files once countersigned.",
+      },
     ],
-    "evidenceBoundary": "The styles below are existing construction references, not a promise that a new design, sole, mold or performance requirement can be produced."
-  }
+    evidenceBoundary: "The styles below showcase verified open-mold constructions you can customize immediately—or use as a technical baseline for custom development.",
+  },
 ];
 
 export function getSourcingProgram(slug: string) { return sourcingPrograms.find(p => p.slug === slug); }

@@ -39,3 +39,22 @@ test("validateInquiry accepts quick_dock submissions from breathable-knit-walkin
   assert.equal(result.inquiry.whatsapp, "+1 415 555 0199");
   assert.equal(result.inquiry.sourcingProgram, "breathable-knit-walking-shoes-oem");
 });
+
+test("validateInquiry accepts frictionless 4-field quick_inquiry with 0 shortlisted styles", () => {
+  const now = Date.now();
+  const parsed = parseQuickContact("founder@comfortdtc.com");
+  const result = validateInquiry({
+    email: parsed.email,
+    whatsapp: parsed.whatsapp,
+    consent: true,
+    context: "quick_inquiry",
+    sourcingProgram: "wide-toe-hero",
+    requirements: "50-100 pairs BQ002 with insole logo, 25 pairs/ctn polybag",
+    formStartedAt: now - 3500,
+    page: "/",
+  }, now);
+  assert.equal("error" in result, false);
+  assert.equal(result.inquiry.styleCode, "CATALOG-2026");
+  assert.equal(result.inquiry.sourcingProgram, "wide-toe-hero");
+  assert.equal(result.inquiry.email, "founder@comfortdtc.com");
+});

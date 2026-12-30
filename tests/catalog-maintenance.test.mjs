@@ -9,7 +9,7 @@ test("published codes remain in both catalogue indexes without a total in the bu
   for (const [prefix, indexLabel] of [["", "Browse all product codes"], ["zh/", "查看全部款号索引"]]) {
     const html = await readFile(new URL(`../edgeone-export-v1/${prefix}products/index.html`, import.meta.url), "utf8");
     assert.ok(html.includes(`<summary>${indexLabel}</summary>`));
-    assert.ok(html.includes("2 / 300 / 500"));
+    assert.ok(html.includes("2 / 50–100 / 300"));
     const links = new Set(Array.from(html.matchAll(/href="([^"]+)"/g), match => match[1].replace(/\/$/, "")));
     for (const product of products) assert.ok(links.has(`/${prefix}products/${product.slug}`), product.code);
   }

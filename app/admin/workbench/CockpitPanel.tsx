@@ -27,7 +27,18 @@ export default function CockpitPanel({ request }: { request: RequestFn }) {
     const next = await request<Snapshot>(path);
     setSnapshot(current => current && current.board.revision > next.board.revision ? current : next);
   }, [request]);
-  useEffect(() => { void reload().catch(e => setMessage(errorText(e))); }, [reload]);
+  useEffect(() => {
+    let active = true;
+    void request<Snapshot>(path)
+      .then(next => {
+        if (!active) return;
+        setSnapshot(current => current && current.board.revision > next.board.revision ? current : next);
+      })
+      .catch(e => {
+        if (active) setMessage(errorText(e));
+      });
+    return () => { active = false; };
+  }, [request]);
 
   async function save(body: object) {
     if (!snapshot || busy) return false;

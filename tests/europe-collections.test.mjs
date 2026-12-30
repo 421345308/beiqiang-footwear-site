@@ -4,7 +4,7 @@ import test from "node:test";
 import { collections, products, productsInCollection } from "../app/data/products.ts";
 import { requiresSampleCheck } from "../app/data/sample-availability.ts";
 import { productMatchesCatalogDirection } from "../app/lib/catalog-filtering.ts";
-import { europeCollectionSlugs, publicLocales, supportsLocalePath } from "../app/lib/public-locales.ts";
+import { coreEuropeCollectionSlugs, europeCollectionSlugs, publicLocales, supportsLocalePath } from "../app/lib/public-locales.ts";
 
 const root = new URL("../edgeone-export-v1/", import.meta.url);
 test("collection merchandising preserves every matching style and shows pending samples last", () => {
@@ -37,7 +37,11 @@ test("localized collection pages link to real products and have reciprocal searc
       assert.match(html, new RegExp(`/${locale}/products/bq`, "i"), path);
       assert.match(html, /"@type":"CollectionPage"/);
       assert.match(html, /"@type":"ItemList"/);
-      assert.ok(sitemap.includes(`https://www.beiqiang.online/${path}`), path);
+      if (coreEuropeCollectionSlugs.includes(slug)) {
+        assert.ok(sitemap.includes(`https://www.beiqiang.online/${path}`), path);
+      } else {
+        assert.ok(!sitemap.includes(`<loc>https://www.beiqiang.online/${path}</loc>`), `expected non-core ${path} excluded from sitemap`);
+      }
       for (const item of publicLocales) {
         assert.ok(supportsLocalePath(`/collections/${slug}`, item.id));
         const localized = `${item.prefix}/collections/${slug}/`;

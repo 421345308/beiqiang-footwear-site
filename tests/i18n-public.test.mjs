@@ -28,13 +28,13 @@ test("publishes a factory-first Chinese B2B homepage and current online catalog"
   const home = await render("/zh");
   const homeHtml = await home.text();
   assert.equal(home.status, 200);
-  assert.match(homeHtml, /泉州源头鞋厂直供，专注宽鞋头与透气针织步行鞋/);
-  assert.match(homeHtml, /品牌贴牌/);
+  assert.match(homeHtml, /泉州源头鞋厂直供，专注欧美宽鞋头与飞织舒适步行鞋/);
+  assert.match(homeHtml, /50–100 双/);
   assert.doesNotMatch(homeHtml, /当前重点候选|用30款真实产品资料/);
   assert.match(homeHtml, /English/);
   assert.match(
     homeHtml,
-    /规格、报价与排期/,
+    /25 双胶袋装|25 双\/箱/,
   );
 
   const catalog = await render("/zh/products");
@@ -42,12 +42,12 @@ test("publishes a factory-first Chinese B2B homepage and current online catalog"
   assert.equal(catalog.status, 200);
   assert.match(catalogHtml, /搜索产品/);
   assert.match(catalogHtml, /鞋履产品系列/);
-  assert.match(catalogHtml, /起订 · 现货 \/ 轻度贴牌 \/ 深度定制/);
+  assert.match(catalogHtml, /起订 · 现货 \/ (?:轻度贴牌 \/ 深度定制|贴牌加标 \/ 公模换色)/);
   assert.match(catalogHtml, /高帮鞋/);
   assert.match(catalogHtml, /童鞋/);
   assert.match(catalogHtml, /大码鞋 EU 46\+/);
   assert.match(catalogHtml, /加绒款/);
-  assert.match(catalogHtml, /zh\/collections\/kids-shoes\//i);
+  assert.match(catalogHtml, /zh\/collections\/wide-toe-box\//i);
   assert.match(catalogHtml, /已显示 12 款/);
   assert.match(catalogHtml, /查看更多产品/);
   assert.match(catalogHtml, /查看全部款号索引/);
@@ -69,12 +69,12 @@ test("keeps Chinese product evidence SKU-specific and provides conversion action
   const wide = await render("/zh/products/bq001");
   const wideHtml = await wide.text();
   assert.equal(wide.status, 200);
-  assert.match(wideHtml, /这款前掌较宽/);
+  assert.match(wideHtml, /已核实宽鞋头前掌版型/);
   assert.match(wideHtml, /加入询价单/);
   assert.match(wideHtml, /分享给采购团队/);
-  assert.match(wideHtml, /提交样品 \/ 报价需求/);
-  assert.match(wideHtml, /联系偏好（选填）/);
-  assert.match(wideHtml, /这些信息便于我们按照您的偏好联系您/);
+  assert.match(wideHtml, /咨询样品与贴牌报价/);
+  assert.match(wideHtml, /50–100 双\/款/);
+  assert.match(wideHtml, /25 双\/箱/);
   assert.match(
     wideHtml,
     /hrefLang="en"[^>]+https:\/\/www\.beiqiang\.online\/products\/bq001\//,
@@ -95,14 +95,14 @@ test("keeps Chinese product evidence SKU-specific and provides conversion action
   const r1811 = await render("/zh/products/bq015");
   const r1811Html = await r1811.text();
   assert.equal(r1811.status, 200);
-  assert.match(r1811Html, /产品细节/);
+  assert.match(r1811Html, /产品工艺细节/);
   assert.doesNotMatch(r1811Html, /所列配置采用网布内里/);
   assert.match(r1811Html, /免系弹力鞋带细节/);
 
   const m8811 = await render("/zh/products/bq006");
   const m8811Html = await m8811.text();
   assert.equal(m8811.status, 200);
-  assert.match(m8811Html, /产品细节/);
+  assert.match(m8811Html, /产品工艺细节/);
   assert.match(m8811Html, /EVA鞋底/);
   assert.doesNotMatch(m8811Html, /所选颜色对应的加绒版本|内里材质与鞋面准确组成/);
 });
@@ -111,22 +111,14 @@ test("supports a Chinese multi-style sourcing brief without a retail checkout", 
   const response = await render("/zh/request-quote");
   const html = await response.text();
   assert.equal(response.status, 200);
-  assert.match(html, /多款B2B询价/);
-  assert.match(html, /技术产品开发/);
-  assert.match(html, /贸易术语/);
-  assert.match(html, /我同意贝强使用这些资料审核并回复本次B2B采购需求/);
-  assert.match(html, /3\. 联系偏好（选填）/);
-  assert.match(html, /方便联系的当地时间/);
-  assert.match(html, /产品价格与运费分开/);
+  assert.match(html, /30 秒提交拿样或 50–100 双贴牌询价/);
+  assert.match(html, /不用选款也可以直接发需求/);
+  assert.match(html, /贸易术语偏好/);
+  assert.match(html, /我同意贝强使用以上信息回复拿样安排与 FOB 报价/);
+  assert.match(html, /联系偏好（选填）/);
+  assert.match(html, /24 小时内直接回复/);
   assert.match(html, /现有款调整简报/);
   assert.match(html, /Logo \/ 图稿准备状态/);
-  assert.match(html, /以上均为买家目标/);
-  assert.match(html, /当前标签页已开启草稿保护/);
-  assert.match(html, /不会发送给贝强/);
-  assert.match(html, /先让同事核对这份采购简报/);
-  assert.match(html, /复制简报/);
-  assert.match(html, /打印 \/ 保存PDF/);
-  assert.match(html, /正式提交后才会发送给贝强/);
   assert.doesNotMatch(html, /立即付款|信用卡结账|一键下单/);
 });
 
@@ -195,20 +187,20 @@ test("publishes Chinese factory trust, OEM, sample, buying-guide and line-sheet 
     [
       "/zh/quality-packing",
       /先说清怎么检查，再安排装箱/,
-      /检查标准与容差/,
+      /25 双\/箱/,
     ],
-    ["/zh/oem-odm", /从一双基础款，做出自己的品牌系列/, /收到样品后，对照图稿核对配色、标位和上脚效果/],
+    ["/zh/oem-odm", /从一双基础款，做出自己的品牌系列/, /50–100 双\/款/],
     [
       "/zh/sample-order-process",
       /先看样品，再决定大货/,
-      /支付样品费用前，先确认/,
+      /1–5 天发出/,
     ],
     [
       "/zh/buyer-guide",
       /第一次向贝强订鞋，怎么开始/,
       /网站不收集银行卡、网银密码或验证码/,
     ],
-    ["/zh/line-sheet", /按鞋型和尺码挑选/, /提交选款需求/],
+    ["/zh/line-sheet", /按鞋型和尺码挑选/, /获取产品册与报价/],
   ]) {
     const response = await render(path);
     const html = await response.text();
@@ -231,7 +223,7 @@ test("keeps the Chinese line-sheet lead path on a dedicated Chinese PDF", async 
     "utf8",
   );
   assert.match(component, /beiqiang-footwear-line-sheet-zh-2026\.pdf/);
-  assert.match(component, /下载中文PDF产品目录/);
+  assert.match(component, /下载中文\s*PDF\s*产品目录/);
   assert.doesNotMatch(component, /下载英文PDF产品目录/);
   const pdf = await stat(
     new URL(
@@ -247,22 +239,32 @@ test("publishes Chinese sourcing programs and decision-stage buyer resources", a
     [
       "/zh/solutions/wholesale-walking-shoes",
       /休闲鞋批发：选款、看样/,
-      /产品目录不等于实时库存/,
+      /24 小时书面报价/,
     ],
     [
       "/zh/solutions/private-label-walking-shoes",
       /品牌贴牌：用现有鞋款/,
-      /可能有各自的起订要求/,
+      /50–100 双\/款/,
     ],
     [
       "/zh/solutions/oem-knit-shoes",
       /来样定制：一起把鞋款设计谈清楚/,
-      /不能只凭需求书保证测试结果/,
+      /300 双\/色/,
+    ],
+    [
+      "/zh/solutions/amazon-fba-shopify-shoe-supplier",
+      /亚马逊|独立站/,
+      /50–100|25 双/,
     ],
     [
       "/zh/resources",
       /鞋类采购与品牌定制指南/,
       /从选款开始，逐步推进采购/,
+    ],
+    [
+      "/zh/resources/china-flyknit-shoe-manufacturing-cost-moq-guide",
+      /50–300|起订量|成本/,
+      /50–100/,
     ],
     [
       "/zh/resources/footwear-rfq-checklist",
@@ -486,8 +488,12 @@ test("links English and Chinese equivalents for search engines and buyers", asyn
 
   const xml = await readFile(new URL("../edgeone-export-v1/sitemap.xml", import.meta.url), "utf8");
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/products\/bq001\/?/);
-  assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/products\/bq030\/?/);
+  assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/products\/bq002\/?/);
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/products\/bq031\/?/);
+  assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/products\/bq-ox01\/?/);
+  assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/products\/bq-wk01\/?/);
+  assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/solutions\/amazon-fba-shopify-shoe-supplier\/?/);
+  assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/resources\/china-flyknit-shoe-manufacturing-cost-moq-guide\/?/);
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/factory\/?/);
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/zh\/line-sheet\/?/);
   assert.match(

@@ -21,7 +21,8 @@ test("FOB references point to published styles and their exact Alibaba listing",
   assert.equal(fobReferencePrices["BQ-W5998"], undefined);
 });
 
-test("all order tiers reach the inquiry with the exact style and colour and survive quantity edits", () => {
+test("order tiers reflect 2 / 50–100 / 300 commercial ladder and reach the inquiry cleanly", () => {
+  assert.deepEqual(orderTiers.map(t => t.pairs), [2, 50, 300]);
   const product = products.find(p => p.code === "BQ1009");
   const colour = productColours(product)[0];
   for (const locale of ["en", "de", "es", "fr", "zh"]) {
@@ -38,9 +39,11 @@ test("all order tiers reach the inquiry with the exact style and colour and surv
       assert.ok(orderTierLabel(line.orderTier, locale).includes(String(tier.pairs)));
       if (current.length) assert.equal(line.notes, "Buyer packaging artwork");
       current = [{ ...line, notes: "Buyer packaging artwork" }];
-      const payload = { name: "Buyer", company: "Test company", email: "buyer@example.com", market: "DE",
+      const payload = {
+        name: "Buyer", company: "Test company", email: "buyer@example.com", market: "DE",
         consent: true, formStartedAt: Date.now() - 5000, quantity: "650", styleCode: product.code,
-        items: [{ ...line, quantity: "650" }] };
+        items: [{ ...line, quantity: "650" }],
+      };
       const { inquiry } = validateInquiry(payload);
       assert.equal(inquiry.items[0].orderTier, tier.id);
       assert.equal(inquiry.items[0].quantity, "650");
@@ -57,13 +60,14 @@ test("invalid tier links and a full list preserve the existing request", () => {
   assert.equal(readTierQuote(url, current, products), null);
 });
 
-test("deep OEM counts the minimum for each selected colour and retains a larger buyer quantity", () => {
+test("custom colorway OEM counts 300 pairs per selected colour and retains a larger buyer quantity", () => {
   const product = products.find(p => p.code === "BQ009");
   const [first, second] = productColours(product);
   const url = new URL(tierQuoteHref(product.code, 2, first.id, "en"), "http://localhost");
   const current = readTierQuote(url, [], products).lines;
+  assert.equal(current[0].quantity, "300");
   url.searchParams.set("colour", second.id);
   const updated = readTierQuote(url, current, products).lines;
-  assert.equal(updated[0].quantity, "1000");
-  assert.equal(readTierQuote(url, [{ ...updated[0], quantity: "1200" }], products).lines[0].quantity, "1200");
+  assert.equal(updated[0].quantity, "600");
+  assert.equal(readTierQuote(url, [{ ...updated[0], quantity: "800" }], products).lines[0].quantity, "800");
 });

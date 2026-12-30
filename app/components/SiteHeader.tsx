@@ -7,8 +7,8 @@ export default function SiteHeader({ chineseHref = "/zh/" }: { chineseHref?: str
   return (
     <>
       <div className="top-note">
-        <span>Quanzhou Direct Factory · Est. 2015</span>
-        <span>OEM / ODM · PRIVATE LABEL · WHOLESALE</span>
+        <span>Quanzhou Direct Factory · Est. 2015 · 50–100 Pair Logo OEM · ≤24h Reply</span>
+        <span>2-PAIR SAMPLES · PRIVATE LABEL · WHOLESALE</span>
       </div>
       <header className="site-header">
         <Link className="brand" href="/" aria-label="Beiqiang Footwear home">

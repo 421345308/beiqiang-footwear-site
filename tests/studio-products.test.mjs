@@ -38,7 +38,7 @@ test('homepage categories use the same inventory as landing pages and representa
   const groups = discoveryGroups(products);
   const preview = diverseProductPreview(products);
   assert.equal(new Set(preview.map(p => p.code)).size, preview.length);
-  assert.deepEqual(preview.map(p => p.code), ["BQ008", "BQ009", "BQ006", "BQ002", "BQ031", "BQ-LQ2588-1", "BQ-9002", "BQ037", "BQ027", "BQ047", "BQ038", "BQ001"]);
+  assert.deepEqual(preview.map(p => p.code), ["BQ002", "BQ-OX01", "BQ-WK01", "BQ001", "BQ-9002", "BQ031", "BQ037", "BQ053", "BQ047", "BQ038", "BQ008", "BQ009"]);
   assert.equal(groups.length, 14);
   for (const group of groups) {
     assert.deepEqual(group.products.map(p => p.code), productsInCollection(group.slug).map(p => p.code));
@@ -99,12 +99,21 @@ test('product pages use one customer-facing presentation without disclosing inte
     if (reference) {
       const prices = reference.tiers.map(tier => tier.priceUsd);
       assert.equal(schema.sku, code);
+      assert.equal(schema.mpn, code);
       assert.deepEqual(schema.brand, { "@type": "Brand", name: "Beiqiang Footwear" });
-      assert.deepEqual(schema.offers, {
-        "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...prices),
-        highPrice: Math.max(...prices), offerCount: prices.length,
-        availability: "https://schema.org/InStock", url: schema.url,
-      });
+      assert.equal(schema.offers["@type"], "AggregateOffer");
+      assert.equal(schema.offers.priceCurrency, "USD");
+      assert.equal(schema.offers.lowPrice, Number(Math.min(...prices).toFixed(2)));
+      assert.equal(schema.offers.highPrice, Number(Math.max(...prices).toFixed(2)));
+      assert.equal(schema.offers.priceValidUntil, "2027-12-31");
+      assert.equal(schema.offers.offerCount, prices.length);
+      assert.equal(schema.offers.availability, "https://schema.org/InStock");
+      assert.equal(schema.offers.itemCondition, "https://schema.org/NewCondition");
+      assert.equal(schema.offers.url, schema.url);
+      assert.equal(schema.offers.seller?.name, "Quanzhou Beiqiang Footwear & Apparel Co., Ltd.");
+      assert.equal(schema.offers.hasMerchantReturnPolicy?.returnPolicyCategory, "https://schema.org/MerchantReturnNotPermitted");
+      assert.equal(schema.offers.offers.length, reference.tiers.length);
+      assert.equal(schema.offers.offers[0].eligibleQuantity.minValue, reference.tiers[0].minQty);
     } else {
       assert.equal(schema, undefined, "quote-only styles have no eligible product snippet");
     }

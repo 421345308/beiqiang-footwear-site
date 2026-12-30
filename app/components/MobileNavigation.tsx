@@ -19,12 +19,13 @@ const groups = [
   {
     label: "Sourcing paths",
     links: [
+      ["Amazon FBA & Shopify DTC Prep", "/solutions/amazon-fba-shopify-shoe-supplier/"],
       ["Wide toe box wholesale", "/solutions/wide-toe-box-shoes-wholesale/"],
       ["Breathable knit walking OEM", "/solutions/breathable-knit-walking-shoes-oem/"],
       ["Big sizes EU 46–48 factory", "/solutions/big-size-eu-48-mens-shoes-factory/"],
       ["6E wide winter boots OEM", "/solutions/6e-wide-winter-boots-oem/"],
-      ["Wholesale walking shoes", "/solutions/wholesale-walking-shoes/"],
       ["Private-label walking shoes", "/solutions/private-label-walking-shoes/"],
+      ["Wholesale walking shoes", "/solutions/wholesale-walking-shoes/"],
       ["Logo concept studio", "/private-label-concept/"],
       ["OEM knit-shoe development", "/solutions/oem-knit-shoes/"],
       ["OEM / ODM overview", "/oem-odm/"],
@@ -33,6 +34,7 @@ const groups = [
   {
     label: "Verify and proceed",
     links: [
+      ["Cost & MOQ Guide (50–300 Pairs)", "/resources/china-flyknit-shoe-manufacturing-cost-moq-guide/"],
       ["Factory", "/factory/"],
       ["Quality & packing", "/quality-packing/"],
       ["Sourcing resources", "/resources/"],

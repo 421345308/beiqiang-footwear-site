@@ -4,6 +4,7 @@ import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import FactoryEvidenceVideo from "./FactoryEvidenceVideo";
 import FactoryReviewPack from "./FactoryReviewPack";
+import { factoryVideoSchema } from "../lib/factory-video-schema";
 import type { ReactNode } from "react";
 
 export type CapabilityPageData = {
@@ -33,6 +34,14 @@ export default function CapabilityPage({ data, heroAside }: { data: CapabilityPa
   const webImage = (src: string) => src.startsWith("/factory/") ? src.replace("/factory/", "/factory-web/").replace(/\.(?:jpe?g|png)$/i, ".webp") : src;
   return (
     <main lang="en" className="capability-page">
+      {data.evidenceVideo ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(factoryVideoSchema("en")).replace(/</g, "\\u003c"),
+          }}
+        />
+      ) : null}
       <SiteHeader chineseHref={data.chineseHref} />
       <section className="capability-hero">
         <div>

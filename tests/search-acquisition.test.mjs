@@ -60,10 +60,39 @@ test("exposes a canonical sitemap and robots policy without private buyer routes
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/products\/bq001\/?/); assert.match(xml, /https:\/\/www\.beiqiang\.online\/resources\/footwear-rfq-checklist\/?/); assert.match(xml, /https:\/\/www\.beiqiang\.online\/solutions\/private-label-walking-shoes\/?/); assert.doesNotMatch(xml, /admin\/inquiries|buyer-workspace|inquiry-status|\/api\//i);
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/private-label-concept\/?/);
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/product-finder\/?/);
-  for (const slug of ["high-top-shoes", "kids-shoes", "extended-size-shoes", "fleece-lined-shoes"]) {
+  for (const slug of ["wide-toe-box", "knit-slip-on", "breathable-lace-up", "extended-size-shoes", "fleece-lined-shoes"]) {
     assert.match(xml, new RegExp(`https:\\/\\/www\\.beiqiang\\.online\\/collections\\/${slug}\\/`));
     assert.match(xml, new RegExp(`https:\\/\\/www\\.beiqiang\\.online\\/zh\\/collections\\/${slug}\\/`));
   }
+  // Crawl-budget focus: exclude thin non-core categories and thin external/kids SKUs from sitemap.xml
+  // while keeping their static HTML routes exported (HTTP 200).
+  for (const excluded of [
+    "/collections/kids-shoes/",
+    "/collections/mule-shoes/",
+    "/collections/mary-jane-shoes/",
+    "/collections/slide-sandals/",
+    "/products/bq1045/",
+    "/products/bq030/",
+    "/de/products/bq1045/",
+  ]) {
+    assert.ok(!xml.includes(`<loc>https://www.beiqiang.online${excluded}</loc>`), `expected ${excluded} excluded from sitemap`);
+    await access(new URL(`../edgeone-export-v1${excluded}index.html`, import.meta.url));
+  }
+  // New flagship GEO/SEO routes must be indexed in sitemap.xml and exported as static HTML.
+  for (const flagship of [
+    "/solutions/amazon-fba-shopify-shoe-supplier/",
+    "/zh/solutions/amazon-fba-shopify-shoe-supplier/",
+    "/de/solutions/amazon-fba-shopify-shoe-supplier/",
+    "/fr/solutions/amazon-fba-shopify-shoe-supplier/",
+    "/es/solutions/amazon-fba-shopify-shoe-supplier/",
+    "/resources/china-flyknit-shoe-manufacturing-cost-moq-guide/",
+    "/zh/resources/china-flyknit-shoe-manufacturing-cost-moq-guide/",
+  ]) {
+    assert.ok(xml.includes(`<loc>https://www.beiqiang.online${flagship}</loc>`), `missing ${flagship} in sitemap`);
+    await access(new URL(`../edgeone-export-v1${flagship}index.html`, import.meta.url));
+  }
+  const urlCount = [...xml.matchAll(/<url>/g)].length;
+  assert.ok(urlCount >= 180 && urlCount <= 320, `expected focused sitemap URL count, got ${urlCount}`);
   assert.match(xml, /hreflang="en"[^>]+https:\/\/www\.beiqiang\.online\/products\/bq001\//i);
   assert.match(xml, /hreflang="zh-CN"[^>]+https:\/\/www\.beiqiang\.online\/zh\/products\/bq001\//i);
   assert.match(xml, /hreflang="x-default"[^>]+https:\/\/www\.beiqiang\.online\/products\/bq001\//i);
@@ -72,6 +101,51 @@ test("exposes a canonical sitemap and robots policy without private buyer routes
   assert.match(xml, /https:\/\/www\.beiqiang\.online\/videos\/beiqiang-factory-tour\.mp4/i);
   assert.match(xml, /180/);
   const text = await readFile(new URL("../edgeone-export-v1/robots.txt", import.meta.url), "utf8"); assert.match(text, /User-Agent:\s*Googlebot/i); assert.match(text, /User-Agent:\s*OAI-SearchBot/i); assert.match(text, /User-Agent:\s*ChatGPT-User/i); assert.match(text, /User-Agent:\s*\*/i); assert.match(text, /Disallow:\s*\/api\//i); assert.match(text, /Sitemap:\s*https:\/\/www\.beiqiang\.online\/sitemap\.xml/i);
+});
+
+test("factory watch pages publish complete VideoObject structured data matching the video sitemap", async () => {
+  for (const [pathname, expectedEmbed, expectedLang] of [
+    ["/factory", "https://www.beiqiang.online/factory/", "en"],
+    ["/zh/factory", "https://www.beiqiang.online/zh/factory/", "zh-CN"],
+  ]) {
+    const response = await render(pathname);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]));
+    const video = schemas.find((item) => item["@type"] === "VideoObject");
+    assert.ok(video, `missing VideoObject JSON-LD on ${pathname}`);
+    assert.equal(video.contentUrl, "https://www.beiqiang.online/videos/beiqiang-factory-tour.mp4");
+    assert.equal(video.embedUrl, expectedEmbed);
+    assert.equal(video.duration, "PT3M");
+    assert.equal(video.uploadDate, "2026-09-03T00:00:00+08:00");
+    assert.equal(video.inLanguage, expectedLang);
+    assert.ok(Array.isArray(video.thumbnailUrl) && video.thumbnailUrl.includes("https://www.beiqiang.online/videos/beiqiang-factory-tour-poster.jpg"));
+    assert.ok(Array.isArray(video.hasPart) && video.hasPart.length >= 8);
+  }
+});
+
+test("static export prevents client .rsc 404 prefetch requests and configures trailing-slash 301 rules", async () => {
+  for (const file of ["../edgeone-export-v1/index.html", "../edgeone-export-v1/products/bq002/index.html"]) {
+    const html = await readFile(new URL(file, import.meta.url), "utf8");
+    assert.match(html, /__VINEXT_LINK_PREFETCH_ROUTES__/);
+    assert.match(html, /__VINEXT_RSC_NAVIGATE__/);
+  }
+  const edgeone = JSON.parse(await readFile(new URL("../edgeone-export-v1/edgeone.json", import.meta.url), "utf8"));
+  assert.ok(edgeone.redirects.length <= 100, `EdgeOne redirect limit is 100, got ${edgeone.redirects.length}`);
+  for (const [source, destination] of [
+    ["/products/:slug", "/products/:slug/"],
+    ["/zh/products/:slug", "/zh/products/:slug/"],
+    ["/collections/:slug", "/collections/:slug/"],
+    ["/solutions/:slug", "/solutions/:slug/"],
+    ["/resources/:slug", "/resources/:slug/"],
+    ["/factory", "/factory/"],
+  ]) {
+    assert.ok(
+      edgeone.redirects.some((rule) => rule.source === source && rule.destination === destination && rule.statusCode === 301),
+      `missing 301 rule ${source} -> ${destination}`,
+    );
+  }
 });
 
 test("marks the internal dashboard as noindex", async () => {

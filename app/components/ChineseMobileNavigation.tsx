@@ -15,6 +15,8 @@ const shopping = [
 ] as const;
 
 const links = [
+  ["亚马逊 FBA 与独立站快反供货", "/zh/solutions/amazon-fba-shopify-shoe-supplier/"],
+  ["成本与起订量指南（50–300 双）", "/zh/resources/china-flyknit-shoe-manufacturing-cost-moq-guide/"],
   ["采购知识与清单", "/zh/resources/"],
   ["步行鞋批发方案", "/zh/solutions/wholesale-walking-shoes/"],
   ["品牌贴牌步行鞋方案", "/zh/solutions/private-label-walking-shoes/"],

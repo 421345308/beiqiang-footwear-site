@@ -2186,7 +2186,8 @@ footer a:hover { color: var(--forest); }
   .external-contact-context nav { align-items: stretch; flex-direction: column; }
   .inquiry-form label, .inquiry-form .form-full, .inquiry-form pre, .form-note, .form-consent, .inquiry-preview, .form-button { grid-column: 1; }
   footer { align-items: start; }
-  .footer-links { justify-content: start; }
+  .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: start; width: 100%; max-width: 100%; gap: 9px 16px; }
+  .footer-links a { min-width: 0; overflow-wrap: anywhere; }
   .capability-hero { min-height: 0; padding: 70px 22px; }
   .capability-hero h1 { font-size: 47px; }
   .capability-brief { padding: 30px 24px; box-shadow: 10px 10px 0 rgba(15,39,68,.12); }

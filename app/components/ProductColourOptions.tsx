@@ -25,9 +25,23 @@ export function useProductColour(product: Product) {
   }, [product]);
   return { id, select, colour: productColours(product).find(c => c.id === id), ready };
 }
-export default function ProductColourOptions({ product, locale = "en", detail = false }: { product: Product; locale?: "en" | "zh"; detail?: boolean }) {
+
+export default function ProductColourOptions({
+  product,
+  locale = "en",
+  detail = false,
+  eager = false,
+}: {
+  product: Product;
+  locale?: "en" | "zh";
+  detail?: boolean;
+  eager?: boolean;
+}) {
   const { id, select, colour, ready } = useProductColour(product);
   const zh = locale === "zh";
+  const colours = productColours(product);
+  const activeId = id || colours[0]?.id || "";
+
   useEffect(() => {
     if (!detail) return;
     const restore = () => {
@@ -39,29 +53,71 @@ export default function ProductColourOptions({ product, locale = "en", detail = 
         window.dispatchEvent(new Event(eventName));
       }
     };
-    restore(); window.addEventListener("popstate", restore);
+    restore();
+    window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
   }, [detail, product]);
+
   function choose(next: string) {
     select(next);
     if (detail) {
-      const url = new URL(window.location.href); url.searchParams.set("colour", next);
+      const url = new URL(window.location.href);
+      url.searchParams.set("colour", next);
       window.history.replaceState(window.history.state, "", url);
     }
   }
-  return <div className={`colour-options${detail ? " colour-options-detail" : ""}`} aria-busy={!ready}>
-    <p className="colour-heading"><span>{!ready ? (zh ? "配色加载中…" : "Loading colours…") : (zh ? "配色" : "Colour") + (colour ? ` · ${zh ? colorZh(colour.name) : colour.name}` : ` · ${product.colors.length} ${zh ? "款可选" : "options"}`)}</span>{detail && <small>{zh ? "选择配色，加入询价" : "Select a colour for your enquiry"}</small>}</p>
-    <div className="colour-options-list" role="group" aria-label={`${product.code} ${zh ? "配色选择" : "colour selection"}`}>
-      {productColours(product).map(c => <button key={c.id} type="button" disabled={!ready} aria-pressed={id === c.id} title={zh ? colorZh(c.name) : c.name} aria-label={`${zh ? "选择" : "Select"} ${zh ? colorZh(c.name) : c.name}`} onClick={() => choose(c.id)}>
-        {c.imageIndex !== null ? <img src={galleryImage(product.images[c.imageIndex], true)} alt="" width={80} height={80} loading="lazy" /> : <span className="colour-text-option">{zh ? colorZh(c.name) : c.name}</span>}
-        {detail && c.imageIndex !== null && <span>{zh ? colorZh(c.name) : c.name}</span>}
-      </button>)}
+
+  const headingLabel = colour
+    ? `${zh ? "配色" : "Colour"} · ${zh ? colorZh(colour.name) : colour.name}`
+    : `${zh ? "配色" : "Colours"} · ${colours.length || product.colors.length} ${zh ? "色可选" : "options"}`;
+
+  return (
+    <div className={`colour-options${detail ? " colour-options-detail" : ""}`} data-ready={ready ? "true" : "false"}>
+      <p className="colour-heading">
+        <span>{headingLabel}</span>
+        {detail && <small>{zh ? "点击切换配色并带入询价" : "Pick a colourway for your quote"}</small>}
+      </p>
+      <div className="colour-options-list" role="group" aria-label={`${product.code} ${zh ? "配色选择" : "colour selection"}`}>
+        {colours.map(c => (
+          <button
+            key={c.id}
+            type="button"
+            aria-pressed={id ? id === c.id : activeId === c.id}
+            title={zh ? colorZh(c.name) : c.name}
+            aria-label={`${zh ? "选择" : "Select"} ${zh ? colorZh(c.name) : c.name}`}
+            onClick={() => choose(c.id)}
+          >
+            {c.imageIndex !== null ? (
+              <img
+                src={galleryImage(product.images[c.imageIndex], true)}
+                alt={zh ? colorZh(c.name) : c.name}
+                width={80}
+                height={80}
+                loading={eager || detail ? "eager" : "lazy"}
+                decoding="async"
+              />
+            ) : (
+              <span className="colour-text-option">{zh ? colorZh(c.name) : c.name}</span>
+            )}
+            {detail && c.imageIndex !== null && <span>{zh ? colorZh(c.name) : c.name}</span>}
+          </button>
+        ))}
+      </div>
+      {colour && colour.imageIndex === null && (
+        <p className="colour-image-note">
+          {zh ? "此色暂无单独实拍，请参阅配色合照或咨询图片。" : "No individual photo for this colour. See the group view or request photos."}
+        </p>
+      )}
     </div>
-    {colour && colour.imageIndex === null && <p className="colour-image-note">{zh ? "此色暂无单独实拍，请参阅配色合照或咨询图片。" : "No individual photo for this colour. See the group view or request photos."}</p>}
-  </div>;
+  );
 }
 
 export function ComparisonColour({ product, locale = "en" }: { product: Product; locale?: "en" | "zh" }) {
   const { id } = useProductColour(product);
-  return <div className={`comparison-colour${isInPrintPhotoSnapshot(product.code) ? "" : " website-only-photo"}`}><img src={galleryImage(product.images[colourImage(product, id)])} alt={product.code} width={260} height={260} loading="lazy" /><ProductColourOptions product={product} locale={locale} /></div>;
+  return (
+    <div className={`comparison-colour${isInPrintPhotoSnapshot(product.code) ? "" : " website-only-photo"}`}>
+      <img src={galleryImage(product.images[colourImage(product, id)])} alt={product.code} width={260} height={260} loading="lazy" />
+      <ProductColourOptions product={product} locale={locale} />
+    </div>
+  );
 }

@@ -122,8 +122,8 @@ def cover(c: canvas.Canvas, products: list[dict]) -> None:
 
     c.setFillColor(WHITE)
     c.setFont(CN_FONT, 10)
-    c.drawString(18 * mm, 64 * mm, "2双起现货拿样  |  300双/款轻贴牌  |  500双/色深度OEM")
-    paragraph(c, "主力核心与热门宽楦鞋款优先排在前面。现货付费拿样3–5个工作日发出，最终报价按款式、数量、材质、尺码配比与包装书面确认。", 18 * mm, 57 * mm, 170 * mm, 22 * mm, 8.3, 12, colors.HexColor("#D9E3DE"))
+    c.drawString(18 * mm, 64 * mm, "2双起现货试单  |  50–100双/款贴牌加Logo  |  300双/色现款换色")
+    paragraph(c, "主力核心与热门宽楦鞋款优先排在前面。现货付费拿样1–5天发出（常备现货通常1–2天），支持25双OPP胶袋装（~17 kg）或12双盒装，最终报价按款式、数量与包装书面确认。", 18 * mm, 57 * mm, 170 * mm, 22 * mm, 8.3, 12, colors.HexColor("#D9E3DE"))
     c.setFillColor(TERRACOTTA)
     c.roundRect(18 * mm, 24 * mm, 174 * mm, 16 * mm, 2 * mm, fill=1, stroke=0)
     c.setFillColor(WHITE)

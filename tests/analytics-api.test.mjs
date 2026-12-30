@@ -10,20 +10,50 @@ test("keeps social and AI referrals separate and gives campaign sources preceden
     ["facebook", { referrer: "https://l.facebook.com/" }],
     ["instagram", { referrer: "https://l.instagram.com/" }],
     ["chatgpt", { referrer: "https://chatgpt.com/" }],
+    ["chatgpt", { utmSource: "chatgpt.com" }],
+    ["chatgpt", { utmSource: "chat.openai.com" }],
+    ["chatgpt", { utmSource: "www.chatgpt.com" }],
     ["perplexity", { referrer: "https://www.perplexity.ai/" }],
+    ["perplexity", { utmSource: "perplexity.ai" }],
+    ["perplexity", { utmSource: "www.perplexity.ai" }],
+    ["claude", { referrer: "https://claude.ai/" }],
+    ["claude", { utmSource: "claude.ai" }],
+    ["claude", { utmSource: "claude" }],
+    ["gemini", { referrer: "https://gemini.google.com/" }],
+    ["gemini", { utmSource: "gemini.google.com" }],
+    ["gemini", { utmSource: "gemini" }],
+    ["email", { utmSource: "cold_email" }],
+    ["email", { utmSource: "cold-email" }],
     ["bing", { referrer: "https://www.bing.com/search?q=shoe" }],
     ["google", { referrer: "https://www.google.co.uk/" }],
     ["facebook", { utmSource: "facebook", referrer: "https://www.google.com/" }],
     ["other", { referrer: "https://example.com/google/facebook" }],
     ["other", { referrer: "https://facebook.com.example.org/" }],
+    ["other", { utmSource: "chatgpt.com.example.org" }],
+    ["other", { utmSource: "evil@chatgpt.com" }],
+    ["other", { utmSource: "example.com/chatgpt.com" }],
     ["other", { utmSource: "unknown-campaign", referrer: "https://www.google.com/" }],
     ["direct", {}],
   ];
   for (const [expected, attribution] of cases) {
     const result = buildCommercialAnalytics([{ event: "product_view", receivedAt: "2026-08-23T08:00:00Z", attribution }], [], { days: 30, now: new Date("2026-08-23T12:00:00Z") });
-    assert.equal(result.acquisitionChannels[0].channel, expected);
+    assert.equal(result.acquisitionChannels[0].channel, expected, JSON.stringify(attribution));
     assert.equal(result.acquisitionChannels[0].events, 1);
   }
+});
+
+test("counts quick_quote_submit and whatsapp_route_click in funnel and contact interest", () => {
+  const result = buildCommercialAnalytics([
+    { event: "page_landing", page: "/solutions/amazon-fba-shopify-shoe-supplier/", receivedAt: "2026-08-23T08:00:00Z", attribution: { utmSource: "chatgpt.com" } },
+    { event: "quick_quote_open", page: "/products/bq002/", receivedAt: "2026-08-23T08:01:00Z", attribution: { utmSource: "chatgpt.com" } },
+    { event: "quick_quote_submit", page: "/products/bq002/", receivedAt: "2026-08-23T08:02:00Z", attribution: { utmSource: "chatgpt.com" } },
+    { event: "whatsapp_route_click", page: "/products/bq002/", receivedAt: "2026-08-23T08:03:00Z", details: { linkType: "context_dock", context: "50-100-logo-oem" }, attribution: { utmSource: "cold_email" } },
+  ], [], { days: 30, now: new Date("2026-08-23T12:00:00Z") });
+  assert.equal(result.funnel.quoteRequests, 1);
+  assert.equal(result.contactInterest.whatsappClicks, 1);
+  assert.equal(result.contactInterest.contextualWhatsappClicks, 1);
+  assert.equal(result.acquisitionChannels.find((item) => item.channel === "chatgpt")?.events, 3);
+  assert.equal(result.acquisitionChannels.find((item) => item.channel === "email")?.events, 1);
 });
 
 const events = [

@@ -36,34 +36,58 @@ function percentage(numerator, denominator) {
     ? Math.min(100, Math.round((numerator / denominator) * 1000) / 10)
     : 0;
 }
-function acquisitionChannel(attribution = {}) {
-  const source = String(attribution.utmSource || "").toLowerCase().trim();
-  const aliases = {
-    email: "email", newsletter: "email", outreach: "email",
-    linkedin: "linkedin", facebook: "facebook", fb: "facebook",
-    instagram: "instagram", ig: "instagram", whatsapp: "whatsapp",
-    alibaba: "alibaba", accio: "alibaba", google: "google", bing: "bing",
-    chatgpt: "chatgpt", openai: "chatgpt", perplexity: "perplexity",
-    tiktok: "tiktok", partner: "partner", referral: "partner", affiliate: "partner",
-  };
-  // A supplied campaign source takes precedence over a browser referrer.
-  if (source) return Object.hasOwn(aliases, source) ? aliases[source] : "other";
-  const referrer = String(attribution.referrer || "").trim();
-  if (!referrer) return "direct";
-  let host;
-  try { host = new URL(referrer).hostname.toLowerCase(); } catch { return "other"; }
+function extractAttributionHost(value) {
+  const raw = String(value || "").trim().toLowerCase();
+  if (!raw) return "";
+  try {
+    const candidate = /^https?:\/\//.test(raw) ? raw : `https://${raw}`;
+    const parsed = new URL(candidate);
+    if (parsed.username || parsed.password || !parsed.hostname || !parsed.hostname.includes(".")) return "";
+    return parsed.hostname;
+  } catch {
+    return "";
+  }
+}
+function channelFromHost(host) {
+  if (!host) return "other";
   const belongsTo = (domain) => host === domain || host.endsWith(`.${domain}`);
   if (belongsTo("linkedin.com")) return "linkedin";
   if (belongsTo("facebook.com") || belongsTo("fb.com")) return "facebook";
   if (belongsTo("instagram.com")) return "instagram";
   if (belongsTo("whatsapp.com") || belongsTo("wa.me")) return "whatsapp";
   if (belongsTo("alibaba.com") || belongsTo("accio.com")) return "alibaba";
-  if (belongsTo("chatgpt.com") || belongsTo("chat.openai.com")) return "chatgpt";
+  if (belongsTo("chatgpt.com") || belongsTo("chat.openai.com") || belongsTo("openai.com")) return "chatgpt";
   if (belongsTo("perplexity.ai")) return "perplexity";
+  if (belongsTo("claude.ai") || belongsTo("anthropic.com")) return "claude";
+  if (belongsTo("gemini.google.com")) return "gemini";
   if (belongsTo("bing.com")) return "bing";
   if (/^(?:[^.]+\.)*google\.(?:com|co\.uk|ca|de|fr|com\.au|co\.jp|co\.in|es|it|nl)$/.test(host)) return "google";
   if (belongsTo("tiktok.com")) return "tiktok";
   return "other";
+}
+function acquisitionChannel(attribution = {}) {
+  const source = String(attribution.utmSource || "").toLowerCase().trim();
+  const aliases = {
+    email: "email", newsletter: "email", outreach: "email",
+    cold_email: "email", "cold-email": "email", coldemail: "email",
+    linkedin: "linkedin", facebook: "facebook", fb: "facebook",
+    instagram: "instagram", ig: "instagram", whatsapp: "whatsapp",
+    alibaba: "alibaba", accio: "alibaba", google: "google", bing: "bing",
+    chatgpt: "chatgpt", openai: "chatgpt", perplexity: "perplexity",
+    claude: "claude", anthropic: "claude", gemini: "gemini",
+    tiktok: "tiktok", partner: "partner", referral: "partner", affiliate: "partner",
+  };
+  // A supplied campaign source takes precedence over a browser referrer.
+  if (source) {
+    if (Object.hasOwn(aliases, source)) return aliases[source];
+    const sourceHost = extractAttributionHost(source);
+    return sourceHost ? channelFromHost(sourceHost) : "other";
+  }
+  const referrer = String(attribution.referrer || "").trim();
+  if (!referrer) return "direct";
+  let host;
+  try { host = new URL(referrer).hostname.toLowerCase(); } catch { return "other"; }
+  return channelFromHost(host);
 }
 function acquisitionRecord(map, channel) {
   const current = map.get(channel) || {
@@ -340,7 +364,7 @@ export function buildCommercialAnalytics(
     periodEvents.filter((event) => event.event === name).length;
   const contextualContactEvents = periodEvents.filter(
     (event) =>
-      ["whatsapp_click", "email_click"].includes(event.event) &&
+      ["whatsapp_click", "whatsapp_route_click", "email_click"].includes(event.event) &&
       event.details?.linkType === "context_dock",
   );
   const contactPageMap = new Map();
@@ -348,16 +372,18 @@ export function buildCommercialAnalytics(
     const page = String(event.page || "").split(/[?#]/, 1)[0].slice(0, 180);
     if (!page.startsWith("/") || /^(?:\/zh)?\/(?:admin|buyer-workspace|inquiry-status|request-quote)(?:\/|$)/.test(page)) return;
     const current = contactPageMap.get(page) || { page, whatsapp: 0, email: 0, total: 0 };
-    if (event.event === "whatsapp_click") current.whatsapp += 1;
+    if (event.event === "whatsapp_click" || event.event === "whatsapp_route_click") current.whatsapp += 1;
     if (event.event === "email_click") current.email += 1;
     current.total += 1;
     contactPageMap.set(page, current);
   });
   const contactInterest = {
-    whatsappClicks: countEvent("whatsapp_click"),
+    whatsappClicks: countEvent("whatsapp_click") + countEvent("whatsapp_route_click"),
     emailClicks: countEvent("email_click"),
     contextualClicks: contextualContactEvents.length,
-    contextualWhatsappClicks: contextualContactEvents.filter((event) => event.event === "whatsapp_click").length,
+    contextualWhatsappClicks: contextualContactEvents.filter((event) =>
+      event.event === "whatsapp_click" || event.event === "whatsapp_route_click",
+    ).length,
     contextualEmailClicks: contextualContactEvents.filter((event) => event.event === "email_click").length,
     pages: [...contactPageMap.values()]
       .sort((a, b) => b.total - a.total || b.whatsapp - a.whatsapp || a.page.localeCompare(b.page))
@@ -390,7 +416,9 @@ export function buildCommercialAnalytics(
     quoteAdds: successfulQuoteAdds,
     quoteBuilderViews: countEvent("quote_builder_view"),
     quoteRequests:
-      countEvent("quote_request_submit") + countEvent("form_submit"),
+      countEvent("quote_request_submit") +
+      countEvent("form_submit") +
+      countEvent("quick_quote_submit"),
     inquiries: sourcingInquiries.length,
     qualified: sourcingInquiries.filter((record) =>
       qualifiedStages.has(record.status),
@@ -567,7 +595,7 @@ export function buildCommercialAnalytics(
     if (event.event === "product_view") day.productViews += 1;
     if (event.event === "quote_list_add" && event.details?.inserted !== false)
       day.quoteAdds += 1;
-    if (["quote_request_submit", "form_submit"].includes(event.event))
+    if (["quote_request_submit", "form_submit", "quick_quote_submit"].includes(event.event))
       day.quoteRequests += 1;
   });
   periodInquiries.forEach((record) => {

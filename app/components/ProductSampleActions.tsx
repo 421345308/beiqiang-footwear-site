@@ -13,116 +13,141 @@ import { useProductColour } from "./ProductColourOptions";
 
 const copy = {
   en: {
-    order: "Order 2-Pair Sample",
-    short: "2-pair sample",
-    model: "Model / colour",
-    contact: "Email or WhatsApp",
+    order: "Order 2-Pair Sample / Get Logo Quote",
+    short: "Sample / Quote",
+    routes: [
+      { id: "sample", label: "2-Pair Sample (1–5d)", qty: "2 pairs sample" },
+      { id: "logo", label: "50–100 Logo OEM", qty: "50–100 pairs custom logo OEM" },
+      { id: "color", label: "300+ Custom Color", qty: "300 pairs/colour custom colorway" },
+    ],
+    model: "Style & colourway",
+    contact: "Email or WhatsApp *",
     contactPlaceholder: "name@company.com or +1 ...",
-    sizes: "Quantity / EU sizes",
-    initial: "2 pairs",
-    market: "Destination country / company (optional)",
-    marketPlaceholder: "e.g. USA · ABC Footwear",
+    sizes: "Quantity / EU sizes / branding note",
+    initial: "2 pairs sample",
+    market: "Target country or China forwarder (optional)",
+    marketPlaceholder: "e.g. USA / Amazon FBA / China forwarder",
     choose: "Colour to confirm",
-    submit: "Submit 2-pair sample request",
-    sending: "Submitting sample request…",
-    saved: "Sample request saved",
-    consent: "I agree that Beiqiang may contact me to confirm sample availability and quotation.",
-    emailFallback: "Or open email draft",
+    submit: "Send Request (Reply ≤24h)",
+    sending: "Submitting request…",
+    saved: "Request saved",
+    consent: "I agree that Beiqiang may reply with sample availability and FOB pricing.",
+    emailFallback: "Email draft",
     close: "Close",
-    quote: "Full inquiry",
+    quote: "Multi-style quote builder",
     statusLink: "Check request status →",
-    message: "Please confirm availability and quote this 2-pair ready-stock sample request (3–5 working days dispatch).",
+    message: "Please confirm availability, 1–5d sample dispatch or 50–100 pair Logo OEM pricing for this style.",
     errorContact: "Please enter an email address or WhatsApp number.",
   },
   zh: {
-    order: "订购 2 双样品",
-    short: "订 2 双样品",
+    order: "订 2 双样 / 询 Logo 贴牌价",
+    short: "拿样 / 报价",
+    routes: [
+      { id: "sample", label: "2 双试单（1–5 天）", qty: "2 双现货拿样" },
+      { id: "logo", label: "50–100 双 Logo 贴牌", qty: "50–100 双/款加 Logo 贴牌" },
+      { id: "color", label: "300 双免底模换色", qty: "300 双/色现款换色" },
+    ],
     model: "款号 / 配色",
-    contact: "邮箱或 WhatsApp",
+    contact: "邮箱或 WhatsApp *",
     contactPlaceholder: "邮箱或带区号的 WhatsApp 号码",
-    sizes: "双数 / 欧码",
-    initial: "2 双",
-    market: "目标国家 / 公司名（选填）",
-    marketPlaceholder: "例如：美国 · 公司名",
+    sizes: "数量 / 尺码 / 加标说明",
+    initial: "2 双现货拿样",
+    market: "目标国家或国内货代仓（选填）",
+    marketPlaceholder: "例如：美国 / 亚马逊 FBA / 送国内货代仓",
     choose: "配色待确认",
-    submit: "提交 2 双拿样需求",
-    sending: "正在提交拿样需求……",
-    saved: "拿样需求已保存",
-    consent: "我同意贝强使用以上联系方式核实样品可供情况与报价。",
-    emailFallback: "或打开邮件草稿",
+    submit: "提交需求（24 小时内直复）",
+    sending: "正在提交需求……",
+    saved: "需求已保存",
+    consent: "我同意贝强使用以上联系方式回复拿样安排与 FOB 报价。",
+    emailFallback: "打开邮件草稿",
     close: "关闭",
-    quote: "完整询价",
+    quote: "进入多款询价单",
     statusLink: "查询进度 →",
-    message: "请确认以下 2 双现货样品的可供色码及报价（3–5 个工作日发出）。",
+    message: "请确认本款 2 双现货寄样（1–5 天发出）或 50–100 双加 Logo 贴牌 FOB 报价。",
     errorContact: "请填写邮箱或 WhatsApp 号码。",
   },
   de: {
-    order: "2 Musterpaare bestellen",
-    short: "2 Musterpaare",
+    order: "2 Musterpaare / Logo-Angebot",
+    short: "Muster / Angebot",
+    routes: [
+      { id: "sample", label: "2 Musterpaare (1–5 T.)", qty: "2 Musterpaare" },
+      { id: "logo", label: "50–100 Logo-OEM", qty: "50–100 Paar Logo-OEM" },
+      { id: "color", label: "300+ Wunschfarbe", qty: "300 Paar Wunschfarbe" },
+    ],
     model: "Modell / Farbe",
-    contact: "E-Mail oder WhatsApp",
+    contact: "E-Mail oder WhatsApp *",
     contactPlaceholder: "name@firma.de oder +49 ...",
     sizes: "Paarzahl / EU-Größen",
-    initial: "2 Paare",
-    market: "Zielland / Firma (optional)",
+    initial: "2 Musterpaare",
+    market: "Zielland / Spedition in China (optional)",
     marketPlaceholder: "z. B. Deutschland · Firma",
     choose: "Farbe noch offen",
-    submit: "Musteranfrage senden",
-    sending: "Musteranfrage wird gesendet…",
-    saved: "Musteranfrage gespeichert",
-    consent: "Ich stimme zu, dass Beiqiang mich zur Musterbestätigung kontaktiert.",
-    emailFallback: "Oder E-Mail-Entwurf öffnen",
+    submit: "Anfrage senden (Antwort ≤24h)",
+    sending: "Anfrage wird gesendet…",
+    saved: "Anfrage gespeichert",
+    consent: "Ich stimme zu, dass Beiqiang mich zur Angebotsbestätigung kontaktiert.",
+    emailFallback: "E-Mail-Entwurf",
     close: "Schließen",
     quote: "Vollständige Anfrage",
     statusLink: "Anfragestatus prüfen →",
-    message: "Bitte bestätigen Sie die Verfügbarkeit und den Preis für diese Musteranfrage.",
+    message: "Bitte bestätigen Sie Verfügbarkeit, Musterversand (1–5 Tage) und FOB-Preise für dieses Modell.",
     errorContact: "Bitte geben Sie eine E-Mail-Adresse oder WhatsApp-Nummer an.",
   },
   fr: {
-    order: "Commander 2 paires d’essai",
-    short: "2 paires d’essai",
+    order: "2 paires d’essai / Devis Logo",
+    short: "Essai / Devis",
+    routes: [
+      { id: "sample", label: "2 paires (1–5 j)", qty: "2 paires d’essai" },
+      { id: "logo", label: "50–100 Logo OEM", qty: "50–100 paires logo OEM" },
+      { id: "color", label: "300+ Coloris OEM", qty: "300 paires coloris OEM" },
+    ],
     model: "Modèle / coloris",
-    contact: "E-mail ou WhatsApp",
+    contact: "E-mail ou WhatsApp *",
     contactPlaceholder: "nom@societe.fr ou +33 ...",
     sizes: "Quantité / pointures EU",
-    initial: "2 paires",
-    market: "Pays de destination / société (facultatif)",
+    initial: "2 paires d’essai",
+    market: "Pays / transitaire en Chine (facultatif)",
     marketPlaceholder: "ex. France · Société",
     choose: "Coloris à confirmer",
-    submit: "Envoyer la demande d’échantillons",
+    submit: "Envoyer (Réponse ≤24h)",
     sending: "Envoi en cours…",
     saved: "Demande enregistrée",
-    consent: "J’accepte que Beiqiang me contacte pour confirmer ces échantillons.",
-    emailFallback: "Ou préparer un e-mail",
+    consent: "J’accepte que Beiqiang me contacte pour confirmer le devis et les échantillons.",
+    emailFallback: "Préparer un e-mail",
     close: "Fermer",
     quote: "Demande détaillée",
     statusLink: "Suivre ma demande →",
-    message: "Merci de confirmer la disponibilité et le prix de ces échantillons.",
+    message: "Merci de confirmer la disponibilité, l’envoi d’échantillons (1–5 j) et vos tarifs FOB.",
     errorContact: "Veuillez indiquer un e-mail ou un numéro WhatsApp.",
   },
   es: {
-    order: "Pedir 2 pares de muestra",
-    short: "2 pares de muestra",
+    order: "Pedir 2 muestras / Cotizar Logo",
+    short: "Muestra / Precio",
+    routes: [
+      { id: "sample", label: "2 muestras (1–5 d)", qty: "2 pares de muestra" },
+      { id: "logo", label: "50–100 Logo OEM", qty: "50–100 pares logo OEM" },
+      { id: "color", label: "300+ Color OEM", qty: "300 pares color OEM" },
+    ],
     model: "Modelo / color",
-    contact: "Correo o WhatsApp",
+    contact: "Correo o WhatsApp *",
     contactPlaceholder: "nombre@empresa.es o +34 ...",
     sizes: "Cantidad / tallas EU",
-    initial: "2 pares",
-    market: "País de destino / empresa (opcional)",
+    initial: "2 pares de muestra",
+    market: "País o agente en China (opcional)",
     marketPlaceholder: "p. ej. España · Empresa",
     choose: "Color por confirmar",
-    submit: "Enviar solicitud de muestras",
+    submit: "Enviar solicitud (≤24h)",
     sending: "Enviando solicitud…",
     saved: "Solicitud guardada",
-    consent: "Acepto que Beiqiang me contacte para confirmar estas muestras.",
-    emailFallback: "O preparar correo",
+    consent: "Acepto que Beiqiang me contacte para confirmar muestras y precios FOB.",
+    emailFallback: "Preparar correo",
     close: "Cerrar",
     quote: "Consulta completa",
     statusLink: "Consultar estado →",
-    message: "Por favor, confirmen la disponibilidad y el precio de estas muestras.",
+    message: "Por favor, confirmen disponibilidad, envío de muestras (1–5 días) y precios FOB.",
     errorContact: "Indique un correo electrónico o número de WhatsApp.",
   },
-};
+} as const;
 
 export default function ProductSampleActions({ product, locale, children }: {
   product: Product; locale: PublicLocale; children: ReactNode;
@@ -131,8 +156,9 @@ export default function ProductSampleActions({ product, locale, children }: {
   const { colour, ready } = useProductColour(product);
   const dialog = useRef<HTMLDialogElement>(null);
   const startedAt = useRef(0);
+  const [routeId, setRouteId] = useState<string>("sample");
   const [contact, setContact] = useState("");
-  const [quantity, setQuantity] = useState(c.initial);
+  const [quantity, setQuantity] = useState<string>(c.initial);
   const [market, setMarket] = useState("");
   const [website, setWebsite] = useState("");
   const [consent, setConsent] = useState(true);
@@ -148,10 +174,12 @@ export default function ProductSampleActions({ product, locale, children }: {
   const model = product.code + " · " + colourLabel;
   const message = [c.message, model, c.sizes + ": " + quantity, market && `${c.market}: ${market}`, contact && (c.contact + ": " + contact)].filter(Boolean).join("\n");
   const whatsapp = "https://wa.me/8618959805256?text=" + encodeURIComponent(message);
-  const mailto = "mailto:sales@beiqiang.online?subject=" + encodeURIComponent(c.order + " · " + product.code) + "&body=" + encodeURIComponent(message);
+  const mailto = "mailto:sales@beiqiang.online?subject=" + encodeURIComponent(`${product.code} sample / OEM quote`) + "&body=" + encodeURIComponent(message);
+
   const openSample = () => {
     if (!startedAt.current) startedAt.current = Date.now() - 2500;
     dialog.current?.showModal();
+    trackEvent("quick_quote_open", { context: "product_sample_modal", styleCode: product.code });
     trackEvent("form_start", { context: "quick_sample", styleCode: product.code });
   };
   const whatsappClick = () => trackEvent("whatsapp_click", { styleCode: product.code, linkType: "sample" });
@@ -176,12 +204,13 @@ export default function ProductSampleActions({ product, locale, children }: {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: email ? email.split("@")[0].slice(0, 80) || "Sample Buyer" : "Sample Buyer",
+          name: email ? email.split("@")[0].slice(0, 80) || "B2B Buyer" : "B2B Buyer",
           company: marketClean,
           buyerType: "Importer / wholesaler",
           market: marketClean,
           quantity: quantity.trim() || c.initial,
-          sampleQuantity: quantity.trim() || c.initial,
+          sampleQuantity: routeId === "sample" ? (quantity.trim() || c.initial) : "",
+          bulkQuantity: routeId !== "sample" ? (quantity.trim() || c.initial) : "",
           email,
           whatsapp: whatsappVal,
           website,
@@ -189,13 +218,13 @@ export default function ProductSampleActions({ product, locale, children }: {
           preferredResponseLanguage: locale,
           styleCode: product.code,
           styleLabel: `${product.code} — ${product.name}`,
-          context: "quick_sample",
+          context: routeId === "sample" ? "sample_request" : "quick_inquiry",
           projectPath: "base_style_adaptation",
           requirements: [
-            `Quick 2-pair sample request for ${product.code}`,
+            `Quick PDP request (${routeId}) for ${product.code}`,
             `Colour: ${colour?.name || "To confirm"}`,
-            `Quantity / EU sizes: ${quantity.trim() || c.initial}`,
-            market.trim() ? `Destination / company: ${market.trim()}` : "",
+            `Quantity / sizes / notes: ${quantity.trim() || c.initial}`,
+            market.trim() ? `Destination / forwarder: ${market.trim()}` : "",
           ].filter(Boolean).join("\n"),
           formStartedAt: startedAt.current || Date.now() - 3000,
           attribution: getInquiryAttribution(),
@@ -203,7 +232,7 @@ export default function ProductSampleActions({ product, locale, children }: {
         }),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.ok) throw new Error(result.message || "Could not save sample request.");
+      if (!response.ok || !result.ok) throw new Error(result.message || "Could not save request.");
       const details = { reference: result.reference, accessCode: result.accessCode || "" };
       setAccess(details);
       if (details.accessCode) {
@@ -212,24 +241,38 @@ export default function ProductSampleActions({ product, locale, children }: {
       setStatus({
         kind: "success",
         message: locale === "zh"
-          ? `拿样需求已保存（编号：${details.reference}）。您可直接点击下方 WhatsApp 加快确认。`
-          : `Sample request saved (Ref: ${details.reference}). Continue on WhatsApp below for faster dispatch check.`,
+          ? `需求已保存（编号：${details.reference}），泉州厂方 24 小时内直复。可直接点下方 WhatsApp 加快核对。`
+          : `Request saved (Ref: ${details.reference}). We reply within 24h — or message WhatsApp below for instant confirmation.`,
       });
+      trackEvent("quick_quote_submit", { context: "product_sample_modal", styleCode: product.code, reference: details.reference });
       trackEvent("form_submit", { context: "quick_sample", styleCode: product.code, reference: details.reference });
     } catch (error) {
       setStatus({
         kind: "error",
-        message: error instanceof Error ? error.message : "Could not save sample request. Use WhatsApp or email below.",
+        message: error instanceof Error ? error.message : "Could not save request. Use WhatsApp or email below.",
       });
     }
   }
 
   return <>
-    <button className="button btn-primary" type="button" disabled={!ready} onClick={openSample}>{c.order}</button>
+    <button className="button btn-primary" type="button" onClick={openSample}>{c.order}</button>
     {children}
     <dialog id="quick-sample" className="sample-dialog" ref={dialog} aria-labelledby="sample-dialog-title" data-clarity-mask="true">
       <header><h2 id="sample-dialog-title">{c.order}</h2><button type="button" onClick={() => dialog.current?.close()} aria-label={c.close}>×</button></header>
       <form onSubmit={submitSample}>
+        <div className="sample-route-pills" role="group" aria-label="Order tier">
+          {c.routes.map(route => (
+            <button
+              key={route.id}
+              type="button"
+              className={routeId === route.id ? "is-active" : ""}
+              aria-pressed={routeId === route.id}
+              onClick={() => { setRouteId(route.id); setQuantity(route.qty); }}
+            >
+              {route.label}
+            </button>
+          ))}
+        </div>
         <label>{c.model}<input readOnly value={model} /></label>
         <label>{c.contact}<input type="text" autoComplete="email" required maxLength={160} placeholder={c.contactPlaceholder} value={contact} onChange={e => setContact(e.target.value)} /></label>
         <label>{c.sizes}<input required maxLength={160} value={quantity} onChange={e => setQuantity(e.target.value)} /></label>

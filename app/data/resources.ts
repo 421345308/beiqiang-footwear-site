@@ -19,558 +19,629 @@ export type BuyerResource = {
 
 export const buyerResources: BuyerResource[] = [
   {
-    "slug": "footwear-rfq-checklist",
-    "title": "Footwear RFQ Checklist: How to Ask for a Shoe Quotation",
-    "description": "What to include in your first email to a shoe manufacturer: style, quantity, size mix, branding, samples and delivery destination.",
-    "eyebrow": "BUYING GUIDE",
-    "audience": "For footwear buyers and brands",
-    "readingTime": "4-minute guide",
-    "updated": "2026-09-08",
-    "introduction": "You do not need a finished tech pack to ask about an existing shoe. A clear reference, an estimated quantity and a destination give the supplier a useful starting point. The details below help turn that first conversation into a quotation you can compare.",
-    "outcome": "Use the example below as a starting point. Replace the numbers with your own and leave undecided items clearly marked.",
-    "sections": [
+    slug: "china-flyknit-shoe-manufacturing-cost-moq-guide",
+    title: "China Flyknit & Wide-Toe Shoe Manufacturing Cost & MOQ Guide (50–1,000+ Pairs)",
+    description: "Direct factory cost, MOQ, tooling and export carton breakdown for private-label flyknit wide-toe shoes in Quanzhou, China: 2-pair trials, 50–100 pair custom logo OEM, 300-pair custom colorways, 25-pair OPP polybag freight math, and 3 sample engineering pitfalls.",
+    eyebrow: "COST, MOQ & ENGINEERING GUIDE",
+    audience: "DTC footwear founders, Amazon FBA / Shopify sellers, and B2B buyers",
+    readingTime: "6-minute guide",
+    updated: "2026-12-30",
+    introduction: "Direct answer — How much does it cost to manufacture private-label flyknit wide-toe shoes in China with low MOQ? At a Quanzhou direct factory using open-mold EVA outsoles (zero sole tooling fee), typical FOB China wholesale pricing runs USD 8–15/pair. You can test 2 ready-stock pairs at $10.5–$15/pair + freight (dispatches in 1–5 days), launch light private-label logo OEM from 50–100 pairs/style (plus $30–$50/style logo setup; 5–7d sample, 12–18d bulk), add neutral boxes with custom labels from 50 pairs (no plate fee) or custom printed retail boxes from 300–500 pcs, and produce custom upper colorways from 300 pairs/color (7–12d sample, 20–30d bulk).",
+    outcome: "Use the cost tiers, export carton specs, and 3 wide-toe sample engineering checks below to budget your true landed cost before ordering.",
+    sections: [
       {
-        "heading": "Start with the shoe and the customer",
-        "copy": [
-          "Send a product code, link or reference image. Explain where you sell and who the shoes are for. If you are comparing several styles, give each one a separate line; do not combine their quantities."
-        ]
-      },
-      {
-        "heading": "Break quantity down by style, color and size",
-        "copy": [
-          "A request for 300 pairs is incomplete if the order could mean one color or six. Give an estimate per color and size. For example, 120 pairs split across EU 39–44 might be 10/20/30/30/20/10. This is an illustration, not a recommended size ratio or a Beiqiang minimum."
-        ]
-      },
-      {
-        "heading": "Say what you want to change",
-        "copy": [
-          "Separate an unchanged shoe from a logo, color, insole or packaging change. If you want a specific material or test result, identify it as a requirement to be checked—not a specification already agreed. Ask for product, customization, sample and shipping costs to be stated separately."
-        ]
-      },
-      {
-        "heading": "Example: a first inquiry",
-        "copy": [
-          "Hello Beiqiang, we sell casual footwear online in Germany. We are considering BQ009, with an initial estimate of 300 pairs across two colors. Our size ratio is not yet final. We would like to discuss a logo on the insole and individual shoe boxes. Please confirm possible colors and sizes, the minimum order, sample options and what information you need for a quotation. We can provide the delivery address once the style is agreed.",
-          "This example is not a quotation, a confirmed order or a statement of availability. If market access or documentation is required, raise it before ordering."
-        ]
-      },
-      {
-        "heading": "Before comparing two quotations",
-        "copy": [
-          "Check that both cover the same shoe, color mix, size mix, packaging, quantity and destination. Ask which charges are excluded and how long the quotation remains valid. A lower unit price is not necessarily a lower delivered cost."
-        ]
-      }
-    ],
-    "checklist": [
-      "Style or reference",
-      "Quantity and size mix",
-      "Sample version and changes",
-      "Branding and packing",
-      "Destination and timing",
-      "Questions still to confirm"
-    ],
-    "relatedProductCodes": [
-      "BQ001",
-      "BQ003",
-      "BQ009",
-      "BQ024"
-    ],
-    "nextStep": "Send a reference, quantity and destination. We can clarify the remaining details together."
-  },
-  {
-    "slug": "shoe-sample-approval-checklist",
-    "title": "Shoe Sample Approval Checklist Before Bulk Production",
-    "description": "Check fit, construction, materials, logo and packing on a shoe sample, then write a clear approval or revision request.",
-    "eyebrow": "BUYING GUIDE",
-    "audience": "For footwear buyers and brands",
-    "readingTime": "4-minute guide",
-    "updated": "2026-10-10",
-    "introduction": "A sample helps you decide whether to place an order. But “looks good” leaves too much open: does it approve the fit, the color, the branding, or all three? Keep a simple record of the exact sample and what you checked.",
-    "outcome": "Finish with a clear decision: approved items, changes needed and anything still untested.",
-    "sections": [
-      {
-        "heading": "Identify the sample",
-        "copy": [
-          "Record the style code, color, size, date and revision. Photograph both shoes and keep the specification with them. If the next sample changes, give it a new revision so everyone knows which version you mean."
-        ]
-      },
-      {
-        "heading": "Check appearance and workmanship",
-        "copy": [
-          "Compare left and right shoes, stitching, seams, bonding, upper-to-sole alignment, logo position and surface finish. Photograph a concern close up and on the whole shoe, so the factory can locate it."
-        ]
-      },
-      {
-        "heading": "Try the fit; do not rely on the size label",
-        "copy": [
-          "Record who tried the shoe, the size used and what happened at the toe, instep and heel. A visual toe shape does not prove a wide last. One wearer or one size does not settle fit across the entire size range."
-        ]
-      },
-      {
-        "heading": "Keep performance tests separate",
-        "copy": [
-          "Feeling a sole by hand does not establish its hardness, density or rebound. Where a technical value matters, agree a test method and record the actual result. A reference component is not the same as a tested finished shoe."
-        ]
-      },
-      {
-        "heading": "Write a useful revision note",
-        "copy": [
-          "Example: “Sample BQ009, black/white, EU42, revision A: appearance accepted; heel feels loose during our fitting. Please review fit before a revised sample. Logo and packaging have not been reviewed. Bulk production is not approved.” This is an illustrative note, not a finding about BQ009."
-        ]
-      }
-    ],
-    "checklist": [
-      "Style, color, size and sample revision",
-      "What the sample must demonstrate",
-      "Fit, workmanship and appearance checks",
-      "Branding and packing still to review",
-      "Approved items and changes needed",
-      "Untested requirements and next review"
-    ],
-    "relatedProductCodes": [
-      "BQ001",
-      "BQ002",
-      "BQ010",
-      "BQ012"
-    ],
-    "nextStep": "Choose a style and tell us what you need the sample to demonstrate."
-  },
-  {
-    "slug": "private-label-walking-shoes-sourcing-guide",
-    "title": "Private Label Walking Shoes: From First Idea to Order",
-    "description": "How to start a private-label walking shoe range using an existing style, with practical decisions on branding, samples, minimums and packaging.",
-    "eyebrow": "BUYING GUIDE",
-    "audience": "For footwear buyers and brands",
-    "readingTime": "4-minute guide",
-    "updated": "2026-10-10",
-    "introduction": "Your own shoe brand does not always need an entirely new shoe. Starting from an existing style lets you focus the discussion on fit, branding and packaging. A new last or sole is a different development project, with different questions and costs.",
-    "outcome": "Decide whether you need an existing-style adaptation or a new design before asking for a price.",
-    "sections": [
-      {
-        "heading": "Choose the base shoe first",
-        "copy": [
-          "Look at construction, closure, materials and intended fit before choosing a logo position. Shortlist two or three styles and ask about sample availability. Product photos alone cannot tell you how a shoe fits."
-        ]
-      },
-      {
-        "heading": "Make a simple change list",
-        "copy": [
-          "List what stays unchanged and what you want to alter: logo, upper color, insole, label or box. Send logo artwork with dimensions and placement. Ask the supplier to confirm each change separately rather than assuming “private label” includes everything."
-        ]
-      },
-      {
-        "heading": "Ask about the minimums behind the order",
-        "copy": [
-          "A shoe, custom-color material and printed box may have different minimum quantities. Ask how each affects your first batch. Reducing color variants or keeping an existing component can be discussed, but does not guarantee a particular minimum or price."
-        ]
-      },
-      {
-        "heading": "Approve the product and the presentation",
-        "copy": [
-          "Review the shoe sample, artwork and packing requirements. Keep the agreed version and revision notes. If a box or logo is still undecided, do not treat it as approved simply because you like the shoe."
-        ]
-      },
-      {
-        "heading": "Place the order with the details attached",
-        "copy": [
-          "Confirm quantities by color and size, specifications, sample reference, packing, price, payment terms and schedule. Beiqiang’s website is not a card checkout: formal transactions use the agreed Alibaba Trade Assurance order or bilateral contract."
-        ]
-      }
-    ],
-    "checklist": [
-      "Base shoe and target market",
-      "Expected pairs by color and size",
-      "Logo artwork and placement",
-      "Changes to the shoe and packaging",
-      "Sample and artwork approval scope",
-      "Minimums and costs still to confirm"
-    ],
-    "relatedProductCodes": [
-      "BQ001",
-      "BQ002",
-      "BQ004",
-      "BQ024"
-    ],
-    "nextStep": "Pick a base shoe, list the changes you want and send your expected quantity."
-  },
-  {
-    "slug": "shoe-moq-guide",
-    "title": "Shoe MOQ: How Minimum Order Quantity Works",
-    "description": "Why one shoe can carry several minimums, which unit the MOQ is counted in, and how to ask for it in writing before comparing quotations.",
-    "eyebrow": "BUYING GUIDE",
-    "audience": "For footwear buyers and brands",
-    "readingTime": "5-minute guide",
-    "updated": "2026-09-27",
-    "introduction": "Minimum order quantity is one of the first numbers a buyer asks for, and one of the easiest to misread. A single figure rarely covers every version of an order: the shoe itself, a new colour of material, a printed box and a logo may each carry a minimum of their own. This guide explains what to ask so the number you receive matches the order you are actually planning.",
-    "outcome": "Before you compare quotations, make sure every minimum is written against the same unit and the same version of the order.",
-    "sections": [
-      {
-        "heading": "Why one shoe can carry several minimums",
-        "copy": [
-          "The shoe, a material change and the packaging are usually reviewed separately. A new colour of upper material, a printed shoe box or a custom insole can each introduce a minimum of its own, because they start a separate arrangement upstream. Ask which parts of your request stay unchanged and which parts create a new minimum."
-        ]
-      },
-      {
-        "heading": "Check which unit the minimum is counted in",
-        "copy": [
-          "A minimum can be stated per style, per style and colour, per size, or per shipment. Two suppliers can both say 300 and mean very different commitments. Write the unit next to the number in your own notes: 300 pairs per style is not the same commitment as 300 pairs spread across four colours."
-        ]
-      },
-      {
-        "heading": "Ask how a mixed order is treated",
-        "copy": [
-          "If you are planning an assortment, say so at the start. Combining several styles or colours in one discussion can change how a minimum is reviewed, but it does not remove the underlying requirement. Ask for the minimum to be stated for the whole request and for each line separately."
-        ]
-      },
-      {
-        "heading": "Do not treat the minimum as the only lever on price",
-        "copy": [
-          "Unit price also depends on material, construction, packing, size ratio, payment terms and destination. A smaller trial order and a larger repeat order are two different commercial conversations. Ask which parts of a quotation are driven by quantity and which are not."
-        ]
-      },
-      {
-        "heading": "How to ask for a minimum in writing",
-        "copy": [
-          "Example: “We plan BQ001 in black and white, roughly 60 pairs per colour, with our logo on the insole. Please confirm the minimum for the shoe, for the logo change and for individual shoe boxes, and tell us which unit each minimum is counted in.”",
-          "This is a wording example. It is not a Beiqiang minimum, a quotation or a statement of availability: minimums are confirmed per style and per project in writing."
-        ]
-      }
-    ],
-    "checklist": [
-      "Style and colours you plan",
-      "Expected pairs per colour",
-      "Which parts are customised",
-      "Unit each minimum is counted in",
-      "Packaging and logo requirements",
-      "What is still open"
-    ],
-    "relatedProductCodes": [
-      "BQ001",
-      "BQ004",
-      "BQ009",
-      "BQ024"
-    ],
-    "nextStep": "Send your style, colours and expected quantity, and ask for each minimum in writing."
-  },
-  {
-    "slug": "oem-vs-odm-shoes",
-    "title": "OEM vs ODM Shoes: Which Model Fits Your Order",
-    "description": "The practical difference between adapting an existing developed shoe and building your own, and how to choose before tooling is committed.",
-    "eyebrow": "BUYING GUIDE",
-    "audience": "For brand owners and sourcing teams",
-    "readingTime": "5-minute guide",
-    "updated": "2026-09-27",
-    "introduction": "OEM and ODM are often used as if they described a factory's skill level. In footwear sourcing they describe something narrower and more useful: who owns the design, and how much of it still has to be created before your order can be produced.",
-    "outcome": "Decide whether your project is a branding exercise on an existing shoe or a development project with new tooling — the two follow different paths.",
-    "sections": [
-      {
-        "heading": "What the two terms actually describe",
-        "copy": [
-          "ODM usually means the supplier already has a developed shoe that is offered to several buyers, and a buyer adapts branding, colours or packing. OEM usually means the buyer brings a design or specification and the factory builds to it. The boundary sits with the last step: is the shoe already developed, or does it still have to be?"
-        ]
-      },
-      {
-        "heading": "When an existing style is the right starting point",
-        "copy": [
-          "If you are entering a category, testing a market or building a range quickly, starting from a developed shoe keeps tooling and development time off the critical path. The work then concentrates on changes you can control: logo, colour, insole, labels and packing."
-        ]
-      },
-      {
-        "heading": "When the project is genuinely a development project",
-        "copy": [
-          "A new last, a new outsole mould, a specified compound or a required test result cannot be handled as a branding change. Treat these as development: they need a brief, a feasibility review, a sample plan and their own cost and timing discussion."
-        ]
-      },
-      {
-        "heading": "Prepare the brief before you ask for cost",
-        "copy": [
-          "A development discussion moves faster with a reference: an existing shoe, a sketch, or a sample brief explaining what must change and what may stay. Say which requirements are fixed and which are preferences, then ask for development work, tooling and sampling to be quoted separately from production."
-        ]
-      },
-      {
-        "heading": "A simple way to choose",
-        "copy": [
-          "If the shoe you want already exists and your changes are surface-level, stay on the existing-style path. If the shape, construction or materials must change, plan a development project and expect review steps before a production price. Mixing both in one brief is the most common source of delay."
-        ]
-      }
-    ],
-    "checklist": [
-      "Is the shoe already developed",
-      "What must change",
-      "What may stay",
-      "Reference or sketch available",
-      "Tooling or testing involved",
-      "Development cost and timing to confirm"
-    ],
-    "relatedProductCodes": [
-      "BQ001",
-      "BQ002",
-      "BQ029",
-      "BQ031"
-    ],
-    "nextStep": "Tell us whether you are branding an existing style or developing a new one, and send the reference you have."
-  },
-  {
-    "slug": "shoe-factory-audit-checklist",
-    "title": "Shoe Factory Audit: What Buyers Can Verify",
-    "description": "Separate the three kinds of factory review, then use a checklist that keeps observations, open questions and certificates in their proper place.",
-    "eyebrow": "BUYING GUIDE",
-    "audience": "For buying teams and sourcing managers",
-    "readingTime": "5-minute guide",
-    "updated": "2026-09-27",
-    "introduction": "A factory review is only as useful as the line between what you observed and what you concluded. Photographs of a workshop do not certify capacity, and a supplier's own summary is not a third-party audit. This guide sets out what a buying team can reasonably check, and how to record it.",
-    "outcome": "Produce a review note that lists observations, open questions and documents still required — without turning any of them into a certificate.",
-    "sections": [
-      {
-        "heading": "Name the kind of review first",
-        "copy": [
-          "There are three different exercises: a buyer's own review before ordering, a third-party audit from a qualified inspection body, and a platform review attached to a transaction. They produce different documents and are relied on differently. Be clear which one your team actually needs before you request evidence."
-        ]
-      },
-      {
-        "heading": "What can be reviewed remotely",
-        "copy": [
-          "Public company details, product pages and images, sample quality, and whether a supplier answers the same question consistently across conversations. Public footage shows what was recorded on a given day in a given area; it does not describe the whole site or its capacity."
-        ]
-      },
-      {
-        "heading": "What is worth checking on site",
-        "copy": [
-          "Look at how material is stored, which process steps happen in-house and which are outsourced, the in-process checks you can see, how finished pairs are staged, and how packing and carton marking are controlled. Ask about the step, not only the machine."
+        heading: "Direct Answer: Low-MOQ Flyknit Wide-Toe Manufacturing Tiers & Real Costs",
+        copy: [
+          "Most large export footwear factories enforce 1,000–3,000 pairs per colorway because opening a dedicated metal outsole mold set costs $1,500–$3,000+ across 8 to 10 EU sizes. Operating our own 3,000+ m² Quanzhou floor (est. 2015) alongside flexible local footwear cluster collaboration, Beiqiang removes that barrier by pairing proven open-mold EVA outsoles with low-MOQ private-label production.",
         ],
-        "bullets": [
-          "Material and component storage",
-          "Cutting, stitching and assembly areas",
-          "In-process checking points",
-          "Finished-goods staging",
-          "Packing and carton-marking area"
-        ]
+        bullets: [
+          "2-Pair Stock Sample Trial: $10.5–$15/pair typical reference + courier freight (mixed colors & sizes), dispatches in 1–5 days (typically 1–2 days for in-stock styles). Stock sample fees are non-refundable.",
+          "50–100 Pairs / Style — Light Private Label (Custom Logo): Existing styles from 50 pairs with insole printing, heat-transfer logo or woven label ($30–$50/style setup fee). Sampling 5–7 days, bulk 12–18 days.",
+          "Packaging Tiers: Neutral shoe box + custom label from 50 pairs (no plate fee); custom printed retail color box from 300–500 pcs ($50–$80 sampling, 7–10d sample, 15–20d bulk).",
+          "300 Pairs / Color — Custom Colorway (Zero Sole Tooling Fee): Custom flyknit yarn colorway on verified open-mold EVA outsoles ($50–$80/style sampling, 7–12d sample, 20–30d bulk)—saving $1,500–$3,000+ in outsole molds.",
+          "1,000+ Pairs — Scaled Bulk Economics: Lower knit yarn dye-lot waste, batched EVA sole injection, lower unit cost on printed color boxes, and stronger container freight efficiency scheduled to order.",
+        ],
       },
       {
-        "heading": "Ask questions whose answers stay honest",
-        "copy": [
-          "Capacity, certifications, customer names and complaint history are the areas where a verbal answer is least useful. Ask instead for the specific document you need, issued in the name you need it in, then record who will provide it and when. If a document cannot be shared, note that — rather than accepting a substitute claim."
-        ]
+        heading: "Why Open-Mold EVA Outsoles Save $1,500–$3,000+ on Your First Launch",
+        copy: [
+          "An EVA outsole mold requires one precision aluminum/steel mold per size—usually 8 to 10 individual molds for Unisex EU 36–45 or Men's EU 38–47. Paying $1,500–$3,000+ upfront before you have proven retail sell-through ties up cash that should fund inventory and customer acquisition.",
+          "Starting on verified open-mold EVA soles already running in Quanzhou—such as our wide-toe slip-on soles (BQ002, BQ001, BQ-9002), Men's flat dress-knit oxford soles (BQ-OX01, EU 38–47), or cushioned work slip-on soles (BQ-WK01, EU 36–45)—lets you invest exclusively in visible brand equity: clean knit aesthetics, custom insoles, labels, and packaging.",
+        ],
       },
       {
-        "heading": "Write the review as a note, not a verdict",
-        "copy": [
-          "Example: “Observed: stitching and assembly areas, finished-goods staging and packing preparation. Not verified on this visit: capacity, testing equipment, named certification documents. Open: sample revision review outstanding.”",
-          "This is a recording convention, not a statement about any specific factory."
-        ]
-      }
+        heading: "Export Carton Math: How 25-Pair OPP Polybag Packing Cuts Freight Nearly in Half",
+        copy: [
+          "For Amazon FBA, Shopify 3PLs, and TikTok Shop sellers, volumetric shipping weight often hurts margin more than a $0.50 difference in FOB factory price. Individual retail shoe boxes ship air.",
+          "Our measured export carton for flyknit and lightweight casual shoes in OPP polybags (with optional suffocation warnings and FNSKU/UPC barcodes) packs 25 pairs/carton at 69 × 59 × 33.5 cm, ~17 kg gross weight, and 0.1364 CBM—50 / 100 / 250 pairs equal exactly 2 / 4 / 10 cartons. That stays comfortably below Amazon's 50 lb / 22 kg master carton cap while cutting volumetric shipping volume nearly in half compared with 12-pair boxed cartons (approx. 64 × 44 × 36 cm, 9–12 kg).",
+          "For logistics, we deliver directly to your designated China freight forwarder warehouse, or quote international air/sea freight once your destination and carton count are confirmed.",
+        ],
+      },
+      {
+        heading: "3 Engineering Pitfalls Buyers Must Check on Wide-Toe Flyknit Samples",
+        copy: [
+          "Product photos cannot reveal whether a wide-toe shoe will earn 4.7-star reviews or trigger a 20% fit-return wave. Inspect these three engineering checkpoints on every 2-pair sample:",
+        ],
+        bullets: [
+          "1. Standard tapered last disguised with thin knit vs. true wide forefoot last: Some factories stretch soft flyknit over a regular narrow last so it looks roomy online, causing pinky-toe pressure and rapid upper blowout. Pull out the insole, measure ball-of-foot width and total length in cm/mm, and check the actual outsole footprint width.",
+          "2. Rigid Strobel/lasting board ruining forefoot flex: Even a soft EVA outsole feels clunky if a stiff cardboard or thick non-woven lasting board sits underneath the insole. Bend the shoe across the metatarsal flex zone with one hand—it should flex cleanly without harsh pinching or heel slip.",
+          "3. EVA heat-setting shrinkage & ocean-transit glue integrity: Under-cured EVA soles warp or shrink inside 50°C+ summer shipping containers, and low-grade cold cement delaminates under ocean humidity (hydrolysis). Inspect primer coverage along the toe bumper and foxing seam, and specify heat- and hydrolysis-resistant adhesives before bulk.",
+        ],
+      },
+      {
+        heading: "How to Get an Exact Written FOB Quote in 24 Hours",
+        copy: [
+          "Send 2–4 target style codes (or reference photos), your planned launch tier (2-pair sample, 50–100 logo OEM, or 300 custom color), preferred EU/US size curve, packing choice (25-pair OPP polybag vs. 12-pair boxed), and whether you use a China freight forwarder warehouse or need a destination freight quote. Formal orders proceed via Alibaba Trade Assurance or a signed bilateral contract.",
+        ],
+      },
     ],
-    "checklist": [
-      "Which review type is required",
-      "Documents requested by name",
-      "Areas or steps observed",
-      "Process steps seen in-house",
-      "What remains unverified",
-      "Owner and date for each open item"
+    checklist: [
+      "Base open-mold style codes (e.g. BQ002, BQ-OX01, BQ-WK01, BQ031)",
+      "Target order tier (2-pair trial, 50–100 Logo OEM, 300 Custom Color, or 1,000+ bulk)",
+      "Vector logo file (AI/PDF) & desired placement (insole, tongue, heel, box)",
+      "Packing spec (25-pair OPP polybag 17 kg + FNSKU vs. 12-pair neutral/printed box)",
+      "Target EU size range & cm insole chart expectations",
+      "China forwarder warehouse or destination port for freight quote",
     ],
-    "relatedProductCodes": [
-      "BQ001",
-      "BQ009",
-      "BQ024",
-      "BQ031"
-    ],
-    "nextStep": "Share the review scope you need and the documents you must have, and we will confirm what can be provided."
-  },
-  {
-    "slug": "how-to-order-shoes-from-china-factory",
-    "title": "How to Order Shoes From a China Factory",
-    "description": "A stage-by-stage walkthrough from first enquiry to shipment, written around the confirmations that decide whether an order runs smoothly.",
-    "eyebrow": "BUYING GUIDE",
-    "audience": "For first-time and repeat footwear buyers",
-    "readingTime": "6-minute guide",
-    "updated": "2026-09-27",
-    "introduction": "Most problems in a first footwear order do not come from the shoes. They come from a step being treated as finished before it was actually confirmed. This walkthrough follows an order through six stages and flags the point where each stage should be closed.",
-    "outcome": "Know what to settle at each stage, and which items should never be assumed.",
-    "sections": [
-      {
-        "heading": "Stage 1 — shortlist and ask",
-        "copy": [
-          "Choose a style or send a reference, then state quantity, size direction and destination, including anything you want to change. A clear first message is the difference between one useful reply and a week of questions."
-        ]
-      },
-      {
-        "heading": "Stage 2 — sample",
-        "copy": [
-          "Confirm what the sample is meant to demonstrate, what version it will be made from and what it costs, before it is produced. When it arrives, record the version and check fit, workmanship, colour and branding separately, then state clearly what is approved and what must change."
-        ]
-      },
-      {
-        "heading": "Stage 3 — written quotation",
-        "copy": [
-          "Check that the quotation covers the same style, colours, size ratio, packing and destination you asked about, and that it states what is excluded, the currency, the trade term and how long it stays valid. Only like-for-like quotations can be compared."
-        ]
-      },
-      {
-        "heading": "Stage 4 — order and payment route",
-        "copy": [
-          "Confirm the final specification and packing, then use the agreed formal channel. Beiqiang's website is not a card checkout: transactions are completed through the agreed Alibaba Trade Assurance order or a bilateral contract, with payment terms stated in writing."
-        ]
-      },
-      {
-        "heading": "Stage 5 — production and checking",
-        "copy": [
-          "Agree what will be checked before shipment, by whom, and how a finding will be resolved. Ask for the current production status rather than a general reassurance. When something changes, treat it as a change to be confirmed, not an adjustment to be assumed."
-        ]
-      },
-      {
-        "heading": "Stage 6 — packing and shipment",
-        "copy": [
-          "Confirm carton marking, quantity per carton, labels and shipping method, then check the shipping documents against the agreed terms. Anything unclear here is cheaper to resolve before dispatch than after."
-        ]
-      }
-    ],
-    "checklist": [
-      "Style, colours, quantity, destination",
-      "What the sample must demonstrate",
-      "Quotation scope and validity",
-      "Specification and packing confirmed",
-      "Formal transaction channel agreed",
-      "Pre-shipment check responsibilities"
-    ],
-    "relatedProductCodes": [
-      "BQ001",
-      "BQ003",
-      "BQ009",
-      "BQ024"
-    ],
-    "nextStep": "Send your style, quantity and destination, and we can start at stage one together."
-  },
-  {
-    "slug": "wide-fit-shoes-sourcing-guide",
-    "title": "Wide Fit Shoes: How to Source Wide and Extra Wide Styles",
-    "description": "Why wide means different things to different buyers, how width is decided at the last rather than the size, and what to put in writing before ordering wide fit or extra wide shoes.",
-    "eyebrow": "BUYING GUIDE",
-    "audience": "For comfort-footwear importers and brands",
-    "readingTime": "6-minute guide",
-    "updated": "2026-09-28",
-    "introduction": "Wide fit is one of the most requested and least standardised requirements in footwear. Two suppliers can both answer yes, wide, and mean two different shoes, because there is no shared definition of what wide measures. This guide sets out what width actually describes, where it is decided, and how to write the requirement so that a quotation, a sample and a bulk order all refer to the same thing.",
-    "outcome": "Use the sections below to turn a vague wide requirement into a written specification you can check against a physical sample.",
-    "sections": [
-      {
-        "heading": "Wide is not one measurement",
-        "copy": [
-          "At least four different dimensions get called wide. The toe box is the front of the shoe where the toes sit. The last width is the overall width of the mould the shoe is built on. The midfoot is the area under the arch. The instep volume is the space over the top of the foot.",
-          "A shoe can be generous at the toe and tight across the midfoot, or the reverse. That is why a buyer who asks for a wide shoe without naming the dimension often receives something that measures wide and still does not fit. Name the dimension you are solving for before you ask for a width."
-        ]
-      },
-      {
-        "heading": "Why width is decided at the last, not at the size",
-        "copy": [
-          "Sizing up does not make a shoe wider in the places that matter. A larger size adds length, and adds a little width in proportion, but the shape of the last is unchanged. If the toe box is tapered, a bigger size is still tapered.",
-          "Real width change is a mould decision. Widening the last affects the tooling, the pattern, the material consumption and the minimum quantity that makes the change worthwhile. This is why a supplier cannot promise a wider version of any style on request, and why width is one of the first things to raise rather than the last.",
-          "Ask directly: is the width a property of the existing last, or does it need a new one? The answer decides whether you are choosing a shoe or starting a development project."
-        ]
-      },
-      {
-        "heading": "What to put in writing in your request",
-        "copy": [
-          "State the problem, not only the word. A useful line reads: our customers report pressure across the toes in EU 42, and returns concentrate in the toe box. That gives the supplier something to match. A request that only says we need wide shoes gives them nothing to check against.",
-          "Add a reference the supplier can compare with. The most reliable reference is a shoe your own customers already accept, with the size and the area that works for them. Measurements of a last or of a foot are useful too, but a reference the supplier can hold is harder to misinterpret.",
-          "Keep width separate from testing. If a market requires a particular standard or a test report, that is a different requirement with a different cost and timeline. Raise it as its own line item rather than folding it into the width request."
-        ]
-      },
-      {
-        "heading": "How to describe width when there is no shared scale",
-        "copy": [
-          "Width labels such as E, 2E or 4E are used in some markets and not in others, and the same letter does not mean the same millimetres everywhere. Industry terms for a roomy toe box are likewise used loosely.",
-          "Where no shared scale exists, describe the outcome instead of the label. Say what the wearer should be able to do, how much movement around the toes is acceptable, and whether the shoe must accommodate an insole or an orthotic. Descriptive requirements survive the trip between two factories; letter grades frequently do not.",
-          "If your market does publish a width scale, provide it, and ask for the measurement basis in return. You are looking for the supplier to name what they measured, not to repeat your word back."
-        ]
-      },
-      {
-        "heading": "What a sample can and cannot confirm",
-        "copy": [
-          "A sample confirms the things you can feel and measure on one pair: room around the toes, pressure across the midfoot, where the upper creases, and whether the sole is stable underfoot. It is the point where width stops being a description and becomes something you can check.",
-          "A sample does not confirm consistency across a production run, how the material will behave after months of wear, or whether the style meets a market requirement. Treat the sample as the check you can actually make, and keep the remaining questions as written items to be confirmed rather than assumptions to be carried forward.",
-          "Review the sample against the sentence you wrote in your request. If the requirement was vague, the sample review will be vague too, and the disagreement only appears after the bulk order has arrived."
-        ]
-      },
-      {
-        "heading": "Where buyers get this wrong",
-        "copy": [
-          "Three mistakes recur. Treating toe-box width as total fit, so a roomy front is used to cover a tight midfoot. Assuming one width answer applies across a whole range of styles, when each style sits on its own last. And leaving the width question until after price, when it is the requirement most likely to change the quote.",
-          "The corrective is the same in each case: name the dimension, ask how the width is achieved, and confirm it on a physical sample before the bulk order."
-        ]
-      }
-    ],
-    "checklist": [
-      "The width problem you are solving",
-      "Toe box, midfoot or instep volume",
-      "A reference shoe the supplier can compare",
-      "Target market and sales channel",
-      "Size and insole requirements",
-      "Who confirms the last before bulk"
-    ],
-    "relatedProductCodes": [
-      "BQ001",
+    relatedProductCodes: [
       "BQ002",
-      "BQ031"
+      "BQ-OX01",
+      "BQ-WK01",
+      "BQ001",
+      "BQ-9002",
+      "BQ031",
     ],
-    "relatedCollection": "wide-toe-box",
-    "nextStep": "Send the width problem and a reference shoe, and we can review which documented styles are worth sampling."
+    relatedCollection: "wide-toe-box",
+    nextStep: "Send your target styles, planned tier (50–100 or 300+ pairs) and packing choice—we reply within 24 hours with a line-item FOB quote and sample schedule.",
   },
   {
-    "slug": "300-pair-flyknit-private-label-shoe-manufacturing-quanzhou",
-    "title": "How 300-Pair Low-MOQ Private Label Flyknit Shoe Manufacturing Works in Quanzhou",
-    "description": "A practical factory guide for DTC brands, Amazon/Shopify sellers, and uniform buyers sourcing 300–500 pair private-label flyknit and EVA shoes in Quanzhou, China without paying new outsole mold fees.",
-    "eyebrow": "PRIVATE LABEL & LOW-MOQ GUIDE",
-    "audience": "Emerging DTC footwear brands, e-commerce sellers, and uniform distributors",
-    "readingTime": "4 min read",
-    "updated": "2026-12-21",
-    "introduction": "Most export shoe factories in Fujian require 1,000 to 3,000 pairs per colorway because opening a brand-new outsole mold costs thousands of dollars and slows down small production lines. For growing footwear brands and uniform buyers, the fastest way to launch private-label flyknit sneakers at 300–500 pairs is pairing a proven open-mold EVA outsole with custom flyknit uppers and clean brand placement.",
-    "outcome": "Understand exact MOQ boundaries, what changes are possible at 300 vs. 500 pairs, realistic sampling and bulk timelines, and how to prepare a quote-ready brief for Quanzhou factories.",
-    "sections": [
+    slug: "footwear-rfq-checklist",
+    title: "Footwear RFQ Checklist: How to Ask for a Shoe Quotation",
+    description: "What to include in your first email to a shoe manufacturer: style, quantity, size mix, branding, samples and delivery destination.",
+    eyebrow: "BUYING GUIDE",
+    audience: "For footwear buyers and brands",
+    readingTime: "4-minute guide",
+    updated: "2026-12-30",
+    introduction: "You do not need a finished tech pack to price an existing shoe. Sharing a clear style code, realistic pair count, packing preference and destination lets our Quanzhou team return an actionable written FOB quotation within 24 hours.",
+    outcome: "Use the template below as a fast starting point—replace the numbers with your own and mark any undecided item clearly.",
+    sections: [
       {
-        "heading": "Why open-mold EVA outsoles unlock 300-pair private label",
-        "copy": [
-          "The biggest fixed cost in footwear manufacturing is outsole tooling across a full size run (typically 8 to 10 individual metal molds covering EU 36–45 or Men's EU 38–47). By building on verified open-mold EVA outsoles already running in our Quanzhou factory (established in 2015 with over a decade of footwear manufacturing experience), buyers eliminate outsole mold fees completely.",
-          "Instead of locking capital into sole tooling, your budget goes directly into what customers actually notice first: custom flyknit upper weave patterns (such as wingtip brogue dress knits or dense water-repellent work knits), clean brand patches, and retail presentation."
+        heading: "Start with the shoe and the customer",
+        copy: [
+          "Send a product code, link or reference photo, and note your target channel (Amazon FBA, Shopify DTC, retail store or uniform distribution). When comparing several styles, list each style on its own line with its own quantity.",
         ],
-        "bullets": [
-          "Men's flat lightweight EVA outsole molds covering extended sizes EU 38–47 (e.g., Model BQ-OX01 knit dress oxford and BQ031 wide-toe lace-up)",
-          "Unisex thick cushioned sculpted EVA outsole molds covering EU 36–45 (e.g., Model BQ-WK01 water-repellent work slip-on and BQ008 cushioned sneaker)",
-          "Zero new outsole tooling fee when using verified existing sole molds"
-        ]
       },
       {
-        "heading": "Clear MOQ tiers: 50 pairs vs. 300 pairs vs. 500 pairs",
-        "copy": [
-          "Separating wholesale testing, light private label, and custom colorway development keeps first-order risk low while protecting unit cost."
+        heading: "Break quantity down by style, color and size",
+        copy: [
+          "Tell us how many pairs you plan per style and color—for example, 100 pairs of BQ002 in two colors across EU 39–44 (10/20/25/25/10/10) for light private label, or 300 pairs per color for a custom colorway. Even a rough split helps us confirm stock or production timing right away.",
         ],
-        "bullets": [
-          "50 Pairs / Style (Wholesale Trial): Mixed EU sizes across core colorways; paid pre-production samples ship in 7–10 working days (3–5 working days for ready-stock styles).",
-          "300 Pairs / Style (Light Private Label): Custom insole logo printing, custom hangtags, and outer carton marks with mixed EU sizes supported.",
-          "500 Pairs / Color (Full OEM / ODM): Custom Pantone flyknit yarn colorway or pattern adjustments, embossed or woven tongue/heel logo patches, and custom printed retail color boxes."
-        ]
       },
       {
-        "heading": "Sampling timeline, bulk lead time, and shipping",
-        "copy": [
-          "After confirming base sole, upper knit colorway, logo vector file (AI/PDF), and size grading, paid custom-upper samples normally ship within 7–10 working days. Bulk production runs 15–30 days from sample approval and deposit depending on packaging complexity and total quantity.",
-          "For shipping, we deliver directly to any designated freight forwarder warehouse in China, or quote international air express and sea freight once destination and carton volume are confirmed. Formal orders proceed via Alibaba Trade Assurance or a signed bilateral contract."
-        ]
-      }
+        heading: "Say what you want to change",
+        copy: [
+          "Clarify whether you want existing stock styles (from 2 pairs trial), custom logo OEM (50–100 pairs/style), neutral box labeling (50 pairs), custom printed boxes (300–500 pcs), or custom upper colorways (300 pairs/color). If you need a specific material or lab test, list it as a requirement to be checked so we quote shoe price, customization, packing and shipping as separate line items.",
+        ],
+      },
+      {
+        heading: "Example: a clean first inquiry",
+        copy: [
+          "Hello Beiqiang, we sell wide-toe comfort footwear on Shopify and Amazon in Germany. We are evaluating BQ002 and BQ031—starting with 2 ready-stock sample pairs each, followed by an initial 100-pair custom-logo batch (insole print + 25-pair OPP polybag cartons with FNSKU labels). Please confirm current stock, sample cost, FOB pricing, and delivery timing to our designated China freight forwarder warehouse.",
+          "If your market needs specific compliance labeling or lab documentation, flag it in the same note so we factor it in upfront.",
+        ],
+      },
+      {
+        heading: "Before comparing two quotations",
+        copy: [
+          "Verify that every quote covers the same outsole construction, size range, logo craft, carton packing (25-pair OPP polybag vs. 12-pair retail boxes), and delivery handover. Volumetric freight on boxed shoes can easily outweigh a small difference in factory unit price.",
+        ],
+      },
     ],
-    "checklist": [
-      "Target base outsole & category (dress knit oxford, work slip-on, or walking sneaker)",
-      "Target order tier (50 wholesale, 300 light private label, or 500 custom colorway)",
-      "Preferred size run (Men's EU 38–47 or Unisex EU 36–45) and color split",
-      "Vector brand logo file (AI or PDF) and desired placement (insole, tongue patch, heel, box)",
-      "China forwarder warehouse details or destination port for freight estimation"
+    checklist: [
+      "Style codes or reference photos",
+      "Quantity per style/color and EU size curve",
+      "Sample plan (2-pair stock trial vs. 5–7d logo sample)",
+      "Branding & packing (25-pair OPP polybag vs. 12-pair boxed)",
+      "China forwarder warehouse or destination for freight quote",
+      "Any target market labeling or testing needs",
     ],
-    "relatedProductCodes": [
+    relatedProductCodes: [
+      "BQ002",
+      "BQ001",
+      "BQ009",
+      "BQ031",
+    ],
+    nextStep: "Send your style codes, estimated pairs and destination—we reply within 24 hours with a clean FOB breakdown.",
+  },
+  {
+    slug: "shoe-sample-approval-checklist",
+    title: "Shoe Sample Approval Checklist Before Bulk Production",
+    description: "Check fit, construction, materials, logo and packing on a shoe sample, then write a clear approval or revision request.",
+    eyebrow: "BUYING GUIDE",
+    audience: "For footwear buyers and brands",
+    readingTime: "4-minute guide",
+    updated: "2026-12-30",
+    introduction: "A 2-pair sample or 5–7 day logo pre-production sample protects your entire bulk run. Instead of replying 'looks good', log fit, insole cm length, bonding, logo clarity and packing separately so both your team and our Quanzhou floor work from one exact golden reference.",
+    outcome: "Finish sample review with three crisp buckets: approved details, revisions needed, and items scheduled for pre-shipment QC.",
+    sections: [
+      {
+        heading: "Log the exact sample version",
+        copy: [
+          "Record the style code, color, EU size, receipt date and revision tag (Rev A / Rev B). Photograph left and right pairs from side, top, heel and sole views so every follow-up note points to the exact build.",
+        ],
+      },
+      {
+        heading: "Check workmanship, flex and ocean-ready bonding",
+        copy: [
+          "Compare left/right symmetry, knit tension, stitching, upper-to-sole alignment, toe-bumper glue coverage and logo placement. Flex the forefoot across the ball of the foot to make sure the Strobel board bends naturally without harsh creasing.",
+        ],
+      },
+      {
+        heading: "Measure insole cm length and wear-test the fit",
+        copy: [
+          "Record who tried the shoe, the EU size tested, measured insole length in cm, and feel across toes, instep and heel. Remember that a visual toe shape does not prove a wide last—measure forefoot width across the ball of the foot directly.",
+        ],
+      },
+      {
+        heading: "Separate lab tests from visual approval",
+        copy: [
+          "Hand-squeezing an EVA sole tells you comfort feel, not Shore-C hardness or slip coefficients. Where a technical benchmark matters for your market, agree the lab method upfront and test the finished pre-production pair.",
+        ],
+      },
+      {
+        heading: "Write an actionable sign-off note",
+        copy: [
+          "Example: 'Sample BQ002, Grey/White, EU42, Rev A: wide forefoot fit, 26.8 cm insole length and EVA flex approved. Move insole logo 5 mm closer to heel center for Rev B photo check; OPP polybag + FNSKU sticker confirmed for 25-pair carton bulk.'",
+        ],
+      },
+    ],
+    checklist: [
+      "Style code, color, EU size and revision tag",
+      "Measured insole length (cm) and forefoot width check",
+      "Forefoot flex, symmetry, stitching and sole bonding check",
+      "Logo position, size and print/woven crispness",
+      "Approved items vs. specific revisions required",
+      "Final packing spec (25-pair OPP polybag or 12-pair box)",
+    ],
+    relatedProductCodes: [
+      "BQ002",
+      "BQ001",
+      "BQ-OX01",
+      "BQ-WK01",
+    ],
+    nextStep: "Pick 2 styles to sample in 1–5 days and tell us the key fit or branding points you want verified.",
+  },
+  {
+    slug: "private-label-walking-shoes-sourcing-guide",
+    title: "Private Label Walking Shoes: From First Idea to Order",
+    description: "How to launch a private-label walking shoe range from 50–100 pairs/style using open-mold EVA soles, with clear tiers for branding, samples, cartons and colorways.",
+    eyebrow: "BUYING GUIDE",
+    audience: "For DTC footwear brands, Amazon/Shopify sellers and retailers",
+    readingTime: "4-minute guide",
+    updated: "2026-12-30",
+    introduction: "Launching your own footwear brand does not require $3,000 in outsole molds or 1,200-pair minimums. Starting on verified open-mold EVA silhouettes lets you launch custom-logo walking shoes from 50–100 pairs/style in 12–18 days and scale into custom colorways at 300 pairs/color.",
+    outcome: "Match your budget to the right tier—50–100 pair Logo OEM vs. 300-pair Custom Colorway vs. full bespoke development—before requesting quotes.",
+    sections: [
+      {
+        heading: "Choose a proven base silhouette first",
+        copy: [
+          "Shortlist 2–3 open-mold constructions matching your customer—wide-toe slip-ons (BQ002, BQ001), knit dress oxfords (BQ-OX01), water-repellent work slip-ons (BQ-WK01), or wide lace-ups (BQ031). Test 2 stock pairs (dispatches in 1–5 days) so fit is proven before adding your logo.",
+        ],
+      },
+      {
+        heading: "Define your exact branding placements",
+        copy: [
+          "Decide where your brand shows up: insole print, heat-transfer tongue/heel logo, woven tongue label, hangtag, or custom shoe box. Send vector artwork (AI/PDF) with target dimensions so we prepare your 5–7 day pre-production sample accurately.",
+        ],
+      },
+      {
+        heading: "Align MOQs across shoe, logo, box and color",
+        copy: [
+          "Each layer has a clear, practical threshold: custom logo OEM starts at 50–100 pairs/style (existing styles from 50 pairs; 12–18d bulk), neutral box + custom sticker starts at 50 pairs (no plate fee), custom printed retail boxes start at 300–500 pcs (15–20d bulk), and custom upper colorways on open-mold soles start at 300 pairs/color (20–30d bulk).",
+        ],
+      },
+      {
+        heading: "Optimize packing to protect unit margin",
+        copy: [
+          "For Amazon FBA and DTC 3PLs, 25-pair OPP polybag cartons (69 × 59 × 33.5 cm, ~17 kg, 0.1364 CBM) keep gross weight under 50 lb / 22 kg and cut volumetric freight nearly in half vs. 12-pair boxed cartons. Approve both the branded shoe sample and your polybag/box label artwork before bulk starts.",
+        ],
+      },
+      {
+        heading: "Confirm the order with clean payment protection",
+        copy: [
+          "Lock pairs per color/size, approved sample reference, packing marks, FOB price and delivery handover (China freight forwarder warehouse or international freight quote). Beiqiang’s website is not a card checkout: formal transactions run through Alibaba Trade Assurance or a signed bilateral contract.",
+        ],
+      },
+    ],
+    checklist: [
+      "Base open-mold style code and sales channel",
+      "Target batch tier (50–100 Logo OEM vs. 300 Custom Color)",
+      "Vector logo artwork (AI/PDF) and placement",
+      "Packing format (25-pair OPP polybag vs. neutral/printed box)",
+      "Sample sign-off scope (fit + logo + label)",
+      "China forwarder warehouse or destination port",
+    ],
+    relatedProductCodes: [
+      "BQ002",
+      "BQ-OX01",
+      "BQ-WK01",
+      "BQ001",
+    ],
+    nextStep: "Send your base style, logo file and estimated batch size (50–300+ pairs) for a 24-hour FOB and sample plan.",
+  },
+  {
+    slug: "shoe-moq-guide",
+    title: "Shoe MOQ: How Minimum Order Quantity Works",
+    description: "Understand exact footwear MOQ tiers across stock trials (2 pairs), light private label (50–100 pairs), packaging (50 / 300–500 pcs) and custom colorways (300 pairs).",
+    eyebrow: "BUYING GUIDE",
+    audience: "For footwear buyers and brands",
+    readingTime: "5-minute guide",
+    updated: "2026-12-30",
+    introduction: "Minimum order quantity is one of the first numbers buyers ask—and the easiest to misread when suppliers quote a single number without units. In footwear manufacturing, the base shoe, logo application, shoe box and custom upper colorway each carry their own operational threshold.",
+    outcome: "Use exact units (per style vs. per color vs. per box run) to compare factory quotations apples-to-apples.",
+    sections: [
+      {
+        heading: "Why one shoe carries separate MOQ layers",
+        copy: [
+          "Adding a custom insole print or woven label to a running style is a finishing step, whereas dyeing custom flyknit yarn or printing offset color boxes triggers upstream mill and print-shop minimums. Separating those layers lets small brands start fast without over-ordering.",
+        ],
+      },
+      {
+        heading: "Beiqiang's clear MOQ ladder (exact units)",
+        copy: [
+          "Here is how our Quanzhou factory structures low-MOQ private label on existing open-mold EVA soles:",
+        ],
+        bullets: [
+          "2 pairs (mixed colors & sizes) — Ready-stock sample trial ($10.5–$15/pair ref. + freight, dispatches in 1–5 days; stock sample fees are non-refundable).",
+          "50–100 pairs / style — Light private label custom logo (insole print, heat transfer, woven label; existing styles from 50 pairs; 5–7d sample, 12–18d bulk).",
+          "50 pairs / 300–500 pcs — Neutral box + custom label from 50 pairs (no plate fee); custom printed retail color box from 300–500 pcs (7–10d sample, 15–20d bulk).",
+          "300 pairs / color — Custom upper colorway on existing open-mold EVA outsoles with zero sole tooling fee (7–12d sample, 20–30d bulk).",
+        ],
+      },
+      {
+        heading: "Check what unit every supplier quote counts in",
+        copy: [
+          "Always confirm whether a quoted minimum is counted per style (mixed colors/sizes allowed) or per single colorway. 100 pairs/style across two colors is a very different inventory commitment from 300 pairs per colorway.",
+        ],
+      },
+      {
+        heading: "MOQ vs. total landed cost",
+        copy: [
+          "Unit FOB price ($8–$15/pair typical wholesale range) is only half the equation. Packing 25 pairs/carton in OPP polybags (69 × 59 × 33.5 cm, ~17 kg, 0.1364 CBM) cuts volumetric freight nearly in half compared with 12-pair boxed cartons—often saving $1.50–$3.00+ per pair in shipping on small first runs.",
+        ],
+      },
+      {
+        heading: "How to request an exact MOQ & price sheet",
+        copy: [
+          "Example inquiry: 'We plan 100 pairs of BQ002 (50 Grey/White, 50 Black/White across EU 39–45) with our insole logo and 25-pair OPP polybag FNSKU packing. Please confirm FOB price, logo setup fee, sample lead time and delivery to our China forwarder warehouse.'",
+        ],
+      },
+    ],
+    checklist: [
+      "Target style codes and colors",
+      "Expected pairs per style and per color",
+      "Branding craft (insole print, heat transfer, woven label)",
+      "Exact unit each MOQ is counted in",
+      "Packing tier (25-pair OPP polybag, 50-pair neutral box, or 300–500 printed box)",
+      "China forwarder warehouse or destination port",
+    ],
+    relatedProductCodes: [
+      "BQ002",
+      "BQ001",
+      "BQ-OX01",
+      "BQ031",
+    ],
+    nextStep: "Send your target style, color split and planned quantity—we confirm exact MOQ and FOB tiers in writing within 24 hours.",
+  },
+  {
+    slug: "oem-vs-odm-shoes",
+    title: "OEM vs ODM Shoes: Which Model Fits Your Order",
+    description: "The practical difference between branding an open-mold ODM shoe (from 50–100 pairs) and building bespoke OEM tooling, and how to pick the fastest path.",
+    eyebrow: "BUYING GUIDE",
+    audience: "For brand owners and sourcing teams",
+    readingTime: "5-minute guide",
+    updated: "2026-12-30",
+    introduction: "In footwear sourcing, OEM and ODM answer one practical question: are you branding an already-tooled open-mold shoe (fast, zero sole tooling fee, 50–300 pairs MOQ), or developing a brand-new outsole and last from scratch?",
+    outcome: "Pick the exact path that fits your budget and launch timeline so you never overpay for tooling you do not need yet.",
+    sections: [
+      {
+        heading: "Open-mold ODM / Light Private Label (50–300 pairs)",
+        copy: [
+          "The factory already owns the verified last and metal EVA outsole molds. You start from a proven style—adding your insole/tongue/heel logo from 50–100 pairs/style (12–18d bulk), neutral box labels from 50 pairs, custom printed boxes from 300–500 pcs, or custom upper yarn colorways from 300 pairs/color (20–30d bulk) with zero sole tooling fee.",
+        ],
+      },
+      {
+        heading: "Bespoke OEM development (custom last or outsole mold)",
+        copy: [
+          "When your brand needs a proprietary tread pattern, custom midsole geometry or exclusive last shape, the factory cuts a new multi-size mold set (typically $1,500–$3,000+ depending on material and size count) and schedules dedicated development sampling before bulk.",
+        ],
+      },
+      {
+        heading: "Why smart DTC brands start open-mold, then tool bespoke",
+        copy: [
+          "Proving demand on a 50–300 pair open-mold flyknit batch validates your ad creative, return rate and sizing curve in 2–4 weeks. Once a silhouette hits consistent monthly reorders, reinvesting profit into an exclusive outsole mold makes clear commercial sense.",
+        ],
+      },
+      {
+        heading: "What to send before asking for development cost",
+        copy: [
+          "Share a reference shoe or sketch, separate must-change elements from flexible details, and state your target batch size. We tell you honestly within 24–48 hours which elements fit existing open molds and which require new tooling.",
+        ],
+      },
+      {
+        heading: "A simple decision rule",
+        copy: [
+          "Need speed, low MOQ (50–300 pairs) and zero sole tooling cost? Start on our open-mold ODM silhouettes. Need proprietary sole geometry for an established brand? Plan bespoke OEM tooling with separate mold and unit-price lines.",
+        ],
+      },
+    ],
+    checklist: [
+      "Can an existing open-mold EVA outsole fit your silhouette",
+      "Must-change elements (logo, upper color, knit pattern, box)",
+      "Target launch volume (50–100 / 300 / 1,000+ pairs)",
+      "Reference shoe, sketch or Pantone codes ready",
+      "Any custom outsole/last tooling budget",
+      "Target launch date and delivery destination",
+    ],
+    relatedProductCodes: [
+      "BQ-OX01",
+      "BQ-WK01",
+      "BQ002",
+      "BQ031",
+    ],
+    nextStep: "Tell us whether you want 50–300 pair open-mold private label or bespoke development, and send your reference.",
+  },
+  {
+    slug: "shoe-factory-audit-checklist",
+    title: "Shoe Factory Audit: What Buyers Can Verify",
+    description: "Practical ways to evaluate a China footwear manufacturer remotely and on-site—focusing on production ownership, sample consistency, QC discipline and honest documentation.",
+    eyebrow: "BUYING GUIDE",
+    audience: "For buying teams and sourcing managers",
+    readingTime: "5-minute guide",
+    updated: "2026-12-30",
+    introduction: "Evaluating a shoe factory comes down to separating real production discipline from sales claims. Whether you are placing a 100-pair Amazon FBA trial or scaling recurring wholesale containers, here is what genuinely tells you if a Quanzhou supplier will deliver consistent pairs.",
+    outcome: "Use a clear, verifiable checklist covering remote checks, physical sample tests, on-site workshop inspection and exact documentation.",
+    sections: [
+      {
+        heading: "Match the review level to your order stage",
+        copy: [
+          "For first trials (50–300 pairs), remote verification plus physical 2-pair sample dissection and pre-shipment QC photos gives you fast, reliable signal. For recurring retail programs, add a third-party pre-shipment inspection (AQL) or on-site audit.",
+        ],
+      },
+      {
+        heading: "What you can verify remotely in 48 hours",
+        copy: [
+          "Check consistent business registration details, real workshop/stitching/packing media, exact measured carton specs (like 25-pair 69 × 59 × 33.5 cm ~17 kg polybag cartons), and whether answers on MOQ, lead times and sole tooling stay transparent and consistent across quotes.",
+        ],
+      },
+      {
+        heading: "What matters most on the factory floor",
+        copy: [
+          "When visiting Quanzhou or reviewing a live floor walkthrough, watch the operational checkpoints that control defect rates:",
+        ],
+        bullets: [
+          "Upper and EVA outsole material storage (dry, organized by lot)",
+          "Stitching, lasting and primer/adhesive application stations",
+          "In-line pairing, symmetry and insole cm length checks",
+          "Finished-goods manual QC and glue-seam inspection",
+          "Export carton weighing, FNSKU/barcode labeling and staging",
+        ],
+      },
+      {
+        heading: "Verify documents by name—never accept vague claims",
+        copy: [
+          "Be cautious of generic badges or unverified annual output claims. Ask specifically for the exact business license, lab test report or compliance document your target channel requires, and confirm scope and cost upfront before ordering.",
+        ],
+      },
+      {
+        heading: "Document observations clearly for your buying team",
+        copy: [
+          "Keep a crisp one-page scorecard covering: (1) physical sample fit/flex/bonding pass, (2) confirmed FOB & carton math, (3) observed workshop/QC capabilities, and (4) any required third-party inspection booked before balance payment.",
+        ],
+      },
+    ],
+    checklist: [
+      "Order stage and review type (remote + sample vs. third-party AQL)",
+      "Exact channel compliance documents needed by name",
+      "Physical sample check (forefoot last, flex, bonding, cm length)",
+      "Workshop QC and packing controls verified",
+      "Confirmed Alibaba Trade Assurance or bilateral contract terms",
+      "Pre-shipment photo/video or third-party inspection plan",
+    ],
+    relatedProductCodes: [
+      "BQ002",
       "BQ-OX01",
       "BQ-WK01",
       "BQ031",
-      "BQ008"
     ],
-    "relatedCollection": "breathable-lace-up",
-    "nextStep": "Share your target style direction, estimated volume, and packaging plan—we will confirm exact sampling steps and total batch costing before any production commitment."
-  }
+    nextStep: "Share your supplier review scope or schedule a live factory video walkthrough with our Quanzhou team.",
+  },
+  {
+    slug: "how-to-order-shoes-from-china-factory",
+    title: "How to Order Shoes From a China Factory",
+    description: "A 6-stage walkthrough from 2-pair rapid sampling to 50–300+ pair private-label production, QC and China forwarder or air/sea handover.",
+    eyebrow: "BUYING GUIDE",
+    audience: "For first-time and repeat footwear buyers",
+    readingTime: "6-minute guide",
+    updated: "2026-12-30",
+    introduction: "Ordering direct from a Quanzhou shoe factory is straightforward when each step closes cleanly before the next begins. Here is the exact 6-stage workflow our buyers follow—from 2-pair stock trials to scaled bulk reorders.",
+    outcome: "Know exact timelines, costs and sign-off milestones from first message to warehouse arrival.",
+    sections: [
+      {
+        heading: "Stage 1 — Shortlist & 24-hour FOB quote",
+        copy: [
+          "Pick 2–4 styles (e.g., wide-toe slip-ons, knit dress oxfords or work slip-ons), share your planned volume (50–100 Logo OEM vs. 300 Custom Color), EU size range and delivery method. We send a line-item FOB quote within 24 hours.",
+        ],
+      },
+      {
+        heading: "Stage 2 — 2-pair stock trial (1–5 days) & logo sample (5–7 days)",
+        copy: [
+          "Verify base fit, forefoot space, cm insole length and sole flex on 2 ready-stock pairs ($10.5–$15/pair ref. + freight; 1–2 days typical dispatch). For branded runs, approve your custom logo pre-production sample (5–7 days) or custom colorway sample (7–12 days).",
+        ],
+      },
+      {
+        heading: "Stage 3 — Lock final specification & packing math",
+        copy: [
+          "Confirm exact pairs per color/size, logo placement, barcode/FNSKU labels, and carton spec: 25 pairs/carton OPP polybag (69 × 59 × 33.5 cm, ~17 kg, 0.1364 CBM) or 12 pairs/carton retail boxes.",
+        ],
+      },
+      {
+        heading: "Stage 4 — Protected B2B order & deposit",
+        copy: [
+          "Beiqiang’s website is not a card checkout: formal orders proceed via Alibaba Trade Assurance or a signed bilateral contract with clear deposit, balance and lead-time terms in writing.",
+        ],
+      },
+      {
+        heading: "Stage 5 — Production (12–30 days) & manual QC",
+        copy: [
+          "Bulk production runs 12–18 days for light private label, 15–20 days with custom retail boxes, or 20–30 days for custom colorways. Before packing, we run manual checks on pairing, bonding, logo alignment and cm sizing, sharing photo/video QC verification.",
+        ],
+      },
+      {
+        heading: "Stage 6 — Export packing & forwarder/freight handover",
+        copy: [
+          "Confirm carton counts, gross weights and shipping marks against your packing list. We deliver directly to your designated China freight forwarder warehouse, or arrange international air/sea freight once destination and volume are confirmed.",
+        ],
+      },
+    ],
+    checklist: [
+      "Target styles, colors, pairs and EU size ratio",
+      "2-pair stock trial & logo/colorway sample approval",
+      "Written FOB quotation & lead-time confirmation",
+      "Packing format (25-pair OPP polybag vs. 12-pair boxed)",
+      "Alibaba Trade Assurance or bilateral contract",
+      "China forwarder handover or international freight quote",
+    ],
+    relatedProductCodes: [
+      "BQ002",
+      "BQ001",
+      "BQ-OX01",
+      "BQ031",
+    ],
+    nextStep: "Send your shortlist, quantity and destination—we will map out Stage 1 & 2 within 24 hours.",
+  },
+  {
+    slug: "wide-fit-shoes-sourcing-guide",
+    title: "Wide Fit Shoes: How to Source Wide and Extra Wide Styles",
+    description: "How forefoot toe-box width, midfoot girth and last shape actually work in footwear production, and what to verify on a 2-pair sample before bulk.",
+    eyebrow: "BUYING GUIDE",
+    audience: "For comfort-footwear importers, Amazon FBA & DTC brands",
+    readingTime: "6-minute guide",
+    updated: "2026-12-30",
+    introduction: "Wide-toe and wide-fit comfort footwear is one of the highest-margin niches on Amazon and Shopify—and one of the easiest to get wrong when buyers rely on photos instead of real last dimensions. Here is how to specify forefoot room clearly so your samples and bulk runs stay consistent.",
+    outcome: "Turn 'wide fit' into measurable insole width, forefoot volume and last criteria you can verify on a physical 2-pair sample.",
+    sections: [
+      {
+        heading: "Four distinct dimensions behind 'wide'",
+        copy: [
+          "Toe-box width (space for toes to splay), overall last width, midfoot girth (under the arch), and instep height (volume over the top of the foot) solve different buyer pain points. Identify which dimension drives your customers' reviews—barefoot/natural-splay buyers prioritize an anatomical wide toe box, while swollen-foot or winter-sock wearers also need generous instep depth.",
+        ],
+      },
+      {
+        heading: "Why real width starts at the last—never by sizing up",
+        copy: [
+          "Sizing up stretches length while keeping a tapered toe shape intact, creating heel slip and returns. True wide-toe comfort is built into the shoe last and outsole mold from the beginning—as on our verified wide-toe slip-ons (BQ002, BQ001), wide lace-ups (BQ031), and 6E plush winter boots (BQ-LQ069).",
+        ],
+      },
+      {
+        heading: "What to write in your brief",
+        copy: [
+          "Describe the exact customer fit goal and share a reference benchmark—for example: 'US/EU comfort buyers need zero pinky-toe pinch in EU 42 with a removable insole for custom inserts.' Pair that with target cm insole length per size so we match the right open-mold last immediately.",
+        ],
+      },
+      {
+        heading: "Using cm measurements instead of inconsistent E/2E/4E letters",
+        copy: [
+          "Letter width codes (2E, 4E, 6E) vary across US, UK and Asian factories. Backing your label with exact millimeter/centimeter insole length and ball-of-foot width eliminates miscommunication and lets you publish accurate size charts that cut e-commerce returns.",
+        ],
+      },
+      {
+        heading: "Checking a 2-pair wide-toe sample properly",
+        copy: [
+          "Test two styles in the same EU size (dispatched in 1–5 days): measure insole length and ball width in cm, flex the forefoot to verify a soft Strobel board, and wear-test with the socks your target buyer uses (thin athletic socks vs. thick winter socks).",
+        ],
+      },
+      {
+        heading: "Three costly mistakes to avoid",
+        copy: [
+          "Never trust thin stretchy knit stretched over a narrow sole; never assume one width measurement applies across different outsole molds; and always lock your wide-toe base style before quoting custom logo or colorway runs.",
+        ],
+      },
+    ],
+    checklist: [
+      "Primary fit target (wide toe splay, midfoot girth, or high instep)",
+      "Target cm insole length & ball width benchmark",
+      "Verified wide-toe styles to sample side by side (e.g. BQ002, BQ001, BQ031)",
+      "Removable insole or winter-sock clearance needs",
+      "Target retail channel (Amazon FBA, Shopify DTC, retail)",
+      "Bulk tier (50–100 Logo OEM or 300 Custom Color)",
+    ],
+    relatedProductCodes: [
+      "BQ002",
+      "BQ001",
+      "BQ031",
+    ],
+    relatedCollection: "wide-toe-box",
+    nextStep: "Share your fit goal and target EU size range—we will recommend 2–3 verified wide-toe styles to test in 1–5 days.",
+  },
+  {
+    slug: "300-pair-flyknit-private-label-shoe-manufacturing-quanzhou",
+    title: "How Low-MOQ Private Label Flyknit Shoe Manufacturing (50–300 Pairs) Works in Quanzhou",
+    description: "Practical factory guide for DTC brands, Amazon/Shopify sellers, and uniform buyers sourcing 50–100 pair custom-logo and 300-pair custom-colorway flyknit EVA shoes in Quanzhou with zero sole tooling fees.",
+    eyebrow: "PRIVATE LABEL & LOW-MOQ GUIDE",
+    audience: "Emerging DTC footwear brands, Amazon/Shopify sellers, and uniform distributors",
+    readingTime: "4-minute guide",
+    updated: "2026-12-30",
+    introduction: "Most export shoe factories in Fujian require 1,000–3,000 pairs per colorway because cutting a new full-size outsole mold costs thousands of dollars. By building on verified open-mold EVA outsoles in Quanzhou, growing brands can now launch custom-logo flyknit shoes from 50–100 pairs/style and custom upper colorways from 300 pairs/color—with zero new sole tooling fees.",
+    outcome: "See exact MOQ tiers (2 / 50–100 / 300), realistic 5–12 day sampling and 12–30 day bulk timelines, and 25-pair OPP polybag carton specs.",
+    sections: [
+      {
+        heading: "Why open-mold EVA outsoles unlock 50–300 pair private label",
+        copy: [
+          "The heaviest fixed cost in footwear manufacturing is outsole tooling across 8 to 10 EU sizes ($1,500–$3,000+). Operating our 3,000+ m² Quanzhou floor (est. 2015) alongside local cluster collaboration, Beiqiang lets buyers reuse proven open-mold EVA outsoles with zero mold fees.",
+          "Your capital goes straight into what converts customers: custom flyknit upper textures (like BQ-OX01 brogue dress knits or BQ-WK01 splash-resistant work knits), crisp brand logos, and clean FBA/retail packaging.",
+        ],
+        bullets: [
+          "Men's flat lightweight EVA open molds covering extended EU 38–47 (e.g., BQ-OX01 knit dress oxford & BQ031 wide-toe lace-up)",
+          "Unisex cushioned sculpted EVA open molds covering EU 36–45 (e.g., BQ-WK01 water-repellent work slip-on, BQ002 wide-toe slip-on & BQ008 cushioned sneaker)",
+          "Zero new outsole tooling fee on verified existing sole molds",
+        ],
+      },
+      {
+        heading: "Clear MOQ ladder: 2 pairs vs. 50–100 pairs vs. 300 pairs",
+        copy: [
+          "Each stage matches your current validation level so you scale inventory smoothly without tying up cash:",
+        ],
+        bullets: [
+          "2 Pairs (Ready-Stock Trial): Mixed colors & sizes ($10.5–$15/pair ref. + freight, non-refundable), dispatches in 1–5 days (typically 1–2 days in-stock).",
+          "50–100 Pairs / Style (Light Private Label Logo OEM): Insole print, heat transfer or woven logo on existing styles (from 50 pairs); sampling 5–7 days, bulk 12–18 days. Neutral box + custom label starts from 50 pairs (no plate fee).",
+          "300–500 Pcs (Custom Printed Retail Color Boxes): $50–$80 sampling, 7–10d sample, 15–20d bulk.",
+          "300 Pairs / Color (Custom Colorway OEM): Custom flyknit upper yarn colorway on open-mold EVA outsoles (zero sole tooling fee); $50–$80/style sampling, 7–12d sample, 20–30d bulk.",
+        ],
+      },
+      {
+        heading: "Export cartons, lead time and shipping",
+        copy: [
+          "Cut shipping cost with our measured 25-pair OPP polybag master carton (69 × 59 × 33.5 cm, ~17 kg gross, 0.1364 CBM—under Amazon's 50 lb / 22 kg guideline and ~50% lower volumetric weight than 12-pair boxed cartons at ~64 × 44 × 36 cm, 9–12 kg).",
+          "We deliver directly to your designated China freight forwarder warehouse, or quote international air/sea freight once destination and quantity are confirmed. Formal orders proceed via Alibaba Trade Assurance or a signed bilateral contract.",
+        ],
+      },
+    ],
+    checklist: [
+      "Target open-mold silhouette (wide-toe slip-on, dress knit oxford, or work slip-on)",
+      "Target tier (2-pair trial, 50–100 Logo OEM, or 300 custom colorway)",
+      "Preferred EU size run (Men's EU 38–47 or Unisex EU 36–45) and color split",
+      "Vector brand logo file (AI/PDF) and placement (insole, tongue, heel, box)",
+      "Packing format (25-pair OPP polybag + FNSKU vs. 12-pair boxed) & China forwarder or destination",
+    ],
+    relatedProductCodes: [
+      "BQ-OX01",
+      "BQ-WK01",
+      "BQ002",
+      "BQ031",
+    ],
+    relatedCollection: "breathable-lace-up",
+    nextStep: "Share your target style, batch tier (50–100 or 300 pairs) and packing plan—we reply within 24 hours with a complete FOB and sample breakdown.",
+  },
 ];
 export function getBuyerResource(slug: string) { return buyerResources.find(r => r.slug === slug); }

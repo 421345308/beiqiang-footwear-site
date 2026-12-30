@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { buildTrackedAcquisitionUrl, campaignSlug } from "../app/lib/acquisition-attribution.ts";
+import { buildCommercialAnalytics } from "../edgeone-deploy/cloud-functions/api/admin/analytics.js";
 
 test("builds a canonical campaign link without buyer identity fields", () => {
   const result = buildTrackedAcquisitionUrl({ channel: "linkedin", destination: "/products/bq009/", campaign: "BQ009 US Importers", content: "Message A" });
@@ -20,4 +21,18 @@ test("generates separate Facebook, Instagram and AI referral links", () => {
     assert.equal(url.searchParams.get("utm_source"), channel);
     assert.equal(url.searchParams.get("utm_medium"), medium);
   }
+});
+
+test("maps external AI hostname UTMs and cold_email UTMs to proper analytics channels", () => {
+  const events = [
+    { event: "page_landing", receivedAt: "2026-12-28T10:00:00Z", attribution: { utmSource: "chatgpt.com" } },
+    { event: "page_landing", receivedAt: "2026-12-28T10:01:00Z", attribution: { utmSource: "chat.openai.com" } },
+    { event: "page_landing", receivedAt: "2026-12-28T10:02:00Z", attribution: { utmSource: "perplexity.ai" } },
+    { event: "page_landing", receivedAt: "2026-12-28T10:03:00Z", attribution: { utmSource: "claude.ai" } },
+    { event: "page_landing", receivedAt: "2026-12-28T10:04:00Z", attribution: { utmSource: "gemini.google.com" } },
+    { event: "page_landing", receivedAt: "2026-12-28T10:05:00Z", attribution: { utmSource: "cold_email", utmMedium: "followup" } },
+  ];
+  const result = buildCommercialAnalytics(events, [], { days: 30, now: new Date("2026-12-30T00:00:00Z") });
+  const byChannel = Object.fromEntries(result.acquisitionChannels.map((row) => [row.channel, row.events]));
+  assert.deepEqual(byChannel, { chatgpt: 2, perplexity: 1, claude: 1, gemini: 1, email: 1 });
 });

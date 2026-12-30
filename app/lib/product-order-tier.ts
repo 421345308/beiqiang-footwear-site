@@ -1,5 +1,4 @@
 import type { Product } from "../data/products";
-import { factoryOrders } from "../data/factory-orders.ts";
 import { localizedPath, type PublicLocale } from "./public-locales.ts";
 import { galleryImage, productColours } from "./product-colours.ts";
 import { mergeSharedQuoteList } from "./quote-list-share.ts";
@@ -8,16 +7,81 @@ import { exactPairCount } from "./quote-quantities.ts";
 
 export const orderTiers = [
   { id: "sample", pairs: 2 },
-  { id: "private-label", pairs: 300 },
-  { id: "oem", pairs: 500 },
+  { id: "private-label", pairs: 50 },
+  { id: "oem", pairs: 300 },
 ] as const;
 
 export const orderTierCopy = {
-  en: { heading: "Order options", names: ["Sample trial", "Light private label", "Deep OEM"], quote: "Request quote", base: "Base style per pair", confirm: "Confirm exact FOB by colourway and size run.", schedule: "Customisation costs and lead time are confirmed in the quote." },
-  zh: { heading: "选择订购方式", names: ["付费试样", "轻度贴牌", "深度 OEM"], quote: "获取报价", base: "基础款每双参考价", confirm: "按配色与尺码配比确认 FOB 报价。", schedule: "定制费用及生产交期随报价确认。" },
-  de: { heading: "Bestelloptionen", names: ["Kostenpflichtige Muster", "Eigenmarke", "OEM nach Vorgabe"], quote: "Angebot anfordern", base: "Basismodell pro Paar", confirm: "Der genaue FOB-Preis richtet sich nach Farbe und Größenverteilung.", schedule: "Kosten und Lieferzeit für die Anpassung werden im Angebot bestätigt." },
-  fr: { heading: "Options de commande", names: ["Échantillons payants", "Marque privée", "OEM sur mesure"], quote: "Demander un devis", base: "Modèle de base par paire", confirm: "Le prix FOB exact dépend du coloris et de la répartition des pointures.", schedule: "Le devis précise le coût et le délai de personnalisation." },
-  es: { heading: "Opciones de pedido", names: ["Muestras de pago", "Marca propia", "OEM a medida"], quote: "Solicitar presupuesto", base: "Modelo base por par", confirm: "El precio FOB exacto se confirma según el color y el reparto de tallas.", schedule: "El presupuesto incluye el coste y el plazo de personalización." },
+  en: {
+    heading: "Choose your order tier",
+    names: ["Stock trial", "Logo Private Label", "Custom Colorway OEM"],
+    minimums: ["2 pairs", "50–100 pairs/style", "300 pairs/colour"],
+    details: [
+      "Ready-stock samples dispatched in 1–5 days (typically 1–2 days in stock) with mixed colours and EU sizes.",
+      "Custom insole print, heel/tongue transfer or woven label from 50–100 pairs/style; neutral box + label from 50 pairs. 5–7d sample · 12–18d bulk.",
+      "Custom upper colourways on existing open-mold EVA outsoles with zero sole tooling fee (300–500 printed boxes). 7–12d sample · 20–30d bulk.",
+    ],
+    quote: "Add this tier to quote list",
+    base: "Base style FOB reference",
+    confirm: "Final FOB confirmed in writing by colourway, packing (25-pair OPP polybag or 12-pair boxed) and volume.",
+    schedule: "Replies within 24h directly from our Quanzhou factory.",
+  },
+  zh: {
+    heading: "选择合作起订阶梯",
+    names: ["现货试样", "Logo 轻贴牌", "现款换色 OEM"],
+    minimums: ["2 双起", "50–100 双/款", "300 双/色"],
+    details: [
+      "现货现款 2 双起拿样，可混色混码，1–5 天发货（常规 1–2 天），先验版型、用料与做工。",
+      "50–100 双/款支持鞋垫印字、热转印或织唛加 Logo；50 双起中性盒贴标。5–7 天打样 · 12–18 天大货。",
+      "300 双/色现成公模免底模费换色（专版彩盒 300–500 个起）。7–12 天打样 · 20–30 天大货。",
+    ],
+    quote: "按此阶梯加入询价单",
+    base: "基础款每双 FOB 参考",
+    confirm: "按配色、包装（25 双胶袋装或 12 双盒装）与数量书面核定最终报价。",
+    schedule: "泉州厂方 24 小时内直复。",
+  },
+  de: {
+    heading: "Bestellstufe wählen",
+    names: ["Lagermuster", "Logo-Eigenmarke", "Wunschfarbe OEM"],
+    minimums: ["Ab 2 Paar", "50–100 Paar/Modell", "300 Paar/Farbe"],
+    details: [
+      "Lagermuster ab 2 Paar mit gemischten Farben und Größen, Versand in 1–5 Tagen.",
+      "Eigenes Logo (Einlegesohle, Thermodruck oder Webetikett) ab 50–100 Paar; neutraler Karton mit Etikett ab 50 Paar. 5–7 Tage Muster · 12–18 Tage Serie.",
+      "Eigene Oberfarben auf bestehenden EVA-Sohlenformen ohne Werkzeugkosten (300–500 Farbkartons). 7–12 Tage Muster · 20–30 Tage Serie.",
+    ],
+    quote: "Stufe zur Anfrage hinzufügen",
+    base: "FOB-Richtpreis pro Paar",
+    confirm: "Endgültiger FOB-Preis nach Farbe, Verpackung (25 Paar OPP-Beutel oder 12 Paar im Karton) und Menge.",
+    schedule: "Direkte Werksantwort innerhalb von 24 Stunden.",
+  },
+  fr: {
+    heading: "Choisir votre palier de commande",
+    names: ["Essai sur stock", "Logo marque privée", "Coloris OEM"],
+    minimums: ["Dès 2 paires", "50–100 paires/modèle", "300 paires/coloris"],
+    details: [
+      "Échantillons sur stock expédiés sous 1 à 5 jours avec coloris et pointures assortis.",
+      "Logo sur semelle intérieure, transfert thermique ou étiquette tissée dès 50–100 paires ; boîte neutre étiquetée dès 50 paires. 5–7 j échantillon · 12–18 j série.",
+      "Coloris personnalisés sur semelles EVA existantes sans frais de moule (300–500 boîtes imprimées). 7–12 j échantillon · 20–30 j série.",
+    ],
+    quote: "Ajouter ce palier au devis",
+    base: "Prix indicatif FOB par paire",
+    confirm: "Prix FOB confirmé par écrit selon le coloris, l’emballage (25 paires sachet OPP ou 12 paires en boîte) et le volume.",
+    schedule: "Réponse directe de notre usine sous 24 h.",
+  },
+  es: {
+    heading: "Elegir nivel de pedido",
+    names: ["Muestras stock", "Logo marca propia", "Color OEM"],
+    minimums: ["Desde 2 pares", "50–100 pares/modelo", "300 pares/color"],
+    details: [
+      "Muestras de stock despachadas en 1–5 días con colores y tallas surtidas.",
+      "Logo en plantilla, transferencia térmica o etiqueta tejida desde 50–100 pares; caja neutra con etiqueta desde 50 pares. 5–7 d muestra · 12–18 d producción.",
+      "Colores personalizados en suelas EVA abiertas sin coste de molde (300–500 cajas impresas). 7–12 d muestra · 20–30 d producción.",
+    ],
+    quote: "Añadir nivel al presupuesto",
+    base: "Precio FOB orientativo por par",
+    confirm: "Precio FOB final confirmado por escrito según color, empaque (25 pares bolsa OPP o 12 pares en caja) y cantidad.",
+    schedule: "Respuesta directa de fábrica en 24 horas.",
+  },
 } as const;
 
 export function tierQuoteHref(code: string, index: number, colour: string, locale: PublicLocale) {
@@ -29,8 +93,9 @@ export function tierQuoteHref(code: string, index: number, colour: string, local
 export type OrderTier = typeof orderTiers[number]["id"];
 export function orderTierLabel(id: OrderTier | undefined, locale: PublicLocale) {
   const index = orderTiers.findIndex(tier => tier.id === id);
-  return index < 0 ? "" : orderTierCopy[locale].names[index] + " · " + factoryOrders[locale].tiers[index].minimum;
+  return index < 0 ? "" : orderTierCopy[locale].names[index] + " · " + orderTierCopy[locale].minimums[index];
 }
+
 export function readTierQuote(url: URL, current: QuoteLine[], catalog: Product[]) {
   const index = orderTiers.findIndex(tier => tier.id === url.searchParams.get("orderTier"));
   const product = catalog.find(item => item.code === url.searchParams.get("style"));

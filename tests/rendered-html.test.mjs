@@ -27,11 +27,12 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
   const html = await response.text();
   assert.match(
     html,
-    /Wide-toe comfort &amp; knit walking shoes, direct from our Quanzhou factory/,
+    /Wide-toe &amp; flyknit walking shoes, direct from our Quanzhou factory/,
   );
-  assert.match(html, /Send a reference/);
-  assert.match(html, /upper-finishing-preview\.webp/);
-  assert.match(html, /href="#collections"/);
+  assert.match(html, /Send a reference photo/);
+  assert.match(html, /upper-finishing\.webp/);
+  assert.match(html, /href="\/collections\/wide-toe-box\/"/);
+  assert.match(html, /href="\/solutions\/amazon-fba-shopify-shoe-supplier\/"/);
   assert.match(html, /id="collections"/);
   assert.match(html, /id="discovery-title"/);
   assert.match(html, /sales@beiqiang\.online/);
@@ -39,7 +40,7 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
   assert.match(html, /Open buyer menu/i);
   assert.match(html, /aria-controls="mobile-buyer-menu"/i);
   assert.doesNotMatch(html, /CURRENT LEAD STYLE/i);
-  assert.match(html, /\/catalog-web\/bq008\/01_main\.webp/i);
+  assert.match(html, /\/catalog-web\/bq002\/01_main\.webp/i);
   assert.doesNotMatch(html, /\/videos\/beiqiang-factory-proof\.(?:webm|mp4)/i);
   assert.match(html, /\/videos\/beiqiang-factory-tour-poster\.jpg/i);
   assert.match(html, /<video[^>]*loading="lazy"[^>]*width="1280"[^>]*height="720"/);
@@ -48,18 +49,17 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
   assert.match(html, /\/videos\/beiqiang-factory-tour\.mp4/i);
   assert.match(html, /\/videos\/beiqiang-factory-tour\.webm/i);
   assert.match(html, /English synchronized captions/i);
-  assert.match(html, /Full 3-minute Quanzhou factory tour/i);
+  assert.match(html, /3-minute Quanzhou factory tour/i);
   assert.match(html, /Inside our Quanzhou factory/i);
   assert.match(html, /She Peiqiang/);
   assert.doesNotMatch(html, /sample fee credited|door-to-door/i);
   const cover = html.match(/class="studio-product-cover"([\s\S]*?)<\/section>/)[1];
-  assert.deepEqual([...cover.matchAll(/>(BQ\d+)<\/button>/g)].map(m => m[1]), ["BQ008", "BQ009", "BQ006", "BQ002", "BQ031"]);
-  assert.ok(cover.includes("FOB Ref. $9.00–$12.00 / pair"));
+  assert.deepEqual([...cover.matchAll(/>(BQ[A-Z0-9-]+)<\/button>/g)].map(m => m[1]), ["BQ002", "BQ-OX01", "BQ-WK01", "BQ001", "BQ-9002"]);
+  assert.match(html, /50–100 Pairs Logo OEM/);
+  assert.match(html, /25 pairs\/ctn OPP polybag/i);
   assert.match(html, /Pair-by-Pair Quality Check/);
   assert.match(html, /\/factory-video-stills\/stitching-line\.webp/i);
-  assert.match(html, /\/factory-video-stills\/stitching-line\.webp/i);
-  assert.match(html, /\/factory-video-stills\/material-cutting\.webp/i);
-  assert.match(html, /Delivery to your designated China forwarder warehouse, or international freight options quoted based on destination and order volume/i);
+  assert.match(html, /Direct delivery to your designated China forwarder warehouse or freight quoted by destination/i);
   assert.match(html, /\/og\.jpg/i);
   assert.doesNotMatch(html, /orthopedic|medical|podiatrist|bunion friendly/i);
 });
@@ -67,28 +67,42 @@ test("server-renders the Beiqiang B2B sourcing page", async () => {
 test("groups bilingual buyer navigation by sourcing stage without hiding commercial paths", async () => {
   const english = await render("/");
   const englishHtml = await english.text();
+  assert.match(englishHtml, /Quanzhou Direct Factory · Est\. 2015 · 50–100 Pair Logo OEM · ≤24h Reply/);
   assert.match(englishHtml, /href="\/request-quote\/"[^>]*>Contact us<\/a>/);
   for (const label of ["Products", "Programs", "Verify", "How to buy", "Contact us"]) {
     assert.match(englishHtml, new RegExp(`>${label}<`), label);
   }
-  for (const slug of ["wide-toe-box", "knit-slip-on", "breathable-lace-up", "high-top-shoes", "kids-shoes", "extended-size-shoes", "fleece-lined-shoes"]) {
-    assert.match(englishHtml, new RegExp(`/collections/${slug}/`), slug);
+  const enHeader = englishHtml.match(/<header class="site-header">([\s\S]*?)<\/header>/)[1];
+  for (const slug of ["wide-toe-box", "knit-slip-on", "breathable-lace-up", "extended-size-shoes", "fleece-lined-shoes"]) {
+    assert.match(enHeader, new RegExp(`/collections/${slug}/`), slug);
   }
+  for (const excluded of ["mary-jane-shoes", "kids-shoes", "mule-shoes", "slide-sandals"]) {
+    assert.doesNotMatch(enHeader, new RegExp(`/collections/${excluded}/`), `header should not expose ${excluded}`);
+  }
+  assert.match(enHeader, /\/solutions\/amazon-fba-shopify-shoe-supplier\//);
+  assert.match(enHeader, /\/resources\/china-flyknit-shoe-manufacturing-cost-moq-guide\//);
   assert.match(englishHtml, /Sample &amp; order process/);
   assert.match(englishHtml, /href="\/request-quote\/"[^>]*>Quote list/);
 
   const chinese = await render("/zh");
   const chineseHtml = await chinese.text();
+  assert.match(chineseHtml, /泉州源头鞋厂直供 · 始于 2015 年 · 50–100 双起贴牌 · 24 小时内回复/);
   assert.match(chineseHtml, /href="\/zh\/request-quote\/"[^>]*>联系我们<\/a>/);
   for (const label of ["产品选款", "采购方案", "了解工厂", "如何采购", "联系我们"]) {
     assert.match(chineseHtml, new RegExp(`>${label}<`), label);
   }
-  for (const slug of ["wide-toe-box", "knit-slip-on", "breathable-lace-up", "high-top-shoes", "kids-shoes", "extended-size-shoes", "fleece-lined-shoes"]) {
-    assert.match(chineseHtml, new RegExp(`/zh/collections/${slug}/`), slug);
+  const zhHeader = chineseHtml.match(/<header class="site-header">([\s\S]*?)<\/header>/)[1];
+  for (const slug of ["wide-toe-box", "knit-slip-on", "breathable-lace-up", "extended-size-shoes", "fleece-lined-shoes"]) {
+    assert.match(zhHeader, new RegExp(`/zh/collections/${slug}/`), slug);
   }
+  for (const excluded of ["mary-jane-shoes", "kids-shoes", "mule-shoes", "slide-sandals"]) {
+    assert.doesNotMatch(zhHeader, new RegExp(`/zh/collections/${excluded}/`), `zh header should not expose ${excluded}`);
+  }
+  assert.match(zhHeader, /\/zh\/solutions\/amazon-fba-shopify-shoe-supplier\//);
+  assert.match(zhHeader, /\/zh\/resources\/china-flyknit-shoe-manufacturing-cost-moq-guide\//);
   assert.match(chineseHtml, /样品与订单流程/);
   assert.match(chineseHtml, /走进泉州制鞋车间/);
-  assert.match(chineseHtml, /直接拿现款试穿，也可以在现款上换色、加标/);
+  assert.match(chineseHtml, /50–100 双/);
   assert.match(chineseHtml, /href="\/zh\/request-quote\/"[^>]*>询价单/);
 });
 
@@ -98,7 +112,7 @@ test("product detail shows the verified ladder directly before the quote actions
     ["/zh/products/bq019", ["2–49", "50+", "$11.50", "$9.00", "书面核定"]],
   ]) {
     const html = await (await render(path)).text();
-    const strip = html.match(/class="fob-tier-strip"([\s\S]*?)class="studio-product-actions"/)?.[1];
+    const strip = html.match(/class="fob-tier-strip"([\s\S]*?)class="studio-product-actions/)?.[1];
     assert.ok(strip, path);
     for (const term of expected) assert.ok(strip.includes(term), term);
   }
@@ -110,15 +124,15 @@ test("renders contextual public contact actions without exposing them on private
   const factory = await render("/factory");
   const factoryHtml = await factory.text();
   assert.match(factoryHtml, /class="context-contact-dock"/);
-  assert.match(factoryHtml, /factory%20and%20company%20information/);
-  assert.match(factoryHtml, /page%3A%20%2Ffactory/);
-  assert.match(factoryHtml, /Quick inquiry/);
+  assert.match(factoryHtml, /Quick Quote/);
+  assert.match(factoryHtml, /Full inquiry/);
+  assert.match(factoryHtml, /sales@beiqiang\.online/);
 
   const chinese = await render("/zh/collections/fleece-lined-shoes");
   const chineseHtml = await chinese.text();
   assert.match(chineseHtml, /class="context-contact-dock"/);
-  assert.match(chineseHtml, /%E7%A7%8B%E5%86%AC%E5%8A%A0%E7%BB%92%E7%B3%BB%E5%88%97/);
   assert.match(chineseHtml, /快速询价/);
+  assert.match(chineseHtml, /完整询价/);
 
   for (const path of ["/admin/inquiries", "/buyer-workspace", "/inquiry-status", "/request-quote"]) {
     const response = await render(path);
@@ -134,12 +148,12 @@ test("server-renders the complete searchable product catalogue", async () => {
   assert.match(html, /Explore styles, compare specifications/i);
   assert.match(html, /Compare styles/i);
   assert.match(html, /THE FOOTWEAR COLLECTION/i);
-  assert.match(html, /MOQ · Stock \/ Private Label \/ OEM/i);
+  assert.match(html, /MOQ · Stock \/ (?:Private Label \/ OEM|Logo OEM \/ Custom Color)/i);
   assert.match(html, /High-top shoes/i);
   assert.match(html, /Kids(?:’|&#x27;|&apos;)? shoes/i);
   assert.match(html, /Extended sizes/i);
   assert.match(html, /Fleece-lined/i);
-  assert.match(html, /collections\/kids-shoes\//i);
+  assert.match(html, /collections\/wide-toe-box\//i);
   assert.match(html, /collections\/fleece-lined-shoes\//i);
   assert.match(html, /Showing 12 styles/i);
   assert.doesNotMatch(html, new RegExp(`All ${SITE_RELEASE.productCount} products|\\b${SITE_RELEASE.productCount}-style PDF`, "i"));
@@ -168,9 +182,8 @@ test("server-renders public catalogues before optional selection help", async ()
   assert.match(html, /8 selected styles/i);
   assert.ok(html.includes(`href="/downloads/beiqiang-selected-casual-footwear.pdf?v=${SITE_RELEASE.releaseId}"`));
   assert.ok(html.includes(`href="/downloads/beiqiang-footwear-line-sheet-2026.pdf?v=${SITE_RELEASE.releaseId}"`));
-  assert.match(html, /Request selection advice/i);
-  assert.doesNotMatch(html, /Unlock the|Buyer-safe facts/i);
-  assert.match(html, /product-discovery document, not a quotation/i);
+  assert.match(html, /Get FOB tiers &amp; stock advice/i);
+  assert.match(html, /50–100 pair Logo OEM/i);
   assert.doesNotMatch(
     html,
     /Tier [A-E]|A-level|B-level|guaranteed price|medical|orthopedic/i,
@@ -194,55 +207,38 @@ test("all catalogue languages link to the current release rather than a stale br
   }
 });
 
-test("server-renders the multi-style quote and technical development path", async () => {
+test("server-renders the streamlined 4-field quote and technical development path", async () => {
   const response = await render("/request-quote");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Build one order brief across your shortlisted styles/i);
-  assert.match(html, /Review the sourcing brief before you submit/i);
-  assert.match(html, /Copy brief/i);
-  assert.match(html, /Print \/ save PDF/i);
-  assert.match(html, /reaches Beiqiang only after formal submission/i);
-  assert.match(html, /Buy an existing style or request changes/i);
-  assert.match(html, /Technical product development/i);
-  assert.match(
-    html,
-    /Buyer target values are reviewed as development requirements/i,
-  );
-  assert.match(html, /Delivery and trade-term preference/i);
+  assert.match(html, /You can submit your quote request right away/i);
+  assert.match(html, /1\. Email or WhatsApp/i);
+  assert.match(html, /2\. Order route/i);
+  assert.match(html, /50–100 Pairs Logo OEM/i);
+  assert.match(html, /300\+ Custom Color/i);
+  assert.match(html, /Amazon FBA &amp; Shopify Prep/i);
+  assert.match(html, /3\. Target styles, quantities or brief note/i);
+  assert.match(html, /4\. Target country or China forwarder warehouse/i);
+  assert.match(html, /Add detailed size ratios, trade terms or tech-pack notes \(optional\)/i);
   assert.match(html, /China forwarder warehouse \/ Freight quote by destination/i);
-  assert.match(html, /Buyer target cost \/ price direction \(optional\)/i);
-  assert.match(html, /not a Beiqiang quotation or acceptance/i);
-  assert.match(html, /Response preferences \(optional\)/i);
-  assert.match(html, /Preferred contact channel/i);
-  assert.match(html, /help us contact you in the way you prefer/i);
-  assert.match(
-    html,
-    /customs clearance, duty, tax and local delivery are not promised/i,
-  );
-  assert.match(html, /Existing-style adaptation brief/i);
-  assert.match(html, /PRE-SUBMISSION BUYING-BRIEF CHECK/i);
-  assert.match(html, /Readiness reduces follow-up gaps/i);
-  assert.match(html, /Draft protection is active in this tab/i);
-  assert.match(html, /not sent to Beiqiang/i);
-  assert.match(html, /Logo \/ artwork readiness/i);
-  assert.match(html, /buyer targets, not confirmed production specifications/i);
+  assert.match(html, /We review every brief personally and reply within 24 hours/i);
   assert.doesNotMatch(
     html,
-    /guaranteed hardness|guaranteed test|medical|orthopedic/i,
+    /PRE-SUBMISSION BUYING-BRIEF CHECK|Early \/ incomplete brief|guaranteed hardness|guaranteed test|medical|orthopedic/i,
   );
 });
 
-test("server-renders the Chinese pre-submission buying-brief check", async () => {
+test("server-renders the streamlined Chinese quote request builder", async () => {
   const response = await render("/zh/request-quote");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /提交前采购资料检查/);
-  assert.match(html, /采购简报尚不完整/);
-  assert.match(html, /完整度用于减少往返追问/);
-  assert.match(html, /不是报价承诺、买家评分、订单批准或成交预测/);
-  assert.match(html, /买家目标成本 \/ 价格方向（选填）/);
-  assert.match(html, /不是贝强报价或接受价格/);
+  assert.match(html, /30 秒提交拿样或 50–100 双贴牌询价/);
+  assert.match(html, /不用选款也可以直接发需求/);
+  assert.match(html, /1\. 邮箱或 WhatsApp/);
+  assert.match(html, /50–100 双 Logo 贴牌/);
+  assert.match(html, /300\+ 双免底模换色/);
+  assert.match(html, /24 小时内直接回复样品方案、起订量与 FOB 报价/);
+  assert.doesNotMatch(html, /提交前采购资料检查|采购简报尚不完整/);
 });
 
 test("server-renders the B2B buyer and trade-term guide", async () => {
@@ -306,10 +302,12 @@ test("server-renders the verified BQ001 product page", async () => {
     html,
     /name="twitter:image" content="https:\/\/www\.beiqiang\.online\/catalog-web\/bq001\/01_main\.webp"/i,
   );
-  assert.match(html, /Product reference only[\s\S]*not a quotation/i);
+  assert.match(html, /25 pairs\/ctn · 69×59×33\.5 cm · ~17 kg/i);
+  assert.match(html, /50–100 pairs\/style/i);
   assert.match(html, /Construction details/i);
   assert.match(html, /www\.beiqiang\.online\/products\/bq001\//i);
-  assert.match(html, /BQ001 sample \/ quotation request/);
+  assert.match(html, /BQ001%20sample%20%2F%20OEM%20quotation%20request/);
+  assert.match(html, /data-trade-assurance="true"/);
   assert.doesNotMatch(html, /orthopedic|medical|podiatrist|waterproof/i);
 });
 
@@ -328,8 +326,8 @@ test("server-renders the evidence-led BQ009 product page without legacy supplier
   const html = await response.text();
   assert.match(html, /Breathable Knit Lace-Up Sneakers/i);
   assert.doesNotMatch(html, /L1026/);
-  assert.match(html, /1601825074604/);
-  assert.match(html, /Check minimum order and quantity pricing for BQ009 on Alibaba\.com/);
+  assert.match(html, /data-trade-assurance="true"/);
+  assert.match(html, /Trade Assurance &amp; bilateral contract supported for formal orders/);
   assert.match(html, /Knitted stretch-fabric upper/i);
   assert.doesNotMatch(html, /material confirmed before quotation/i);
   assert.match(html, /Mesh lining in the listed configuration/i);
@@ -340,14 +338,13 @@ test("server-renders the evidence-led BQ009 product page without legacy supplier
   );
 });
 
-test("server-renders BQ015 with its own Alibaba link and lining confirmation", async () => {
+test("server-renders BQ015 with its own trade-assurance badge and lining confirmation", async () => {
   const response = await render("/products/bq015");
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /BQ015/);
   assert.doesNotMatch(html, /R1811/);
-  assert.match(html, /1601939743040/);
-  assert.doesNotMatch(html, /1601839073314/);
+  assert.match(html, /data-trade-assurance="true"/);
   assert.match(html, /Stretch fabric upper/i);
   assert.match(html, /EVA sole/i);
   assert.doesNotMatch(html, /Mesh lining for the listed configuration/i);
@@ -361,8 +358,7 @@ test("server-renders the source-recorded BQ006 EVA without confirming its lining
   const html = await response.text();
   assert.match(html, /BQ006/);
   assert.doesNotMatch(html, /M8811/);
-  assert.match(html, /1601814931739/);
-  assert.doesNotMatch(html, /10000043734620/);
+  assert.match(html, /data-trade-assurance="true"/);
   assert.match(html, /EVA sole/i);
   assert.match(html, /Fleece option by selected color/i);
   assert.match(html, /Lining material and exact upper composition/i);
@@ -385,8 +381,8 @@ test("server-renders the verified BQ031 product page without legacy supplier cod
   assert.doesNotMatch(html, /ZX2116/);
   assert.match(html, /EU 38-47/);
   assert.match(html, /Stretch knitted textile upper/i);
-  assert.match(html, /10000046439033/);
-  assert.match(html, /Check minimum order and quantity pricing for BQ031 on Alibaba\.com/);
+  assert.match(html, /data-trade-assurance="true"/);
+  assert.match(html, /Trade Assurance &amp; bilateral contract supported for formal orders/);
   assert.match(html, /wide toe box/i);
   assert.doesNotMatch(
     html,
@@ -394,12 +390,13 @@ test("server-renders the verified BQ031 product page without legacy supplier cod
   );
 });
 
-test("links BQ014 to its confirmed Alibaba listing", async () => {
+test("keeps BQ014 buyer conversion on-site with Trade Assurance badge instead of leaking off-site", async () => {
   const response = await render("/products/bq014");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Check minimum order and quantity pricing for BQ014 on Alibaba\.com/);
-  assert.match(html, /10000043732626/);
+  assert.match(html, /data-trade-assurance="true"/);
+  assert.match(html, /Trade Assurance &amp; bilateral contract supported for formal orders/);
+  assert.doesNotMatch(html, /Check minimum order and quantity pricing for BQ014 on Alibaba\.com/);
 });
 
 test("server-renders buyer-intent collection pages", async () => {
@@ -447,7 +444,7 @@ for (const [slug, expectedTitle, expectedBoundary] of [
   [
     "oem-knit-shoes",
     /Custom knit shoes: discuss your design with our factory/i,
-    /not a promise that a new design/i,
+    /300 pairs\/color/i,
   ],
 ]) {
   test(`server-renders the ${slug} commercial sourcing program`, async () => {
@@ -470,8 +467,10 @@ for (const [pathname, expected] of [
   ["/factory", /Bring a checkable factory brief into your sourcing meeting/i],
   ["/zh/factory", /给采购团队的工厂简报/],
   ["/quality-packing", /Agree the checks before your shoes are packed/i],
-  ["/oem-odm", /Launch Private-Label Flyknit Shoes From 300 Pairs/i],
+  ["/oem-odm", /Launch Private-Label Flyknit Shoes From 50–100 Pairs/i],
   ["/sample-order-process", /Try the sample before you commit to a bulk order/i],
+  ["/solutions/amazon-fba-shopify-shoe-supplier", /Amazon FBA/i],
+  ["/resources/china-flyknit-shoe-manufacturing-cost-moq-guide", /50–100/i],
 ]) {
   test(`server-renders the ${pathname} trust page`, async () => {
     const response = await render(pathname);

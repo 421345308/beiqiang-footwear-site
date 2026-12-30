@@ -17,6 +17,8 @@ const wideStyles = [
 const winterStyles = ["BQ-LQ069", "BQ-LQ062-1", "BQ-LQ2660", "BQ-LQ016"];
 // Own-factory Quanzhou flagship breathable knit + EVA walking & sock-sneaker lineup.
 const knitOwnFactoryStyles = ["BQ-9002", "BQ001", "BQ002", "BQ031", "BQ053", "BQ037"];
+// Flagship low-MOQ private-label & 25-pair polybag lineup for Amazon FBA, Shopify DTC & TikTok Shop sellers.
+const fbaShopifyStyles = ["BQ002", "BQ001", "BQ-OX01", "BQ-WK01", "BQ-9002", "BQ031", "BQ037", "BQ-LQ068"];
 
 export function wholesaleAssortment(slug: WholesaleSlug) {
   if (slug === "big-size-eu-48-mens-shoes-factory") {
@@ -26,6 +28,15 @@ export function wholesaleAssortment(slug: WholesaleSlug) {
   }
   if (slug === "breathable-knit-walking-shoes-oem") {
     return knitOwnFactoryStyles.map(code => {
+      const product = products.find(item => item.code === code);
+      if (!product) {
+        throw new Error(`Check ${code} before publishing ${slug}`);
+      }
+      return product;
+    });
+  }
+  if (slug === "amazon-fba-shopify-shoe-supplier") {
+    return fbaShopifyStyles.map(code => {
       const product = products.find(item => item.code === code);
       if (!product) {
         throw new Error(`Check ${code} before publishing ${slug}`);

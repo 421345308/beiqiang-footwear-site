@@ -1,6 +1,19 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { productPageRoutes, publicLocales, europePages, europeCollectionSlugs, basePublicPath, localizedPath, supportsLocalePath, wholesalePaths } from "../app/lib/public-locales.ts";
+import {
+  productPageRoutes,
+  publicLocales,
+  europePages,
+  europeCollectionSlugs,
+  coreCollectionSlugs,
+  coreEuropeCollectionSlugs,
+  isEnglishSitemapProductSlug,
+  isLocalizedSitemapProductSlug,
+  basePublicPath,
+  localizedPath,
+  supportsLocalePath,
+  wholesalePaths,
+} from "../app/lib/public-locales.ts";
 import { collections } from "../app/data/products.ts";
 import { FINDER_STYLE_CODES } from "../edgeone-deploy/cloud-functions/api/catalog-style-codes.js";
 
@@ -57,7 +70,18 @@ const chineseCollectionRoutes = collectionSlugs.map((slug) => ({
 const solutionSlugs = ["wholesale-walking-shoes", "private-label-walking-shoes", "oem-knit-shoes"];
 const solutionRoutes = solutionSlugs.map((slug) => ({ pathname: `/solutions/${slug}`, output: `solutions/${slug}/index.html` }));
 const chineseSolutionRoutes = solutionSlugs.map((slug) => ({ pathname: `/zh/solutions/${slug}`, output: `zh/solutions/${slug}/index.html` }));
-const resourceSlugs = ["footwear-rfq-checklist", "shoe-sample-approval-checklist", "private-label-walking-shoes-sourcing-guide", "shoe-moq-guide", "oem-vs-odm-shoes", "shoe-factory-audit-checklist", "how-to-order-shoes-from-china-factory", "wide-fit-shoes-sourcing-guide", "300-pair-flyknit-private-label-shoe-manufacturing-quanzhou"];
+const resourceSlugs = [
+  "footwear-rfq-checklist",
+  "shoe-sample-approval-checklist",
+  "private-label-walking-shoes-sourcing-guide",
+  "shoe-moq-guide",
+  "oem-vs-odm-shoes",
+  "shoe-factory-audit-checklist",
+  "how-to-order-shoes-from-china-factory",
+  "wide-fit-shoes-sourcing-guide",
+  "300-pair-flyknit-private-label-shoe-manufacturing-quanzhou",
+  "china-flyknit-shoe-manufacturing-cost-moq-guide",
+];
 const resourceRoutes = resourceSlugs.map((slug) => ({ pathname: `/resources/${slug}`, output: `resources/${slug}/index.html` }));
 const chineseResourceRoutes = resourceSlugs.map((slug) => ({ pathname: `/zh/resources/${slug}`, output: `zh/resources/${slug}/index.html` }));
 const capabilitySlugs = ["factory", "quality-packing", "oem-odm", "private-label-concept", "product-finder", "sourcing-review", "sample-order-process", "buyer-guide", "buyer-workspace", "line-sheet", "privacy", "terms"];
@@ -105,6 +129,10 @@ const routes = [
   { pathname: "/admin/workbench", output: "admin/workbench/index.html" },
 ];
 
+// Static HTML on EdgeOne has no runtime RSC server; prevent vinext's client router from
+// issuing .rsc?_rsc=... prefetch/navigation fetches that return HTTP 404 in browsers.
+const staticRscGuardScript = `<script>(function(){var p=location.pathname;function nav(h,_d,k,m){if(k==="refresh"){location.reload();return Promise.resolve();}if(k==="traverse"){if(location.pathname!==p)location.reload();return Promise.resolve();}var u=new URL(h,location.href);if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search){if(u.hash)location.hash=u.hash;return Promise.resolve();}if(m==="replace")location.replace(u.href);else location.assign(u.href);return new Promise(function(){});}try{Object.defineProperty(window,"__VINEXT_LINK_PREFETCH_ROUTES__",{configurable:true,get:function(){return null;},set:function(){}});Object.defineProperty(window,"__VINEXT_RSC_NAVIGATE__",{configurable:true,get:function(){return nav;},set:function(){}});}catch(e){}})();</script>`;
+
 for (const route of routes) {
   const response = await worker.fetch(
     new Request(siteOrigin + localizedPath(route.pathname), {
@@ -128,8 +156,14 @@ for (const route of routes) {
   // Every exported counterpart shares reciprocal alternates, including legacy pages.
   const base = basePublicPath(route.pathname);
   const counterparts = publicLocales.filter(l => supportsLocalePath(base,l.id));
-  if (route.pathname !== "/release.json" && !/\/(admin|buyer-workspace|inquiry-status)(\/|$)/.test(route.pathname)) {
-    localizedHtml = localizedHtml.replace(/<link[^>]+rel="alternate"[^>]*>/gi, "").replace("</head>", counterparts.map(l => `<link rel="alternate" hrefLang="${l.hreflang}" href="${siteOrigin}${localizedPath(base,l.id)}"/>`).join("") + `<link rel="alternate" hrefLang="x-default" href="${siteOrigin}${localizedPath(base,"en")}"/></head>`);
+  if (route.pathname !== "/release.json") {
+    const alternateTags = !/\/(admin|buyer-workspace|inquiry-status)(\/|$)/.test(route.pathname)
+      ? counterparts.map(l => `<link rel="alternate" hrefLang="${l.hreflang}" href="${siteOrigin}${localizedPath(base,l.id)}"/>`).join("") + `<link rel="alternate" hrefLang="x-default" href="${siteOrigin}${localizedPath(base,"en")}"/>`
+      : "";
+    if (alternateTags) {
+      localizedHtml = localizedHtml.replace(/<link[^>]+rel="alternate"[^>]*>/gi, "");
+    }
+    localizedHtml = localizedHtml.replace("</head>", `${alternateTags}${staticRscGuardScript}</head>`);
   }
   await writeFile(outputFile, localizedHtml, "utf8");
 }
@@ -215,32 +249,86 @@ await writeFile(
   }, null, 2)}\n`,
   "utf8",
 );
-const sitemapUrls = [
-  ...publicLocales.flatMap(locale => wholesalePaths.map(path => ({ path: localizedPath(path, locale.id), frequency: "monthly", priority: "0.8" }))),
-  ...europeRoutes.map(route => ({path: route.pathname + "/", frequency: "monthly", priority: "0.7"})),
-  ...europeCollectionRoutes.map(route => ({path: route.pathname + "/", frequency: "monthly", priority: "0.7"})),
-  ...productRoutes.filter(route => ["de","fr","es"].includes(route.locale)).map(route => ({path:route.pathname + "/", frequency:"monthly", priority:"0.7"})),
+const topEnglishFlagshipSlugs = new Set([
+  "bq001",
+  "bq002",
+  "bq-ox01",
+  "bq-wk01",
+  "bq-9002",
+  "bq009",
+  "bq031",
+  "bq-lq068",
+  "bq-lq069",
+]);
+const englishSitemapProductSlugs = productSlugs.filter(isEnglishSitemapProductSlug);
+const localizedSitemapProducts = productSlugs.filter(isLocalizedSitemapProductSlug);
+const coreEuropeCollectionRoutes = publicLocales
+  .filter((l) => ["de", "fr", "es"].includes(l.id))
+  .flatMap((l) =>
+    coreEuropeCollectionSlugs.map((slug) => ({
+      path: localizedPath(`/collections/${slug}`, l.id),
+      frequency: "weekly",
+      priority: "0.7",
+    })),
+  );
+const rawSitemapUrls = [
   { path: "/", frequency: "weekly", priority: "1.0" },
   { path: "/products/", frequency: "weekly", priority: "0.9" },
   { path: "/resources/", frequency: "weekly", priority: "0.8" },
   { path: "/request-quote/", frequency: "monthly", priority: "0.8" },
+  ...searchableCapabilitySlugs.map((slug) => ({
+    path: `/${slug}/`,
+    frequency: "monthly",
+    priority: ["factory", "oem-odm", "sample-order-process", "line-sheet", "buyer-guide"].includes(slug) ? "0.8" : "0.7",
+  })),
+  ...solutionSlugs.map((slug) => ({ path: `/solutions/${slug}/`, frequency: "monthly", priority: "0.8" })),
+  ...publicLocales.flatMap((locale) =>
+    wholesalePaths.map((path) => ({
+      path: localizedPath(path, locale.id),
+      frequency: "monthly",
+      priority: locale.id === "en" ? "0.9" : "0.7",
+    })),
+  ),
+  ...resourceSlugs.map((slug) => ({
+    path: `/resources/${slug}/`,
+    frequency: "monthly",
+    priority: slug === "china-flyknit-shoe-manufacturing-cost-moq-guide" ? "0.9" : "0.8",
+  })),
+  ...coreCollectionSlugs.map((slug) => ({ path: `/collections/${slug}/`, frequency: "weekly", priority: "0.9" })),
+  ...englishSitemapProductSlugs.map((slug) => ({
+    path: `/products/${slug}/`,
+    frequency: "monthly",
+    priority: topEnglishFlagshipSlugs.has(slug) ? "0.9" : "0.8",
+  })),
   { path: "/zh/", frequency: "weekly", priority: "0.8" },
-  { path: "/zh/products/", frequency: "weekly", priority: "0.8" },
-  { path: "/zh/resources/", frequency: "weekly", priority: "0.8" },
+  { path: "/zh/products/", frequency: "weekly", priority: "0.7" },
+  { path: "/zh/resources/", frequency: "weekly", priority: "0.7" },
   { path: "/zh/request-quote/", frequency: "monthly", priority: "0.7" },
-  ...chineseCapabilitySlugs.map((slug) => ({ path: `/zh/${slug}/`, frequency: "monthly", priority: slug === "buyer-guide" ? "0.8" : "0.7" })),
+  ...chineseCapabilitySlugs.map((slug) => ({ path: `/zh/${slug}/`, frequency: "monthly", priority: "0.7" })),
   { path: "/zh/privacy/", frequency: "monthly", priority: "0.5" },
   { path: "/zh/terms/", frequency: "monthly", priority: "0.5" },
-  ...productSlugs.map((slug) => ({ path: `/products/${slug}/`, frequency: "monthly", priority: ["bq001", "bq002", "bq009"].includes(slug) ? "0.9" : "0.7" })),
-  ...productSlugs.map((slug) => ({ path: `/zh/products/${slug}/`, frequency: "monthly", priority: ["bq001", "bq002", "bq009"].includes(slug) ? "0.8" : "0.6" })),
-  ...collectionSlugs.map((slug) => ({ path: `/collections/${slug}/`, frequency: "weekly", priority: "0.8" })),
-  ...collectionSlugs.map((slug) => ({ path: `/zh/collections/${slug}/`, frequency: "weekly", priority: "0.7" })),
-  ...solutionSlugs.map((slug) => ({ path: `/solutions/${slug}/`, frequency: "monthly", priority: "0.8" })),
   ...solutionSlugs.map((slug) => ({ path: `/zh/solutions/${slug}/`, frequency: "monthly", priority: "0.7" })),
-  ...resourceSlugs.map((slug) => ({ path: `/resources/${slug}/`, frequency: "monthly", priority: "0.8" })),
   ...resourceSlugs.map((slug) => ({ path: `/zh/resources/${slug}/`, frequency: "monthly", priority: "0.7" })),
-  ...searchableCapabilitySlugs.map((slug) => ({ path: `/${slug}/`, frequency: "monthly", priority: slug === "buyer-guide" ? "0.8" : "0.7" })),
+  ...coreCollectionSlugs.map((slug) => ({ path: `/zh/collections/${slug}/`, frequency: "weekly", priority: "0.7" })),
+  ...localizedSitemapProducts.map((slug) => ({ path: `/zh/products/${slug}/`, frequency: "monthly", priority: "0.6" })),
+  ...europeRoutes.map((route) => ({ path: route.pathname + "/", frequency: "monthly", priority: "0.7" })),
+  ...coreEuropeCollectionRoutes,
+  ...publicLocales
+    .filter((l) => ["de", "fr", "es"].includes(l.id))
+    .flatMap((l) =>
+      localizedSitemapProducts.map((slug) => ({
+        path: localizedPath(`/products/${slug}`, l.id),
+        frequency: "monthly",
+        priority: "0.6",
+      })),
+    ),
 ];
+const seenSitemapPaths = new Set();
+const sitemapUrls = rawSitemapUrls.filter((entry) => {
+  if (seenSitemapPaths.has(entry.path)) return false;
+  seenSitemapPaths.add(entry.path);
+  return true;
+});
 const productImages = new Map(
   await Promise.all(
     productSlugs.map(async (slug) => {
@@ -274,7 +362,7 @@ const renderSitemapUrl = (url) => {
     ? (productImages.get(productMatch[1]) || []).map((image) => `<image:image><image:loc>${escapeXml(image)}</image:loc></image:image>`)
     : [];
   const video = isFactory
-    ? [`<video:video><video:thumbnail_loc>${factoryVideo.thumbnail}</video:thumbnail_loc><video:title>${escapeXml(isChinese ? "贝强鞋业工厂工作区域与鞋类生产流程实拍" : "Beiqiang footwear factory and production workflow footage")}</video:title><video:description>${escapeXml(isChinese ? "展示贝强鞋业场地外景、材料准备、鞋面车缝、生产线处理、鞋品检查与包装准备的3分钟实拍视频，配有英文旁白、原创背景音乐及中英文同步字幕。" : "A three-minute tour of Beiqiang Footwear showing material preparation, upper stitching, line handling, shoe checking and packing preparation in Quanzhou, China, with English narration, original background music and synchronized captions.")}</video:description><video:content_loc>${factoryVideo.content}</video:content_loc><video:duration>${factoryVideo.duration}</video:duration><video:publication_date>${factoryVideo.publicationDate}</video:publication_date><video:family_friendly>yes</video:family_friendly><video:requires_subscription>no</video:requires_subscription><video:live>no</video:live></video:video>`]
+    ? [`<video:video><video:thumbnail_loc>${factoryVideo.thumbnail}</video:thumbnail_loc><video:title>${escapeXml(isChinese ? "贝强鞋业泉州工厂与制鞋生产流程实拍" : "Beiqiang Footwear Quanzhou Factory & Production Workflow Tour")}</video:title><video:description>${escapeXml(isChinese ? "展示贝强鞋业场地外景、材料准备、鞋面车缝、车间生产线、鞋品检查与包装准备的3分钟实拍视频，配有英文旁白、原创背景音乐及中英文同步字幕。" : "A three-minute tour of Beiqiang Footwear showing the working-site exterior, material preparation, upper stitching, line handling, shoe checking and packing preparation in Quanzhou, China, with English narration, original background music and synchronized captions.")}</video:description><video:content_loc>${factoryVideo.content}</video:content_loc><video:duration>${factoryVideo.duration}</video:duration><video:publication_date>${factoryVideo.publicationDate}</video:publication_date><video:family_friendly>yes</video:family_friendly><video:requires_subscription>no</video:requires_subscription><video:live>no</video:live></video:video>`]
     : [];
   return `  <url><loc>${siteOrigin}${url.path}</loc>${[...alternates, ...images, ...video].join("")}<changefreq>${url.frequency}</changefreq><priority>${url.priority}</priority></url>`;
 };

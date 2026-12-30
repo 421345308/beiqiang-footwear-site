@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createInquiryHandler, isAllowedOrigin, validateInquiry } from "../edgeone-deploy/cloud-functions/api/inquiries.js";
+import { FINDER_STYLE_CODES } from "../edgeone-deploy/cloud-functions/api/catalog-style-codes.js";
 
 function validPayload(overrides = {}) {
   return {
@@ -106,7 +107,96 @@ test("excludes held-source codes from a valid catalogue shortlist", () => {
 test("preserves an approved sourcing-resource origin in the commercial record", () => {
   const result = validateInquiry(validPayload({ sourcingProgram: "resource-footwear-rfq-checklist" }));
   assert.equal(result.error, undefined); assert.equal(result.inquiry.sourcingProgram, "resource-footwear-rfq-checklist");
+  for (const program of [
+    "amazon-fba-shopify-shoe-supplier",
+    "resource-china-flyknit-shoe-manufacturing-cost-moq-guide",
+    "quick-inquiry",
+    "wide-toe-hero",
+  ]) {
+    const accepted = validateInquiry(validPayload({ sourcingProgram: program }));
+    assert.equal(accepted.error, undefined);
+    assert.equal(accepted.inquiry.sourcingProgram, program);
+  }
   const unsafe = validateInquiry(validPayload({ sourcingProgram: "resource-invented-page" })); assert.equal(unsafe.inquiry.sourcingProgram, "");
+});
+
+test("catalogue style-code whitelist includes all 189 live codes including BQ-OX01 and BQ-WK01", () => {
+  assert.equal(FINDER_STYLE_CODES.size, 189);
+  assert.equal(FINDER_STYLE_CODES.has("BQ-OX01"), true);
+  assert.equal(FINDER_STYLE_CODES.has("BQ-WK01"), true);
+  const result = validateInquiry(validPayload({
+    styleCode: "BQ-OX01, BQ-WK01",
+    finderBrief: { mode: "matched_shortlist", buyerChannel: "brand_private_label", priority: "open", closure: "any", styleCodes: ["BQ-OX01", "BQ-WK01"] },
+  }));
+  assert.equal(result.error, undefined);
+  assert.deepEqual(result.inquiry.finderBrief.styleCodes, ["BQ-OX01", "BQ-WK01"]);
+});
+
+test("accepts low-friction 4-field quick inquiries while still enforcing anti-bot, consent and contact checks", () => {
+  const now = Date.now();
+  const quick = validateInquiry({
+    context: "quick_inquiry",
+    sourcingProgram: "quick-inquiry",
+    email: "buyer@fba-brand.com",
+    market: "United States",
+    requirements: "50-100 pairs custom logo wide-toe slip-on",
+    consent: true,
+    formStartedAt: now - 4000,
+    page: "/request-quote/",
+  }, now);
+  assert.equal(quick.error, undefined);
+  assert.equal(quick.inquiry.name, "B2B Buyer");
+  assert.equal(quick.inquiry.company, "United States");
+  assert.equal(quick.inquiry.market, "United States");
+  assert.equal(quick.inquiry.styleCode, "CATALOG-2026");
+  assert.equal(quick.inquiry.quantity, "To discuss");
+
+  const dockWhatsappOnly = validateInquiry({
+    context: "quick_inquiry",
+    whatsapp: "+44 7700 900123",
+    requirements: "2-pair sample BQ002 UK",
+    consent: true,
+    formStartedAt: now - 4000,
+    page: "/products/bq002/",
+  }, now);
+  assert.equal(dockWhatsappOnly.error, undefined);
+  assert.equal(dockWhatsappOnly.inquiry.name, "B2B Buyer");
+  assert.equal(dockWhatsappOnly.inquiry.company, "To confirm");
+  assert.equal(dockWhatsappOnly.inquiry.market, "To confirm");
+  assert.equal(dockWhatsappOnly.inquiry.styleCode, "CATALOG-2026");
+  assert.equal(dockWhatsappOnly.inquiry.quantity, "To discuss");
+
+  const emptyQuoteList = validateInquiry({
+    context: "quote_list",
+    email: "ops@eu-store.de",
+    market: "Germany",
+    consent: true,
+    formStartedAt: now - 4000,
+    items: [],
+  }, now);
+  assert.equal(emptyQuoteList.error, undefined);
+  assert.equal(emptyQuoteList.inquiry.styleCode, "CATALOG-2026");
+  assert.equal(emptyQuoteList.inquiry.name, "B2B Buyer");
+  assert.equal(emptyQuoteList.inquiry.company, "Germany");
+  assert.equal(emptyQuoteList.inquiry.quantity, "To discuss");
+
+  const sampleReq = validateInquiry({
+    context: "sample_request",
+    email: "founder@shoebrand.com",
+    sampleQuantity: "2 pairs",
+    consent: true,
+    formStartedAt: now - 4000,
+  }, now);
+  assert.equal(sampleReq.error, undefined);
+  assert.equal(sampleReq.inquiry.quantity, "2 pairs");
+  assert.equal(sampleReq.inquiry.styleCode, "CATALOG-2026");
+
+  // Hard anti-spam, anti-bot, consent and reply-channel gates still apply strictly.
+  assert.deepEqual(validateInquiry({ context: "quick_inquiry", email: "a@b.com", consent: true, website: "https://spam.example", formStartedAt: now - 4000 }, now), { spam: true });
+  assert.match(validateInquiry({ context: "quick_inquiry", email: "a@b.com", consent: true, formStartedAt: now - 500 }, now).error, /review the form/i);
+  assert.match(validateInquiry({ context: "quick_inquiry", email: "a@b.com", consent: false, formStartedAt: now - 4000 }, now).error, /agree/i);
+  assert.match(validateInquiry({ context: "quick_inquiry", consent: true, formStartedAt: now - 4000 }, now).error, /email address or WhatsApp/i);
+  assert.match(validateInquiry({ context: "sourcing_review", email: "a@b.com", consent: true, formStartedAt: now - 4000 }, now).error, /required sourcing details/i);
 });
 
 test("keeps every published buyer guide attributable in the commercial record", async () => {

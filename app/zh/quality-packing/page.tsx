@@ -1,34 +1,66 @@
 import type { Metadata } from "next";
 import ChineseCapabilityPage, { type ChineseCapabilityPageData } from "../../components/ChineseCapabilityPage";
 
-export const metadata: Metadata = { title: "鞋类检查与包装｜贝强鞋业", description: "查看车间质检与装箱实景，了解大货出厂前怎样核对尺码配比、鞋盒标签和外箱唛头。", alternates: { canonical: "https://www.beiqiang.online/zh/quality-packing/", languages: { en: "https://www.beiqiang.online/quality-packing/", "zh-CN": "https://www.beiqiang.online/zh/quality-packing/", "x-default": "https://www.beiqiang.online/quality-packing/" } } };
+export const metadata: Metadata = {
+  title: "鞋类质检与实测外箱装箱规范（25 双胶袋 17 kg / 12 双盒装）｜贝强鞋业",
+  description: "查看泉州鞋厂人工质检与实测外箱数据：OPP 胶袋装 25 双/箱（69×59×33.5 cm，约 17 kg，0.1364 CBM，低于亚马逊 50 lb 限重省近半运费）或 12 双盒装，支持 FNSKU 贴标与直发国内货代仓。",
+  alternates: {
+    canonical: "https://www.beiqiang.online/zh/quality-packing/",
+    languages: {
+      en: "https://www.beiqiang.online/quality-packing/",
+      "zh-CN": "https://www.beiqiang.online/zh/quality-packing/",
+      "x-default": "https://www.beiqiang.online/quality-packing/",
+    },
+  },
+};
 const data: ChineseCapabilityPageData = {
-  englishHref: "/quality-packing/", eyebrow: "产品检查与包装", title: "先说清怎么检查，再安排装箱。", introduction: "批量采购不只是款式选对，尺码、颜色和包装也要与订单一致。请尽早说明您的检查和包装要求，方便双方在下单前确认执行方式。", primaryCta: "准备订单需求",
-  proofLabel: "检查与包装", proofTitle: "一双鞋装箱前要检查什么", proofCopy: "工厂实拍展示人工质检、订单备货区和制鞋车间。每笔订单均按约定的检查项目与包装要求执行。", images: [{ src: "/factory-video-stills/shoe-packing.webp", alt: "质检工位上的操作人员", caption: "人工质检" }, { src: "/factory-video-stills/packing-preparation.webp", alt: "发货区的整齐鞋盒", caption: "订单备货区" }, { src: "/factory-video-stills/assembly-line.webp", alt: "车间内的制鞋工位", caption: "车间生产线" }],
-  stepsTitle: "下单前，建议把这四项写清楚。", steps: [
-  {
-    "title": "确定对照标准",
-    "copy": "用双方认可的样品和书面规格，明确款式、材料、颜色与做工要求。"
-  },
-  {
-    "title": "核对尺码和颜色数量",
-    "copy": "按尺码、颜色列出双数，检查合计是否与订单相符。有混装或标签要求，也一并写清。"
-  },
-  {
-    "title": "约定检查项目",
-    "copy": "说明重点关注的缺陷、允许偏差或测试要求。检测、第三方验货等安排，需在预约或生产前确认。"
-  },
-  {
-    "title": "确认包装说明",
-    "copy": "约定鞋盒、标签、外箱和唛头；出货前再确认实际包装数据及货物交接方式。"
-  }
-],
-  confirmedTitle: "本页可以看到", confirmed: [
-  "人工处理与检查鞋品的场景",
-  "装箱前的鞋品整理",
-  "鞋盒与外箱的包装准备",
-  "常备鞋款实拍"
-], confirmTitle: "您的订单还需确认", confirm: ["检查标准与容差", "单鞋包装、鞋盒、标签和外箱要求", "尺码配比与颜色分配", "箱唛、发运单据与交接时间"],
-  closingTitle: "有自己的包装说明或验货清单？", closingCopy: "询价时可以先说明。提交成功后，可凭询盘编号和私密查询码上传文件，继续补充具体要求。",
+  englishHref: "/quality-packing/",
+  eyebrow: "车间品控与实测出口箱规",
+  title: "先说清怎么检查，再安排装箱。",
+  introduction: "头程运费与尺码退货率直接决定鞋类利润。每批大货出厂前均按封样执行人工质检、实测 cm 内长复核、海运级耐温耐水解胶合检查，并按亚马逊 FBA、海外独立站仓或传统批发需求精准装箱。",
+  primaryCta: "确认装箱与贴标方案",
+  proofLabel: "实景质检与实测箱规",
+  proofTitle: "25 双省泡胶袋装（约 17 kg）或 12 双零售盒装",
+  proofCopy: "实测飞织/休闲鞋 OPP 胶袋装标准外箱为 69×59×33.5 cm（每箱 25 双，整箱毛重约 17 kg，体积 0.1364 CBM），远低于亚马逊 FBA 50 lb / 22 kg 限重，泡重体积约为 12 双盒装（约 64×44×36 cm，9–12 kg）的一半，大幅帮中小卖家压低首单头程成本。",
+  images: [
+    { src: "/factory-video-stills/shoe-packing.webp", alt: "质检工位上的操作人员", caption: "人工全检与胶合核查" },
+    { src: "/factory-video-stills/packing-preparation.webp", alt: "发货区的整齐鞋箱", caption: "出口外箱备货区" },
+    { src: "/factory-video-stills/assembly-line.webp", alt: "车间内的制鞋工位", caption: "成型与后整理产线" },
+  ],
+  stepsTitle: "大货出厂前重点把关这 4 步",
+  steps: [
+    {
+      title: "对照封样核验做工与胶合强度",
+      copy: "逐双检查左右脚对称度、车线平整度、Logo 位置与前掌鞋头包边胶合，选用耐高温耐水解胶水以应对海运货柜高温高湿环境。",
+    },
+    {
+      title: "实测 cm 内长与尺码配比核对",
+      copy: "按 EU 尺码核对实测鞋垫内长（cm）以降低电商尺码退货，再逐色逐码分拣清点双数，确保与装箱单严丝合缝。",
+    },
+    {
+      title: "25 双省泡胶袋装或 12 双盒装",
+      copy: "跨境电商首选带窒息警示语 OPP 胶袋 + FNSKU/UPC 贴标（25 双/箱，69×59×33.5 cm，约 17 kg，0.1364 CBM；50/100/250 双分别对应 2/4/10 箱）；如需鞋盒，50 双起支持中性盒贴标免版费，300–500 个起做专版彩盒（12 双/箱）。",
+    },
+    {
+      title: "外箱称重刷唛与货代仓交货",
+      copy: "五层瓦楞出口外箱核对称重并刷印款号、尺码与毛重唛头，直发中国境内任意指定货代仓，或按目的地与总箱数核实国际空海运方案。",
+    },
+  ],
+  confirmedTitle: "贝强实测出口外箱参考基准",
+  confirmed: [
+    "OPP 胶袋装标准箱：25 双/箱 · 69×59×33.5 cm · 毛重约 17 kg · 0.1364 CBM（低于亚马逊 50 lb 限重，体积省近半）",
+    "鞋盒装参考箱规：12 双/箱 · 约 64×44×36 cm · 毛重 9–12 kg（按鞋款略有差异）",
+    "单双参考克重（EU 41/42）：飞织轻量套脚/步行鞋 420–520 g/双；厚底休闲运动鞋 550–680 g/双",
+    "跨境合规配合：支持贴 FNSKU/UPC 条码、窒息警示袋、定制吊牌及 FBA/海外仓外箱唛头",
+  ],
+  confirmTitle: "下单前建议一并明确",
+  confirm: [
+    "检查标准与容差（含海运耐温粘合与内长核查要求）",
+    "包装方式：25 双胶袋装，或 12 双中性盒/专版彩盒装",
+    "各箱配码方式（单码整箱或混码配箱）与条码/箱唛文件",
+    "中国境内指定货代仓入仓要求，或目的港国际货运询价信息",
+  ],
+  closingTitle: "有亚马逊 FBA 贴标规范或自有验货清单？",
+  closingCopy: "询价时可先说明，提交后凭询盘编号和私密查询码上传附件，或直接发邮件/WhatsApp 对接装箱明细。",
 };
 export default function ChineseQualityPackingPage() { return <ChineseCapabilityPage data={data} />; }

@@ -4,6 +4,7 @@ import ChineseSiteFooter from "./ChineseSiteFooter";
 import ChineseSiteHeader from "./ChineseSiteHeader";
 import FactoryEvidenceVideo from "./FactoryEvidenceVideo";
 import FactoryReviewPack from "./FactoryReviewPack";
+import { factoryVideoSchema } from "../lib/factory-video-schema";
 import type { ReactNode } from "react";
 
 export type ChineseCapabilityPageData = {
@@ -32,6 +33,7 @@ export type ChineseCapabilityPageData = {
 export default function ChineseCapabilityPage({ data, heroAside }: { data: ChineseCapabilityPageData; heroAside?: ReactNode }) {
   const webImage = (src: string) => src.startsWith("/factory/") ? src.replace("/factory/", "/factory-web/").replace(/\.(?:jpe?g|png)$/i, ".webp") : src;
   return <main lang="zh-CN" className="capability-page">
+    {data.evidenceVideo ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(factoryVideoSchema("zh")).replace(/</g, "\\u003c") }} /> : null}
     <ChineseSiteHeader englishHref={data.englishHref} />
     <section className="capability-hero"><div><p className="eyebrow">{data.eyebrow}</p><h1>{data.title}</h1><p className="hero-lead">{data.introduction}</p><div className="hero-actions"><Link className="button" href={data.primaryHref || "/zh/request-quote/"}>{data.primaryCta}</Link>{data.evidenceVideo ? <a className="button button-secondary" href="/downloads/beiqiang-own-factory-knit-widetoe-catalog-2026.pdf" target="_blank" rel="noreferrer">下载 4 页工厂画册 (PDF)</a> : null}<Link className="text-link" href="/zh/products/">浏览鞋款 <span aria-hidden="true">→</span></Link></div></div><FactoryOrderCard locale="zh" /></section>
       {heroAside}

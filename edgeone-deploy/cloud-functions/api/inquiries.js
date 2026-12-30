@@ -11,7 +11,8 @@ const PROJECT_PATHS = new Set(["base_style_adaptation", "technical_development"]
 const TRADE_TERM_PREFERENCES = new Set(["not_sure", "EXW", "FOB", "FCA", "DDP_request"]);
 const CONTACT_METHODS = new Set(["email", "whatsapp", "either"]);
 const RESPONSE_LANGUAGES = new Set(["en", "zh", "de", "fr", "es", "other"]);
-const SOURCING_PROGRAMS = new Set(["wholesale-walking-shoes", "private-label-walking-shoes", "oem-knit-shoes", "wide-toe-box-shoes-wholesale", "big-size-eu-48-mens-shoes-factory", "6e-wide-winter-boots-oem", "breathable-knit-walking-shoes-oem", "resource-300-pair-flyknit-private-label-shoe-manufacturing-quanzhou", "resource-footwear-rfq-checklist", "resource-shoe-sample-approval-checklist", "resource-private-label-walking-shoes-sourcing-guide", "resource-shoe-moq-guide", "resource-oem-vs-odm-shoes", "resource-shoe-factory-audit-checklist", "resource-how-to-order-shoes-from-china-factory", "resource-wide-fit-shoes-sourcing-guide", "collection-wide-toe-box", "collection-knit-slip-on", "collection-breathable-lace-up", "collection-high-top-shoes", "collection-kids-shoes", "collection-extended-size-shoes", "collection-fleece-lined-shoes"]);
+const SOURCING_PROGRAMS = new Set(["wholesale-walking-shoes", "private-label-walking-shoes", "oem-knit-shoes", "wide-toe-box-shoes-wholesale", "big-size-eu-48-mens-shoes-factory", "6e-wide-winter-boots-oem", "breathable-knit-walking-shoes-oem", "amazon-fba-shopify-shoe-supplier", "quick-inquiry", "wide-toe-hero", "resource-300-pair-flyknit-private-label-shoe-manufacturing-quanzhou", "resource-china-flyknit-shoe-manufacturing-cost-moq-guide", "resource-footwear-rfq-checklist", "resource-shoe-sample-approval-checklist", "resource-private-label-walking-shoes-sourcing-guide", "resource-shoe-moq-guide", "resource-oem-vs-odm-shoes", "resource-shoe-factory-audit-checklist", "resource-how-to-order-shoes-from-china-factory", "resource-wide-fit-shoes-sourcing-guide", "collection-wide-toe-box", "collection-knit-slip-on", "collection-breathable-lace-up", "collection-high-top-shoes", "collection-kids-shoes", "collection-extended-size-shoes", "collection-fleece-lined-shoes"]);
+const LOW_FRICTION_CONTEXTS = new Set(["quick_inquiry", "quick_dock", "quote_list", "sample_request", "homepage", "product", "line_sheet"]);
 const ADAPTATION_INTENTS = new Set(["not_sure", "existing_style_wholesale", "color_review", "private_label", "packing_labeling", "combined_review"]);
 const ARTWORK_STATUSES = new Set(["not_applicable", "not_ready", "reference_only", "vector_ready"]);
 const FINDER_BUYER_CHANNELS = new Set(["importer_wholesaler", "online_seller", "brand_private_label", "sourcing_agent"]);
@@ -66,12 +67,29 @@ export function validateInquiry(payload, now = Date.now()) {
     code: clean(item?.code, 40), sourceModel: clean(item?.sourceModel, 80), name: clean(item?.name, 200),
     quantity: clean(item?.quantity, 80), colors: clean(item?.colors, 160), sizes: clean(item?.sizes, 160), notes: clean(item?.notes, 500),
   })).filter((item) => item.code) : [];
+  const context = clean(payload.context, 40);
+  const lowFriction = LOW_FRICTION_CONTEXTS.has(context);
+  const rawName = clean(payload.name, 100);
+  const rawCompany = clean(payload.company, 160);
+  const rawMarket = clean(payload.market, 120);
+  const rawDeliveryDestination = clean(payload.deliveryDestination, 240);
+  const rawSampleQuantity = clean(payload.sampleQuantity, 80);
+  const rawBulkQuantity = clean(payload.bulkQuantity, 80);
+  const rawQuantity = clean(payload.quantity, 80);
+  const rawStyleCode = clean(payload.styleCode, 300);
+  const rawStyleLabel = clean(payload.styleLabel, 2000);
+  const styleCode = rawStyleCode || (lowFriction ? (items.length ? items.map((item) => item.code).join(", ").slice(0, 300) : "CATALOG-2026") : "");
+  const styleLabel = rawStyleLabel || (lowFriction ? (items.length ? items.map((item) => item.name || item.code).join(", ").slice(0, 2000) : (styleCode === "CATALOG-2026" ? "Beiqiang Footwear Quick Inquiry" : styleCode)) : "");
+  const market = rawMarket || (lowFriction ? (rawDeliveryDestination || "To confirm") : "");
+  const company = rawCompany || (lowFriction ? (rawMarket || rawDeliveryDestination || "To confirm") : "");
+  const name = rawName || (lowFriction ? "B2B Buyer" : "");
+  const quantity = rawQuantity || (lowFriction ? (rawSampleQuantity || rawBulkQuantity || "To discuss") : "");
   const inquiry = {
-    name: clean(payload.name, 100),
-    company: clean(payload.company, 160),
+    name,
+    company,
     buyerType: BUYER_TYPES.has(payload.buyerType) ? payload.buyerType : "Other B2B buyer",
-    market: clean(payload.market, 120),
-    quantity: clean(payload.quantity, 80),
+    market,
+    quantity,
     email: clean(payload.email, 180).toLowerCase(),
     whatsapp: clean(payload.whatsapp, 80),
     preferredContactMethod: CONTACT_METHODS.has(payload.preferredContactMethod) ? payload.preferredContactMethod : "",
@@ -79,18 +97,18 @@ export function validateInquiry(payload, now = Date.now()) {
     buyerTimezone: clean(payload.buyerTimezone, 80),
     preferredContactWindow: clean(payload.preferredContactWindow, 160),
     requirements: clean(payload.requirements, 3000),
-    styleCode: clean(payload.styleCode, 300),
-    styleLabel: clean(payload.styleLabel, 2000),
-    context: clean(payload.context, 40),
+    styleCode,
+    styleLabel,
+    context,
     projectPath: PROJECT_PATHS.has(payload.projectPath) ? payload.projectPath : "standard_inquiry",
-    sampleQuantity: clean(payload.sampleQuantity, 80),
-    bulkQuantity: clean(payload.bulkQuantity, 80),
+    sampleQuantity: rawSampleQuantity,
+    bulkQuantity: rawBulkQuantity,
     buyerTargetCost: clean(payload.buyerTargetCost, 120),
     preferredTradeTerm: TRADE_TERM_PREFERENCES.has(payload.preferredTradeTerm) ? payload.preferredTradeTerm : "not_sure",
-    deliveryDestination: clean(payload.deliveryDestination, 240),
+    deliveryDestination: rawDeliveryDestination,
     deliveryTiming: clean(payload.deliveryTiming, 160),
     sourcingProgram: SOURCING_PROGRAMS.has(payload.sourcingProgram) ? payload.sourcingProgram : "",
-    finderBrief: cleanFinderBrief(payload.finderBrief, payload.styleCode),
+    finderBrief: cleanFinderBrief(payload.finderBrief, styleCode),
     adaptationBrief: payload.projectPath === "base_style_adaptation" && payload.adaptationBrief && typeof payload.adaptationBrief === "object" ? {
       intent: ADAPTATION_INTENTS.has(payload.adaptationBrief?.intent) ? payload.adaptationBrief.intent : "not_sure",
       artworkStatus: ARTWORK_STATUSES.has(payload.adaptationBrief?.artworkStatus) ? payload.adaptationBrief.artworkStatus : "not_applicable",

@@ -17,7 +17,7 @@ export default function CatalogPage({ locale = "en" }: { locale?: LegacyLocale }
     {zh ? <ChineseSiteHeader englishHref="/products/" /> : <SiteHeader chineseHref="/zh/products/" />}
     <section className="studio-catalog-intro">
       <div><p className="eyebrow">{t("THE FOOTWEAR COLLECTION", "贝强产品系列")}</p><h1>{t("Find your next collection.", "鞋履产品系列")}</h1><p>{t("Explore styles, compare specifications and build a quotation list for your market.", "浏览鞋款、比较规格，为您的品牌或销售渠道整理采购清单。")}</p><a className="catalog-download-link" href={fullPdf} download>{t("Download the PDF wholesale catalogue", "下载 PDF 批发产品册")} ↓</a></div>
-      <div className="catalog-intro-aside"><span>2 / 300 / 500</span><p>{t("MOQ · Stock / Private Label / OEM", "起订 · 现货 / 轻度贴牌 / 深度定制")}</p><Link href={localizedPath("/sourcing-review",locale)}>{t("Custom development", "来图来样定制")} ↗</Link></div>
+      <div className="catalog-intro-aside"><span>2 / 50–100 / 300</span><p>{t("MOQ · Stock / Logo OEM / Custom Color", "起订 · 现货 / 贴牌加标 / 公模换色")}</p><Link href={localizedPath("/sourcing-review",locale)}>{t("Custom development", "来图来样定制")} ↗</Link></div>
     </section>
     <section className="studio-catalog-body" id="catalog">{zh ? <ChineseProductCatalog products={products} /> : <ProductCatalog products={products} />}</section>
     <section className="studio-contact-band"><div><p className="eyebrow">{t("YOUR PRODUCT BRIEF", "产品与定制需求")}</p><h2>{t("A different style in mind?", "有其他鞋款或开发需求？")}</h2><p>{t("Share a reference, target market and quantity. We will assess the product and supply options.", "提供参考款、目标市场和预计数量，我们将评估产品与供货方案。")}</p></div><Link className="button button-light" href={localizedPath("/sourcing-review",locale)}>{t("Discuss your requirements", "提交定制需求")} ↗</Link></section>

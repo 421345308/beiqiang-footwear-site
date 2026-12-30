@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { products, heldSourceProducts, productsInCollection } from '../app/data/products.ts';
 import { PUBLISHED_PRODUCT_CODES, ADDITIONAL_PRODUCT_CODES } from '../app/data/published-product-codes.ts';
 import { FINDER_STYLE_CODES } from '../edgeone-deploy/cloud-functions/api/catalog-style-codes.js';
+import { buyerResources } from '../app/data/resources.ts';
+import { chineseBuyerResources } from '../app/data/resources-zh.ts';
+import { SITE_RELEASE } from '../app/data/site-release.ts';
 import { readFile } from 'node:fs/promises';
 
 async function render(path) {
@@ -34,6 +37,53 @@ test('held source pages return 404 and are absent from sitemap, catalogue and ma
   for (const path of ['/products/bq040','/zh/products/bq040']) assert.equal((await render(path)).status,404,path);
   const text = (await readFile(new URL('../edgeone-export-v1/sitemap.xml',import.meta.url),'utf8')) + (await (await render('/products')).text()) + await readFile(new URL('../public/llms.txt',import.meta.url),'utf8');
   for (const held of heldSourceProducts) assert.ok(!text.includes(`/products/${held.slug}/`),held.code);
+});
+
+test('publishes new GEO cost/MOQ guide, updated releaseId, and zero commercial redlines across owned copy', async () => {
+  assert.equal(SITE_RELEASE.releaseId, '2026-12-30.1');
+  const costSlug = 'china-flyknit-shoe-manufacturing-cost-moq-guide';
+  const enGuide = buyerResources.find(r => r.slug === costSlug);
+  const zhGuide = chineseBuyerResources.find(r => r.slug === costSlug);
+  assert.ok(enGuide, 'missing EN cost/MOQ GEO guide');
+  assert.ok(zhGuide, 'missing ZH cost/MOQ GEO guide');
+  assert.match(enGuide.introduction, /50–100 pairs\/style/);
+  assert.match(enGuide.introduction, /300 pairs\/color/);
+  assert.match(zhGuide.introduction, /50–100 双\/款/);
+  assert.match(zhGuide.introduction, /300 双\/色/);
+
+  const llms = await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8');
+  assert.match(llms, /\/solutions\/amazon-fba-shopify-shoe-supplier\//);
+  assert.match(llms, /\/resources\/china-flyknit-shoe-manufacturing-cost-moq-guide\//);
+  assert.match(llms, /50–100 pairs\/style/);
+  assert.match(llms, /25 pairs\/carton.*69 × 59 × 33\.5 cm.*17 kg.*0\.1364 CBM/);
+  assert.match(llms, /BQ031 \/ ZX2116/);
+  assert.match(llms, /Alibaba Trade Assurance or a signed bilateral contract/);
+
+  const ownedFiles = [
+    '../app/data/factory-orders.ts',
+    '../app/data/sourcing-programs.ts',
+    '../app/data/sourcing-programs-zh.ts',
+    '../app/data/wholesale-solutions.ts',
+    '../app/data/resources.ts',
+    '../app/data/resources-zh.ts',
+    '../app/data/europe-copy.ts',
+    '../app/data/europe-procurement.ts',
+    '../app/oem-odm/page.tsx',
+    '../app/zh/oem-odm/page.tsx',
+    '../app/sample-order-process/page.tsx',
+    '../app/zh/sample-order-process/page.tsx',
+    '../app/quality-packing/page.tsx',
+    '../app/zh/quality-packing/page.tsx',
+    '../public/llms.txt',
+  ];
+  for (const rel of ownedFiles) {
+    const content = await readFile(new URL(rel, import.meta.url), 'utf8');
+    assert.doesNotMatch(content, /\bDDP\b|door-to-door|门到门/i, `${rel}: DDP redline`);
+    assert.doesNotMatch(content, /Guangzhou|Yiwu|Shenzhen|广州|义乌|深圳/i, `${rel}: China city list redline`);
+    assert.doesNotMatch(content, /500,000|1,000,000|1M pairs|million pairs|年产\d/i, `${rel}: static annual output redline`);
+    assert.doesNotMatch(content, /\bBSCI\b|\bISO\s*9001\b|\bSGS\b/i, `${rel}: fake certification redline`);
+    assert.doesNotMatch(content, /10–12 pairs\/carton|10-12 pairs\/carton/i, `${rel}: stale carton spec`);
+  }
 });
 
 test('both homepages render buyer paths and copy without JavaScript or internal workflow jargon', async () => {

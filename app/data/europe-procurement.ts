@@ -12,106 +12,106 @@ type Guides = Record<string, Guide | undefined>;
 export const procurementGuides: Record<EuropeLocale, Guides> = {
   de: {
     "/buyer-guide/": {
-      title: "Schuhe bei Beiqiang einkaufen",
-      intro: "So stellen Sie eine erste Auswahl zusammen und sagen uns, welche Modelle als Muster oder für eine Bestellung infrage kommen.",
+      title: "Schuhe direkt ab Werk in Quanzhou einkaufen",
+      intro: "Starten Sie mit 2 Lagermustern (Versand 1–5 Tage), skalieren Sie mit Logo-OEM ab 50–100 Paar/Modell oder eigenen Farbstellungen ab 300 Paar/Farbe – ohne neue Sohlenwerkzeugkosten.",
       sections: [
-        ["Modelle vergleichen", "Merken Sie sich die BQ-Modellnummer und die gewünschte Farbe. Prüfen Sie den Größenbereich je Farbe. Für die Passform ist ein Muster in der benötigten Größe aussagekräftiger als ein Foto."],
-        ["Den Bedarf nennen", "Geben Sie Musterpaare und voraussichtliche Bestellmenge getrennt an. Nennen Sie Zielland, Größenverteilung und gewünschte Ankunft. Wir bestätigen die Verfügbarkeit der gewünschten Farb- und Größenkombination für Ihre Bestellung."],
+        ["Modelle & Muster testen", "Wählen Sie Ihre BQ-Referenzen (z. B. BQ002, BQ-OX01, BQ-WK01, BQ031) und bestellen Sie 2 Lagermuster (ca. 10,5–15 USD/Paar zzgl. Fracht, Versand in 1–5 Tagen, Lagerware meist 1–2 Tage), um Vorfußraum, gemessene cm-Innensohlenlänge und Verarbeitung direkt zu prüfen."],
+        ["Klare Staffeln & 24h-FOB-Angebot", "Großhandel liegt meist bei 8–15 USD/Paar FOB. Logo-OEM startet ab 50–100 Paar/Modell (Muster 5–7 Tage, Serie 12–18 Tage), neutrale Kartons + Etikett ab 50 Paar (ohne Druckplattenkosten), bedruckte Kartons ab 300–500 Stk. und eigene Farben ab 300 Paar/Farbe (Serie 20–30 Tage). Wir liefern an Ihr benanntes Speditionslager in China oder erstellen ein Luft-/Seefrachtangebot nach Zielort."],
       ],
     },
     "/oem-odm/": {
-      title: "Eigenmarke und Schuhverpackung",
-      intro: "Ein vorhandenes Schuhmodell mit eigenem Logo oder eine neue Ausführung benötigen unterschiedliche Muster. Nennen Sie zuerst das Basismodell und die gewünschte Änderung.",
+      title: "Eigenmarke ab 50–100 Paar & Schuhverpackung ohne Sohlenwerkzeugkosten",
+      intro: "Auf unseren vorhandenen offenen EVA-Sohlen entfällt der Bau teurer Sohlenformen. Starten Sie Logo-OEM ab 50–100 Paar/Modell und eigene Obermaterialfarben ab 300 Paar/Farbe.",
       sections: [
-        ["Logo und Farbe", "Markieren Sie die Position des Logos auf der Zunge, Einlegesohle oder Schachtel. Geben Sie Abmessungen und gewünschte Farben an. Wir prüfen Material, Verfahren und Mindestmenge für diese Ausführung."],
-        ["Verpackung und Freigabe", "Beschreiben Sie Schuhkarton, Größenetikett und benötigte Mengen. Lassen Sie Musterkosten, mögliche Werkzeugkosten und die freizugebende Version im Angebot einzeln aufführen."],
+        ["Logo-OEM (50–100 Paar) & Farbstellung (300 Paar)", "Einlegesohlen-Druck, Thermotransfer oder Webetikett starten ab 50–100 Paar/Modell (bei Bestandsmodellen ab 50 Paar; Muster 5–7 Tage, Serie 12–18 Tage). Eigene Obermaterial-Farbstellungen auf unseren offenen EVA-Sohlen starten ab 300 Paar/Farbe (Muster 7–12 Tage, Serie 20–30 Tage) ohne Sohlenwerkzeugkosten."],
+        ["Verpackung & FBA/DTC-Vorbereitung", "Neutraler Schuhkarton + eigenes Etikett ab 50 Paar (ohne Druckplattenkosten), individuell bedruckte Verkaufskartons ab 300–500 Stk. (Muster 7–10 Tage, Serie 15–20 Tage) oder platzsparende 25-Paar-OPP-Polybeutel-Kartons mit FNSKU/UPC-Barcodes."],
       ],
     },
     "/quality-packing/": {
-      title: "Qualitätsprüfung und Verpackung von Schuhen",
+      title: "Qualitätsprüfung & gemessene Exportverpackung (25 Paar Polybeutel / 12 Paar Karton)",
       photoAlt: "Ein fertiges Schuhpaar in der Werkstatt von Beiqiang vor dem Verpacken",
-      intro: "Legen Sie vor der Produktion fest, welche Ausführung geprüft wird und wie die Paare auf Schuhkartons und Versandkartons verteilt werden.",
+      intro: "Jede Serie durchläuft in Quanzhou eine manuelle Endkontrolle inklusive cm-Innensohlenprüfung und hitze-/hydrolysebeständiger Verklebung für den Seetransport.",
       sections: [
-        ["Mit dem Freigabemuster abgleichen", "Modellnummer, Obermaterial, Sohle, Farbe und Verarbeitung mit dem bestätigten Muster vergleichen. Besondere Prüfungen und Toleranzen gehören in die Vereinbarung zur Bestellung."],
-        ["Vom Schuhpaar zur Packliste", "Mengen nach Farbe und Größe aufschlüsseln. Stimmen Sie Paarbildung, Größenetiketten und Kartonmarkierungen ab. Vor dem Versand müssen Kartonzahl, Maße und Gewichte zur Packliste passen."],
+        ["Prüfung gegen das Freigabemuster", "Wir prüfen Paarbildung, Nähte, Strickspannung, Logo-Sitz, gemessene Innensohlenlängen (cm) sowie die Sohlenverklebung im Zehenbereich mit temperatur- und feuchtigkeitsbeständigen Klebstoffen für Containertransporte."],
+        ["25-Paar-Polybeutel (ca. 17 kg) oder 12-Paar-Schuhkarton", "OPP-Polybeutel-Umkarton: 25 Paar/Karton, 69 × 59 × 33,5 cm, ca. 17 kg Brutto, 0,1364 CBM – sicher unter Amazons 50-lb-/22-kg-Limit und fast 50 % weniger Volumengewicht als 12 Paar/Karton im Schuhkarton (ca. 64 × 44 × 36 cm, 9–12 kg). Direktlieferung an Ihr Speditionslager in China oder Frachtangebot je Zielort."],
       ],
     },
     "/sample-order-process/": {
-      title: "Schuhmuster anfragen und freigeben",
-      intro: "Für ein erstes Muster brauchen wir Modell, Farbe, Größe, Paarzahl und Lieferort. Schreiben Sie dazu, ob Sie die bestehende Ausführung oder eine Änderung prüfen möchten.",
+      title: "Schuhmuster in 1–5 Tagen anfragen & freigeben",
+      intro: "Nennen Sie Modellnummer, Farbe, EU-Größe und Lieferort. Lagermuster ab 2 Paar (Farben und Größen mischbar) versenden wir in 1–5 Tagen (meist 1–2 Tage).",
       sections: [
-        ["Vor dem Versand", "Wir klären die Verfügbarkeit der gewünschten Kombination, Musterpreis, Versandkosten und Termin. Bei einem geänderten Modell halten wir fest, welche Merkmale das Muster zeigen soll."],
-        ["Nach der Anprobe", "Teilen Sie die geprüfte Größe, die Passform und Änderungen am Schuh mit. Für die Serienbestellung bestätigen beide Seiten die endgültige Ausführung, Mengen je Farbe und Größe sowie die Lieferbedingungen."],
+        ["Transparente Musterzeiten", "Lagermuster ab 2 Paar kosten ca. 10,5–15 USD/Paar zzgl. Fracht (Lagermuster sind nicht erstattungsfähig) und starten in 1–5 Tagen. Vorserienmuster mit Ihrem Logo dauern 5–7 Tage, Muster in eigener Farbstellung 7–12 Tage."],
+        ["Von der Freigabe zur Serienlieferung", "Nach Prüfung von Passform, Vorfußweite und Verarbeitung bestätigen wir Größenschlüssel, Verpackung (25-Paar-Polybeutel oder 12-Paar-Karton) und Liefertermin schriftlich über Alibaba Trade Assurance oder beidseitigen Vertrag."],
       ],
     },
   },
   fr: {
     "/buyer-guide/": {
-      title: "Acheter des chaussures chez Beiqiang",
-      intro: "Préparez une première sélection et indiquez quels modèles vous souhaitez essayer ou commander en série.",
+      title: "Acheter vos chaussures en direct d’usine à Quanzhou",
+      intro: "Démarrez avec 2 échantillons sur stock (expédition 1–5 jours), puis passez à votre marque privée dès 50–100 paires/modèle ou à vos propres coloris dès 300 paires/coloris — sans frais de moule de semelle.",
       sections: [
-        ["Comparer les modèles", "Notez chaque référence BQ et le coloris souhaité. Vérifiez les pointures proposées pour ce coloris. Pour juger du chaussant, demandez un échantillon dans la pointure à essayer."],
-        ["Préciser les quantités", "Distinguez le nombre de paires à essayer du volume envisagé pour la commande. Indiquez la destination, la répartition par pointure et la date d’arrivée souhaitée. Nous confirmons la disponibilité des coloris et des pointures demandés pour votre commande."],
+        ["Tester sur 2 paires réelles", "Sélectionnez vos références BQ (ex. BQ002, BQ-OX01, BQ-WK01, BQ031) et commandez 2 paires sur stock (réf. 10,5–15 USD/paire + fret, départ 1–5 jours, 1–2 jours en stock courant) pour valider largeur d’avant-pied, longueur de semelle en cm et finitions."],
+        ["Paliers clairs & devis FOB sous 24 h", "La plupart des modèles gros se situent entre 8 et 15 USD/paire FOB. Logo OEM dès 50–100 paires/modèle (échantillon 5–7 j, série 12–18 j), boîte neutre + étiquette dès 50 paires (sans cliché), boîtes imprimées dès 300–500 ex., coloris sur mesure dès 300 paires/coloris (série 20–30 j). Livraison chez votre transitaire en Chine ou devis fret aérien/maritime selon destination."],
       ],
     },
     "/oem-odm/": {
-      title: "Chaussures et emballages à votre marque",
-      intro: "Pour apposer un logo sur un modèle existant ou développer une variante, partez de la référence de base et précisez ce qui doit changer.",
+      title: "Marque privée dès 50–100 paires & emballage sans frais de moule",
+      intro: "En construisant sur nos semelles EVA ouvertes existantes, vous économisez des milliers de dollars d’outillage. Lancez votre logo dès 50–100 paires/modèle et vos coloris dès 300 paires/coloris.",
       sections: [
-        ["Logo et coloris", "Repérez l’emplacement du logo sur la languette, la semelle de propreté ou la boîte. Précisez ses dimensions et ses couleurs. Nous vérifions la technique possible et le minimum de commande pour cette version."],
-        ["Emballage et validation", "Décrivez la boîte, l’étiquette de pointure et les quantités prévues. Faites distinguer le prix du prototype, les éventuels frais d’outillage et la version à valider avant la série."],
+        ["Logo OEM (50–100 paires) & Coloris (300 paires)", "Logo sur semelle intérieure, transfert thermique ou étiquette tissée dès 50–100 paires/modèle (dès 50 paires sur modèles existants ; échantillon 5–7 jours, série 12–18 jours). Coloris de tige sur mesure dès 300 paires/coloris (échantillon 7–12 jours, série 20–30 jours) sans frais de moule de semelle."],
+        ["Boîtes personnalisées & préparation FBA/DTC", "Boîte neutre + étiquette personnalisée dès 50 paires (sans frais de cliché), boîte couleur imprimée dès 300–500 ex. (échantillon 7–10 jours, série 15–20 jours), ou sachets OPP FNSKU/UPC en cartons économiques de 25 paires."],
       ],
     },
     "/quality-packing/": {
-      title: "Contrôle qualité et conditionnement des chaussures",
+      title: "Contrôle qualité & colisage export mesuré (25 paires OPP / 12 paires boîte)",
       photoAlt: "Une paire de chaussures finie dans l’atelier de Beiqiang avant la mise en boîte",
-      intro: "Avant la fabrication, convenez de la version à contrôler et de la répartition des paires par boîte et par carton d’expédition.",
+      intro: "Chaque production est contrôlée manuellement à Quanzhou : vérification des longueurs de semelle en cm, contrôle d’encollage résistant à la chaleur et à l’hydrolyse pour le fret maritime, et colisage export calibré.",
       sections: [
-        ["Comparer à l’échantillon validé", "Vérifiez la référence, la tige, la semelle, le coloris et les finitions par rapport à l’échantillon approuvé. Précisez les contrôles particuliers et les tolérances dans la commande."],
-        ["De la paire à la liste de colisage", "Détaillez les quantités par coloris et pointure. Convenez de l’appairage, des étiquettes et du marquage des cartons. Avant l’envoi, rapprochez le nombre de cartons, leurs dimensions et leurs poids de la liste de colisage."],
+        ["Contrôle conforme à l’échantillon validé", "Vérification de l’appairage, des coutures, de la tension de maille, du centrage logo, des longueurs intérieures en cm et du collage tige-semelle conçu pour supporter chaleur et humidité en conteneur maritime."],
+        ["Carton 25 paires OPP (~17 kg) ou 12 paires en boîte", "Carton sachet OPP : 25 paires/carton, 69 × 59 × 33,5 cm, ~17 kg brut, 0,1364 CBM — sous le plafond Amazon 50 lb / 22 kg et près de 50 % de volume en moins qu’en boîte (12 paires/carton, env. 64 × 44 × 36 cm, 9–12 kg). Livraison à l’entrepôt de votre transitaire en Chine ou devis fret selon destination."],
       ],
     },
     "/sample-order-process/": {
-      title: "Demander et valider un échantillon de chaussures",
-      intro: "Pour un premier essai, indiquez référence, coloris, pointure, nombre de paires et destination. Précisez si vous voulez le modèle existant ou une version modifiée.",
+      title: "Commander et valider vos échantillons en 1–5 jours",
+      intro: "Indiquez référence, coloris, pointure EU et destination. Les essais sur stock dès 2 paires (coloris et pointures assortis) sont expédiés sous 1 à 5 jours (1 à 2 jours en stock courant).",
       sections: [
-        ["Avant l’expédition", "Nous vérifions la disponibilité de la combinaison demandée, le prix de l’échantillon, le transport et le délai. Pour un modèle modifié, précisez les éléments que le prototype doit permettre de valider."],
-        ["Après l’essayage", "Indiquez la pointure essayée, le chaussant et les modifications souhaitées. Avant la série, les deux parties confirment par écrit la version retenue, les quantités par coloris et pointure et les conditions de livraison."],
+        ["Délais d’échantillonnage transparents", "Les 2 paires sur stock coûtent à titre indicatif 10,5–15 USD/paire + fret (frais d’échantillons stock non remboursables). Les prototypes avec votre logo prennent 5–7 jours, et les coloris personnalisés 7–12 jours."],
+        ["De la validation au départ en série", "Une fois chaussant, largeur d’avant-pied et finitions validés, nous confirmons par écrit la répartition des pointures, le colisage (25 paires OPP ou 12 paires boîte) et le planning via Alibaba Trade Assurance ou contrat bilatéral."],
       ],
     },
   },
   es: {
     "/buyer-guide/": {
-      title: "Cómo comprar calzado a Beiqiang",
-      intro: "Prepare una primera selección e indique qué modelos quiere probar como muestra y cuáles contempla para un pedido.",
+      title: "Comprar calzado directo de fábrica en Quanzhou",
+      intro: "Empiece con 2 pares de muestra en stock (envío en 1–5 días), lance marca propia desde 50–100 pares/modelo o colores personalizados desde 300 pares/color sin pagar nuevos moldes de suela.",
       sections: [
-        ["Comparar modelos", "Anote la referencia BQ y el color que le interesa. Compruebe qué tallas se ofrecen en ese color. Para valorar el ajuste, pruebe una muestra en la talla que necesita."],
-        ["Definir las cantidades", "Separe los pares de muestra del volumen previsto para el pedido. Indique el destino, el reparto por tallas y la fecha de llegada deseada. Confirmamos la disponibilidad de los colores y las tallas que necesita para su pedido."],
+        ["Probar modelos con 2 pares reales", "Elija sus referencias BQ (ej. BQ002, BQ-OX01, BQ-WK01, BQ031) y pida 2 pares en stock (ref. 10,5–15 USD/par + flete, envío en 1–5 días, normalmente 1–2 días en stock) para comprobar espacio delantero, longitud de plantilla en cm y acabados."],
+        ["Escalas claras y oferta FOB en 24 h", "La mayoría de los modelos al por mayor se sitúan entre 8 y 15 USD/par FOB. Logotipo OEM desde 50–100 pares/modelo (muestra 5–7 días, producción 12–18 días), caja neutra + etiqueta desde 50 pares (sin cliché), cajas impresas desde 300–500 uds. y colores propios desde 300 pares/color (producción 20–30 días). Entrega en su transitario en China o cotización de flete según destino."],
       ],
     },
     "/oem-odm/": {
-      title: "Calzado y embalaje con su marca",
-      intro: "Para incorporar su logotipo a un modelo existente o desarrollar una variante, indique la referencia de partida y los cambios que desea.",
+      title: "Marca propia desde 50–100 pares y embalaje sin costes de molde de suela",
+      intro: "Al fabricar sobre nuestras suelas EVA abiertas existentes evita miles de dólares en moldes. Incorpore su logotipo desde 50–100 pares/modelo y cree colores propios desde 300 pares/color.",
       sections: [
-        ["Logotipo y color", "Marque la posición del logotipo en la lengüeta, la plantilla o la caja. Indique las medidas y los colores. Comprobaremos la técnica viable y la cantidad mínima para esa versión."],
-        ["Embalaje y aprobación", "Describa la caja de zapatos, la etiqueta de talla y las cantidades previstas. Pida que el presupuesto distinga el coste de la muestra, los posibles costes de utillaje y la versión que deberá aprobar antes de la producción."],
+        ["Logotipo OEM (50–100 pares) y Color propio (300 pares)", "Logotipo en plantilla, termotransferencia o etiqueta tejida desde 50–100 pares/modelo (desde 50 pares en modelos existentes; muestra 5–7 días, producción 12–18 días). Colores de corte personalizados sobre suelas EVA abiertas desde 300 pares/color (muestra 7–12 días, producción 20–30 días) sin coste de molde."],
+        ["Cajas a medida y preparación FBA/DTC", "Caja neutra + etiqueta personalizada desde 50 pares (sin coste de cliché), cajas de color impresas desde 300–500 uds. (muestra 7–10 días, producción 15–20 días) o bolsas OPP con códigos FNSKU/UPC en cajas de 25 pares."],
       ],
     },
     "/quality-packing/": {
-      title: "Control de calidad y embalaje del calzado",
+      title: "Control de calidad y embalaje de exportación medido (25 pares OPP / 12 pares caja)",
       photoAlt: "Un par de zapatos terminados en el taller de Beiqiang antes del embalaje",
-      intro: "Antes de producir, acuerde qué versión se revisará y cómo se distribuirán los pares entre las cajas de zapatos y los bultos de expedición.",
+      intro: "Cada lote pasa por inspección manual en Quanzhou: verificación de longitud de plantilla en cm, adhesivos resistentes al calor e hidrólisis para transporte marítimo y cajas máster optimizadas.",
       sections: [
-        ["Comparar con la muestra aprobada", "Compruebe la referencia, el corte, la suela, el color y los acabados frente a la muestra aprobada. Incluya en el pedido las pruebas especiales y las tolerancias acordadas."],
-        ["Del par a la lista de empaque", "Detalle los pares por color y talla. Acuerde el emparejado, las etiquetas y las marcas de las cajas. Antes del envío, contraste el número de bultos, sus dimensiones y sus pesos con la lista de empaque."],
+        ["Control frente a la muestra aprobada", "Revisamos emparejado, costuras, tensión del punto, centrado del logotipo, medidas reales en cm y pegado corte-suela con adhesivos aptos para la temperatura y humedad de los contenedores marítimos."],
+        ["Caja de 25 pares en bolsa OPP (~17 kg) o 12 pares en caja", "Bolsa OPP: 25 pares/caja, 69 × 59 × 33,5 cm, ~17 kg bruto, 0,1364 CBM — por debajo del límite de 50 lb / 22 kg de Amazon y casi un 50 % menos de peso volumétrico que en caja individual (12 pares/caja, aprox. 64 × 44 × 36 cm, 9–12 kg). Entrega en su transitario en China o cotización de flete aéreo/marítimo según destino."],
       ],
     },
     "/sample-order-process/": {
-      title: "Solicitar y aprobar una muestra de calzado",
-      intro: "Para una primera prueba, envíe la referencia, el color, la talla, el número de pares y el destino. Indique si quiere el modelo existente o una versión modificada.",
+      title: "Solicitar y aprobar muestras de calzado en 1–5 días",
+      intro: "Indique referencia, color, talla EU y destino. Las muestras en stock desde 2 pares (colores y tallas combinables) se despachan en 1–5 días (normalmente 1–2 días).",
       sections: [
-        ["Antes del envío", "Comprobamos la disponibilidad de la combinación elegida, el precio de la muestra, el transporte y el plazo. Si hay cambios, acuerde qué detalles debe mostrar la muestra."],
-        ["Después de la prueba", "Indique la talla probada, el ajuste y las correcciones deseadas. Para el pedido de producción, ambas partes confirman por escrito la versión final, las cantidades por color y talla y las condiciones de entrega."],
+        ["Plazos de muestra transparentes", "Las muestras de stock desde 2 pares tienen un precio orientativo de 10,5–15 USD/par + flete (las muestras de stock no son reembolsables). Las muestras con logotipo tardan 5–7 días y los colores personalizados 7–12 días."],
+        ["De la aprobación a la producción", "Una vez validados ajuste, ancho delantero y acabados, confirmamos por escrito el reparto de tallas, el embalaje (25 pares OPP o 12 pares caja) y el calendario mediante Alibaba Trade Assurance o contrato bilateral."],
       ],
     },
   },
@@ -120,23 +120,23 @@ export const procurementGuides: Record<EuropeLocale, Guides> = {
 export const sourcingBrief = {
   de: {
     title: "Ein Schuhmodell nach Vorlage suchen",
-    intro: "Beschreiben Sie Ihren Referenzschuh im Feld für Anforderungen. Fügen Sie, falls vorhanden, einen Link hinzu und nennen Sie Zielmarkt, Farben, Größen und geplante Paarzahl.",
+    intro: "Beschreiben Sie Ihren Referenzschuh im Feld für Anforderungen. Fügen Sie einen Link hinzu und nennen Sie Zielmarkt, Farben, Größen und geplante Paarzahl – wir melden uns binnen 24 Stunden.",
     form: "Angaben zum gesuchten Modell",
   },
   fr: {
     title: "Rechercher un modèle à partir de votre référence",
-    intro: "Décrivez la chaussure dans le champ de précisions. Ajoutez un lien si vous en avez un, ainsi que le marché visé, les coloris, les pointures et le nombre de paires prévu.",
+    intro: "Décrivez la chaussure dans le champ de précisions, ajoutez un lien ainsi que le marché visé, les coloris, les pointures et le volume prévu — réponse sous 24 heures.",
     form: "Décrire le modèle recherché",
   },
   es: {
     title: "Buscar calzado a partir de su referencia",
-    intro: "Describa el calzado en el campo de requisitos. Añada un enlace si lo tiene, el mercado de destino, los colores, las tallas y el número de pares previsto.",
+    intro: "Describa el calzado en el campo de requisitos, añada un enlace junto con el mercado de destino, colores, tallas y cantidad prevista: respondemos en 24 horas.",
     form: "Describir el modelo que busca",
   },
 } as const;
 
 export const termsSummary = {
-  de: "So verwendet Beiqiang Produktinformationen, Musterfreigaben und schriftliche Auftragsbestätigungen bei gewerblichen Schuhanfragen.",
-  fr: "Consultez les conditions de Beiqiang sur les références du catalogue, la validation des échantillons et la confirmation écrite des commandes professionnelles.",
-  es: "Consulte las condiciones de Beiqiang para las referencias del catálogo, la aprobación de muestras y la confirmación escrita de pedidos profesionales.",
+  de: "Klare B2B-Rahmenbedingungen von Beiqiang für Musterabläufe, OEM-Staffeln und schriftliche Auftragsbestätigungen.",
+  fr: "Conditions B2B claires de Beiqiang pour les échantillons, les paliers OEM et la confirmation écrite des commandes.",
+  es: "Condiciones B2B claras de Beiqiang para muestras, escalas OEM y confirmación escrita de pedidos profesionales.",
 } as const;

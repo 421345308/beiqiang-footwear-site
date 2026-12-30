@@ -5,11 +5,44 @@ import { middleware } from "../edgeone-deploy/middleware.js";
 import { products } from "../app/data/products.ts";
 import { publicLocales, localizedPath, wholesaleSlugs } from "../app/lib/public-locales.ts";
 import { wholesaleCopy } from "../app/data/wholesale-solutions.ts";
+import { wholesaleAssortment } from "../app/data/wholesale-assortment.ts";
 import { documentedSizes } from "../app/lib/documented-sizes.ts";
 
 const output = new URL("../edgeone-export-v1/", import.meta.url);
 const origin = "https://www.beiqiang.online";
 const readHtml = path => readFile(new URL(path.slice(1) + "index.html", output), "utf8");
+
+const expectedBySlug = {
+  "wide-toe-box-shoes-wholesale": ["BQ001", "BQ002", "BQ031"],
+  "big-size-eu-48-mens-shoes-factory": ["BQ1003", "BQ-LQ2678", "BQ-LQ238"],
+  "6e-wide-winter-boots-oem": ["BQ-LQ069", "BQ-LQ062-1", "BQ-LQ016"],
+  "breathable-knit-walking-shoes-oem": ["BQ-9002", "BQ001", "BQ031", "BQ053", "BQ037"],
+  "amazon-fba-shopify-shoe-supplier": ["BQ002", "BQ001", "BQ-OX01", "BQ-WK01", "BQ-9002", "BQ031"],
+};
+
+test("wholesaleCopy and wholesaleAssortment cover all 5 locales, new FBA/Shopify slug, and commercial redlines", () => {
+  const fbaSlug = "amazon-fba-shopify-shoe-supplier";
+  assert.ok(wholesaleSlugs.includes(fbaSlug), `public-locales.ts should register ${fbaSlug}`);
+  for (const { id } of publicLocales) {
+    const localeCopy = wholesaleCopy[id];
+    const fbaPage = localeCopy.pages[fbaSlug];
+    assert.ok(fbaPage, `${id}: missing ${fbaSlug}`);
+    assert.match(fbaPage.title + " " + fbaPage.intro, /Amazon|FBA|Shopify/i, `${id}: FBA/Shopify positioning`);
+    assert.match(fbaPage.intro + " " + fbaPage.answer, /50–100/, `${id}: 50–100 Logo OEM tier`);
+    assert.match(fbaPage.intro + " " + fbaPage.answer, /300/, `${id}: 300 colorway tier`);
+    assert.match(fbaPage.intro + " " + fbaPage.answer, /25.*69.*59.*33[.,]5.*17 kg/, `${id}: 25-pair 17 kg OPP carton spec`);
+    assert.match(fbaPage.intro + " " + fbaPage.answer, /FNSKU/i, `${id}: FNSKU prep`);
+    const serialized = JSON.stringify(localeCopy);
+    assert.doesNotMatch(serialized, /\bDDP\b|door-to-door|门到门/i, `${id}: no DDP promise`);
+    assert.doesNotMatch(serialized, /Guangzhou|Yiwu|Shenzhen|广州|义乌|深圳/i, `${id}: no China city list`);
+    assert.doesNotMatch(serialized, /500,000|1,000,000|million pairs|年产/i, `${id}: no annual output number`);
+    assert.doesNotMatch(serialized, /orthopedic|medical/i, `${id}: no medical/orthopedic claim`);
+  }
+  const fbaItems = wholesaleAssortment(fbaSlug).map(item => item.code);
+  for (const code of expectedBySlug[fbaSlug]) {
+    assert.ok(fbaItems.includes(code), `${fbaSlug}: missing flagship ${code}`);
+  }
+});
 
 test("EdgeOne redirects exported aliases once, retaining the raw query on GET and HEAD", async () => {
   const xml = await readFile(new URL("sitemap.xml", output), "utf8");
@@ -79,20 +112,23 @@ test("each localised solution exports accurate products, FAQs, inquiry links and
         assert.ok(visible.includes(item.size));
         await access(new URL(pdp.slice(1) + "index.html", output));
         await access(new URL(`catalog-thumbs/${item.slug}.webp`, output));
-        if (slug === wholesaleSlugs[0]) assert.equal(item.fitEvidence, "wide_toe_verified");
-        if (slug === wholesaleSlugs[1]) assert.ok(documentedSizes(item).includes(48));
+        if (slug === "wide-toe-box-shoes-wholesale") assert.equal(item.fitEvidence, "wide_toe_verified");
+        if (slug === "big-size-eu-48-mens-shoes-factory") assert.ok(documentedSizes(item).includes(48));
       }
-      const expected = [
-        ["BQ001", "BQ002", "BQ031"], ["BQ1003", "BQ-LQ2678", "BQ-LQ238"],
-        ["BQ-LQ069", "BQ-LQ062-1", "BQ-LQ016"],
-        ["BQ-9002", "BQ001", "BQ031", "BQ053", "BQ037"],
-      ][wholesaleSlugs.indexOf(slug)];
-      expected.forEach(code => assert.ok(codes.includes(code), code));
+      const expected = expectedBySlug[slug] || [];
+      expected.forEach(code => assert.ok(codes.includes(code), `${slug}: missing ${code}`));
       const faq = graphs.find(node => node["@type"] === "FAQPage");
       assert.equal(faq.mainEntity.length, 2);
+      const visibleText = visible
+        .replaceAll("&amp;", "&")
+        .replaceAll("&#x27;", "'")
+        .replaceAll("&#39;", "'")
+        .replaceAll("&quot;", '"')
+        .replaceAll("&lt;", "<")
+        .replaceAll("&gt;", ">");
       for (const question of faq.mainEntity) {
-        assert.ok(visible.includes(question.name));
-        assert.ok(visible.includes(question.acceptedAnswer.text));
+        assert.ok(visibleText.includes(question.name), `${path}: FAQ question mismatch`);
+        assert.ok(visibleText.includes(question.acceptedAnswer.text), `${path}: FAQ answer mismatch`);
       }
       const quote = localizedPath("/request-quote", id) + "?program=" + slug;
       assert.ok(visible.includes(`href="${quote}"`));
